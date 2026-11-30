@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Gérard Rozsavolgyi, with Claude (Anthropic)" />
+  <title>The prime sum against the gain, on the served orbits</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body { max-width: 52em; margin: 0 auto; padding: 1.5em 1em; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1a1a1a; background: #fff; }
+    h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9em; } h2 { margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+    table { border-collapse: collapse; margin: 1em 0; font-size: .92em; display: block; overflow-x: auto; }
+    th, td { border: 1px solid #ccc; padding: .3em .6em; vertical-align: top; }
+    th { background: #f3f3f3; }
+    .glossaire td { padding-top: .45em; padding-bottom: .45em; }
+    .glossaire td:last-child, .glossaire th:last-child { padding-left: 1.2em; }
+    code { font-size: .88em; background: #f5f5f5; padding: 0 .2em; border-radius: 3px; }
+    pre { overflow-x: auto; background: #f7f7f7; padding: .8em; }
+    pre.mermaid { background: none; text-align: center; overflow-x: auto; }
+    blockquote { border-left: 4px solid #c9d3e6; margin: 1em 0; padding: .2em 1em; background: #f6f8fc; }
+    nav#TOC { font-size: .9em; background: #fafafa; border: 1px solid #e5e5e5; padding: .5em 1em; }
+    a { color: #1f4f9a; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #161616; color: #e6e6e6; } a { color: #8ab4f8; }
+      th { background: #262626; } th, td { border-color: #444; }
+      code, pre { background: #222; } blockquote { background: #1d2330; border-color: #3b4a66; }
+      nav#TOC { background: #1d1d1d; border-color: #333; } h2 { border-color: #333; }
+    }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, flowchart: { useMaxWidth: false }, theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" });
+  </script>
+  <meta name="description" content="Working note: a reconstruction of a local compensation mechanism in Alpöge&#x27;s Lean proof of GRH. The kink lemma and the per-orbit inequality, on the served orbits of the original archive.">
+  <meta name="author" content="Gérard Rozsavolgyi">
+  <link rel="canonical" href="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <link rel="alternate" hreflang="en" href="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <link rel="alternate" hreflang="fr" href="https://aleph1.fr/maths/rh-grh/note-A1-orbites-servies.html">
+  <link rel="alternate" hreflang="x-default" href="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gérard Rozsavolgyi">
+  <meta property="og:title" content="The prime sum against the gain, on the served orbits">
+  <meta property="og:description" content="Working note: a reconstruction of a local compensation mechanism in Alpöge&#x27;s Lean proof of GRH. The kink lemma and the per-orbit inequality, on the served orbits of the original archive.">
+  <meta property="og:url" content="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The prime sum against the gain, on the served orbits">
+  <meta name="twitter:description" content="Working note: a reconstruction of a local compensation mechanism in Alpöge&#x27;s Lean proof of GRH. The kink lemma and the per-orbit inequality, on the served orbits of the original archive.">
+  <meta name="citation_title" content="The prime sum against the gain, on the served orbits">
+  <meta name="citation_author" content="Rozsavolgyi, Gérard">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.pdf">
+  <meta name="citation_language" content="en">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav style="font-family:system-ui,sans-serif;font-size:.85em;margin-bottom:1.2em"><a href="/">Accueil</a> › <a href="/maths/">Maths</a> › <a href="/maths/rh-grh/">RH/GRH</a></nav>
+<header id="title-block-header">
+<h1 class="title">The prime sum against the gain, on the served
+orbits</h1>
+<p class="subtitle">A reconstruction of a local compensation mechanism
+in Alpöge’s proof (original archive)</p>
+<p class="author">Gérard Rozsavolgyi, with Claude (Anthropic)</p>
+<p class="date">Version 0.5, 29 November 2026</p>
+</header>
+<p><em>Working note, not reviewed by a third party. It is an English
+version of <a
+href="note-A1-orbites-servies.html">note-A1-orbites-servies.html</a>,
+itself extracted from an unpublished working document
+(<code>preuve-modulo-certifies.md</code>, §§ B.4 to B.6), which holds
+the details and the caveats. It concerns Alpöge’s original Lean archive
+(17.4 million lines), not Sernau’s rewriting.</em></p>
+<h2 id="purpose">1. Purpose</h2>
+<p>In Alpöge’s proof, the line of the bookkeeping that links the
+arithmetic to the geometry says that the sum over inert primes exceeds
+the <em>gain</em> of the lattices only by a small loss: <span
+class="math display">\[S-\Gamma\ \le\ C\,|T|\,m\,b .\tag{A1}\]</span>
+Here <span class="math inline">\(S\)</span> is the prime sum over all
+labels <span class="math inline">\(t\in T\)</span> and all <span
+class="math inline">\(m\)</span> lifts, <span
+class="math inline">\(\Gamma\)</span> is the total gain, and <span
+class="math inline">\(b\)</span> is the weight at the thick places. Two
+published readings of the original archive leave this line open.</p>
+<ul>
+<li>S. Slijepčević (<em>Outline</em>, § 11) calls it “the main
+conceptual gap”: “We do not understand why the local gains of the
+lattices attached to theta lifts dominate the prime contributions up to
+a small loss, that is, how the loss bounds are proved.”</li>
+<li>M. Rubinstein (paper on ζ, version 2 of 22 November 2026, §§
+III.5–III.6) goes much further. He establishes that the inequality at
+one prime is an inequality between numbers and not between valuations,
+proves it at the signal primes and on the orbits that are not served
+(his Proposition L10), describes the sorting of the primes into classes,
+and quotes the total bound. He explicitly leaves, under “What remains”:
+<em>(ii) the inequality (III.80) on the served orbits of the inertClass
+primes, which are good orbits in the sense of (G1)–(G3), with the terms
+pr(p), or(p) and τ</em>; and <em>(iv) the eleven sums over
+primes</em>.</li>
+</ul>
+<p><strong>This note treats item (ii).</strong> It shows that, on a
+served orbit, the inequality reduces to a one-line combinatorial lemma
+(the “kink”), to a condition on the offsets of the column heights at the
+tops, and to two elementary facts that the archive proves. It also says
+what each term of the allowance pays for. It does not treat (iv), except
+for four easy sums (§ 7). Section 8 says what becomes of this point in
+the shortened proof.</p>
+<p><strong>Exact scope.</strong> The kink lemma is not new: it is in the
+archive (<code>St.kink</code>), proved by Lean. What the note
+contributes is bringing it out, a readable proof, the explanation of its
+role, and the comparison with the shortened proof. It does not reprove
+line (A1): item (iv) remains open, and the theorem of § 4 rests on facts
+of the archive stated in § 5 and in the appendix, and on a condition (O)
+whose realization has not been traced. Finally, the inequality is
+bookkeeping: it uses the <em>formulas</em> of the Hecke price and
+threshold, not the theorem guaranteeing that the gain is realized by a
+divisibility.</p>
+<p>What is due to Rubinstein and is used here with no claim of novelty:
+the numerical nature of the inequality, the case of the orbits that are
+not served, and the sorting into classes. The Lean declarations cited
+were read in the export of the archive published by A. Sutherland.</p>
+<h2 id="setting-and-notation">2. Setting and notation</h2>
+<p>Fix a prime <span class="math inline">\(p\le X&#39;&#39;\)</span> of
+class inertClass that is a candidate (that is, <span
+class="math inline">\(p&lt;X&#39;\)</span>, its Frobenius step <span
+class="math inline">\(h_p\)</span> has order <span
+class="math inline">\(n&#39;\ge x^{\varepsilon/4}\)</span> in <span
+class="math inline">\(H\)</span>, and <span
+class="math inline">\(p\)</span> is not in a band), a lift <span
+class="math inline">\(j\in\{1,\dots,m\}\)</span>, and a Frobenius orbit
+<span class="math inline">\(\{t_0+i\,h_p:0\le i&lt;n&#39;\}\)</span>,
+with <span class="math inline">\(n&#39;\)</span> even. The <em>tops</em>
+of the orbit are its elements that are labels of <span
+class="math inline">\(T\)</span>; there are <span
+class="math inline">\(N_v\)</span> of them. A top is <em>even</em> or
+<em>odd</em> according to the parity of its position <span
+class="math inline">\(i\)</span>. The orbit is <em>good</em> if it
+satisfies the regularity conditions of the archive
+(<code>IsGoodOrbit</code>; (G1)–(G3) in Rubinstein), of which only the
+density of the tops will be used; it is <em>served</em> if moreover the
+Hecke share of the prime is small (<span
+class="math inline">\(\sigma_p\le x^{-\varepsilon}\)</span>).</p>
+<p>For a top <span class="math inline">\(s\)</span>: <span
+class="math inline">\(a_s\)</span> is the weight, <span
+class="math inline">\(\phi_j(z)\ge1\)</span> is the column height at a
+place <span class="math inline">\(z\)</span> (at a top it is <span
+class="math inline">\(b_s\)</span> plus an offset), <span
+class="math inline">\(\pi(s,e)=s+e\,h_p\)</span> is the partner, <span
+class="math inline">\(\gamma_p=\frac p{p^2-1}=\sum_{e\
+\text{odd}}p^{-e}\)</span>, <span
+class="math inline">\(c_G=4S_c\)</span>, <span
+class="math inline">\(\alpha_s=a_s-2c_G\)</span>, and <span
+class="math inline">\(\mathrm{cap}_j(s,e)=\phi_j(\pi(s,e))-\kappa_j+c_G\)</span>.
+Put <span class="math display">\[\mathrm{ask}_j(s)=\sum_{e\
+\text{odd}}\Big(\frac{a_s}{p^e}-\phi_j(\pi(s,e))\Big)_+,\qquad\mathrm{Mn}_j(s)=\sum_{e\
+\text{odd}}\min\Big(\frac{a_s}{p^e},\phi_j(\pi(s,e))\Big),\]</span> so
+that <span
+class="math inline">\(\mathrm{ask}_j(s)+\mathrm{Mn}_j(s)=\gamma_pa_s\)</span>.
+The prime sum is made of the <span
+class="math inline">\(\mathrm{ask}\)</span> terms; <span
+class="math inline">\(\mathrm{Mn}\)</span> is what it does not
+claim.</p>
+<p>The gain of the orbit, when a Hecke operator is transported through
+the lift, is <span
+class="math display">\[g^U_j=\gamma_p\sum_{s}\alpha_s-\sum_{s\
+\text{odd}}\ \sum_{e\
+\text{odd}}\min\Big(\frac{\alpha_s}{p^e},\mathrm{cap}_j(s,e)\Big)-\mathrm{dl},\]</span>
+where <span class="math inline">\(\mathrm{dl}\)</span> is a digit loss.
+This transport has a price <span
+class="math inline">\(\mathrm{Pr}_j\)</span>, and using the sublattice
+on which it is allowed costs a depth <span class="math inline">\(\lceil
+t_v\rceil+D_p+1\)</span> per lift.</p>
+<p>(In the archive: <code>G.askP</code>, <code>Pf.St.Mn</code>,
+<code>G.gU</code>, <code>G.Pr</code>, <code>G.tv</code>,
+<code>G.Dp</code>, <code>G.dl</code>, <code>G.lo</code>. In Rubinstein:
+<span class="math inline">\(V(j,t,p)\)</span>, <span
+class="math inline">\(\mathrm{gain}_{\rm srv}\)</span>, Pr, τ.)</p>
+<h2 id="dictionary-with-rubinsteins-paper">3. Dictionary with
+Rubinstein’s paper</h2>
+<p>The notation was aligned with his § III.5 (formulas (III.77) to
+(III.80)) and his § III.6 (formulas (III.122) to (III.139)), read in
+full for these passages. The Lean declarations are common to both
+texts.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Here</th>
+<th>Rubinstein on ζ</th>
+<th>Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\mathrm{ask}_j(s)\)</span></td>
+<td><span class="math inline">\(V(j,t,p)\)</span>, (III.77); <span
+class="math inline">\(V_\infty=V\)</span> when the weights are <span
+class="math inline">\(\ge1\)</span></td>
+<td><code>vonMangoldtClassSum</code>, <code>G.askP</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\phi_j(\pi(s,e))\)</span></td>
+<td><span
+class="math inline">\(\mathrm{wt}_j(\mathrm{cell}(p,t,i))\)</span></td>
+<td><code>G.fill</code>, <code>wPart</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\kappa_j\)</span></td>
+<td><span
+class="math inline">\(\mathrm{ka}_j=\frac12\big(k+(2j-1)(t_0+1)\big)\)</span></td>
+<td><code>G.kaJ</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(c_G\)</span></td>
+<td><span class="math inline">\(4\,\mathrm{Sc}\)</span></td>
+<td><code>G.cG</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\alpha_s=a_s-2c_G\)</span></td>
+<td><span class="math inline">\(a_t-8\,\mathrm{Sc}\)</span></td>
+<td><code>G.al</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{cap}_j\)</span></td>
+<td><span
+class="math inline">\(\mathrm{wt}_j-\mathrm{ka}_j+4\,\mathrm{Sc}\)</span></td>
+<td><code>G.capU</code></td>
+</tr>
+<tr>
+<td>orbit, tops, <span class="math inline">\(n&#39;\)</span>, <span
+class="math inline">\(N_v\)</span></td>
+<td>orbit <span class="math inline">\(Q\)</span>, <span
+class="math inline">\(T(Q)\)</span>, <span
+class="math inline">\(n(Q)\)</span>, <span class="math inline">\(\lvert
+T(Q)\rvert\)</span></td>
+<td><code>G.reps</code>, <code>G.topsOn</code>, <code>G.nP</code>,
+<code>G.Nv</code></td>
+</tr>
+<tr>
+<td>excluded exponents</td>
+<td><span class="math inline">\(\mathrm{Ex}(p,t)\)</span></td>
+<td><code>G.Excl</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(g^0_j\)</span></td>
+<td><span class="math inline">\(\mathrm{gain}_{\rm plain}(j,Q)\)</span>,
+(III.123)</td>
+<td><code>G.g0</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(g^U_j\)</span></td>
+<td><span class="math inline">\(\mathrm{gain}_{\rm srv}(j,Q)\)</span>:
+“with the full <span
+class="math inline">\((a_t-8\,\mathrm{Sc})\,p/(p^2-1)\)</span> for the
+points <span class="math inline">\(t\)</span> at even positions on the
+orbit”</td>
+<td><code>G.gU</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{Pr}_j\)</span>, <span
+class="math inline">\(\mathrm{dl}\)</span>, <span
+class="math inline">\(\tau_p\)</span></td>
+<td><span class="math inline">\(\mathrm{Pr}(j,Q)\)</span>, <span
+class="math inline">\(\mathrm{dl}(Q)\)</span> (III.124), <span
+class="math inline">\(\tau(p)\)</span></td>
+<td><code>G.Pr</code>, <code>G.dl</code>, <code>G.tauP</code></td>
+</tr>
+<tr>
+<td>candidate, <span class="math inline">\(\sigma_p\)</span>, served
+orbits</td>
+<td>candidate, <span
+class="math inline">\(\mathrm{Sig}(p)=m\sum\kappa(Q)\)</span>, <span
+class="math inline">\(\mathrm{Srv}(p)\)</span></td>
+<td><code>G.Cand</code>, <code>G.Sig</code>, <code>G.VV</code></td>
+</tr>
+<tr>
+<td>good orbit</td>
+<td>conditions (G1)–(G3) of his § III.3</td>
+<td><code>G.Good</code>, <code>IsGoodOrbit</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(T_p\)</span></td>
+<td><span class="math inline">\(T_p\)</span>, (III.135)</td>
+<td><code>G.TTP</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, <span
+class="math inline">\(\mathrm{fl}_p\)</span>; terms “pr”, “or”</td>
+<td><span class="math inline">\(\mathrm{lo}_G(p)\)</span>, <span
+class="math inline">\(\mathrm{fl}_G(p)\)</span>, <span
+class="math inline">\(\mathrm{pr}(p)\)</span>, <span
+class="math inline">\(\mathrm{or}(p)\)</span>, (III.78)–(III.79)</td>
+<td><code>G.lo</code> <span class="math inline">\(\le\)</span>
+<code>loG</code> (<code>lo_le_loG</code>), <code>G.fl</code> <span
+class="math inline">\(\le\)</span> <code>flG</code></td>
+</tr>
+<tr>
+<td>the inequality at one prime</td>
+<td>(III.80)</td>
+<td><code>AuxBlock8.Conclusion1</code>, third clause of
+<code>LinkG_at</code></td>
+</tr>
+<tr>
+<td>classes served, high, first, second</td>
+<td>served, high, first, second</td>
+<td><code>PClass</code>, <code>clAt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Results of his paper that this note uses or overlaps: his Lemma L7
+(“shifted positive parts”) is the shift of thresholds used in Lemma 1
+below; his Proposition L10 is the inequality on the orbits that are not
+served; his Proposition L11 (splitting, (III.133)–(III.134)) and his
+Lemmas L12 to L14 carry out the sum over the primes. On the served
+orbits he writes: “Since served orbits are good by definition, the
+conditions are also available in the proof of (III.80) on the served
+orbits (§4); that proof was not read”, and, earlier, “That case is
+assumed (<code>AuxBlock8.Pf.stmtF</code>, <code>linkG_at_core</code>).
+The terms pr(p) and or(p) of (III.79) occur only there.”</p>
+<p>One difference of detail: the archive has two allowances,
+<code>G.lo</code> and <code>loG</code>, with <code>lo ≤ loG</code> up to
+the constant. The theorem below is stated with the first, (III.80) with
+the second.</p>
+<h2 id="the-statement">4. The statement</h2>
+<blockquote>
+<p><strong>Theorem (archive: <code>AuxBlock8.Pf.StarAt</code>, proved by
+<code>St.star_fam</code>).</strong> For <span
+class="math inline">\(x\)</span> large enough, on every served orbit and
+for every <span class="math inline">\(j\)</span>: <span
+class="math display">\[\sum_{s\
+\text{top}}\big(\mathrm{ask}_j(s)-\mathrm{lo}_p\big)\ \le\
+g^U_j+\mathrm{dl}-\mathrm{Pr}_j-\lceil t_v\rceil-D_p-1 .\]</span></p>
+</blockquote>
+<p>Summed over the served orbits and over <span
+class="math inline">\(j\)</span>, this is Rubinstein’s inequality
+(III.80) restricted to the served labels: the right side becomes <span
+class="math inline">\(\sum_jg_j(p)-\tau_p\)</span>, up to the loss <span
+class="math inline">\(m\,\mathrm{fl}_p\)</span>.</p>
+<p>The difficulty can be read off the formulas. For <span
+class="math inline">\(p\ge p_0\)</span>: <span
+class="math display">\[\mathrm{Pr}_j=\sum_{y\
+\text{odd}}\big(\phi_j(y)-\kappa_j-b_y\big)+\mathrm{Pr}_1\,n&#39;\,(w&#39;&#39;+\eta_{\rm
+sz}+c_G+N_m),\]</span> <span
+class="math display">\[t_v=\sum_{\substack{y\ \text{odd}\\ y^-\
+\text{exists}}}\min\Big(b_y,\frac{a_{y^-}}{p^{d^-(y)}}\Big)+\kappa_1N_vN_1\Big(\frac
+a{p^2}+\frac{L_aa}{pk}\Big)+\kappa_2N_v\big(Q_p\,c_6+k\,Q_p+k\log_pa+c_G\big)+2n&#39;c_G,\]</span>
+where the sums run over the tops, <span
+class="math inline">\(y^-\)</span> is the last even top before <span
+class="math inline">\(y\)</span> and <span
+class="math inline">\(d^-(y)\)</span> is their distance; <span
+class="math inline">\(\mathrm{Pr}_1,\kappa_1,\kappa_2\)</span> are
+constants and <span
+class="math inline">\(N_1,Q_p,c_6,N_m,w&#39;&#39;\)</span> auxiliary
+quantities of the archive (<code>G.Pr</code>, <code>G.tIf</code>, read
+in full). For <span class="math inline">\(p&lt;p_0\)</span> there is no
+sum over the odd tops: <span
+class="math inline">\(\mathrm{Pr}_j=r_G\big(N_v(2b&#39;+c_G)+n&#39;(w&#39;&#39;+\eta_{\rm
+sz}+c_G+N_m)\big)\)</span> and <span
+class="math inline">\(t_v=t_{II}\,r_GN_v\big(\frac{L_aa}{pk}+a\,p^{-L_1(p)}+c_0+k\,Q_p\big)+2r_Gn&#39;c_G\)</span>
+(<code>G.tIIf</code>). These terms can reach <span
+class="math inline">\(b\)</span> per odd top, whereas the allowance
+<span class="math inline">\(\mathrm{lo}_p\)</span> is of the order of
+<span class="math inline">\(w&#39;&#39;\log
+x/\delta_1+b^{o(1)}\)</span>, much smaller. <strong>The threshold of the
+Hecke rank theorem is not an error term.</strong></p>
+<h2 id="the-proof">5. The proof</h2>
+<p><strong>Step 1: the prime sum disappears.</strong></p>
+<blockquote>
+<p><strong>Lemma 1.</strong> If <span
+class="math inline">\(\log_p(2a)\ge1\)</span>, then <span
+class="math inline">\(\ \sum_s\mathrm{ask}_j(s)+\sum_{s\
+\text{even}}\mathrm{Mn}_j(s)-3c_G\log_p(2a)\,N_v\le
+g^U_j+\mathrm{dl}\)</span>.</p>
+</blockquote>
+<p><em>Proof.</em> At an odd top, <span
+class="math inline">\(\gamma_p\alpha_s-\sum_e\min(\alpha_s/p^e,\mathrm{cap}_j)=\sum_e(\alpha_s/p^e-\mathrm{cap}_j)_+\)</span>,
+and this sum is at least <span
+class="math inline">\(\mathrm{ask}_j(s)-3c_G\log_p(2a)\)</span>: a term
+of <span class="math inline">\(\mathrm{ask}\)</span> is nonzero for
+fewer than <span class="math inline">\(\log_p(2a)\)</span> values of
+<span class="math inline">\(e\)</span>, and for each of them passing
+from <span class="math inline">\((a_s,\phi_j)\)</span> to <span
+class="math inline">\((\alpha_s,\mathrm{cap}_j)\)</span> costs at most
+<span class="math inline">\(2c_G/p^e+c_G\le2c_G\)</span> (this is
+Rubinstein’s Lemma L7). At an even top, <span
+class="math inline">\(\mathrm{ask}_j(s)+\mathrm{Mn}_j(s)=\gamma_pa_s=\gamma_p\alpha_s+2c_G\gamma_p\le\gamma_p\alpha_s+3c_G\log_p(2a)\)</span>.
+<span class="math inline">\(\square\)</span></p>
+<p><em>Hypotheses used.</em> <span class="math inline">\(p\ge2\)</span>;
+<span class="math inline">\(\log_p(2a)\ge1\)</span>; <span
+class="math inline">\(c_G\ge0\)</span>; <span
+class="math inline">\(\kappa_j\ge0\)</span>; <span
+class="math inline">\(\phi_j\ge1\)</span>; and <span
+class="math inline">\(a_s\le a\)</span> for every top. The last one
+bounds the number of active exponents: a term of <span
+class="math inline">\(\mathrm{ask}\)</span> is non-zero only if <span
+class="math inline">\(a_s/p^e&gt;\phi_j\ge1\)</span>, hence if <span
+class="math inline">\(p^e&lt;a\)</span>. The sign of <span
+class="math inline">\(\kappa_j\)</span> works in the right direction:
+<span
+class="math inline">\(\mathrm{cap}_j=\phi_j-\kappa_j+c_G\le\phi_j+c_G\)</span>,
+so that <span
+class="math inline">\((\alpha_s/p^e-\mathrm{cap}_j)_+\ge(a_s/p^e-\phi_j)_+-2c_G/p^e-c_G\)</span>.</p>
+<p>So the theorem follows from <span
+class="math display">\[\mathrm{Pr}_j+\lceil t_v\rceil+D_p+1\ \le\
+\sum_{s\
+\text{even}}\mathrm{Mn}_j(s)+N_v\big(\mathrm{lo}_p-3c_G\log_p(2a)\big).\tag{β′}\]</span></p>
+<p><strong>Step 2: the kink.</strong></p>
+<blockquote>
+<p><strong>Lemma 2 (<code>St.kink</code>).</strong> Let <span
+class="math inline">\(n&#39;\)</span> be even, <span
+class="math inline">\(\mathcal T\subseteq\mathbb Z/n&#39;\)</span>,
+<span class="math inline">\(q\ge2\)</span>, <span
+class="math inline">\(a_x\ge0\)</span>, <span
+class="math inline">\(W_y\ge0\)</span>. Then <span
+class="math display">\[\sum_{\substack{y\in\mathcal T\ \text{odd}\\ y^-\
+\text{exists}}}\min\Big(W_y,\frac{a_{y^-}}{q^{d^-(y)}}\Big)\ \le\
+\sum_{x\in\mathcal T\ \text{even}}\ \sum_{e\
+\text{odd}}\min\Big(\frac{a_x}{q^e},W_{x+e}\Big).\]</span></p>
+</blockquote>
+<p><em>Proof.</em> The term of index <span
+class="math inline">\(y\)</span> on the left is the term of index <span
+class="math inline">\((x,e)=(y^-,d^-(y))\)</span> on the right: <span
+class="math inline">\(y^-\)</span> is even, <span
+class="math inline">\(d^-(y)\)</span> is odd because <span
+class="math inline">\(y\)</span> is odd, and <span
+class="math inline">\(y^-+d^-(y)=y\)</span>. The map <span
+class="math inline">\(y\mapsto(y^-,d^-(y))\)</span> is injective, and
+all the terms are nonnegative. <span
+class="math inline">\(\square\)</span></p>
+<p>With <span class="math inline">\(W=\phi_j\)</span>, the right side is
+<span class="math inline">\(\sum_{s\
+\text{even}}\mathrm{Mn}_j(s)\)</span>. <strong>Each term of the Hecke
+threshold is a term of what the prime sum leaves at the preceding even
+top.</strong></p>
+<p><em>Precisions.</em> <span class="math inline">\(W\)</span> is
+defined at every position of the orbit, top or not; <span
+class="math inline">\(a\)</span> needs to be nonnegative only at the
+tops. The exponents <span class="math inline">\(e\)</span> run over the
+odd integers <span class="math inline">\(\ge1\)</span>, and the series
+on the right converges since its term is at most <span
+class="math inline">\(a_x/q^e\)</span>. The predecessor <span
+class="math inline">\(y^-\)</span> is the first even top met when going
+strictly back along the orbit, cyclically, and <span
+class="math inline">\(d^-(y)\in\{1,\dots,n&#39;-1\}\)</span> is the
+number of steps; it is odd because <span
+class="math inline">\(n&#39;\)</span> is even. If there is no even top,
+the sum on the left is empty. The statement in the archive is exactly
+this one: <code>St.kink</code> assumes <span
+class="math inline">\(n&#39;\)</span> even, <span
+class="math inline">\(q\ge2\)</span>, <span
+class="math inline">\(a_x\ge0\)</span> on <span
+class="math inline">\(\mathcal T\)</span>, <span
+class="math inline">\(W\ge0\)</span> everywhere, encodes the absence of
+a predecessor by <span class="math inline">\(d^-(y)=0\)</span>, and
+writes the right side as an infinite sum over the odd <span
+class="math inline">\(e\)</span>.</p>
+<p><em>An example, fictitious.</em> An orbit of length 10 whose even
+tops are 0, 4, 8 and whose odd tops are 3, 5, 7, 9; the positions 1, 2,
+6 are not tops.</p>
+<figure>
+<img src="fig/coude.svg" style="width:85.0%"
+alt="Each odd top (orange) draws a distinct term from the reserve of the preceding even top (blue). An even top may serve several odd tops, but at distinct exponents: the injective assignment prevents double counting. Dashed: positions that are not tops." />
+<figcaption aria-hidden="true">Each odd top (orange) draws a distinct
+term from the reserve of the preceding even top (blue). An even top may
+serve several odd tops, but at distinct exponents: the injective
+assignment prevents double counting. Dashed: positions that are not
+tops.</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Odd top <span
+class="math inline">\(y\)</span></th>
+<th style="text-align: right;">Even predecessor <span
+class="math inline">\(y^-\)</span></th>
+<th style="text-align: right;">Distance <span
+class="math inline">\(d^-(y)\)</span></th>
+<th>Term drawn from the reserve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td><span class="math inline">\(\min(a_0/q^3,W_3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td><span class="math inline">\(\min(a_4/q,W_5)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td><span class="math inline">\(\min(a_4/q^3,W_7)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td><span class="math inline">\(\min(a_8/q,W_9)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The top 4 serves two odd tops without spending the same term twice:
+the exponents are 1 and 3.</p>
+<p><strong>Step 3: from the kink to the inequality that is
+used.</strong> At the tops, the column height is <span
+class="math inline">\(\phi_j(y)=b_y+\mathrm{off}_j(y)\)</span>
+(<code>fill_top</code>), and the offset satisfies <span
+class="math display">\[\frac{b&#39;}x\ \le\ \mathrm{off}_j(y)\ \le\
+\frac{b&#39;}x+\eta_{\rm sz}\tag{O}\]</span> (<code>Inst.off_top</code>:
+this is a data field, a condition on the chain and not a theorem; that
+the chain actually constructed satisfies it is not proved here). It
+contains the positivity <span class="math inline">\(\mathrm{off}_j(y)\ge
+b&#39;/x\ge0\)</span>, used below. Moreover <span
+class="math inline">\(\kappa_j\ge0\)</span>
+(<code>kaJ_nonneg</code>).</p>
+<blockquote>
+<p><strong>Lemma 3 (<code>St.kinkHH</code>).</strong> Under (O): <span
+class="math display">\[\sum_{y\
+\text{odd}}\big(\phi_j(y)-\kappa_j-b_y\big)+\sum_{\substack{y\
+\text{odd}\\ y^-\
+\text{exists}}}\min\Big(b_y,\frac{a_{y^-}}{p^{d^-(y)}}\Big)\ \le\
+\sum_{s\ \text{even}}\mathrm{Mn}_j(s)+N_v\Big(\frac{b&#39;}x+\eta_{\rm
+sz}\Big).\]</span></p>
+</blockquote>
+<p><em>Proof.</em> For an odd top <span
+class="math inline">\(y\)</span>: <span
+class="math inline">\(\phi_j(y)-\kappa_j-b_y=\mathrm{off}_j(y)-\kappa_j\le\frac{b&#39;}x+\eta_{\rm
+sz}\)</span>, by (O) and <span
+class="math inline">\(\kappa_j\ge0\)</span>. And since <span
+class="math inline">\(\mathrm{off}_j(y)\ge0\)</span>, <span
+class="math inline">\(\min(b_y,u)\le\min(b_y+\mathrm{off}_j(y),u)=\min(\phi_j(y),u)\)</span>
+for every <span class="math inline">\(u\)</span>. Sum over the odd tops,
+of which there are at most <span class="math inline">\(N_v\)</span>, and
+apply Lemma 2 with <span class="math inline">\(W=\phi_j\ge1\)</span>.
+<span class="math inline">\(\square\)</span></p>
+<p><strong>Step 4: two facts from the archive.</strong></p>
+<ul>
+<li>(D) <code>St.orbit_facts</code>. Under the first admissibility
+condition (<code>adm1</code>), <span
+class="math inline">\(C_{31}&gt;0\)</span> and the numerical conditions
+of <code>NumStar</code>, for every candidate prime and every good orbit:
+<span class="math inline">\(N_v\ge1\)</span>, <span
+class="math inline">\(\ n&#39;\delta_1\le N_v\,C_{31}\log x\)</span>,
+and <span class="math inline">\(\ n&#39;\le N_v\,C_{31}\log
+x/\delta_1\)</span>. The tops are dense.</li>
+<li>(N) <code>St.caseE_arith</code> (for <span
+class="math inline">\(p\ge p_0\)</span>) and <code>St.caseD_arith</code>
+(for <span class="math inline">\(p&lt;p_0\)</span>): two inequalities
+between real numbers, stated and proved in full in the appendix.</li>
+</ul>
+<p><strong>Step 5: conclusion.</strong> For <span
+class="math inline">\(p\ge p_0\)</span>, Lemma 3 pays for the two main
+terms of <span class="math inline">\(\mathrm{Pr}_j+t_v\)</span>. The
+remaining terms are multiples of <span
+class="math inline">\(n&#39;\)</span> or of <span
+class="math inline">\(N_v\)</span>; by (D) they reduce to <span
+class="math inline">\(N_v\)</span>, and (N) compares them with <span
+class="math inline">\(N_v\,\mathrm{lo}_p\)</span>:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Still to be paid</th>
+<th>Paid by, inside <span
+class="math inline">\(N_v\,\mathrm{lo}_p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(c\,n&#39;\,w&#39;&#39;\)</span>, in
+<span class="math inline">\(\mathrm{Pr}\)</span></td>
+<td><span class="math inline">\(N_v\cdot C\,w&#39;&#39;\log
+x/\delta_1\)</span>, by (D)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(c\,N_vN_1\big(\frac
+a{p^2}+\frac{L_aa}{pk}\big)\)</span>, in <span
+class="math inline">\(t_v\)</span></td>
+<td><span class="math inline">\(N_v\cdot C\log
+x\,\big(\frac{L_aa}{pk}+\frac a{p^2}\big)\)</span>: the term “or”</td>
+</tr>
+<tr>
+<td><span class="math inline">\(N_v(b&#39;/x+\eta_{\rm sz})\)</span>,
+from Lemma 3</td>
+<td>the same terms of <span
+class="math inline">\(\mathrm{lo}_p\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(D_p\)</span> and the rest</td>
+<td><span class="math inline">\(N_v\cdot
+b^{x^{-\varepsilon/2}}\)</span>, which dominates every power of <span
+class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>For <span class="math inline">\(p&lt;p_0\)</span> there is no main
+term: <span
+class="math inline">\(\mathrm{Pr}_j=r_GN_v\cdot2b&#39;+\dots\)</span>,
+the allowance contains <span class="math inline">\(C\,r_G\,b&#39;\log
+x\)</span>, one bounds <span class="math inline">\(\mathrm{Mn}\)</span>
+below by 0, and (N) concludes. <span
+class="math inline">\(\square\)</span></p>
+<p><em>What this step does not spell out.</em> The instantiation of the
+variables of (N) by the quantities of the chain (appendix, “proposed
+reading”) is done in the archive by <code>St.star_fam</code>, which we
+have not unfolded line by line. The roundings (<span
+class="math inline">\(\lceil t_v\rceil\le t_v+1\)</span>, the <span
+class="math inline">\(+1\)</span> of the depth) are the three units on
+the left side of (N). The domination of <span
+class="math inline">\(D_p\)</span> by <span
+class="math inline">\(N_v\,b^{x^{-\varepsilon/2}}\)</span> is one of the
+size conditions of <code>NumStar</code>, not reproduced here.</p>
+<h2 id="what-this-says">6. What this says</h2>
+<ul>
+<li><strong>An answer to Slijepčević’s question.</strong> The gains
+dominate the prime contributions for two different reasons. On the
+orbits that are not served, and at the signal primes, because the gain
+is, by its formula, the prime sum truncated to the exponents that do not
+lead to another top (Rubinstein, Proposition L10). On the served orbits,
+because what must be paid in addition for the right to use the Hecke
+gain is taken, term by term, from what the prime sum does not claim at
+the even tops.</li>
+<li><strong>The role of the terms of the allowance.</strong> The terms
+“pr” and “or”, which Rubinstein notes occur only on the served orbits,
+pay respectively for the rest of <span
+class="math inline">\(\mathrm{Pr}\)</span> (through the density of the
+tops) and for the term in <span class="math inline">\(N_1\)</span> of
+the threshold <span class="math inline">\(t_v\)</span>.</li>
+<li><strong>What the inequality uses of the Hecke rank theorem.</strong>
+Only the formulas for <span class="math inline">\(t_v\)</span> and <span
+class="math inline">\(D_p\)</span>, not the theorem that justifies them.
+Like the rest of line (A1), it says nothing about a divisibility.</li>
+</ul>
+<h2 id="what-remains">7. What remains</h2>
+<ul>
+<li><p>(D) and (N) are taken from the archive: (D) comes from the first
+admissibility condition, (N) is arithmetic of real numbers. Condition
+(O) is a hypothesis on the data (a field of the structure
+<code>G.Inst</code>), not a result; we did not trace where it is
+supplied for the actual chain.</p></li>
+<li><p>Rubinstein’s item (iv), the eleven sums over the primes, is not
+treated. Four of them (digit losses, shift of thresholds, the term “pr”,
+the term “or”) are Chebyshev and Mertens sums, done in
+<code>preuve-modulo-certifies.md</code>, § B.4; the count giving the
+constant <span class="math inline">\(3C+13\)</span> was not
+redone.</p></li>
+<li><p>The dictionary of § 3 rests on Rubinstein’s formulas (III.77) to
+(III.80) and (III.122) to (III.135), read in full; his conditions
+(G1)–(G3) were not compared term by term with <code>IsGoodOrbit</code>,
+and his case of the signal primes (sites with two parities) is not taken
+up here, since a candidate prime is inertClass.</p></li>
+<li><p>Two junctions with Rubinstein are not checked term by term: the
+comparison of the allowances <code>G.lo</code> and <code>loG</code>
+(direction and constant), and the fact that the inequality per orbit,
+once summed, gives exactly the served part of (III.80).</p></li>
+<li><p>As it stands, the theorem of § 4 is therefore not a
+self-contained proof: it is proved <em>from</em> (D), (N), the condition
+(O) and the instantiation made by <code>St.star_fam</code>. What is
+proved here without reservation is Lemmas 1 to 3 and the two
+inequalities of the appendix.</p></li>
+<li><p>Nothing here has been reviewed by a third party.</p></li>
+</ul>
+<h2 id="the-same-point-in-the-shortened-proof">8. The same point in the
+shortened proof</h2>
+<p>The shortened proof (<code>grh-lean</code>) handles this point
+differently. We read it in V. Liu’s exposition, <em>The Rhythm of
+Primes</em>, § 19, of which §§ 19.1 to 19.4 were read in full. The
+correspondence below is ours; it is made by roles.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Original archive (this note)</th>
+<th>Shortened proof (V. Liu, § 19)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>excluded exponent: the partner is another top</td>
+<td><em>collision</em>: <span class="math inline">\(\tau\)</span> and
+<span class="math inline">\(u(-p^e)\tau\)</span> are both <span
+class="math inline">\(a\)</span>-places</td>
+</tr>
+<tr>
+<td>orbits not served: the gain is the prime sum without the excluded
+exponents</td>
+<td>Theorem 19.4, “Only collisions lose”: <span
+class="math inline">\(\beta_p(j,S)\ge
+g_p/m-\mathrm{col}_p(S)+\dots\)</span></td>
+</tr>
+<tr>
+<td>primes of the first class, of small order</td>
+<td>non-exceptional primes: the collisions cost at most <span
+class="math inline">\(\lambda_p\)</span> (Proposition 19.1 (d))</td>
+</tr>
+<tr>
+<td>candidate prime, served orbits</td>
+<td><em>exceptional</em> prime: <span
+class="math inline">\(\chi_K(p)=-1\)</span>, <span
+class="math inline">\(p\not\equiv\pm1\pmod m\)</span>, order <span
+class="math inline">\(o_0(p)\)</span> odd and small</td>
+</tr>
+<tr>
+<td>even and odd tops along the orbit</td>
+<td>the <span class="math inline">\(a\)</span>-places of an orbit induce
+alternately a prime <span class="math inline">\(\mathfrak l\)</span> and
+its conjugate (Lemma 19.6 (c)); a <em>full mark</em> <span
+class="math inline">\(\Lambda\)</span> chooses one of each pair</td>
+</tr>
+<tr>
+<td>gain <span class="math inline">\(g^U\)</span>: the full <span
+class="math inline">\(\gamma_p\alpha_s\)</span> at the even tops</td>
+<td>columns of height one removed at the places of <span
+class="math inline">\(S_\Lambda\)</span>, “plus <span
+class="math inline">\(\gamma_p\)</span> for each removed box”</td>
+</tr>
+<tr>
+<td>Hecke transport, price <span
+class="math inline">\(\mathrm{Pr}\)</span>, depth <span
+class="math inline">\(t_v+D_p+1\)</span></td>
+<td>scaled Hecke operator <span
+class="math inline">\(Y_\Lambda^{\,m}\)</span>, factor <span
+class="math inline">\(p^{\nu_p}\)</span> (Theorem 19.7), loss <span
+class="math inline">\(\mathfrak r_p\sum_\sigma c_j(\sigma)\)</span>
+(Theorem 19.8)</td>
+</tr>
+<tr>
+<td>index bound for the sublattice on which the Hecke gain holds</td>
+<td>colength of <span class="math inline">\(Y_\Lambda^{\,m}\mathcal
+S_{\rm int}+p^{j_p}\mathcal S_{\rm int}\)</span>, at most <span
+class="math inline">\(\lambda_p\dim\mathcal S\)</span> (Theorem 19.9,
+elementary divisors, § 21)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The compensation is present there, in a simpler
+form.</strong> In the proof of Theorem 19.4 (b), item (i): “For <span
+class="math inline">\(\tau\in S\)</span> and <span
+class="math inline">\(e=1\)</span> the bound holds even with <span
+class="math inline">\(a/x_1\)</span> added to the left side, because
+<span class="math inline">\(\kappa(\tau&#39;)\ge a/x_1\)</span> and
+<span class="math inline">\(p&lt;x_1\)</span>.” Hence the term <span
+class="math inline">\(+\,\#(\Phi_a\cap S)\,a/x_1\)</span> in the lower
+bound for <span class="math inline">\(\beta_p(j,S)\)</span>. And Lemma
+19.6 (d) bounds the cost of the transport by <span
+class="math display">\[\#\Lambda\,\nu_p+\mathfrak r_p\sum_{\sigma\
+\text{inducing}\ \Lambda}c_j(\sigma)\ \le\
+\frac{\lambda_p}m+\#(\Phi_a\cap S_\Lambda)\,\frac a{x_1},\]</span>
+because a place inducing a marked prime is never a special place, so it
+carries the weight <span class="math inline">\(a/x_1\)</span>. The two
+terms in <span class="math inline">\(a/x_1\)</span> cancel in Theorem
+19.8 (c). This is the same principle as the kink lemma: <strong>the cost
+of the Hecke transport at the marked places is paid by what the prime
+sum does not claim there</strong>. A single term, <span
+class="math inline">\(e=1\)</span>, with a uniform bound, suffices
+there, because all the weights off the special residues are equal. In
+the original archive the heights at the tops vary and the threshold is
+the sum <span
+class="math inline">\(\sum_y\min(b_y,a_{y^-}/p^{d^-(y)})\)</span>; the
+injection of Lemma 2 is then needed.</p>
+<p>What we did not check: the exact correspondence of the classes of
+primes (candidate against exceptional), and that of the losses (<span
+class="math inline">\(\mathrm{lo}_p\)</span> against <span
+class="math inline">\(\lambda_p\)</span>, which is <span
+class="math inline">\(fa(\log b)^2/p\)</span>).</p>
+<p><strong>A common model, and its limit.</strong> Both compensations
+are instances of the following elementary scheme: if <span
+class="math inline">\(R_i\ge0\)</span> are reserves, <span
+class="math inline">\(C_j\ge0\)</span> costs, <span
+class="math inline">\(f:J\to I\)</span> an injection and <span
+class="math inline">\(C_j\le R_{f(j)}+\epsilon_j\)</span>, then <span
+class="math inline">\(\sum_jC_j\le\sum_iR_i+\sum_j\epsilon_j\)</span>.
+The inequality is immediate; what carries the information is the choice
+of the reserves and of the injection.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Original archive</th>
+<th>Shortened proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>costs, indexed by</td>
+<td>the odd tops <span class="math inline">\(y\)</span> of a served
+orbit</td>
+<td>the <span class="math inline">\(a\)</span>-places σ inducing a
+marked prime</td>
+</tr>
+<tr>
+<td>cost</td>
+<td><span
+class="math inline">\(\min\big(b_y,a_{y^-}/p^{d^-(y)}\big)\)</span>,
+main part of the threshold</td>
+<td><span class="math inline">\(\mathfrak r_p\,c_j(\sigma)\le
+a/x_1+a/(pm)\)</span></td>
+</tr>
+<tr>
+<td>reserves, indexed by</td>
+<td>the pairs (even top <span class="math inline">\(x\)</span>, odd
+exponent <span class="math inline">\(e\)</span>)</td>
+<td>the pairs (<span class="math inline">\(a\)</span>-place τ of <span
+class="math inline">\(S_\Lambda\)</span>, exponent <span
+class="math inline">\(e=1\)</span>)</td>
+</tr>
+<tr>
+<td>reserve</td>
+<td><span
+class="math inline">\(\min\big(a_x/p^e,\phi_j(x+e)\big)\)</span>, a term
+of <span class="math inline">\(\mathrm{Mn}_j(x)\)</span></td>
+<td><span class="math inline">\(a/x_1\)</span>, the margin of the term
+<span class="math inline">\(e=1\)</span> at τ</td>
+</tr>
+<tr>
+<td>injection</td>
+<td><span class="math inline">\(y\mapsto(y^-,d^-(y))\)</span>: the
+reserve is taken at the <em>preceding</em> even top</td>
+<td><span class="math inline">\(\sigma\mapsto(\sigma,1)\)</span>: the
+reserve is taken <em>at the place itself</em></td>
+</tr>
+<tr>
+<td>remainder</td>
+<td><span class="math inline">\(b&#39;/x+\eta_{\rm sz}\)</span> per top,
+then the terms of the appendix</td>
+<td><span class="math inline">\(a/(pm)\)</span> per place and <span
+class="math inline">\(\#\Lambda\,\nu_p\)</span>, bounded by <span
+class="math inline">\(\lambda_p/m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The right column is read in V. Liu (proof of Theorem 19.4 (b), item
+(i), and Lemma 19.6 (d)) and, for the term <span
+class="math inline">\(a/x_1\)</span>, in
+<code>New.Data.le_divisibilityBound</code>. The two proofs thus realize
+the same scheme with different injections: one transports the reserve
+along the orbit, the other does not. This correspondence can be checked
+on the formulas, but it is limited: it does not say that the classes of
+primes, the marks or the allowances coincide, and it does not explain
+why the uniform weights of the shortened proof make the transport
+unnecessary.</p>
+<h2 id="appendix.-the-two-arithmetic-inequalities">Appendix. The two
+arithmetic inequalities</h2>
+<p>They are transcribed from the export, then proved. All letters denote
+real numbers.</p>
+<blockquote>
+<p><strong>(N-E) <code>St.caseE_arith</code>.</strong> If <span
+class="math inline">\(N\ge1\)</span>; <span class="math inline">\(n\le
+NG\)</span>; <span class="math inline">\(n_d\le N\,C_{31}\ell\)</span>;
+<span
+class="math inline">\(w,\eta,c,N_m,S_2,E,\mathrm{Pr}_1\ge0\)</span>;
+<span class="math inline">\(\mathrm{Pr}_1Gw\le C_w\)</span>; <span
+class="math inline">\(t\le C\ell\)</span>; and <span
+class="math display">\[\mathrm{Pr}_1G(\eta+c+N_m)+\kappa_2B_1+2Gc+40\,C_{31}\,\ell\,E+3\
+\le\ b_o,\]</span> then <span
+class="math display">\[\mathrm{Pr}_1\,n\,(w+\eta+c+N_m)+\big[t\,N\,S_2+\kappa_2NB_1+2nc+1\big]+\big[40\,n_dE+1\big]+1\
+\le\ N\big(C_w+b_o+C\,\ell\,S_2\big).\]</span></p>
+</blockquote>
+<p><em>Proof.</em> <span class="math inline">\(\mathrm{Pr}_1nw\le
+N\,\mathrm{Pr}_1Gw\le NC_w\)</span>; <span
+class="math inline">\(\mathrm{Pr}_1n(\eta+c+N_m)\le
+N\,\mathrm{Pr}_1G(\eta+c+N_m)\)</span>; <span
+class="math inline">\(tNS_2\le N\,C\ell S_2\)</span>; <span
+class="math inline">\(2nc\le2NGc\)</span>; <span
+class="math inline">\(40n_dE\le40NC_{31}\ell E\)</span>; and <span
+class="math inline">\(3\le3N\)</span>. The sum of the terms other than
+<span class="math inline">\(NC_w\)</span> and <span
+class="math inline">\(NC\ell S_2\)</span> is at most <span
+class="math inline">\(N\,b_o\)</span> by the hypothesis. <span
+class="math inline">\(\square\)</span></p>
+<p><em>Proposed reading</em> (from the formulas of § 4, not checked on
+the proof term of <code>St.star_fam</code>): <span
+class="math inline">\(N=N_v\)</span>, <span
+class="math inline">\(n=n&#39;\)</span>, <span
+class="math inline">\(\ell=\log x\)</span>, <span
+class="math inline">\(G=C_{31}\log x/\delta_1\)</span> and <span
+class="math inline">\(n_d=n&#39;\delta_1\)</span> by (D), <span
+class="math inline">\(w=w&#39;&#39;\)</span>, <span
+class="math inline">\(\eta=\eta_{\rm sz}\)</span>, <span
+class="math inline">\(c=c_G\)</span>, <span
+class="math inline">\(t\,S_2\)</span> the term in <span
+class="math inline">\(N_1\)</span> of the threshold, <span
+class="math inline">\(B_1=Q_pc_6+kQ_p+k\log_pa+c_G\)</span>, <span
+class="math inline">\(E\)</span> the share of the depth <span
+class="math inline">\(D_p\)</span>.</p>
+<blockquote>
+<p><strong>(N-D) <code>St.caseD_arith</code>.</strong> If <span
+class="math inline">\(N\ge1\)</span>; <span
+class="math inline">\(n,n_d\ge0\)</span>; <span
+class="math inline">\(r,\ell,b&#39;\ge1\)</span>; <span
+class="math inline">\(n\le NG\)</span>; <span
+class="math inline">\(n_d\le N\,C_{31}\ell\)</span>; <span
+class="math inline">\(Gu\le b&#39;\)</span>; <span
+class="math inline">\(0\le c\le u\)</span>; <span
+class="math inline">\(0\le c_0\le3b&#39;\)</span>; <span
+class="math inline">\(k_Q\le b&#39;\)</span>; <span
+class="math inline">\(S_1\ge0\)</span>; <span class="math inline">\(0\le
+D_w\le b&#39;\)</span>; <span
+class="math inline">\(\mathrm{Pr}_2,t_c,C_{31}\ge0\)</span>; <span
+class="math inline">\(t_cr\le C\)</span>; and <span
+class="math inline">\(2\mathrm{Pr}_2+4t_c+160\,C_{31}+7\le C\)</span>,
+then <span
+class="math display">\[\mathrm{Pr}_2\,r\,(Nb&#39;+nu)+\big[t_c\,r\,N(S_1+c_0+k_Q)+2rnc+1\big]+\big[40\,n_dD_w+2rnc+40\,r\,n_dc_0+1\big]+1\
+\le\ N\big(C\,r\,b&#39;\ell+C\,\ell\,S_1\big).\]</span></p>
+</blockquote>
+<p><em>Proof.</em> Since <span class="math inline">\(nu\le NGu\le
+Nb&#39;\)</span>, the first term is at most <span
+class="math inline">\(2\mathrm{Pr}_2\,rNb&#39;\)</span>. Then <span
+class="math inline">\(t_crNS_1\le CNS_1\le C\ell NS_1\)</span>; <span
+class="math inline">\(t_crN(c_0+k_Q)\le4t_c\,rNb&#39;\)</span>; <span
+class="math inline">\(2rnc\le2rNGu\le2rNb&#39;\)</span>, twice; <span
+class="math inline">\(40n_dD_w\le40NC_{31}\ell b&#39;\)</span>; <span
+class="math inline">\(40rn_dc_0\le120\,rNC_{31}\ell b&#39;\)</span>; and
+<span class="math inline">\(3\le3Nrb&#39;\ell\)</span>. Apart from the
+term in <span class="math inline">\(S_1\)</span>, the total is at most
+<span
+class="math inline">\(N\,r\,b&#39;\ell\,(2\mathrm{Pr}_2+4t_c+4+160C_{31}+3)\le
+N\,C\,r\,b&#39;\ell\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<h2 id="references">References</h2>
+<ul>
+<li>L. Alpöge, Lean 4 formalization, 20 November 2026; A. Sutherland,
+export of the proof.</li>
+<li>M. O. Rubinstein (with Claude Fable 5.2, Codex Astra 6.2, Gemini
+Carbon), <em>The Alpöge–Claude proof of the Riemann hypothesis explained
+for the Riemann zeta function</em>, version 2, 22 November 2026, §§
+III.5–III.6.</li>
+<li>S. Slijepčević, <em>Outline of Alpöge’s proof of the generalised
+Riemann hypothesis</em>, version 1, 21 November 2026, § 11.</li>
+<li>J. Adriazola, <em>On Alpöge’s Proof of the Riemann Hypothesis</em>,
+27 November 2026, § 12.2.</li>
+<li>V. Liu, <em>The Rhythm of Primes</em>, version 1.0.0, 27 November
+2026, § 19.</li>
+<li><code>preuve-modulo-certifies.md</code>, version 0.24, §§ B.4 to B.6
+(unpublished working document); notebook <a
+href="analysis/raccords.md"><code>raccords.md</code></a>.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Gérard Rozsavolgyi, avec Claude (Anthropic)" />
+  <title>La somme de premiers contre le gain, sur les orbites
+servies</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body { max-width: 52em; margin: 0 auto; padding: 1.5em 1em; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1a1a1a; background: #fff; }
+    h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9em; } h2 { margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+    table { border-collapse: collapse; margin: 1em 0; font-size: .92em; display: block; overflow-x: auto; }
+    th, td { border: 1px solid #ccc; padding: .3em .6em; vertical-align: top; }
+    th { background: #f3f3f3; }
+    .glossaire td { padding-top: .45em; padding-bottom: .45em; }
+    .glossaire td:last-child, .glossaire th:last-child { padding-left: 1.2em; }
+    code { font-size: .88em; background: #f5f5f5; padding: 0 .2em; border-radius: 3px; }
+    pre { overflow-x: auto; background: #f7f7f7; padding: .8em; }
+    pre.mermaid { background: none; text-align: center; overflow-x: auto; }
+    blockquote { border-left: 4px solid #c9d3e6; margin: 1em 0; padding: .2em 1em; background: #f6f8fc; }
+    nav#TOC { font-size: .9em; background: #fafafa; border: 1px solid #e5e5e5; padding: .5em 1em; }
+    a { color: #1f4f9a; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #161616; color: #e6e6e6; } a { color: #8ab4f8; }
+      th { background: #262626; } th, td { border-color: #444; }
+      code, pre { background: #222; } blockquote { background: #1d2330; border-color: #3b4a66; }
+      nav#TOC { background: #1d1d1d; border-color: #333; } h2 { border-color: #333; }
+    }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, flowchart: { useMaxWidth: false }, theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" });
+  </script>
+  <meta name="description" content="Note de travail : reconstruction d&#x27;un mécanisme local de compensation dans la preuve Lean de GRH d&#x27;Alpöge. Lemme du coude et inégalité par orbite, sur les orbites servies de l&#x27;archive d&#x27;origine.">
+  <meta name="author" content="Gérard Rozsavolgyi">
+  <link rel="canonical" href="https://aleph1.fr/maths/rh-grh/note-A1-orbites-servies.html">
+  <link rel="alternate" hreflang="fr" href="https://aleph1.fr/maths/rh-grh/note-A1-orbites-servies.html">
+  <link rel="alternate" hreflang="en" href="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <link rel="alternate" hreflang="x-default" href="https://aleph1.fr/maths/rh-grh/note-A1-served-orbits.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gérard Rozsavolgyi">
+  <meta property="og:title" content="La somme de premiers contre le gain, sur les orbites servies">
+  <meta property="og:description" content="Note de travail : reconstruction d&#x27;un mécanisme local de compensation dans la preuve Lean de GRH d&#x27;Alpöge. Lemme du coude et inégalité par orbite, sur les orbites servies de l&#x27;archive d&#x27;origine.">
+  <meta property="og:url" content="https://aleph1.fr/maths/rh-grh/note-A1-orbites-servies.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="La somme de premiers contre le gain, sur les orbites servies">
+  <meta name="twitter:description" content="Note de travail : reconstruction d&#x27;un mécanisme local de compensation dans la preuve Lean de GRH d&#x27;Alpöge. Lemme du coude et inégalité par orbite, sur les orbites servies de l&#x27;archive d&#x27;origine.">
+  <meta name="citation_title" content="La somme de premiers contre le gain, sur les orbites servies">
+  <meta name="citation_author" content="Rozsavolgyi, Gérard">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/note-A1-orbites-servies.pdf">
+  <meta name="citation_language" content="fr">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav style="font-family:system-ui,sans-serif;font-size:.85em;margin-bottom:1.2em"><a href="/">Accueil</a> › <a href="/maths/">Maths</a> › <a href="/maths/rh-grh/">RH/GRH</a></nav>
+<header id="title-block-header">
+<h1 class="title">La somme de premiers contre le gain, sur les orbites
+servies</h1>
+<p class="subtitle">Reconstruction d’un mécanisme local de compensation
+dans la preuve d’Alpöge (archive d’origine)</p>
+<p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
+<p class="date">Version 0.5, 29 novembre 2026</p>
+</header>
+<p><em>Note de travail, non relue par un tiers (English version: <a
+href="note-A1-served-orbits.html">note-A1-served-orbits.html</a>). Elle
+est extraite d’un document de travail non publié
+(<code>preuve-modulo-certifies.md</code>, §§ B.4 à B.6), qui en donne
+les détails et les réserves. Elle porte sur l’archive Lean d’origine
+d’Alpöge (17,4 millions de lignes), non sur la réécriture de
+Sernau.</em></p>
+<h2 id="objet">1. Objet</h2>
+<p>Dans la preuve d’Alpöge, la ligne du bilan qui relie l’arithmétique à
+la géométrie dit que la somme de premiers aux inertes ne dépasse le
+<em>gain</em> des réseaux que d’une perte petite : <span
+class="math display">\[S-\Gamma\ \le\ C\,n_T\,m\,b .\tag{A1}\]</span>
+Deux lectures publiées de l’archive d’origine la laissent ouverte.</p>
+<ul>
+<li>S. Slijepčević (<em>Outline</em>, § 11) l’appelle « the main
+conceptual gap » : « We do not understand why the local gains of the
+lattices attached to theta lifts dominate the prime contributions up to
+a small loss, that is, how the loss bounds are proved. »</li>
+<li>M. Rubinstein (texte sur ζ, version 2 du 22/11/2026, § III.5–III.6)
+va beaucoup plus loin. Il établit que l’inégalité par premier est une
+inégalité entre nombres et non entre valuations, la démontre aux
+premiers « signal » et sur les orbites non servies (sa proposition L10),
+décrit le partage des premiers en classes, et cite la borne totale. Il
+laisse explicitement, dans « What remains » : <em>(ii) the inequality
+(III.80) on the served orbits of the inertClass primes, which are good
+orbits in the sense of (G1)–(G3), with the terms pr(p), or(p) and τ</em>
+; et <em>(iv) the eleven sums over primes</em>.</li>
+</ul>
+<p><strong>Cette note traite le point (ii).</strong> Elle montre que,
+sur une orbite servie, l’inégalité se ramène à un lemme combinatoire
+d’une ligne (le « coude »), à une condition sur les décalages des
+hauteurs aux sommets, et à deux faits élémentaires que l’archive
+démontre. Elle dit aussi ce que paie chaque terme de la tolérance. Elle
+ne traite pas (iv), sauf par quatre sommes faciles (§ 7). Le § 8 dit ce
+que devient ce point dans la preuve raccourcie.</p>
+<p><strong>Portée exacte.</strong> Le lemme du coude n’est pas nouveau :
+il est dans l’archive (<code>St.kink</code>), démontré par Lean. Ce que
+la note apporte est sa mise en évidence, une démonstration lisible,
+l’explication de son rôle, et son rapprochement avec la preuve
+raccourcie. Elle ne redémontre pas la ligne (A1) : le point (iv) reste
+ouvert, et le théorème du § 4 repose sur des faits de l’archive énoncés
+au § 5 et dans l’annexe, ainsi que sur une condition (O) dont la
+réalisation n’est pas remontée. Enfin l’inégalité est de la comptabilité
+: elle utilise les <em>formules</em> du prix et du seuil de Hecke, non
+le théorème qui garantit que le gain est réalisé par une
+divisibilité.</p>
+<p>Ce qui est dû à Rubinstein et repris ici sans prétention de nouveauté
+: la nature numérique de l’inégalité, le cas des orbites non servies, le
+partage en classes. Les déclarations Lean citées ont été lues sur
+l’export de l’archive publié par A. Sutherland.</p>
+<h2 id="cadre-et-notations">2. Cadre et notations</h2>
+<p>On fixe un premier <span class="math inline">\(p\le
+X&#39;&#39;\)</span> de la classe inerte, candidat (c’est-à-dire <span
+class="math inline">\(p&lt;X&#39;\)</span>, de pas de Frobenius <span
+class="math inline">\(h_p\)</span> d’ordre <span
+class="math inline">\(n&#39;\ge x^{\varepsilon/4}\)</span> dans <span
+class="math inline">\(H\)</span>, hors bande), un relèvement <span
+class="math inline">\(j\in\{1,\dots,m\}\)</span>, et une orbite du
+Frobenius <span class="math inline">\(\{t_0+i\,h_p:0\le
+i&lt;n&#39;\}\)</span>, avec <span class="math inline">\(n&#39;\)</span>
+pair. Les <em>sommets</em> de l’orbite sont ses éléments qui sont des
+colonnes ; il y en a <span class="math inline">\(N_v\)</span>. Un sommet
+est <em>pair</em> ou <em>impair</em> selon la parité de sa position
+<span class="math inline">\(i\)</span>. L’orbite est <em>bonne</em> si
+elle vérifie les conditions de régularité de l’archive
+(<code>IsGoodOrbit</code> ; (G1)–(G3) chez Rubinstein), dont on
+n’utilisera que la densité des sommets ; elle est <em>servie</em> si de
+plus la part de Hecke du premier est petite (<span
+class="math inline">\(\sigma_p\le x^{-\varepsilon}\)</span>).</p>
+<p>Pour un sommet <span class="math inline">\(s\)</span> : <span
+class="math inline">\(a_s\)</span> est le poids, <span
+class="math inline">\(\phi_j(z)\ge1\)</span> la hauteur de colonne en
+une place <span class="math inline">\(z\)</span> (elle vaut <span
+class="math inline">\(b_s\)</span> plus un décalage aux sommets), <span
+class="math inline">\(\pi(s,e)=s+e\,h_p\)</span> le partenaire, <span
+class="math inline">\(\gamma_p=\frac p{p^2-1}=\sum_{e\
+\text{impair}}p^{-e}\)</span>, <span
+class="math inline">\(c_G=4S_c\)</span>, <span
+class="math inline">\(\alpha_s=a_s-2c_G\)</span>, <span
+class="math inline">\(\mathrm{cap}_j(s,e)=\phi_j(\pi(s,e))-\kappa_j+c_G\)</span>.
+On pose <span class="math display">\[\mathrm{ask}_j(s)=\sum_{e\
+\text{impair}}\Big(\frac{a_s}{p^e}-\phi_j(\pi(s,e))\Big)_+,\qquad\mathrm{Mn}_j(s)=\sum_{e\
+\text{impair}}\min\Big(\frac{a_s}{p^e},\phi_j(\pi(s,e))\Big),\]</span>
+de sorte que <span
+class="math inline">\(\mathrm{ask}_j(s)+\mathrm{Mn}_j(s)=\gamma_pa_s\)</span>.
+La somme de premiers est faite des <span
+class="math inline">\(\mathrm{ask}\)</span> ; <span
+class="math inline">\(\mathrm{Mn}\)</span> est ce qu’elle ne réclame
+pas.</p>
+<p>Le gain de l’orbite, quand on transporte un opérateur de Hecke à
+travers le relèvement, est <span
+class="math display">\[g^U_j=\gamma_p\sum_{s}\alpha_s-\sum_{s\
+\text{impair}}\ \sum_{e\
+\text{impair}}\min\Big(\frac{\alpha_s}{p^e},\mathrm{cap}_j(s,e)\Big)-\mathrm{dl},\]</span>
+où <span class="math inline">\(\mathrm{dl}\)</span> est une perte de
+chiffres. Ce transport a un prix <span
+class="math inline">\(\mathrm{Pr}_j\)</span>, et utiliser le sous-réseau
+où il est permis coûte une profondeur <span class="math inline">\(\lceil
+t_v\rceil+D_p+1\)</span> par relèvement.</p>
+<p>(Dans l’archive : <code>G.askP</code>, <code>Pf.St.Mn</code>,
+<code>G.gU</code>, <code>G.Pr</code>, <code>G.tv</code>,
+<code>G.Dp</code>, <code>G.dl</code>, <code>G.lo</code>. Chez Rubinstein
+: <span class="math inline">\(V(j,t,p)\)</span>, <span
+class="math inline">\(\mathrm{gain}_{\rm srv}\)</span>, Pr, τ.)</p>
+<h2 id="dictionnaire-avec-le-texte-de-rubinstein">3. Dictionnaire avec
+le texte de Rubinstein</h2>
+<p>Les notations ont été alignées sur son § III.5 (formules (III.77) à
+(III.80)) et son § III.6 (formules (III.122) à (III.139)), lus en entier
+pour ces passages. Les déclarations Lean sont communes aux deux
+textes.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ici</th>
+<th>Rubinstein sur ζ</th>
+<th>Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\mathrm{ask}_j(s)\)</span></td>
+<td><span class="math inline">\(V(j,t,p)\)</span>, (III.77) ; <span
+class="math inline">\(V_\infty=V\)</span> quand les poids sont <span
+class="math inline">\(\ge1\)</span></td>
+<td><code>vonMangoldtClassSum</code>, <code>G.askP</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\phi_j(\pi(s,e))\)</span></td>
+<td><span
+class="math inline">\(\mathrm{wt}_j(\mathrm{cell}(p,t,i))\)</span></td>
+<td><code>G.fill</code>, <code>wPart</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\kappa_j\)</span></td>
+<td><span
+class="math inline">\(\mathrm{ka}_j=\frac12\big(k+(2j-1)(t_0+1)\big)\)</span></td>
+<td><code>G.kaJ</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(c_G\)</span></td>
+<td><span class="math inline">\(4\,\mathrm{Sc}\)</span></td>
+<td><code>G.cG</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\alpha_s=a_s-2c_G\)</span></td>
+<td><span class="math inline">\(a_t-8\,\mathrm{Sc}\)</span></td>
+<td><code>G.al</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{cap}_j\)</span></td>
+<td><span
+class="math inline">\(\mathrm{wt}_j-\mathrm{ka}_j+4\,\mathrm{Sc}\)</span></td>
+<td><code>G.capU</code></td>
+</tr>
+<tr>
+<td>orbite, sommets, <span class="math inline">\(n&#39;\)</span>, <span
+class="math inline">\(N_v\)</span></td>
+<td>orbite <span class="math inline">\(Q\)</span>, <span
+class="math inline">\(T(Q)\)</span>, <span
+class="math inline">\(n(Q)\)</span>, <span class="math inline">\(\lvert
+T(Q)\rvert\)</span></td>
+<td><code>G.reps</code>, <code>G.topsOn</code>, <code>G.nP</code>,
+<code>G.Nv</code></td>
+</tr>
+<tr>
+<td>exposants exclus</td>
+<td><span class="math inline">\(\mathrm{Ex}(p,t)\)</span></td>
+<td><code>G.Excl</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(g^0_j\)</span></td>
+<td><span class="math inline">\(\mathrm{gain}_{\rm plain}(j,Q)\)</span>,
+(III.123)</td>
+<td><code>G.g0</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(g^U_j\)</span></td>
+<td><span class="math inline">\(\mathrm{gain}_{\rm srv}(j,Q)\)</span> :
+« with the full <span
+class="math inline">\((a_t-8\,\mathrm{Sc})\,p/(p^2-1)\)</span> for the
+points <span class="math inline">\(t\)</span> at even positions on the
+orbit »</td>
+<td><code>G.gU</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{Pr}_j\)</span>, <span
+class="math inline">\(\mathrm{dl}\)</span>, <span
+class="math inline">\(\tau_p\)</span></td>
+<td><span class="math inline">\(\mathrm{Pr}(j,Q)\)</span>, <span
+class="math inline">\(\mathrm{dl}(Q)\)</span> (III.124), <span
+class="math inline">\(\tau(p)\)</span></td>
+<td><code>G.Pr</code>, <code>G.dl</code>, <code>G.tauP</code></td>
+</tr>
+<tr>
+<td>candidat, <span class="math inline">\(\sigma_p\)</span>, orbites
+servies</td>
+<td>candidate, <span
+class="math inline">\(\mathrm{Sig}(p)=m\sum\kappa(Q)\)</span>, <span
+class="math inline">\(\mathrm{Srv}(p)\)</span></td>
+<td><code>G.Cand</code>, <code>G.Sig</code>, <code>G.VV</code></td>
+</tr>
+<tr>
+<td>bonne orbite</td>
+<td>conditions (G1)–(G3) de son § III.3</td>
+<td><code>G.Good</code>, <code>IsGoodOrbit</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(T_p\)</span></td>
+<td><span class="math inline">\(T_p\)</span>, (III.135)</td>
+<td><code>G.TTP</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, <span
+class="math inline">\(\mathrm{fl}_p\)</span> ; termes « pr », « or
+»</td>
+<td><span class="math inline">\(\mathrm{lo}_G(p)\)</span>, <span
+class="math inline">\(\mathrm{fl}_G(p)\)</span>, <span
+class="math inline">\(\mathrm{pr}(p)\)</span>, <span
+class="math inline">\(\mathrm{or}(p)\)</span>, (III.78)–(III.79)</td>
+<td><code>G.lo</code> <span class="math inline">\(\le\)</span>
+<code>loG</code> (<code>lo_le_loG</code>), <code>G.fl</code> <span
+class="math inline">\(\le\)</span> <code>flG</code></td>
+</tr>
+<tr>
+<td>l’inégalité par premier</td>
+<td>(III.80)</td>
+<td><code>AuxBlock8.Conclusion1</code>, troisième clause de
+<code>LinkG_at</code></td>
+</tr>
+<tr>
+<td>classes servi, haut, premier genre, second genre</td>
+<td>served, high, first, second</td>
+<td><code>PClass</code>, <code>clAt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Résultats de son texte que cette note utilise ou recoupe : son lemme
+L7 (« shifted positive parts ») est le décalage des seuils employé dans
+le lemme 1 ci-dessous ; sa proposition L10 est l’inégalité sur les
+orbites non servies ; sa proposition L11 (partage, (III.133)–(III.134))
+et ses lemmes L12 à L14 font la somme sur les premiers. Sur les orbites
+servies il écrit : « Since served orbits are good by definition, the
+conditions are also available in the proof of (III.80) on the served
+orbits (§4); that proof was not read », et, plus haut, « That case is
+assumed (<code>AuxBlock8.Pf.stmtF</code>, <code>linkG_at_core</code>).
+The terms pr(p) and or(p) of (III.79) occur only there. »</p>
+<p>Une différence de détail : l’archive a deux tolérances,
+<code>G.lo</code> et <code>loG</code>, avec <code>lo ≤ loG</code> à
+constante près. Le théorème ci-dessous est énoncé avec la première,
+(III.80) avec la seconde.</p>
+<h2 id="lénoncé">4. L’énoncé</h2>
+<blockquote>
+<p><strong>Théorème (archive : <code>AuxBlock8.Pf.StarAt</code>,
+démontré par <code>St.star_fam</code>).</strong> Pour <span
+class="math inline">\(x\)</span> assez grand, sur toute orbite servie et
+pour tout <span class="math inline">\(j\)</span> : <span
+class="math display">\[\sum_{s\
+\text{sommet}}\big(\mathrm{ask}_j(s)-\mathrm{lo}_p\big)\ \le\
+g^U_j+\mathrm{dl}-\mathrm{Pr}_j-\lceil t_v\rceil-D_p-1 .\]</span></p>
+</blockquote>
+<p>Sommée sur les orbites servies et sur <span
+class="math inline">\(j\)</span>, c’est l’inégalité (III.80) de
+Rubinstein restreinte aux labels servis : le membre de droite devient
+<span class="math inline">\(\sum_jg_j(p)-\tau_p\)</span> à la perte
+<span class="math inline">\(m\,\mathrm{fl}_p\)</span> près.</p>
+<p>La difficulté est visible sur les formules. Pour <span
+class="math inline">\(p\ge p_0\)</span> : <span
+class="math display">\[\mathrm{Pr}_j=\sum_{y\
+\text{impair}}\big(\phi_j(y)-\kappa_j-b_y\big)+\mathrm{Pr}_1\,n&#39;\,(w&#39;&#39;+\eta_{\rm
+sz}+c_G+N_m),\]</span> <span
+class="math display">\[t_v=\sum_{\substack{y\ \text{impair}\\ y^-\
+\text{existe}}}\min\Big(b_y,\frac{a_{y^-}}{p^{d^-(y)}}\Big)+\kappa_1N_vN_1\Big(\frac
+a{p^2}+\frac{L_aa}{pk}\Big)+\kappa_2N_v\big(Q_p\,c_6+k\,Q_p+k\log_pa+c_G\big)+2n&#39;c_G,\]</span>
+où les sommes portent sur les sommets, <span
+class="math inline">\(y^-\)</span> est le dernier sommet pair avant
+<span class="math inline">\(y\)</span> et <span
+class="math inline">\(d^-(y)\)</span> leur distance ; <span
+class="math inline">\(\mathrm{Pr}_1,\kappa_1,\kappa_2\)</span> sont des
+constantes et <span
+class="math inline">\(N_1,Q_p,c_6,N_m,w&#39;&#39;\)</span> des quantités
+auxiliaires de l’archive (<code>G.Pr</code>, <code>G.tIf</code>, lus en
+entier). Pour <span class="math inline">\(p&lt;p_0\)</span> il n’y a pas
+de somme sur les sommets impairs : <span
+class="math inline">\(\mathrm{Pr}_j=r_G\big(N_v(2b&#39;+c_G)+n&#39;(w&#39;&#39;+\eta_{\rm
+sz}+c_G+N_m)\big)\)</span> et <span
+class="math inline">\(t_v=t_{II}\,r_GN_v\big(\frac{L_aa}{pk}+a\,p^{-L_1(p)}+c_0+k\,Q_p\big)+2r_Gn&#39;c_G\)</span>
+(<code>G.tIIf</code>). Ces termes peuvent atteindre <span
+class="math inline">\(b\)</span> par sommet impair, alors que la
+tolérance <span class="math inline">\(\mathrm{lo}_p\)</span> est de
+l’ordre de <span class="math inline">\(w&#39;&#39;\log
+x/\delta_1+b^{o(1)}\)</span>, bien plus petite. <strong>Le seuil du rang
+de Hecke n’est pas une erreur.</strong></p>
+<h2 id="la-démonstration">5. La démonstration</h2>
+<p><strong>Pas 1 : la somme de premiers disparaît.</strong></p>
+<blockquote>
+<p><strong>Lemme 1.</strong> Si <span
+class="math inline">\(\log_p(2a)\ge1\)</span> : <span
+class="math inline">\(\ \sum_s\mathrm{ask}_j(s)+\sum_{s\
+\text{pair}}\mathrm{Mn}_j(s)-3c_G\log_p(2a)\,N_v\le
+g^U_j+\mathrm{dl}\)</span>.</p>
+</blockquote>
+<p><em>Démonstration.</em> En un sommet impair, <span
+class="math inline">\(\gamma_p\alpha_s-\sum_e\min(\alpha_s/p^e,\mathrm{cap}_j)=\sum_e(\alpha_s/p^e-\mathrm{cap}_j)_+\)</span>,
+et cette somme est au moins <span
+class="math inline">\(\mathrm{ask}_j(s)-3c_G\log_p(2a)\)</span> : un
+terme de <span class="math inline">\(\mathrm{ask}\)</span> n’est non nul
+que pour moins de <span class="math inline">\(\log_p(2a)\)</span>
+valeurs de <span class="math inline">\(e\)</span>, et pour chacune le
+passage de <span class="math inline">\((a_s,\phi_j)\)</span> à <span
+class="math inline">\((\alpha_s,\mathrm{cap}_j)\)</span> coûte au plus
+<span class="math inline">\(2c_G/p^e+c_G\le2c_G\)</span> (c’est le lemme
+L7 de Rubinstein). En un sommet pair, <span
+class="math inline">\(\mathrm{ask}_j(s)+\mathrm{Mn}_j(s)=\gamma_pa_s=\gamma_p\alpha_s+2c_G\gamma_p\le\gamma_p\alpha_s+3c_G\log_p(2a)\)</span>.
+<span class="math inline">\(\square\)</span></p>
+<p><em>Hypothèses utilisées.</em> <span
+class="math inline">\(p\ge2\)</span> ; <span
+class="math inline">\(\log_p(2a)\ge1\)</span> ; <span
+class="math inline">\(c_G\ge0\)</span> ; <span
+class="math inline">\(\kappa_j\ge0\)</span> ; <span
+class="math inline">\(\phi_j\ge1\)</span> ; et <span
+class="math inline">\(a_s\le a\)</span> pour tout sommet. La dernière
+borne le nombre d’exposants actifs : un terme de <span
+class="math inline">\(\mathrm{ask}\)</span> n’est non nul que si <span
+class="math inline">\(a_s/p^e&gt;\phi_j\ge1\)</span>, donc si <span
+class="math inline">\(p^e&lt;a\)</span>. Le signe de <span
+class="math inline">\(\kappa_j\)</span> sert dans le bon sens : <span
+class="math inline">\(\mathrm{cap}_j=\phi_j-\kappa_j+c_G\le\phi_j+c_G\)</span>,
+de sorte que <span
+class="math inline">\((\alpha_s/p^e-\mathrm{cap}_j)_+\ge(a_s/p^e-\phi_j)_+-2c_G/p^e-c_G\)</span>.</p>
+<p>Le théorème résulte donc de <span
+class="math display">\[\mathrm{Pr}_j+\lceil t_v\rceil+D_p+1\ \le\
+\sum_{s\
+\text{pair}}\mathrm{Mn}_j(s)+N_v\big(\mathrm{lo}_p-3c_G\log_p(2a)\big).\tag{β′}\]</span></p>
+<p><strong>Pas 2 : le coude.</strong></p>
+<blockquote>
+<p><strong>Lemme 2 (<code>St.kink</code>).</strong> Soit <span
+class="math inline">\(n&#39;\)</span> pair, <span
+class="math inline">\(\mathcal T\subseteq\mathbb Z/n&#39;\)</span>,
+<span class="math inline">\(q\ge2\)</span>, <span
+class="math inline">\(a_x\ge0\)</span>, <span
+class="math inline">\(W_y\ge0\)</span>. Alors <span
+class="math display">\[\sum_{\substack{y\in\mathcal T\ \text{impair}\\
+y^-\ \text{existe}}}\min\Big(W_y,\frac{a_{y^-}}{q^{d^-(y)}}\Big)\ \le\
+\sum_{x\in\mathcal T\ \text{pair}}\ \sum_{e\
+\text{impair}}\min\Big(\frac{a_x}{q^e},W_{x+e}\Big).\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Le terme d’indice <span
+class="math inline">\(y\)</span> à gauche est le terme d’indice <span
+class="math inline">\((x,e)=(y^-,d^-(y))\)</span> à droite : <span
+class="math inline">\(y^-\)</span> est pair, <span
+class="math inline">\(d^-(y)\)</span> est impair puisque <span
+class="math inline">\(y\)</span> est impair, et <span
+class="math inline">\(y^-+d^-(y)=y\)</span>. L’application <span
+class="math inline">\(y\mapsto(y^-,d^-(y))\)</span> est injective, et
+tous les termes sont positifs. <span
+class="math inline">\(\square\)</span></p>
+<p>Avec <span class="math inline">\(W=\phi_j\)</span>, le membre de
+droite est <span class="math inline">\(\sum_{s\
+\text{pair}}\mathrm{Mn}_j(s)\)</span>. <strong>Chaque terme du seuil de
+Hecke est un terme de ce que la somme de premiers laisse au sommet pair
+qui précède.</strong></p>
+<p><em>Précisions.</em> <span class="math inline">\(W\)</span> est
+défini en toute position de l’orbite, sommet ou non ; <span
+class="math inline">\(a\)</span> n’a besoin d’être positif qu’aux
+sommets. Les exposants <span class="math inline">\(e\)</span> parcourent
+les entiers impairs <span class="math inline">\(\ge1\)</span>, et la
+série de droite converge puisque son terme est au plus <span
+class="math inline">\(a_x/q^e\)</span>. Le prédécesseur <span
+class="math inline">\(y^-\)</span> est le premier sommet pair rencontré
+en remontant strictement l’orbite, cycliquement, et <span
+class="math inline">\(d^-(y)\in\{1,\dots,n&#39;-1\}\)</span> est le
+nombre de pas ; il est impair parce que <span
+class="math inline">\(n&#39;\)</span> est pair. S’il n’y a aucun sommet
+pair, la somme de gauche est vide. L’énoncé de l’archive est exactement
+celui-ci : <code>St.kink</code> suppose <span
+class="math inline">\(n&#39;\)</span> pair, <span
+class="math inline">\(q\ge2\)</span>, <span
+class="math inline">\(a_x\ge0\)</span> sur <span
+class="math inline">\(\mathcal T\)</span>, <span
+class="math inline">\(W\ge0\)</span> partout, code l’absence de
+prédécesseur par <span class="math inline">\(d^-(y)=0\)</span>, et écrit
+le membre de droite comme une somme infinie sur les <span
+class="math inline">\(e\)</span> impairs.</p>
+<p><em>Un exemple, fictif.</em> Une orbite de longueur 10 dont les
+sommets pairs sont 0, 4, 8 et les sommets impairs 3, 5, 7, 9 ; les
+positions 1, 2, 6 ne sont pas des sommets.</p>
+<figure>
+<img src="fig/coude.svg" style="width:85.0%"
+alt="Chaque sommet impair (orange) prélève un terme distinct dans la réserve du sommet pair (bleu) qui le précède. Un même sommet pair peut servir plusieurs sommets impairs, mais avec des exposants différents : l’injection interdit le double comptage. En pointillé, les positions sans sommet." />
+<figcaption aria-hidden="true">Chaque sommet impair (orange) prélève un
+terme distinct dans la réserve du sommet pair (bleu) qui le précède. Un
+même sommet pair peut servir plusieurs sommets impairs, mais avec des
+exposants différents : l’injection interdit le double comptage. En
+pointillé, les positions sans sommet.</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Sommet impair <span
+class="math inline">\(y\)</span></th>
+<th style="text-align: right;">Prédécesseur pair <span
+class="math inline">\(y^-\)</span></th>
+<th style="text-align: right;">Distance <span
+class="math inline">\(d^-(y)\)</span></th>
+<th>Terme de réserve prélevé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td><span class="math inline">\(\min(a_0/q^3,W_3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td><span class="math inline">\(\min(a_4/q,W_5)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td><span class="math inline">\(\min(a_4/q^3,W_7)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td><span class="math inline">\(\min(a_8/q,W_9)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Le sommet 4 sert deux sommets impairs sans dépenser deux fois le même
+terme : les exposants sont 1 et 3.</p>
+<p><strong>Pas 3 : du coude à l’inégalité utilisée.</strong> Aux
+sommets, la hauteur de colonne est <span
+class="math inline">\(\phi_j(y)=b_y+\mathrm{off}_j(y)\)</span>
+(<code>fill_top</code>), et le décalage vérifie <span
+class="math display">\[\frac{b&#39;}x\ \le\ \mathrm{off}_j(y)\ \le\
+\frac{b&#39;}x+\eta_{\rm sz}\tag{O}\]</span> (<code>Inst.off_top</code>
+: c’est un champ de données, une condition sur la chaîne et non un
+théorème ; que la chaîne effectivement construite la vérifie n’est pas
+démontré ici). Elle contient la positivité <span
+class="math inline">\(\mathrm{off}_j(y)\ge b&#39;/x\ge0\)</span>,
+utilisée ci-dessous. De plus <span
+class="math inline">\(\kappa_j\ge0\)</span>
+(<code>kaJ_nonneg</code>).</p>
+<blockquote>
+<p><strong>Lemme 3 (<code>St.kinkHH</code>).</strong> Sous (O) : <span
+class="math display">\[\sum_{y\
+\text{impair}}\big(\phi_j(y)-\kappa_j-b_y\big)+\sum_{\substack{y\
+\text{impair}\\ y^-\
+\text{existe}}}\min\Big(b_y,\frac{a_{y^-}}{p^{d^-(y)}}\Big)\ \le\
+\sum_{s\ \text{pair}}\mathrm{Mn}_j(s)+N_v\Big(\frac{b&#39;}x+\eta_{\rm
+sz}\Big).\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Pour un sommet impair <span
+class="math inline">\(y\)</span> : <span
+class="math inline">\(\phi_j(y)-\kappa_j-b_y=\mathrm{off}_j(y)-\kappa_j\le\frac{b&#39;}x+\eta_{\rm
+sz}\)</span>, par (O) et <span
+class="math inline">\(\kappa_j\ge0\)</span>. Et comme <span
+class="math inline">\(\mathrm{off}_j(y)\ge0\)</span>, <span
+class="math inline">\(\min(b_y,u)\le\min(b_y+\mathrm{off}_j(y),u)=\min(\phi_j(y),u)\)</span>
+pour tout <span class="math inline">\(u\)</span>. On somme sur les
+sommets impairs, au nombre d’au plus <span
+class="math inline">\(N_v\)</span>, et l’on applique le lemme 2 avec
+<span class="math inline">\(W=\phi_j\ge1\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><strong>Pas 4 : deux faits de l’archive.</strong></p>
+<ul>
+<li>(D) <code>St.orbit_facts</code>. Sous la première condition
+d’admissibilité (<code>adm1</code>), <span
+class="math inline">\(C_{31}&gt;0\)</span> et les conditions numériques
+de <code>NumStar</code>, pour tout premier candidat et toute bonne
+orbite : <span class="math inline">\(N_v\ge1\)</span>, <span
+class="math inline">\(\ n&#39;\delta_1\le N_v\,C_{31}\log x\)</span>, et
+<span class="math inline">\(\ n&#39;\le N_v\,C_{31}\log
+x/\delta_1\)</span>. Les sommets sont denses.</li>
+<li>(N) <code>St.caseE_arith</code> (pour <span
+class="math inline">\(p\ge p_0\)</span>) et <code>St.caseD_arith</code>
+(pour <span class="math inline">\(p&lt;p_0\)</span>) : deux inégalités
+entre réels, énoncées et démontrées en entier dans l’annexe.</li>
+</ul>
+<p><strong>Pas 5 : conclusion.</strong> Pour <span
+class="math inline">\(p\ge p_0\)</span>, le lemme 3 paie les deux termes
+principaux de <span class="math inline">\(\mathrm{Pr}_j+t_v\)</span>.
+Les termes restants sont des multiples de <span
+class="math inline">\(n&#39;\)</span> ou de <span
+class="math inline">\(N_v\)</span> ; par (D) ils se ramènent à <span
+class="math inline">\(N_v\)</span>, et (N) les compare à <span
+class="math inline">\(N_v\,\mathrm{lo}_p\)</span> :</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Reste à payer</th>
+<th>Payé par, dans <span
+class="math inline">\(N_v\,\mathrm{lo}_p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(c\,n&#39;\,w&#39;&#39;\)</span>, dans
+<span class="math inline">\(\mathrm{Pr}\)</span></td>
+<td><span class="math inline">\(N_v\cdot C\,w&#39;&#39;\log
+x/\delta_1\)</span>, par (D)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(c\,N_vN_1\big(\frac
+a{p^2}+\frac{L_aa}{pk}\big)\)</span>, dans <span
+class="math inline">\(t_v\)</span></td>
+<td><span class="math inline">\(N_v\cdot C\log
+x\,\big(\frac{L_aa}{pk}+\frac a{p^2}\big)\)</span> : le terme « or
+»</td>
+</tr>
+<tr>
+<td><span class="math inline">\(N_v(b&#39;/x+\eta_{\rm sz})\)</span>, du
+lemme 3</td>
+<td>les mêmes termes de <span
+class="math inline">\(\mathrm{lo}_p\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(D_p\)</span> et le reste</td>
+<td><span class="math inline">\(N_v\cdot
+b^{x^{-\varepsilon/2}}\)</span>, qui domine toute puissance de <span
+class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Pour <span class="math inline">\(p&lt;p_0\)</span> il n’y a pas de
+terme principal : <span
+class="math inline">\(\mathrm{Pr}_j=r_GN_v\cdot2b&#39;+\dots\)</span>,
+la tolérance contient <span class="math inline">\(C\,r_G\,b&#39;\log
+x\)</span>, on minore <span class="math inline">\(\mathrm{Mn}\)</span>
+par 0 et (N) conclut. <span class="math inline">\(\square\)</span></p>
+<p><em>Ce que ce pas ne détaille pas.</em> L’instanciation des variables
+de (N) par les quantités de la chaîne (annexe, « lecture proposée ») est
+faite dans l’archive par <code>St.star_fam</code>, que nous n’avons pas
+dépliée ligne à ligne. Les arrondis (<span class="math inline">\(\lceil
+t_v\rceil\le t_v+1\)</span>, le <span class="math inline">\(+1\)</span>
+de la profondeur) sont les trois unités du membre de gauche de (N). La
+domination de <span class="math inline">\(D_p\)</span> par <span
+class="math inline">\(N_v\,b^{x^{-\varepsilon/2}}\)</span> est une des
+conditions de taille de <code>NumStar</code>, non reproduite.</p>
+<h2 id="ce-que-cela-dit">6. Ce que cela dit</h2>
+<ul>
+<li><strong>Réponse à la question de Slijepčević.</strong> Les gains
+dominent les contributions des premiers pour deux raisons distinctes.
+Sur les orbites non servies et aux premiers signal, parce que le gain
+est, par sa formule, la somme de premiers tronquée aux exposants qui ne
+mènent pas à un autre sommet (Rubinstein, proposition L10). Sur les
+orbites servies, parce que ce qu’il faut payer en plus pour avoir le
+droit d’utiliser le gain de Hecke est pris, terme à terme, sur ce que la
+somme de premiers ne réclame pas aux sommets pairs.</li>
+<li><strong>Rôle des termes de la tolérance.</strong> Les termes « pr »
+et « or » que Rubinstein signale comme propres aux orbites servies
+paient respectivement le reste de <span
+class="math inline">\(\mathrm{Pr}\)</span> (par la densité des sommets)
+et le terme en <span class="math inline">\(N_1\)</span> du seuil <span
+class="math inline">\(t_v\)</span>.</li>
+<li><strong>Ce que l’inégalité utilise du rang de Hecke.</strong>
+Seulement les formules de <span class="math inline">\(t_v\)</span> et de
+<span class="math inline">\(D_p\)</span>, pas le théorème qui les
+justifie. Comme le reste de la ligne (A1), elle ne dit rien d’une
+divisibilité.</li>
+</ul>
+<h2 id="ce-qui-reste">7. Ce qui reste</h2>
+<ul>
+<li><p>(D) et (N) sont pris dans l’archive : (D) vient de la première
+condition d’admissibilité, (N) est de l’arithmétique sur les réels. La
+condition (O) est une hypothèse sur les données (un champ de la
+structure <code>G.Inst</code>), non un résultat ; qui la fournit pour la
+vraie chaîne n’a pas été remonté.</p></li>
+<li><p>Le point (iv) de Rubinstein, les onze sommes sur les premiers,
+n’est pas traité. Quatre d’entre elles (pertes de chiffres, décalage des
+seuils, terme « pr », terme « or ») sont des sommes de Tchebychev et de
+Mertens, faites dans <code>preuve-modulo-certifies.md</code>, § B.4 ; le
+décompte de la constante <span class="math inline">\(3C+13\)</span>
+n’est pas refait.</p></li>
+<li><p>Le dictionnaire du § 3 est établi sur les formules (III.77) à
+(III.80) et (III.122) à (III.135) de Rubinstein, lues en entier ; ses
+conditions (G1)–(G3) n’ont pas été comparées terme à terme à
+<code>IsGoodOrbit</code>, et son cas des premiers « signal » (sites à
+deux parités) n’est pas repris ici, puisqu’un premier candidat est
+inerte.</p></li>
+<li><p>Deux raccords avec Rubinstein ne sont pas vérifiés terme à terme
+: la comparaison des tolérances <code>G.lo</code> et <code>loG</code>
+(sens et constante), et le fait que l’inégalité par orbite, sommée,
+donne exactement la partie servie de (III.80).</p></li>
+<li><p>En l’état, le théorème du § 4 n’est donc pas une démonstration
+autonome : il est démontré <em>à partir de</em> (D), de (N), de la
+condition (O) et de l’instanciation faite par <code>St.star_fam</code>.
+Ce qui est démontré ici sans réserve, ce sont les lemmes 1 à 3 et les
+deux inégalités de l’annexe.</p></li>
+<li><p>Rien ici n’a été relu par un tiers.</p></li>
+</ul>
+<h2 id="le-même-point-dans-la-preuve-raccourcie">8. Le même point dans
+la preuve raccourcie</h2>
+<p>La preuve raccourcie (<code>grh-lean</code>) traite ce point
+autrement. On le lit dans l’exposition de V. Liu, <em>The Rhythm of
+Primes</em>, § 19, lue en entier pour les §§ 19.1 à 19.4. La
+correspondance ci-dessous est la nôtre ; elle est faite par les
+rôles.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Archive d’origine (cette note)</th>
+<th>Preuve raccourcie (V. Liu, § 19)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exposant exclu : le partenaire est un autre sommet</td>
+<td><em>collision</em> : <span class="math inline">\(\tau\)</span> et
+<span class="math inline">\(u(-p^e)\tau\)</span> sont deux <span
+class="math inline">\(a\)</span>-places</td>
+</tr>
+<tr>
+<td>orbites non servies : le gain est la somme de premiers privée des
+exposants exclus</td>
+<td>théorème 19.4, « Only collisions lose » : <span
+class="math inline">\(\beta_p(j,S)\ge
+g_p/m-\mathrm{col}_p(S)+\dots\)</span></td>
+</tr>
+<tr>
+<td>premiers du premier genre, d’ordre petit</td>
+<td>premiers non exceptionnels : les collisions coûtent au plus <span
+class="math inline">\(\lambda_p\)</span> (proposition 19.1 (d))</td>
+</tr>
+<tr>
+<td>premier candidat, orbites servies</td>
+<td>premier <em>exceptionnel</em> : <span
+class="math inline">\(\chi_K(p)=-1\)</span>, <span
+class="math inline">\(p\not\equiv\pm1\pmod m\)</span>, ordre <span
+class="math inline">\(o_0(p)\)</span> impair et petit</td>
+</tr>
+<tr>
+<td>sommets pairs et impairs le long de l’orbite</td>
+<td>les <span class="math inline">\(a\)</span>-places d’une orbite
+induisent alternativement un premier <span
+class="math inline">\(\mathfrak l\)</span> et son conjugué (lemme 19.6
+(c)) ; une <em>marque pleine</em> <span
+class="math inline">\(\Lambda\)</span> en choisit un de chaque
+paire</td>
+</tr>
+<tr>
+<td>gain <span class="math inline">\(g^U\)</span> : <span
+class="math inline">\(\gamma_p\alpha_s\)</span> entier aux sommets
+pairs</td>
+<td>colonnes de hauteur un retirées aux places de <span
+class="math inline">\(S_\Lambda\)</span>, « plus <span
+class="math inline">\(\gamma_p\)</span> for each removed box »</td>
+</tr>
+<tr>
+<td>transport de Hecke, prix <span
+class="math inline">\(\mathrm{Pr}\)</span>, profondeur <span
+class="math inline">\(t_v+D_p+1\)</span></td>
+<td>opérateur de Hecke mis à l’échelle <span
+class="math inline">\(Y_\Lambda^{\,m}\)</span>, facteur <span
+class="math inline">\(p^{\nu_p}\)</span> (théorème 19.7), perte <span
+class="math inline">\(\mathfrak r_p\sum_\sigma c_j(\sigma)\)</span>
+(théorème 19.8)</td>
+</tr>
+<tr>
+<td>borne d’indice du sous-réseau où le gain de Hecke vaut</td>
+<td>colongueur de <span class="math inline">\(Y_\Lambda^{\,m}\mathcal
+S_{\rm int}+p^{j_p}\mathcal S_{\rm int}\)</span>, au plus <span
+class="math inline">\(\lambda_p\dim\mathcal S\)</span> (théorème 19.9,
+diviseurs élémentaires, § 21)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La compensation y est présente, sous une forme plus
+simple.</strong> Dans la preuve du théorème 19.4 (b), point (i) : « For
+<span class="math inline">\(\tau\in S\)</span> and <span
+class="math inline">\(e=1\)</span> the bound holds even with <span
+class="math inline">\(a/x_1\)</span> added to the left side, because
+<span class="math inline">\(\kappa(\tau&#39;)\ge a/x_1\)</span> and
+<span class="math inline">\(p&lt;x_1\)</span>. » D’où le terme <span
+class="math inline">\(+\,\#(\Phi_a\cap S)\,a/x_1\)</span> dans la
+minoration de <span class="math inline">\(\beta_p(j,S)\)</span>. Et le
+lemme 19.6 (d) borne le coût du transport par <span
+class="math display">\[\#\Lambda\,\nu_p+\mathfrak r_p\sum_{\sigma\
+\text{induisant}\ \Lambda}c_j(\sigma)\ \le\
+\frac{\lambda_p}m+\#(\Phi_a\cap S_\Lambda)\,\frac a{x_1},\]</span> parce
+qu’une place qui induit un premier marqué n’est jamais une place
+spéciale, donc porte le poids <span
+class="math inline">\(a/x_1\)</span>. Les deux termes en <span
+class="math inline">\(a/x_1\)</span> se détruisent dans le théorème 19.8
+(c). C’est le même principe que le lemme du coude : <strong>le coût du
+transport de Hecke aux places marquées est payé par ce que la somme de
+premiers n’y réclame pas</strong>. Il y suffit d’un seul terme, <span
+class="math inline">\(e=1\)</span>, avec une borne uniforme, parce que
+tous les poids hors des résidus spéciaux sont égaux. Dans l’archive
+d’origine les hauteurs aux sommets varient et le seuil est la somme
+<span class="math inline">\(\sum_y\min(b_y,a_{y^-}/p^{d^-(y)})\)</span>
+; il faut alors l’injection du lemme 2.</p>
+<p>Ce que nous n’avons pas vérifié : la correspondance exacte des
+classes de premiers (candidat contre exceptionnel), et celle des pertes
+(<span class="math inline">\(\mathrm{lo}_p\)</span> contre <span
+class="math inline">\(\lambda_p\)</span>, qui vaut <span
+class="math inline">\(fa(\log b)^2/p\)</span>).</p>
+<p><strong>Un modèle commun, et sa limite.</strong> Les deux
+compensations sont des cas du schéma élémentaire suivant : si <span
+class="math inline">\(R_i\ge0\)</span> sont des réserves, <span
+class="math inline">\(C_j\ge0\)</span> des coûts, <span
+class="math inline">\(f:J\to I\)</span> une injection et <span
+class="math inline">\(C_j\le R_{f(j)}+\epsilon_j\)</span>, alors <span
+class="math inline">\(\sum_jC_j\le\sum_iR_i+\sum_j\epsilon_j\)</span>.
+L’inégalité est immédiate ; ce qui porte l’information est le choix des
+réserves et de l’injection.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Archive d’origine</th>
+<th>Preuve raccourcie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coûts, indexés par</td>
+<td>les sommets impairs <span class="math inline">\(y\)</span> d’une
+orbite servie</td>
+<td>les <span class="math inline">\(a\)</span>-places σ qui induisent un
+premier marqué</td>
+</tr>
+<tr>
+<td>coût</td>
+<td><span
+class="math inline">\(\min\big(b_y,a_{y^-}/p^{d^-(y)}\big)\)</span>,
+part principale du seuil</td>
+<td><span class="math inline">\(\mathfrak r_p\,c_j(\sigma)\le
+a/x_1+a/(pm)\)</span></td>
+</tr>
+<tr>
+<td>réserves, indexées par</td>
+<td>les couples (sommet pair <span class="math inline">\(x\)</span>,
+exposant impair <span class="math inline">\(e\)</span>)</td>
+<td>les couples (<span class="math inline">\(a\)</span>-place τ de <span
+class="math inline">\(S_\Lambda\)</span>, exposant <span
+class="math inline">\(e=1\)</span>)</td>
+</tr>
+<tr>
+<td>réserve</td>
+<td><span
+class="math inline">\(\min\big(a_x/p^e,\phi_j(x+e)\big)\)</span>, un
+terme de <span class="math inline">\(\mathrm{Mn}_j(x)\)</span></td>
+<td><span class="math inline">\(a/x_1\)</span>, la marge du terme <span
+class="math inline">\(e=1\)</span> en τ</td>
+</tr>
+<tr>
+<td>injection</td>
+<td><span class="math inline">\(y\mapsto(y^-,d^-(y))\)</span> : la
+réserve est prise au sommet pair <em>précédent</em></td>
+<td><span class="math inline">\(\sigma\mapsto(\sigma,1)\)</span> : la
+réserve est prise <em>à la place elle-même</em></td>
+</tr>
+<tr>
+<td>reste</td>
+<td><span class="math inline">\(b&#39;/x+\eta_{\rm sz}\)</span> par
+sommet, puis les termes de l’annexe</td>
+<td><span class="math inline">\(a/(pm)\)</span> par place et <span
+class="math inline">\(\#\Lambda\,\nu_p\)</span>, bornés par <span
+class="math inline">\(\lambda_p/m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La colonne de droite est lue dans V. Liu (preuve du théorème 19.4
+(b), point (i), et lemme 19.6 (d)) et, pour le terme <span
+class="math inline">\(a/x_1\)</span>, dans
+<code>New.Data.le_divisibilityBound</code>. Les deux preuves réalisent
+donc le même schéma avec des injections différentes : l’une transporte
+la réserve le long de l’orbite, l’autre non. C’est une correspondance
+vérifiable sur les formules, mais limitée : elle ne dit pas que les
+classes de premiers, les marques ou les tolérances coïncident, et elle
+n’explique pas pourquoi l’uniformisation des poids de la preuve
+raccourcie rend le transport inutile.</p>
+<h2 id="annexe.-les-deux-inégalités-arithmétiques">Annexe. Les deux
+inégalités arithmétiques</h2>
+<p>Elles sont transcrites de l’export, puis démontrées. Toutes les
+lettres désignent des réels.</p>
+<blockquote>
+<p><strong>(N-E) <code>St.caseE_arith</code>.</strong> Si <span
+class="math inline">\(N\ge1\)</span> ; <span class="math inline">\(n\le
+NG\)</span> ; <span class="math inline">\(n_d\le N\,C_{31}\ell\)</span>
+; <span
+class="math inline">\(w,\eta,c,N_m,S_2,E,\mathrm{Pr}_1\ge0\)</span> ;
+<span class="math inline">\(\mathrm{Pr}_1Gw\le C_w\)</span> ; <span
+class="math inline">\(t\le C\ell\)</span> ; et <span
+class="math display">\[\mathrm{Pr}_1G(\eta+c+N_m)+\kappa_2B_1+2Gc+40\,C_{31}\,\ell\,E+3\
+\le\ b_o,\]</span> alors <span
+class="math display">\[\mathrm{Pr}_1\,n\,(w+\eta+c+N_m)+\big[t\,N\,S_2+\kappa_2NB_1+2nc+1\big]+\big[40\,n_dE+1\big]+1\
+\le\ N\big(C_w+b_o+C\,\ell\,S_2\big).\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> <span
+class="math inline">\(\mathrm{Pr}_1nw\le N\,\mathrm{Pr}_1Gw\le
+NC_w\)</span> ; <span
+class="math inline">\(\mathrm{Pr}_1n(\eta+c+N_m)\le
+N\,\mathrm{Pr}_1G(\eta+c+N_m)\)</span> ; <span
+class="math inline">\(tNS_2\le N\,C\ell S_2\)</span> ; <span
+class="math inline">\(2nc\le2NGc\)</span> ; <span
+class="math inline">\(40n_dE\le40NC_{31}\ell E\)</span> ; et <span
+class="math inline">\(3\le3N\)</span>. La somme des termes autres que
+<span class="math inline">\(NC_w\)</span> et <span
+class="math inline">\(NC\ell S_2\)</span> est au plus <span
+class="math inline">\(N\,b_o\)</span> par l’hypothèse. <span
+class="math inline">\(\square\)</span></p>
+<p><em>Lecture proposée</em> (d’après les formules du § 4, non vérifiée
+sur le terme de preuve de <code>St.star_fam</code>) : <span
+class="math inline">\(N=N_v\)</span>, <span
+class="math inline">\(n=n&#39;\)</span>, <span
+class="math inline">\(\ell=\log x\)</span>, <span
+class="math inline">\(G=C_{31}\log x/\delta_1\)</span> et <span
+class="math inline">\(n_d=n&#39;\delta_1\)</span> par (D), <span
+class="math inline">\(w=w&#39;&#39;\)</span>, <span
+class="math inline">\(\eta=\eta_{\rm sz}\)</span>, <span
+class="math inline">\(c=c_G\)</span>, <span
+class="math inline">\(t\,S_2\)</span> le terme en <span
+class="math inline">\(N_1\)</span> du seuil, <span
+class="math inline">\(B_1=Q_pc_6+kQ_p+k\log_pa+c_G\)</span>, <span
+class="math inline">\(E\)</span> la part de la profondeur <span
+class="math inline">\(D_p\)</span>.</p>
+<blockquote>
+<p><strong>(N-D) <code>St.caseD_arith</code>.</strong> Si <span
+class="math inline">\(N\ge1\)</span> ; <span
+class="math inline">\(n,n_d\ge0\)</span> ; <span
+class="math inline">\(r,\ell,b&#39;\ge1\)</span> ; <span
+class="math inline">\(n\le NG\)</span> ; <span
+class="math inline">\(n_d\le N\,C_{31}\ell\)</span> ; <span
+class="math inline">\(Gu\le b&#39;\)</span> ; <span
+class="math inline">\(0\le c\le u\)</span> ; <span
+class="math inline">\(0\le c_0\le3b&#39;\)</span> ; <span
+class="math inline">\(k_Q\le b&#39;\)</span> ; <span
+class="math inline">\(S_1\ge0\)</span> ; <span
+class="math inline">\(0\le D_w\le b&#39;\)</span> ; <span
+class="math inline">\(\mathrm{Pr}_2,t_c,C_{31}\ge0\)</span> ; <span
+class="math inline">\(t_cr\le C\)</span> ; et <span
+class="math inline">\(2\mathrm{Pr}_2+4t_c+160\,C_{31}+7\le C\)</span>,
+alors <span
+class="math display">\[\mathrm{Pr}_2\,r\,(Nb&#39;+nu)+\big[t_c\,r\,N(S_1+c_0+k_Q)+2rnc+1\big]+\big[40\,n_dD_w+2rnc+40\,r\,n_dc_0+1\big]+1\
+\le\ N\big(C\,r\,b&#39;\ell+C\,\ell\,S_1\big).\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Comme <span class="math inline">\(nu\le
+NGu\le Nb&#39;\)</span>, le premier terme est au plus <span
+class="math inline">\(2\mathrm{Pr}_2\,rNb&#39;\)</span>. Ensuite <span
+class="math inline">\(t_crNS_1\le CNS_1\le C\ell NS_1\)</span> ; <span
+class="math inline">\(t_crN(c_0+k_Q)\le4t_c\,rNb&#39;\)</span> ; <span
+class="math inline">\(2rnc\le2rNGu\le2rNb&#39;\)</span>, deux fois ;
+<span class="math inline">\(40n_dD_w\le40NC_{31}\ell b&#39;\)</span> ;
+<span class="math inline">\(40rn_dc_0\le120\,rNC_{31}\ell
+b&#39;\)</span> ; et <span
+class="math inline">\(3\le3Nrb&#39;\ell\)</span>. Hors le terme en <span
+class="math inline">\(S_1\)</span>, le total est au plus <span
+class="math inline">\(N\,r\,b&#39;\ell\,(2\mathrm{Pr}_2+4t_c+4+160C_{31}+3)\le
+N\,C\,r\,b&#39;\ell\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<h2 id="références">Références</h2>
+<ul>
+<li>L. Alpöge, formalisation Lean 4, 20/11/2026 ; A. Sutherland, export
+de la preuve.</li>
+<li>M. O. Rubinstein (avec Claude Fable 5.2, Codex Astra 6.2, Gemini
+Carbon), <em>The Alpöge–Claude proof of the Riemann hypothesis explained
+for the Riemann zeta function</em>, version 2, 22/11/2026, §
+III.5–III.6.</li>
+<li>S. Slijepčević, <em>Outline of Alpöge’s proof of the generalised
+Riemann hypothesis</em>, version 1, 21/11/2026, § 11.</li>
+<li>J. Adriazola, <em>On Alpöge’s Proof of the Riemann Hypothesis</em>,
+27/11/2026, § 12.2.</li>
+<li>V. Liu, <em>The Rhythm of Primes</em>, version 1.0.0, 27/11/2026, §
+19.</li>
+<li><code>preuve-modulo-certifies.md</code>, version 0.24, §§ B.4 à B.6
+(document de travail non publié) ; carnet <a
+href="analysis/raccords.md"><code>raccords.md</code></a>.</li>
+</ul>
+</body>
+</html>

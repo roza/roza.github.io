@@ -1601,7 +1601,7 @@ The conditional thread now runs from the choice of the hosts to the nonvanishing
 **Companion documents** (same repository)
 
 - [PMC] *Preuve modulo des énoncés certifiés* (Proof modulo certified statements), `preuve-modulo-certifies.md`, version 0.27.
-- [N1] *La somme de premiers contre le gain, sur les orbites servies* (The prime sum against the gain, on the served orbits), `note-A1-orbites-servies.md`, version 0.5 (English version: `note-A1-served-orbits.md`).
+- [N1] [*The prime sum against the gain, on the served orbits*](note-A1-served-orbits.html), version 0.5 ([French original](note-A1-orbites-servies.html): *La somme de premiers contre le gain, sur les orbites servies*).
 - [Co] *Le bilan en pentes et les théorèmes A, B, C* (The slope balance and Theorems A, B, C), correspondence table between the two proofs, `correspondance-deux-preuves.md`, version 0.6.
 - Survey of the published works: `biblio-grh.md`, § 10.
 

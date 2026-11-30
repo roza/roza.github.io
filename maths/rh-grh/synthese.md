@@ -1594,7 +1594,7 @@ Le fil conditionnel va désormais du choix des hôtes à la non-annulation. Pour
 **Documents compagnons** (même dépôt)
 
 - [PMC] *Preuve modulo des énoncés certifiés*, `preuve-modulo-certifies.md`, version 0.27.
-- [N1] *La somme de premiers contre le gain, sur les orbites servies*, `note-A1-orbites-servies.md`, version 0.5 (version anglaise : `note-A1-served-orbits.md`).
+- [N1] [*La somme de premiers contre le gain, sur les orbites servies*](note-A1-orbites-servies.html), version 0.5 ([version anglaise](note-A1-served-orbits.html)).
 - [Co] *Le bilan en pentes et les théorèmes A, B, C*, table de correspondance entre les deux preuves, `correspondance-deux-preuves.md`, version 0.6.
 - Recension des travaux parus : `biblio-grh.md`, § 10.
 
