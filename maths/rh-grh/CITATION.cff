@@ -19,7 +19,7 @@ repository-code: "https://github.com/roza/rh-grh"
 keywords: ["Lean", "formal proof", "Riemann hypothesis", "dependency graph", "dominator tree", "proof comprehension"]
 preferred-citation:
   type: article
-  title: "Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes"
+  title: "Descending the Graph: How to Read a Formal Proof of Seventeen Million Lines"
   authors:
     - family-names: Rozsavolgyi
       given-names: Gérard
@@ -27,7 +27,7 @@ preferred-citation:
   date-released: "2026-11-30"
   year: 2026
   month: 11
-  languages: ["fr"]
+  languages: ["en"]
   license: CC-BY-NC-4.0   # textes et figures
-  url: "https://aleph1.fr/maths/rh-grh/article.html"
-  notes: "Article de méthode, avec la synthèse 5.7 (https://aleph1.fr/maths/rh-grh/synthese.html)."
+  url: "https://aleph1.fr/maths/rh-grh/article_en.html"
+  notes: "Method article; French original: https://aleph1.fr/maths/rh-grh/article.html. Companion synthesis 5.7: https://aleph1.fr/maths/rh-grh/synthese_en.html."
