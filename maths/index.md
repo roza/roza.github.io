@@ -14,4 +14,5 @@ En novembre 2026, L. Alpöge a annoncé une preuve formelle en Lean, trouvée av
 - Synthesis in English: [HTML](/maths/rh-grh/synthese_en.html) · [PDF](/maths/rh-grh/synthese_en.pdf)
 - Article de méthode, *Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes* : [HTML](/maths/rh-grh/article.html) · [PDF](/maths/rh-grh/article.pdf)
 - Method article in English, *Descending the Graph: How to Read a Formal Proof of Seventeen Million Lines*: [HTML](/maths/rh-grh/article_en.html) · [PDF](/maths/rh-grh/article_en.pdf)
+- Note A1, *La somme de premiers contre le gain, sur les orbites servies* (*The prime sum against the gain, on the served orbits*) : [français](/maths/rh-grh/note-A1-orbites-servies.html) ([PDF](/maths/rh-grh/note-A1-orbites-servies.pdf)) · [English](/maths/rh-grh/note-A1-served-orbits.html) ([PDF](/maths/rh-grh/note-A1-served-orbits.pdf))
 - Carnet des lectures et contrôles (expériences reproductibles) : [raccords.md](/maths/rh-grh/analysis/raccords.md)
