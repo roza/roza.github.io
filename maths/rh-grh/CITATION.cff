@@ -1,16 +1,33 @@
 cff-version: 1.2.0
-message: "Si vous utilisez ces documents ou ces outils, merci de les citer ainsi."
-title: "Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes (article 1.6.1), avec la synthèse 5.7 et les outils d'analyse de l'export"
+message: "Si vous utilisez ces outils ou ces données, merci de citer l'article ci-dessous."
+type: software
+title: "rh-grh : outils et données d'analyse de l'export Lean de la preuve RH/GRH d'Alpöge"
+abstract: >
+  Outils et données pour lire, au niveau des déclarations, l'export Lean de la preuve d'Alpöge de l'hypothèse de Riemann
+  et de GRH pour les fonctions L de Dirichlet : dépendances, fermeture, arbre des dominateurs, graphe des interfaces,
+  graphe des applications instanciées, frontières de lecture, clauses inertes.
+  Rédigé avec Claude (Anthropic), qui a écrit les scripts d'analyse, lu l'export et rédigé sous la direction de l'auteur ;
+  relecture par ChatGPT (OpenAI). Ces relectures par des modèles ne constituent pas une certification indépendante.
 authors:
   - family-names: Rozsavolgyi
     given-names: Gérard
 version: "1.6.1"
 date-released: "2026-11-30"
-license:
-  - "CC-BY-NC-4.0"   # textes, figures
-  - "MIT"            # outils de tools/, données de analysis/
+license: MIT          # outils de tools/, données de analysis/
 url: "https://aleph1.fr/maths/rh-grh/"
+repository-code: "https://github.com/roza/rh-grh"
 keywords: ["Lean", "formal proof", "Riemann hypothesis", "dependency graph", "dominator tree", "proof comprehension"]
-notes: >
-  Rédigé avec Claude (Anthropic), qui a écrit les scripts d'analyse, lu l'export et rédigé sous la direction de l'auteur ;
-  relecture par ChatGPT (OpenAI). Ces relectures par des modèles ne constituent pas une certification indépendante.
+preferred-citation:
+  type: article
+  title: "Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes"
+  authors:
+    - family-names: Rozsavolgyi
+      given-names: Gérard
+  version: "1.6.1"
+  date-released: "2026-11-30"
+  year: 2026
+  month: 11
+  languages: ["fr"]
+  license: CC-BY-NC-4.0   # textes et figures
+  url: "https://aleph1.fr/maths/rh-grh/article.html"
+  notes: "Article de méthode, avec la synthèse 5.7 (https://aleph1.fr/maths/rh-grh/synthese.html)."
