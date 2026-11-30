@@ -639,7 +639,7 @@ in the reasoning.</li>
 <p><strong>On the real proof.</strong> The following figure shows the
 top of the dominator tree. One reads in it the <strong>spine</strong>:
 each node of the main chain dominates what follows, from the automorphic
-core (41.5%) to the fabrication (35.8%), then, beneath it, to the
+core (41.5%) to the construction (35.8%), then, beneath it, to the
 construction that delivers the Siegel masses (6.8%). The large theories
 appear as siblings of the spine, each with its exclusive volume. The
 local Langlands correspondence does not appear there: shared by 25
@@ -873,7 +873,7 @@ value (sharing counted inside the declaration only).</p>
 <td style="text-align: right;">43.4%</td>
 </tr>
 <tr>
-<td>fabrication
+<td>construction
 (<code>nonempty_hyps_definite_side_of_closed_bound</code>)</td>
 <td style="text-align: right;">30.8%</td>
 <td style="text-align: right;">35.8%</td>
@@ -920,9 +920,9 @@ value (sharing counted inside the declaration only).</p>
 </table>
 <figure>
 <img src="fig/poids_trois_mesures_en.svg"
-alt="Dominated weights of the large components under the three measures. The components are nested (the fabrication lies under the automorphic core): the bars do not add up." />
+alt="Dominated weights of the large components under the three measures. The components are nested (the construction lies under the automorphic core): the bars do not add up." />
 <figcaption aria-hidden="true">Dominated weights of the large components
-under the three measures. The components are nested (the fabrication
+under the three measures. The components are nested (the construction
 lies under the automorphic core): the bars do not add up.</figcaption>
 </figure>
 <p>The hierarchy of the large components, and the small share
@@ -950,8 +950,8 @@ the common structures, the large theories injected as hypotheses) are
 attached higher up. § 6 measures precisely this difference.</p>
 <h3 id="what-a-weight-does-not-say">4.4 What a weight does not say</h3>
 <p>The contrast between weights and roles is striking. Theorem A, which
-carries the idea of divisibility, weighs about 0.02%; the fabrication of
-the objects, 35.8%. A reading ⟦I⟧ of this contrast: a <span
+carries the idea of divisibility, weighs about 0.02%; the construction
+of the objects, 35.8%. A reading ⟦I⟧ of this contrast: a <span
 class="math inline">\(p\)</span>-adic bound can be crude, since it
 suffices to bound valuations from below; an archimedean size must be
 exact, and a division must be safe. It is these requirements of
@@ -962,7 +962,7 @@ ideas.</p>
 <hr />
 <h2 id="a-guided-traversal">5. A guided traversal</h2>
 <p>This section walks through the proof in eight stops, from the top to
-the fabrication. Each stop follows the same template: the mathematical
+the construction. Each stop follows the same template: the mathematical
 <strong>question</strong> that the node answers; the
 <strong>node</strong>, with its statement read from the export; what the
 <strong>graph</strong> shows in addition (weights, consumers,
@@ -1307,7 +1307,7 @@ place by a linear programming input (<code>OrbitLatticeBounds</code>)
 and a sandwich of lattices. <strong>Theorem A is not in the closure of
 these two theorems</strong> (<code>revindex.py path</code>): it reaches
 <code>LinkG</code> through another hypothesis, the admissibility of the
-served lines (<code>Adm2F</code>), in the form of a uniform bound
+served rows (<code>Adm2F</code>), in the form of a uniform bound
 (<code>SplitConstantsUniformBound 11 1</code>: the conclusion of Theorem
 A with a loss of constant 1). The gain therefore combines two distinct
 ingredients: the divisibility of Theorem A, which makes the lines
@@ -1453,7 +1453,7 @@ asserts that the normalized degree of each CM line of the host equals
 deduce from it a bound on a linear functional on cusp forms, a
 coefficient of the jet at a CM point;</li>
 <li>these bounds go back up through “page-by-page” lattice bounds
-(<code>recursive_page_lattice_bound</code>) to the fabrication
+(<code>recursive_page_lattice_bound</code>) to the construction
 (<code>ontoX</code>, then <code>HypsAlt</code>);</li>
 <li>from there, they come back into the numerical records of the
 division (<code>RecNums.logOm</code>, <code>HtNums.logOmτ</code>), then
@@ -1529,7 +1529,7 @@ class="math inline">\(\tfrac12\log\Omega\)</span> by the CM theorem
 1.65 M lines, and <code>numGood_of_famQ</code>), and to the
 identification of the Arakelov degree with the negative of a Faltings
 height ⟦I⟧.</p>
-<h3 id="the-fabrication">5.8 The fabrication</h3>
+<h3 id="the-construction">5.8 The construction</h3>
 <p><em>Question.</em> Who builds the objects that satisfy all these
 interfaces at once?</p>
 <p><em>Node.</em> At the bottom of the descent, the arrows converge on
@@ -1540,7 +1540,7 @@ spaces with prescribed signatures, discrete series parameters, theta
 kernels with integer coefficients, rational periods, and a selection of
 realizations compatible with the division. <code>HypsAlt</code> receives
 Theorem S (fields <code>sO</code>, <code>sLp</code>), the Siegel masses
-(<code>hG</code>, <code>hU</code>), Theorem A (through the served lines,
+(<code>hG</code>, <code>hU</code>), Theorem A (through the served rows,
 <code>hServ</code>), the covolume and the local Langlands
 correspondence; the 46 fields are unfolded into nine links by
 <code>goal_of_shape_of_hyps</code>, then <code>topDesWin</code>.</p>
@@ -1562,7 +1562,7 @@ The witness of <code>t</code>,
 <code>shape_closed_link_n_of_green</code>, distributes them to the
 linking theorems: the fields of Theorem S to the one that produces
 <code>LinkS</code>, the masses to the one that produces
-<code>LinkGLOBAL</code>, the served lines of Theorem A to the one that
+<code>LinkGLOBAL</code>, the served rows of Theorem A to the one that
 produces the admissible quadratic parts, and so on. One also finds there
 an explicit single-map condition on the realizations
 (<code>SingleMapCondition</code>). The full table is in
@@ -1697,7 +1697,7 @@ class="math inline">\(100\,\%-\)</span> ∪ dom.</th>
 </tr>
 </tbody>
 </table>
-<p>¹ Fabrication, Ш, Galois, covolume, theorem S, local Langlands,
+<p>¹ Construction, Ш, Galois, covolume, Theorem S, local Langlands,
 <code>CM.DegSt</code>. ² <code>linkG_fam_noKer</code>,
 <code>linkDIVt_of_rowsF</code>,
 <code>linkN_of_twGood_galoisPreconditions</code>,
@@ -2191,7 +2191,7 @@ require only a density of type <span
 class="math inline">\(x^{-\varepsilon}\)</span>;</li>
 <li>a proof of the mean slope inequality by <strong>slope
 propagation</strong> [R2, proposition M4], distinct from the Lean path
-<code>TheoremF</code>, which rereads the role of theorem S as a control
+<code>TheoremF</code>, which rereads the role of Theorem S as a control
 of the rank of the images;</li>
 <li>hypotheses that are used only summed or on average [R2, H2,
 H7].</li>
@@ -2302,7 +2302,7 @@ class="math inline">\(\exists x\,(P(x)\land Q(x))\)</span>. Such a graph
 would bring out one of the real difficulties of the proof, which is to
 satisfy <strong>simultaneously</strong>, on the same objects, almost
 contradictory requirements. This is precisely what <code>HypsAlt</code>
-does, and it is why the fabrication cannot be replaced by an inventory
+does, and it is why the construction cannot be replaced by an inventory
 of local analogies.</p>
 <p><strong>Cutting, joining, transforming.</strong> The method now has
 three phases. <strong>Cutting</strong>: dominators, interfaces and
@@ -2397,7 +2397,7 @@ are semantic operations.</figcaption>
 Matching a conditional reconstruction to the export</h3>
 <p>Adriazola’s reconstruction [Ad] and the reading by the graph have
 complementary strengths. The former proves, under hypotheses, the
-content of the fabrication stage that we do not reach; the latter can
+content of the construction stage that we do not reach; the latter can
 say whether a statement appears in the artifact, in what form, and who
 consumes it. Its author himself sets the condition: an admitted
 hypothesis inherits Lean’s check as soon as it has been
@@ -2565,7 +2565,7 @@ remainder is stronger than Lean’s</td>
 <tr>
 <td>14.5</td>
 <td>Gram bounds for the Bessel periods</td>
-<td><code>LinkS_at</code> (conclusion of theorem S),
+<td><code>LinkS_at</code> (conclusion of Theorem S),
 <code>InputSG</code></td>
 <td><strong>matched</strong> (E26): same three bounds, same
 normalization by <span class="math inline">\(D^*\)</span>, same <span
@@ -2975,8 +2975,8 @@ href="synthese_en.html">synthesis</a>, in its unchanged numbering;
 (read on the export, reconstructed, ⟦I⟧) are those of the
 synthesis.</em></p>
 <h3
-id="t.1-the-chain-of-gains-admissibility-flow-rank-to-precision-assembly-counting-synthesis-3.5">T.1
-The chain of gains: admissibility, flow, rank to precision, assembly,
+id="t.1-the-chain-of-gains-admissibility-flow-rank-at-precision-assembly-counting-synthesis-3.5">T.1
+The chain of gains: admissibility, flow, rank at precision, assembly,
 counting (synthesis, § 3.5)</h3>
 <p><strong>The chain of gains, read on the export.</strong> The gain
 required by <code>LinkG_at</code> combines five elements, which are read
@@ -2986,8 +2986,8 @@ original route, denoted here <span class="math inline">\(A_{\rm
 orig}\)</span> to distinguish it from Theorems A, B, C of Sernau’s
 rewrite. In the form of a uniform bound (its conclusion with a constant
 loss of 1, <code>SplitConstantsUniformBound 11 1</code>), it makes the
-“served” lines of the construction <strong>admissible</strong>. It is
-not in the closure of the two family theorems that conclude
+“served” rows of the construction <strong>admissible</strong>. It is not
+in the closure of the two family theorems that conclude
 <code>LPprime</code>: the divisibility it provides and its propagation
 to lattices are proved separately.</p>
 <p><em>The flow.</em> The truncation cost has, on the export, the exact
@@ -3040,7 +3040,7 @@ program: it packages the two family theorems (E8). The two “linear
 programmings” must not be confused, and the link between the capacities
 <span class="math inline">\(D_s\)</span>, the thresholds
 <code>cap</code> and the effective gains remains to be established.</p>
-<p><em>The rank to precision.</em> The second ingredient is a
+<p><em>The rank at precision.</em> The second ingredient is a
 <strong><span class="math inline">\(p\)</span>-adic rank</strong>
 property, <code>LPprime</code>, which the two family theorems conclude.
 For every lattice <span class="math inline">\(L\)</span> of <span
@@ -3051,9 +3051,9 @@ class="math inline">\(\mathbb Q_p\)</span>, there exist Hecke edges at
 class="math inline">\(L\)</span> and functionals attached to their
 sources, separated modulo a power of the uniformizer, whose pairing with
 the target space has rank at least <span
-class="math inline">\((1-\kappa)\dim\)</span> to precision <span
+class="math inline">\((1-\kappa)\dim\)</span> at precision <span
 class="math inline">\(p^D\)</span>. This property is required under a
-tiling condition on the Frobenius orbits. The “rank to precision <span
+tiling condition on the Frobenius orbits. The “rank at precision <span
 class="math inline">\(p^D\)</span>” has an exact meaning.
 <code>GoodRankK</code> asks for an <span
 class="math inline">\(O\)</span>-linear map <span
@@ -3084,7 +3084,7 @@ Since the length of the image of <span class="math inline">\(B\)</span>
 modulo <span class="math inline">\(p^{D&#39;}\)</span> is <span
 class="math inline">\(\sum_i(D&#39;-s_i)_+\)</span>, one derives <span
 class="math inline">\(\operatorname{len}\ge n(D&#39;-D)\)</span> for
-<span class="math inline">\(D&#39;\ge D\)</span>: the rank to precision
+<span class="math inline">\(D&#39;\ge D\)</span>: the rank at precision
 is a lower bound on a truncated length, of the same form as the profiles
 above. This is a characterization of the restriction <span
 class="math inline">\(B=\Phi\circ u\)</span>, not of the rank of <span
@@ -3096,7 +3096,7 @@ lattice of rank <span class="math inline">\(k\)</span> receives at least
 <span class="math inline">\(\frac{q^k-1}{q-1}\)</span> Hecke edges of
 type 1, with <span class="math inline">\(q=p^{n&#39;}\)</span>: this is
 the number of hyperplanes of <span class="math inline">\(\mathbb
-F_q^k\)</span>. If each edge provides, to precision <span
+F_q^k\)</span>. If each edge provides, at precision <span
 class="math inline">\(p^D\)</span>, a rank at least equal to <span
 class="math inline">\((1-\kappa)\dim V\)</span> divided by this number,
 the ranks add up. The lemma that allows this takes two lines. Let <span
@@ -3473,7 +3473,7 @@ href="tools/organes.py"><code>tools/organes.py</code></a>,
 </ul>
 <p><strong>An architecture in three stages</strong></p>
 <p><strong>1. The organs are plugged in as hypotheses.</strong> Each big
-theorem (Ш, covolume, theorem S, masses, Galois) is consumed at
+theorem (Ш, covolume, Theorem S, masses, Galois) is consumed at
 <strong>a single entry point</strong> only: it has a unique direct
 referent in the export (<code>analysis/points_entree.txt</code>). Local
 Langlands is an exception: <code>recTExists</code> is queried directly
@@ -3503,9 +3503,9 @@ latter is consumed exactly there:
 <code>supplyChi ψ (hV ψ)</code>.</li>
 <li><strong>The structure <code>HypsAlt</code></strong> (46 fields,
 produced by <code>nonempty_hyps_definite_side_of_closed_bound</code>,
-35.8%) receives theorem S (fields <code>sO</code>, <code>sLp</code>),
+35.8%) receives Theorem S (fields <code>sO</code>, <code>sLp</code>),
 the masses (<code>hG</code>, <code>hU</code>), Theorem A (through the
-served lines, <code>hServ</code>), the covolume (bounds <code>L3</code>
+served rows, <code>hServ</code>), the covolume (bounds <code>L3</code>
 on the terms, <code>eventual_L3_of_covolume_alt</code>) and local
 Langlands.</li>
 </ul>
@@ -3543,7 +3543,7 @@ integral target lattice. It is useful only if the height of the <span
 class="math inline">\(B_u\)</span> is small, hence if the <span
 class="math inline">\(B_u\)</span> are almost isometries. This is the
 role of a <strong>quasi-orthogonality</strong> condition: the periods of
-different forms must be almost orthogonal (theorem S, § 5.4).</li>
+different forms must be almost orthogonal (Theorem S, § 5.4).</li>
 <li><strong><code>LatF</code> and <code>SlopesMF</code>: the starting
 lattices are under control.</strong> Positive ranks, duality of the
 target lattice, and slopes of the member lattices bounded on both sides
@@ -3569,8 +3569,8 @@ supplied unconditionally by <code>Lnk.char_at</code>.</li>
 <p>Put end to end, this gives: <span
 class="math display">\[\mathrm{ASK}\;\lesssim\;\mathrm{Ga}\;\lesssim\;\Delta\widehat\mu\;\lesssim\;\text{(Bost
 ceiling)}\;=\;\text{(archimedean terms)}+\text{losses}.\]</span> The
-first member is the sum over primes; the last is computable without the
-primes. This is the Chebyshev structure, <span
+leftmost term is the sum over primes; the rightmost is computable
+without the primes. This is the Chebyshev structure, <span
 class="math inline">\(\sum v_p\log p=\log|M|\le\log H\)</span>, realized
 by slopes.</p>
 <p><em>(Figure: the interface graph, § 5.4.)</em></p>
@@ -3671,7 +3671,7 @@ dependency graph.</p>
 <tr>
 <td>Non-vanishing goes through quasi-orthogonality (§§ 2.4, 5.4)</td>
 <td><strong>supported</strong></td>
-<td>theorem S → <code>LinkS</code> → rank conditions
+<td>Theorem S → <code>LinkS</code> → rank conditions
 (<code>RRRankF</code>, <code>MatKF</code>) and almost unitary frame
 (<code>FrameRealF</code>) → slope inequality</td>
 </tr>
@@ -3858,7 +3858,7 @@ class="math inline">\(d\equiv3\pmod4\)</span> (<code>CMCurve</code>,
 lattice <span class="math inline">\(\mathbb Z+\frac{1+i\sqrt d}2\mathbb
 Z\)</span>), and it enters the core through
 <code>ArcCM.known_holds</code>, on the <code>ontoX</code> branch of the
-fabrication.</p>
+construction.</p>
 <p>The main term <span class="math inline">\(a\log
 a-(1+\gamma)a+a\,\ell(\chi)\)</span> of the sum over primes is therefore
 reproduced, on the archimedean side, by three independent sources:
@@ -3955,7 +3955,7 @@ class="math inline">\(\log\Omega\)</span>, and controlled in valuation
 at the finite places.</li>
 <li>These bounds propagate upward through page-wise lattice bounds
 (<code>quotientBound_of_kill_detect_constantRoom</code>,
-<code>recursive_page_lattice_bound</code>) up to the fabrication
+<code>recursive_page_lattice_bound</code>) up to the construction
 (<code>ontoX</code>, <code>HypsAlt</code>).</li>
 <li>They come back in the numerical records of the division
 (<code>RecNums.logOm</code>, <code>HtNums.logOmτ</code>,
