@@ -13,4 +13,5 @@ En novembre 2026, L. Alpöge a annoncé une preuve formelle en Lean, trouvée av
 - Synthèse en français : [HTML](/maths/rh-grh/synthese.html) · [PDF](/maths/rh-grh/synthese.pdf)
 - Synthesis in English: [HTML](/maths/rh-grh/synthese_en.html) · [PDF](/maths/rh-grh/synthese_en.pdf)
 - Article de méthode, *Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes* : [HTML](/maths/rh-grh/article.html) · [PDF](/maths/rh-grh/article.pdf)
+- Method article in English, *Descending the Graph: How to Read a Formal Proof of Seventeen Million Lines*: [HTML](/maths/rh-grh/article_en.html) · [PDF](/maths/rh-grh/article_en.pdf)
 - Carnet des lectures et contrôles (expériences reproductibles) : [raccords.md](/maths/rh-grh/analysis/raccords.md)

@@ -1,5 +1,5 @@
 
-*English version: translation of version 1.3 in preparation. Texte compagnon, consacré au contenu mathématique : [synthèse](synthese.html). Depuis la version 1.4, l'[annexe technique](#annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse) reçoit les lectures détaillées de l'export que la synthèse ne garde plus. Outils : [tools/](tools/). Le rôle de chacun est précisé dans la déclaration d'usage de l'IA, en fin d'article.*
+*English version: [article_en.html](article_en.html). Texte compagnon, consacré au contenu mathématique : [synthèse](synthese.html). Depuis la version 1.4, l'[annexe technique](#annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse) reçoit les lectures détaillées de l'export que la synthèse ne garde plus. Outils : [tools/](tools/). Le rôle de chacun est précisé dans la déclaration d'usage de l'IA, en fin d'article.*
 
 > **Statut des énoncés.** La validité formelle n'est pas en cause : compilation complète, axiomes standard (`propext`, `Classical.choice`, `Quot.sound`), rejeu par plusieurs noyaux indépendants (Sutherland [Su], Rubinstein [R], état au 23/11/2026). Ce texte cherche à **comprendre**. On y distingue trois statuts :
 >
