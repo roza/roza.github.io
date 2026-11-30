@@ -49,4 +49,4 @@ Toute conclusion négative (« X n'est pas utilisé ») doit être établie avec
 - *Frontière en données* (`frontiere_donnees.py`) : résultat syntaxique, non un théorème de non-interférence ; `Classical.choose` donne accès au témoin d'un `∃`, même s'il reste opaque.
 - *Rattachement aux fichiers* (`modmap_src.py`) : lecture du texte des `.lean`, sans compilation ; les déclarations auxiliaires anonymes (instances) ne sont pas toutes rattachées.
 
-**Licence.** Les outils de ce répertoire sont sous licence MIT (voir `LICENSE`). Les textes, figures et données du projet sont sous CC BY-NC 4.0.
+**Licence.** Les outils de ce répertoire et les données de `analysis/` sont sous licence MIT (voir `LICENSE`). Les textes et figures du projet sont sous CC BY-NC 4.0.
