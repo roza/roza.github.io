@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Bibliographie commentée autour de la preuve RH/GRH
+d'Alpöge</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body { max-width: 52em; margin: 0 auto; padding: 1.5em 1em; font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1a1a1a; background: #fff; }
+    h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9em; } h2 { margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+    table { border-collapse: collapse; margin: 1em 0; font-size: .92em; display: block; overflow-x: auto; }
+    th, td { border: 1px solid #ccc; padding: .3em .6em; vertical-align: top; }
+    th { background: #f3f3f3; }
+    .glossaire td { padding-top: .45em; padding-bottom: .45em; }
+    .glossaire td:last-child, .glossaire th:last-child { padding-left: 1.2em; }
+    code { font-size: .88em; background: #f5f5f5; padding: 0 .2em; border-radius: 3px; }
+    pre { overflow-x: auto; background: #f7f7f7; padding: .8em; }
+    pre.mermaid { background: none; text-align: center; overflow-x: auto; }
+    blockquote { border-left: 4px solid #c9d3e6; margin: 1em 0; padding: .2em 1em; background: #f6f8fc; }
+    nav#TOC { font-size: .9em; background: #fafafa; border: 1px solid #e5e5e5; padding: .5em 1em; }
+    a { color: #1f4f9a; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #161616; color: #e6e6e6; } a { color: #8ab4f8; }
+      th { background: #262626; } th, td { border-color: #444; }
+      code, pre { background: #222; } blockquote { background: #1d2330; border-color: #3b4a66; }
+      nav#TOC { background: #1d1d1d; border-color: #333; } h2 { border-color: #333; }
+    }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, flowchart: { useMaxWidth: false }, theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" });
+  </script>
+  <meta name="description" content="Bibliographie commentée des travaux parus autour de la preuve Lean de RH/GRH d&#x27;Alpöge : reconstructions mathématiques, traductions, analyses conceptuelles, audits formels et compressions de la preuve.">
+  <meta name="author" content="Gérard Rozsavolgyi">
+  <link rel="canonical" href="https://roza.github.io/maths/rh-grh/biblio-grh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gérard Rozsavolgyi">
+  <meta property="og:title" content="Bibliographie commentée autour de la preuve RH/GRH d&#x27;Alpöge">
+  <meta property="og:description" content="Bibliographie commentée des travaux parus autour de la preuve Lean de RH/GRH d&#x27;Alpöge : reconstructions mathématiques, traductions, analyses conceptuelles, audits formels et compressions de la preuve.">
+  <meta property="og:url" content="https://roza.github.io/maths/rh-grh/biblio-grh.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bibliographie commentée autour de la preuve RH/GRH d&#x27;Alpöge">
+  <meta name="twitter:description" content="Bibliographie commentée des travaux parus autour de la preuve Lean de RH/GRH d&#x27;Alpöge : reconstructions mathématiques, traductions, analyses conceptuelles, audits formels et compressions de la preuve.">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav style="font-family:system-ui,sans-serif;font-size:.85em;margin-bottom:1.2em"><a href="/">Accueil</a> › <a href="/maths/">Maths</a> › <a href="/maths/rh-grh/">RH/GRH</a></nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#bibliographie-commentée-autour-de-la-preuve-dalpöge-de-rh-et-grh"
+id="toc-bibliographie-commentée-autour-de-la-preuve-dalpöge-de-rh-et-grh">Bibliographie
+commentée autour de la preuve d’Alpöge de RH et GRH</a>
+<ul>
+<li><a href="#périmètre-et-précautions"
+id="toc-périmètre-et-précautions">0. Périmètre et précautions</a></li>
+<li><a href="#reconstructions-mathématiques-détaillées"
+id="toc-reconstructions-mathématiques-détaillées">1. Reconstructions
+mathématiques détaillées</a></li>
+<li><a href="#synthèses-et-reconstructions-conceptuelles"
+id="toc-synthèses-et-reconstructions-conceptuelles">2. Synthèses et
+reconstructions conceptuelles</a></li>
+<li><a href="#cartographie-et-reconstruction-de-lean"
+id="toc-cartographie-et-reconstruction-de-lean">3. Cartographie et
+reconstruction de Lean</a></li>
+<li><a href="#adriazola-et-sa-reconstruction-condensée"
+id="toc-adriazola-et-sa-reconstruction-condensée">4. Adriazola et sa
+reconstruction condensée</a></li>
+<li><a href="#ordre-de-lecture-recommandé"
+id="toc-ordre-de-lecture-recommandé">5. Ordre de lecture
+recommandé</a></li>
+<li><a href="#conséquences-pour-notre-programme-de-recherche"
+id="toc-conséquences-pour-notre-programme-de-recherche">6. Conséquences
+pour notre programme de recherche</a></li>
+<li><a
+href="#proposition-dexpérience-linvariant-conceptuel-de-la-preuve"
+id="toc-proposition-dexpérience-linvariant-conceptuel-de-la-preuve">7.
+Proposition d’expérience : l’invariant conceptuel de la preuve</a></li>
+<li><a href="#veille-et-ressources-transversales"
+id="toc-veille-et-ressources-transversales">8. Veille et ressources
+transversales</a></li>
+<li><a href="#conclusion" id="toc-conclusion">9. Conclusion</a></li>
+<li><a href="#mise-en-regard-avec-nos-documents"
+id="toc-mise-en-regard-avec-nos-documents">10. Mise en regard avec nos
+documents</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="bibliographie-commentée-autour-de-la-preuve-dalpöge-de-rh-et-grh">Bibliographie
+commentée autour de la preuve d’Alpöge de RH et GRH</h1>
+<p><strong>État de la veille : 29 novembre 2026</strong><br />
+<strong>Objet :</strong> reconstructions mathématiques, analyses
+conceptuelles, audits formels et compression de la preuve.</p>
+<h2 id="périmètre-et-précautions">0. Périmètre et précautions</h2>
+<p>Cette bibliographie rassemble les ressources repérées autour de la
+preuve annoncée par Alpöge, en distinguant quatre familles de travaux
+:</p>
+<ul>
+<li>les reconstructions mathématiques visant à s’affranchir de Lean
+;</li>
+<li>les traductions de Lean en langage mathématique conventionnel ;</li>
+<li>les reconstructions conceptuelles cherchant à dégager les idées
+fondamentales ;</li>
+<li>les audits formels et les cartographies de dépendances.</li>
+</ul>
+<p>RH désigne ici l’hypothèse de Riemann pour la fonction zêta ; GRH
+désigne son extension aux fonctions L de Dirichlet dans le périmètre de
+la preuve étudiée.</p>
+<p>La plupart de ces documents sont des prépublications ou des projets
+évolutifs, souvent élaborés avec l’assistance d’IA. Leur existence et
+leurs objectifs ne constituent pas une certification de leur correction
+mathématique. Plusieurs dépendent de la même formalisation et de modèles
+d’IA similaires : la convergence de leurs conclusions ne garantit donc
+pas leur indépendance.</p>
+<p>Les dates, nombres de pages, déclarations de validation et liens
+ci-dessous reprennent les résultats de la veille précédente. Ils n’ont
+pas fait l’objet d’une nouvelle vérification lors de la mise en fichier.
+Les jugements de priorité sont des appréciations de leur intérêt pour
+notre projet, non des évaluations par les pairs.</p>
+<h2 id="reconstructions-mathématiques-détaillées">1. Reconstructions
+mathématiques détaillées</h2>
+<h3
+id="baiying-liu-on-a-complete-written-proof-of-the-riemann-hypothesis">1.1.
+Baiying Liu — <em>On a complete written proof of the Riemann
+Hypothesis</em></h3>
+<ul>
+<li><strong>Date :</strong> 26–28 novembre 2026.</li>
+<li><strong>Volume :</strong> 604 pages.</li>
+<li><strong>Périmètre :</strong> RH.</li>
+<li><a href="https://hexagonmath.org/2611.01134v1">Article sur
+Hexagon</a></li>
+<li><a href="https://hexagonmath.org/pdf/2611.01134v1">PDF</a></li>
+</ul>
+<p>Baiying Liu, professeur associé à Purdue et spécialiste de théorie
+des nombres et de théorie des représentations, propose une démonstration
+écrite complète de RH fondée sur la littérature mathématique, sans
+devoir invoquer la formalisation Lean pour justifier les résultats.</p>
+<p>L’article s’appuie sur la réorganisation de la preuve par Luke
+Sernau. Il comporte 78 références et a été élaboré avec l’assistance de
+Codex et Claude.</p>
+<p><strong>Intérêt pour le projet :</strong> examiner en priorité la
+possibilité d’une preuve autonome, vérifier la nature des résultats
+importés et identifier les éventuelles obligations mathématiques
+résiduelles. L’autonomie et la complétude restent des revendications à
+auditer.</p>
+<p><em>Mise à jour (29/11/2026).</em> Le PDF porte la date du 26
+novembre. Le texte suit l’arrangement de Sernau (déterminant de Gram
+mixte, § 23) et se veut indépendant de la formalisation. Lu par nous :
+introduction, § 3, § 5 en entier, débuts des §§ 7, 21 et 28, liste des
+références ; soit une faible part des 604 pages. Question restante,
+décisive pour sa prétention d’autonomie : les références publiées
+couvrent-elles les énoncés dans la généralité requise ? Voir § 10.9.</p>
+<h3 id="vincent-liu-the-rhythm-of-primes">1.2. Vincent Liu — <em>The
+Rhythm of Primes</em></h3>
+<ul>
+<li><strong>Date :</strong> 28 novembre 2026.</li>
+<li><strong>Volume :</strong> 496 pages.</li>
+<li><strong>Périmètre :</strong> GRH pour les fonctions L de
+Dirichlet.</li>
+<li><a href="https://hexagonmath.org/2611.01236v1">Article sur
+Hexagon</a></li>
+<li><a href="https://github.com/AlienMuse/the-rhythm-of-primes">Dépôt
+GitHub</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.24593828">Zenodo</a></li>
+</ul>
+<p>La reconstruction conserve un lien systématique avec les déclarations
+Lean de la version raccourcie de Sernau. L’auteur rapporte avoir
+recompilé la formalisation et contrôlé ses axiomes ainsi que son
+acceptation par le noyau. Une annexe établit une correspondance entre
+les énoncés mathématiques du manuscrit et les déclarations Lean.</p>
+<p><strong>Intérêt pour le projet :</strong> comparer le graphe formel
+et le graphe des idées mathématiques ; obtenir une table de
+correspondance exploitable dans les recherches de courts-circuits.</p>
+<p><em>Mise à jour (29/11/2026).</em> Version 1.0.0 du 27 novembre, 497
+pages. Lu par nous : §§ 1, 2, 7, 9 ; §§ 19.1 à 19.4, 19.7, 20.5 ; § 32.5
+et § 36 ; énoncés de quelques théorèmes des parties II et V. Les énoncés
+utilisés ont été relus sur l’export de <code>grh-lean</code> et trouvés
+fidèles (<code>correspondance-deux-preuves.md</code>, § 9). Non lus :
+parties IV et VI.</p>
+<h3
+id="yutian-li-alpöges-proof-of-the-generalized-riemann-hypothesis-for-dirichlet-l-functions-a-detailed-exposition">1.3.
+Yutian Li — <em>Alpöge’s proof of the generalized Riemann hypothesis for
+Dirichlet L-functions: A detailed exposition</em></h3>
+<ul>
+<li><strong>Date :</strong> 28 novembre 2026.</li>
+<li><strong>Volume :</strong> 665 pages.</li>
+<li><a href="https://hexagonmath.org/2611.01264v1">Article sur
+Hexagon</a></li>
+</ul>
+<p>Reconstruction détaillée cherchant également des arguments plus
+courts. Elle met en avant les déterminants de Gram, les congruences
+entre formes propres de Hecke et les propriétés de divisibilité des
+dérivées CM.</p>
+<p>Le texte est présenté comme principalement généré par IA, ce qui
+impose une prudence particulière quant à sa valeur de validation
+indépendante.</p>
+<p><strong>Intérêt pour le projet :</strong> troisième corpus
+mathématique à confronter à ceux de Baiying Liu et Vincent Liu ;
+repérage de variantes et de simplifications possibles.</p>
+<h3
+id="michael-o.-rubinstein-the-alpögeclaude-proof-of-the-riemann-hypothesis-explained-for-the-riemann-zeta-function">1.4.
+Michael O. Rubinstein — <em>The Alpöge–Claude proof of the Riemann
+hypothesis explained for the Riemann zeta function</em></h3>
+<ul>
+<li><strong>Date :</strong> 23 novembre 2026 (première version
+citée).</li>
+<li><strong>Volume :</strong> 265 pages.</li>
+<li><strong>Périmètre :</strong> RH.</li>
+<li><a href="https://hexagonmath.org/2611.00832v1">Article sur
+Hexagon</a></li>
+<li><a
+href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Version
+de Waterloo, v2 (PDF)</a></li>
+</ul>
+<p>La démarche sépare la réduction analytique de l’inégalité
+arithmétique centrale (M). La reconstruction de cette dernière reste en
+cours dans le document recensé : il ne s’agit pas encore d’une
+démonstration intégrale autonome.</p>
+<p><strong>Intérêt pour le projet :</strong> consolider les interfaces
+entre les parties analytiques et arithmétiques, examiner l’inégalité
+centrale et ses formulations alternatives.</p>
+<p><em>Mise à jour (29/11/2026).</em> Il y a <strong>deux</strong>
+documents de nature différente. Le texte sur ζ (v2, 22/11, 265 p.) suit
+l’archive d’origine et réduit RH à treize hypothèses ; il est signé «
+Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon, at the behest of
+Michael O. Rubinstein ». L’esquisse (v1.5.6, 29/11, 48 p.) suit la
+preuve raccourcie de Sernau. Lus par nous : du premier, les §§ III.5 et
+III.6 en entier ; de la seconde, les §§ 0 à 4 et 9 à 14.</p>
+<h3
+id="jeremy-rodgers-the-ordinary-riemann-hypothesis-argument-in-the-supplied-lean-source">1.5.
+Jeremy Rodgers — <em>The ordinary Riemann Hypothesis argument in the
+supplied Lean source</em></h3>
+<ul>
+<li><strong>Date :</strong> 22 novembre 2026, version 2.</li>
+<li><strong>Volume :</strong> 1 061 pages.</li>
+<li><a href="https://doi.org/10.5281/zenodo.24473551">Manuscrit sur
+Zenodo</a></li>
+</ul>
+<p>Reconstruction très détaillée destinée à faciliter un examen par des
+rapporteurs. Elle cherche à expliciter les obligations de preuve et les
+interfaces entre les différentes branches du raisonnement. L’auteur
+expose les limites de sa vérification.</p>
+<p><strong>Intérêt pour le projet :</strong> encyclopédie technique et
+outil de contrôle ponctuel plutôt que texte de référence pour une
+première compréhension globale.</p>
+<h2 id="synthèses-et-reconstructions-conceptuelles">2. Synthèses et
+reconstructions conceptuelles</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Auteur</th>
+<th>Document</th>
+<th style="text-align: right;">Volume annoncé</th>
+<th>Intérêt principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robin Zhang</td>
+<td><a href="https://hexagonmath.org/2611.00809v2">A preliminary note on
+Alpöge’s proposed proof</a></td>
+<td style="text-align: right;">76 p.</td>
+<td>Généalogie des idées, contexte historique, 113 références.</td>
+</tr>
+<tr>
+<td>Siniša Slijepčević</td>
+<td><a href="https://hexagonmath.org/2611.00812">Outline of Alpöge’s
+proof of the generalised Riemann hypothesis</a></td>
+<td style="text-align: right;">94 p.</td>
+<td>Reconstruction globale, notation unifiée, étapes encore mal
+comprises.</td>
+</tr>
+<tr>
+<td>Yan Ru Pei</td>
+<td><a
+href="https://peabrane.github.io/files/pei-2026-claimed-lean-proof-rh-roadmap.pdf">A
+roadmap of the claimed Lean proof (PDF)</a></td>
+<td style="text-align: right;">23 p.</td>
+<td>Moteur mathématique et difficultés essentielles.</td>
+</tr>
+<tr>
+<td>Manvir Jaswal</td>
+<td><a
+href="https://manvirjaswal.github.io/papers/rh-dirichlet-after-alpoge/">The
+Riemann hypothesis for Dirichlet L-functions</a></td>
+<td style="text-align: right;">—</td>
+<td>Comparaison entre les vingt étapes historiques et le chemin
+réellement emprunté dans Lean.</td>
+</tr>
+<tr>
+<td>Taylor Dupuy</td>
+<td><a href="https://tdupu.github.io/riemann-public/">Notes on Alpöge’s
+Proof</a></td>
+<td style="text-align: right;">Livre évolutif</td>
+<td>Notes exploratoires, rapprochements avec d’autres approches de
+RH.</td>
+</tr>
+<tr>
+<td>Ishaan</td>
+<td><a href="https://github.com/ishaan2006/rh-lean-reproduction">RH Lean
+Reproduction</a></td>
+<td style="text-align: right;">34 + 24 p.</td>
+<td>Séparation entre réduction analytique et construction arithmétique,
+cette dernière restant conditionnelle.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="yan-ru-pei-la-méthode-de-stepanov-comme-fil-directeur">2.1. Yan
+Ru Pei : la méthode de Stepanov comme fil directeur</h3>
+<p>Pei cherche à dégager une transposition de la méthode de Stepanov des
+corps finis vers les entiers. Le rapprochement conceptuel relevé dans la
+veille est le suivant :</p>
+<table>
+<thead>
+<tr>
+<th>Méthode de Stepanov</th>
+<th>Preuve d’Alpöge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action du Frobenius</td>
+<td>Divisibilité aux premiers inertes</td>
+</tr>
+<tr>
+<td>Borne sur le degré</td>
+<td>Inégalité de pente de Bost</td>
+</tr>
+<tr>
+<td>Multiplicité des zéros</td>
+<td>Chaîne de relèvements thêta</td>
+</tr>
+<tr>
+<td>Comptage des points</td>
+<td>Estimation des sommes sur les nombres premiers</td>
+</tr>
+</tbody>
+</table>
+<p>Ce dictionnaire est une grille de lecture heuristique : il ne faut
+pas le considérer comme une correspondance formelle établie sans
+examiner les arguments précis.</p>
+<p><strong>Intérêt pour le projet :</strong> retrouver une esthétique de
+la preuve, un principe organisateur et des raisons mathématiques pour
+les différentes constructions.</p>
+<p><em>Mise à jour (29/11/2026).</em> Dans cette même section 2, pour
+Slijepčević : version 1 du 21 novembre, 94 pages ; son § 11 est une
+liste précise de ce qui n’est pas compris, utile comme liste de
+questions.</p>
+<h3 id="manvir-jaswal-genèse-et-nécessité-logique">2.2. Manvir Jaswal :
+genèse et nécessité logique</h3>
+<p>Jaswal relève que deux des vingt étapes décrites dans la note
+originale d’Alpöge ne semblent pas avoir de correspondant direct dans le
+chemin de dépendances menant aux théorèmes finaux : notamment le
+déterminant de Stepanov et un déterminant intervenant dans un argument
+de positivité.</p>
+<p>Cela ne constitue pas en soi une faille. Une construction peut avoir
+été remplacée, intégrée à un autre argument ou être présente sous une
+forme non immédiatement reconnaissable.</p>
+<p><strong>Intérêt pour le projet :</strong> distinguer la genèse
+historique de la preuve de sa nécessité logique finale. Vérifier les
+chemins transitifs de dépendances avant de conclure à l’élimination
+d’une étape.</p>
+<p><em>Mise à jour (29/11/2026).</em> Version 2 du 21 novembre, 55
+pages. Trois pas sans correspondant (1, 3, 4), non deux, plus le pas
+14.</p>
+<h2 id="cartographie-et-reconstruction-de-lean">3. Cartographie et
+reconstruction de Lean</h2>
+<h3 id="luke-sernau-grh-lean">3.1. Luke Sernau — <em>grh-lean</em></h3>
+<ul>
+<li><a href="https://github.com/lsernau/grh-lean">Dépôt GitHub</a></li>
+</ul>
+<p>Le dépôt propose deux éditions, l’une lisible et l’autre compacte,
+avec les mêmes cinq théorèmes finaux annoncés.</p>
+<table>
+<thead>
+<tr>
+<th>Formalisation</th>
+<th style="text-align: right;">Nombre approximatif de lignes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive originale d’Alpöge</td>
+<td style="text-align: right;">17 400 000</td>
+</tr>
+<tr>
+<td>Version lisible de Sernau</td>
+<td style="text-align: right;">300 000</td>
+</tr>
+<tr>
+<td>Version compacte de Sernau</td>
+<td style="text-align: right;">76 000</td>
+</tr>
+</tbody>
+</table>
+<p>La réduction brute du nombre de lignes est d’environ un facteur 229
+entre l’archive originale et l’édition compacte. Cette comparaison doit
+être relativisée : les périmètres, dépendances, imports et techniques de
+formalisation peuvent différer. Elle ne signifie pas que la preuve
+mathématique est 229 fois plus courte.</p>
+<p>La compilation annoncée nécessite une à deux heures sur douze cœurs
+avec 24 Go de mémoire, hors éventuel téléchargement du cache
+Mathlib.</p>
+<p><strong>Intérêt pour le projet :</strong> base de travail nettement
+plus accessible pour extraire les graphes de dépendances, comparer les
+déclarations, vérifier les axiomes et rechercher des
+courts-circuits.</p>
+<h3
+id="bartosz-naskręcki-the-announced-proof-of-the-riemann-hypothesis-read-as-mathematics">3.2.
+Bartosz Naskręcki — <em>The announced proof of the Riemann hypothesis,
+read as mathematics</em></h3>
+<ul>
+<li><a href="https://nasqret.github.io/riemann-rev/">Site du
+projet</a></li>
+<li><strong>Mise à jour recensée :</strong> 28 novembre 2026.</li>
+</ul>
+<p>Le projet propose :</p>
+<ul>
+<li>un document intégral de 1 374 pages ;</li>
+<li>une version de lecture de 1 155 pages ;</li>
+<li>une synthèse de 22 pages ;</li>
+<li>un catalogue de 2 944 résultats mathématiques utilisés ;</li>
+<li>des liens entre les énoncés mathématiques et les lignes du code
+Lean.</li>
+</ul>
+<p><strong>Intérêt pour le projet :</strong> infrastructure
+documentaire, identification des résultats importés et comparaison
+systématique des énoncés. La reconstruction reste à auditer.</p>
+<h3 id="autres-outils-de-cartographie">3.3. Autres outils de
+cartographie</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Projet</th>
+<th>Particularité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/rh-lean-roadmap/rh-lean-roadmap">RH Lean
+Roadmap</a></td>
+<td>Guide de 7 pages et ouvrage de 1 687 pages, avec index des
+déclarations Lean.</td>
+</tr>
+<tr>
+<td><a href="https://rlankenau.github.io/rh/alpoge/">Riemann Proof
+Atlas</a></td>
+<td>Cartographie conceptuelle en six niveaux.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/antieau/rh-after-alpoge">The Riemann
+Hypothesis after Alpöge</a></td>
+<td>Livre navigable avec explorateur des dépendances entre énoncés.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Mise à jour (29/11/2026).</em> À ajouter : Epstein
+(<code>rh-alpoge-blueprint</code>) et Brox
+(<code>GRH_distillation</code>, qui suit Sernau et déclare sa
+reconstruction incomplète), présents sur la page de recension.</p>
+<h2 id="adriazola-et-sa-reconstruction-condensée">4. Adriazola et sa
+reconstruction condensée</h2>
+<h3 id="adriazola-rh-alpoge-reconstruction">4.1. Adriazola —
+<em>RH-Alpoge-Reconstruction</em></h3>
+<ul>
+<li><a
+href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction/">Dépôt
+GitHub original</a></li>
+<li><strong>Version recensée :</strong> 28 novembre 2026, 73 pages.</li>
+</ul>
+<p>Point de comparaison initial de cette bibliographie : reconstruction
+relativement courte, particulièrement pertinente pour un travail de
+compression et de compréhension mathématique.</p>
+<h3 id="rh-alpoge-condensed">4.2. <em>RH-Alpoge-Condensed</em></h3>
+<ul>
+<li><a href="https://github.com/OIerYangJZ/RH-Alpoge-Condensed">Dépôt
+GitHub</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th style="text-align: right;">Valeur annoncée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Article original</td>
+<td style="text-align: right;">73 pages</td>
+</tr>
+<tr>
+<td>Condensation</td>
+<td style="text-align: right;">58 pages</td>
+</tr>
+<tr>
+<td>Hypothèses restantes</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p>Le projet prétend notamment résoudre une difficulté concernant la
+formule de masse des réseaux hermitiens et le traitement des places
+dyadiques. Il supprime aussi des sections présentées comme n’intervenant
+pas dans la démonstration du théorème principal.</p>
+<p>La correction proposée n’a pas été vérifiée par Adriazola dans l’état
+recensé. La reconstruction demeure conditionnelle.</p>
+<p><strong>Intérêt pour le projet :</strong> démarche proche de notre
+notion de court-circuit ; comparer les deux versions, examiner les neuf
+hypothèses résiduelles, valider le traitement dyadique et contrôler que
+les suppressions préservent les dépendances nécessaires.</p>
+<p><em>Mise à jour (29/11/2026).</em> Les neuf hypothèses sont des
+étiquettes (<code>inert-kernel-integrality</code>,
+<code>true-jet-model</code>, <code>chain-endpoints</code>,
+<code>loss-hecke-layers</code>, <code>period-maps</code>,
+<code>bessel-transfer</code>, <code>bessel-estimates</code>,
+<code>height-norms</code>, <code>height-base</code>) ; le § 17 est
+supprimé ; aucune n’est appariée à Lean.</p>
+<h2 id="ordre-de-lecture-recommandé">5. Ordre de lecture recommandé</h2>
+<p>Ce classement mesure l’intérêt pour notre recherche, et non le degré
+de validité mathématique établi des travaux.</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Priorité</th>
+<th>Document</th>
+<th>Exploitation envisagée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Baiying Liu</td>
+<td>Examiner la possibilité d’une preuve autonome.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Vincent Liu</td>
+<td>Extraire les correspondances Lean–mathématiques.</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Yan Ru Pei</td>
+<td>Dégager le noyau conceptuel.</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Adriazola et sa version condensée</td>
+<td>Étudier les courts-circuits et les hypothèses résiduelles.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Luke Sernau</td>
+<td>Recalculer les graphes de dépendances.</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Rubinstein</td>
+<td>Consolider la réduction analytique et l’inégalité centrale.</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Jaswal</td>
+<td>Distinguer genèse et nécessité logique.</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Robin Zhang</td>
+<td>Enrichir la généalogie des concepts.</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Naskręcki</td>
+<td>Constituer une base documentaire de référence.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour une première lecture conceptuelle rapide, commencer par Pei (23
+pages), puis Adriazola, avant d’entreprendre la lecture des
+reconstructions de plusieurs centaines de pages.</p>
+<h2 id="conséquences-pour-notre-programme-de-recherche">6. Conséquences
+pour notre programme de recherche</h2>
+<p>La multiplication des reconstructions modifie le positionnement de
+notre projet. La traduction de Lean en mathématiques conventionnelles
+étant désormais poursuivie par de nombreux auteurs, notre contribution
+pourrait se concentrer sur cinq axes complémentaires.</p>
+<h3 id="triangulation-mathématique">6.1. Triangulation mathématique</h3>
+<p>Comparer les reconstructions pour identifier ce qu’elles ont
+réellement en commun et ce qui relève de choix de présentation. Ne pas
+confondre convergence de textes issus de la même source avec validation
+indépendante.</p>
+<h3 id="compression-structurelle-et-courts-circuits">6.2. Compression
+structurelle et courts-circuits</h3>
+<p>Rechercher des chemins de preuve alternatifs plutôt que seulement
+raccourcir les démonstrations existantes. Distinguer les réductions de
+code Lean, les condensations éditoriales et les véritables
+simplifications mathématiques.</p>
+<h3 id="identification-des-innovations">6.3. Identification des
+innovations</h3>
+<p>Séparer les résultats classiques, les adaptations techniques et les
+idées authentiquement nouvelles. Pour chaque résultat importé, vérifier
+que les hypothèses de la référence correspondent aux besoins de la
+preuve.</p>
+<h3 id="généralisation">6.4. Généralisation</h3>
+<p>Déterminer ce qui est spécifique à l’arithmétique des fonctions L de
+Dirichlet et ce qui pourrait être transféré à d’autres classes de
+fonctions L. Il s’agit d’une piste de recherche, non d’une implication
+déjà démontrée.</p>
+<h3 id="reconstruction-explicative">6.5. Reconstruction explicative</h3>
+<p>Retrouver un récit mathématique dans lequel chaque construction
+apparaît comme une réponse naturelle à une difficulté précédente.
+Chercher à dégager une architecture conceptuelle sans masquer les
+obligations de preuve.</p>
+<h2 id="proposition-dexpérience-linvariant-conceptuel-de-la-preuve">7.
+Proposition d’expérience : l’invariant conceptuel de la preuve</h2>
+<p>Construire et comparer les graphes de dépendances mathématiques des
+reconstructions de Baiying Liu, Vincent Liu, Rubinstein et Adriazola, en
+utilisant la formalisation de Sernau comme point d’ancrage.</p>
+<p>Étapes proposées :</p>
+<ol type="1">
+<li>Extraire les énoncés principaux et leurs dépendances explicites dans
+chaque reconstruction.</li>
+<li>Associer, lorsque cela est possible, ces énoncés aux déclarations
+Lean correspondantes.</li>
+<li>Normaliser les notations, en distinguant les énoncés équivalents,
+les spécialisations et les généralisations.</li>
+<li>Contracter les sous-graphes techniques selon des critères
+explicites, sans perdre les obligations de preuve aux interfaces.</li>
+<li>Comparer les graphes obtenus et identifier leurs structures communes
+ainsi que les branches alternatives.</li>
+<li>Tester les courts-circuits candidats par des démonstrations
+mathématiques et, si possible, par une formalisation locale
+indépendante.</li>
+</ol>
+<p>L’objectif serait d’approcher ce que l’on pourrait appeler
+<strong>l’invariant conceptuel de la preuve d’Alpöge</strong> : une
+structure commune aux reconstructions, au-delà de leurs différences de
+notation, de granularité et d’organisation.</p>
+<p>Il ne s’agit pas pour autant d’un invariant mathématique déjà défini
+ou démontré. Sa définition et ses critères d’équivalence font partie du
+programme de recherche.</p>
+<h2 id="veille-et-ressources-transversales">8. Veille et ressources
+transversales</h2>
+<ul>
+<li>Álvaro Lozano-Robledo, <a
+href="https://mathandcobb.org/rh-claims/">Updates on the claims about
+the Riemann Hypothesis</a> — page de suivi des annonces et publications,
+mise à jour recensée le 28 novembre 2026.</li>
+<li><a href="https://hexagonmath.org/">Hexagon</a> — prépublications
+mathématiques.</li>
+<li><a href="https://zenodo.org/">Zenodo</a> — archivage et versionnage
+de manuscrits.</li>
+<li><a href="https://roza.github.io/maths/">Notre projet de
+reconstruction</a> — travaux de synthèse et de compression
+conceptuelle.</li>
+</ul>
+<p>Pour les prochaines mises à jour de cette bibliographie, conserver
+les numéros de versions ou identifiants de commits, noter la date de
+consultation, distinguer les affirmations des auteurs des résultats
+effectivement vérifiés et documenter les hypothèses ouvertes.</p>
+<p><em>Mise à jour (29/11/2026).</em> La page de recension, à la date du
+28 novembre, ne mentionne ni Slijepčević, ni Pei, ni les trois
+reconstructions de Hexagon ; elle ne porte aucun jugement sur la
+validité. Plus généralement : plusieurs de ces reconstructions sont
+assistées par IA et partent du même corpus ; leur convergence n’est pas
+une suite de validations indépendantes.</p>
+<h2 id="conclusion">9. Conclusion</h2>
+<p>Baiying Liu constitue la première nouvelle ressource à examiner en
+profondeur pour la question de l’autonomie mathématique. Vincent Liu et
+Sernau sont particulièrement prometteurs pour la correspondance avec
+Lean ; Pei, Jaswal et la condensation d’Adriazola le sont pour la
+compréhension conceptuelle et la compression structurelle. Rubinstein
+demeure un point de référence pour la réduction analytique.</p>
+<p>Aucun classement ni recoupement bibliographique ne se substitue à un
+audit des arguments. Il faudra notamment vérifier les énoncés centraux,
+les hypothèses implicites, les résultats importés et l’indépendance
+effective des reconstructions avant d’en tirer une conclusion sur la
+validité mathématique de la preuve annoncée.</p>
+<h2 id="mise-en-regard-avec-nos-documents">10. Mise en regard avec nos
+documents</h2>
+<p><strong>État : 29 novembre 2026.</strong> Cette section confronte les
+travaux recensés à nos trois textes : la synthèse (4.7), l’article (1.6)
+et surtout <code>preuve-modulo-certifies.md</code> (0.21), noté ici
+[PMC], avec le carnet <code>raccords.md</code> (E1 à E33).</p>
+<p><strong>Ce qui a été lu pour cette section.</strong> En entier ou par
+larges extraits : la page de recension de Lozano-Robledo ; l’esquisse de
+Rubinstein (v1.5.6, 29/11, 48 p.) ; la feuille de route de Pei (23 p.) ;
+le § 11 de Slijepčević (« What is not yet understood ») et son résumé ;
+l’introduction et le § 7 de Jaswal (v2, 55 p.) ; les README et notes
+d’état de Brox, d’Epstein et de la version condensée d’Adriazola ; la
+table d’ancres Lean de V. Liu (début). Par sondage seulement (sommaire,
+recherche de mots) : le texte de Rubinstein sur ζ (v2, 265 p.), B. Liu
+(604 p.), Y. Li (665 p.). Non lus : Rodgers, Zhang, Naskręcki, Dupuy,
+Ishaan, les trois atlas du § 3.3. Tout ce qui suit est donc une première
+mise en regard, pas un audit.</p>
+<h3 id="le-fait-structurant-deux-preuves-pas-une">10.1. Le fait
+structurant : deux preuves, pas une</h3>
+<p>Les travaux se répartissent selon la formalisation qu’ils suivent, et
+les deux formalisations <strong>n’organisent pas la même
+démonstration</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Archive d’origine (Alpöge, 17,4 M lignes)</th>
+<th>Réécriture de Sernau (<code>grh-lean</code>, 76 000 à 300 000
+lignes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Réduction analytique</td>
+<td>fenêtres <span class="math inline">\([Y,Y^{3/2}]\)</span>, hôtes à
+groupe <span class="math inline">\((\mathbb Z/2)^2\times H\)</span>,
+niveau de ψ, profil 4 : 3, moyenne sur les décalages</td>
+<td>module fixe <span class="math inline">\(Q=18480\)</span>, un corps
+<span class="math inline">\(\mathbb Q(\sqrt{-d})\)</span>,
+non-circularité par un théorème de densité de zéros pour les torsions
+quadratiques</td>
+</tr>
+<tr>
+<td>Inégalité globale</td>
+<td>inégalité de pentes de Bost, moyennée sur une famille de mots
+(Harder–Narasimhan)</td>
+<td>déterminant de Gram : Hadamard par le haut, formule du produit par
+le bas</td>
+</tr>
+<tr>
+<td>Découpage</td>
+<td>sept lignes de bilan (A1 à A7) et une ligne H</td>
+<td>trois théorèmes : A (formes courtes), B (assez de formes), C (les
+formes entières sont longues)</td>
+</tr>
+<tr>
+<td>Travaux qui la suivent</td>
+<td><strong>nous</strong>, Adriazola, Pei, Jaswal, Slijepčević,
+Rubinstein sur ζ (v2), Epstein</td>
+<td>Rubinstein (esquisse), B. Liu, V. Liu, Y. Li, Brox</td>
+</tr>
+</tbody>
+</table>
+<p>Conséquences :</p>
+<ul>
+<li>Les trois grandes reconstructions récentes (B. Liu, V. Liu, Y. Li)
+et l’esquisse de Rubinstein ne sont <strong>pas</strong> des traductions
+de l’objet que nous lisons. Leurs énoncés ne s’apparient pas terme à
+terme aux nôtres ; la comparaison passe par les rôles.</li>
+<li>Correspondance des rôles, à vérifier : le théorème A de Sernau joue
+celui de nos lignes A1, A2 et des hauteurs de A4 ; B celui de A3
+(théorème S, famille presque tendue) ; C celui de la pente de la cible
+et du défaut de congruence (A4, [PMC] B.2, B.12, B.15).</li>
+<li>La question « quelle route suivre pour une preuve lisible »
+(tranchée chez nous en faveur de Lean d’origine) se repose : la
+réécriture de Sernau est quarante à deux cents fois plus courte et cinq
+travaux s’y appuient.</li>
+</ul>
+<h3 id="recoupements-point-par-point">10.2. Recoupements, point par
+point</h3>
+<p>« Antérieur » signifie : publié avant notre rédaction du même point,
+d’après les dates portées par les documents.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Notre résultat</th>
+<th>Où chez nous</th>
+<th>Qui d’autre</th>
+<th>Rapport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Réduction : identité d’équilibre sans erreur, moyenne sur les
+décalages d’un sous-groupe <span class="math inline">\(A_0\)</span>,
+places épaisses et minces, inégalité à démontrer</td>
+<td>synthèse §§ 3, 6 ; [PMC] partie A</td>
+<td>Pei § 2.6–2.7 (mêmes déclarations : <code>ch_balance</code>,
+<code>ch_core</code>, <code>ThinScales</code>), Jaswal § 3, Slijepčević
+§§ 2–4, Rubinstein sur ζ, parties I–II</td>
+<td>même contenu ; antérieur chez Pei, Jaswal, Slijepčević. Notre apport
+: une démonstration complète avec constantes (A.4 à A.6) ; Slijepčević
+dit ne connaître le Landau en fenêtres et le déplacement des coupures
+que par leurs énoncés</td>
+</tr>
+<tr>
+<td>Le bilan en inégalités de pentes</td>
+<td>[PMC] (B), D6 à D8</td>
+<td>Rubinstein sur ζ : treize hypothèses (H0) à (H12) « stated in
+classical terms », aucune démontrée ; Adriazola, prop. 3.1 ;
+Slijepčević, conditions (S1) à (S5)</td>
+<td>même découpage sous trois numérotations ; à aligner. Notre D6
+(étalement) et D8a (décompte) sont à comparer aux propositions M4 à M7
+de Rubinstein</td>
+</tr>
+<tr>
+<td>Sur la branche des gains la chaîne est nulle ; la divisibilité
+réelle est <code>adm2</code></td>
+<td>carnet E25 ; [PMC] B.7, B.8</td>
+<td>Pei § 6, point 1 (<code>linkG_without_kernels</code>,
+<code>adm2</code>, <code>SelectionServed</code>) ; Jaswal, table 3, pas
+2 (« LinkG, proved without the theta kernels »)</td>
+<td><strong>même constat, antérieur chez les deux</strong>. Notre apport
+: la route en cinq étages jusqu’à <code>OneMapIntoCC</code></td>
+</tr>
+<tr>
+<td>Pourquoi la somme de premiers est dominée par le gain (ligne
+A1)</td>
+<td>[PMC] B.4, B.5, B.6 : quatre classes de premiers, comparaisons α et
+β, lemme du coude</td>
+<td>Slijepčević § 11 : « the main conceptual gap… We do not understand
+why the local gains… dominate the prime contributions up to a small
+loss, that is, how the loss bounds are proved » ; Jaswal, pas 14 : « no
+computation of the cost of each lift, only an allowance fixed in advance
+» ; Rubinstein : (H7), citée</td>
+<td><strong>c’est le point où nous répondons à une question posée
+ailleurs.</strong> À relire en priorité, puis à communiquer</td>
+</tr>
+<tr>
+<td>Gain tronqué</td>
+<td>[PMC] B.9</td>
+<td>Adriazola th. 9.1 ; Jaswal (<code>IntInert</code>,
+<code>kernel_bounds_generic</code>) ; Rubinstein sur ζ § III.5</td>
+<td>même théorème ; nous avons établi l’appariement terme pour terme
+avec <code>kvalGe_gainA</code> et la condition de classe (H) avec
+<code>ea_RestSU</code></td>
+</tr>
+<tr>
+<td>Terme de flot, programme linéaire, dualité faible</td>
+<td>[PMC] B.9</td>
+<td><strong>Rubinstein sur ζ, § III.5 (22/11)</strong> : même programme,
+« Weak duality, proved here », <span
+class="math inline">\(F(D)=\gamma\sum D-\mathrm{maxFlow}(D)\)</span>,
+citations <code>IsFlow</code>, <code>Fnum</code>, <code>IsDual</code>,
+<code>lpF_eq_Fnum</code>, <code>asmA_top</code> ; il écrit le gain comme
+<span class="math inline">\(G_{\rm top}+F_0\)</span></td>
+<td><strong>antérieur d’une semaine</strong>. Notre « découverte » de
+B.9 n’en est pas une. Sa citation de <code>lpF_eq_Fnum</code> lève la
+réserve que j’avais laissée sur l’égalité des deux formes. Reste
+peut-être propre à nous : que <span class="math inline">\(F\)</span>
+sert deux fois avec des signes opposés ([PMC] B.15) ; à vérifier chez
+lui</td>
+</tr>
+<tr>
+<td>Deux réseaux, Weyl et mineurs ; le passage des jets aux réseaux</td>
+<td>[PMC] B.11</td>
+<td>Adriazola § 15.4 (il distingue <span
+class="math inline">\(V_\lambda\)</span> et <span
+class="math inline">\(W_\lambda\)</span> et corrige son manuscrit) ; B.
+Liu § 7 (« integral generators with bounded Weyl norm », « dual Weyl
+space ») et Y. Li parlent de modules de Weyl</td>
+<td>la distinction est connue. Notre apport : <code>adm7</code> est
+démontré pour toute série, et le contre-exemple d’Adriazola porte sur le
+réseau des mineurs</td>
+</tr>
+<tr>
+<td>Formule de masse au premier 2</td>
+<td>carnet E27 ; [PMC] B.13</td>
+<td>Adriazola (doute) ; version condensée : démonstration autonome par
+Kottwitz et volumes de Tamagawa, avec la remarque que le résultat suit
+de Shimura (CBMS 93, th. 24.4) et Gan–Hanke–Yu</td>
+<td>trois lectures concordantes : Lean le démontre sans condition en 2,
+la version condensée aussi, et la littérature le contiendrait</td>
+</tr>
+<tr>
+<td>Défaut de congruence et Ш dans la pente de la cible</td>
+<td>[PMC] B.2, B.15</td>
+<td>Pei § 4.1 (module de congruences, méthode de Ribet,
+<code>VWin</code>) ; la version condensée <strong>supprime</strong> le §
+17 d’Adriazola comme non utilisé par son théorème A</td>
+<td><strong>tension à examiner</strong> : dans l’export, la somme des
+indices tordus entre bien dans la borne de la pente (<span
+class="math inline">\(E_2\)</span>, <code>boundsMu</code>). La
+suppression n’est licite que parce que l’hypothèse « height-norms » est
+admise en bloc</td>
+</tr>
+<tr>
+<td>Covolumes des modules <span class="math inline">\(=\)</span>
+périodes CM ; c’est la fabrication</td>
+<td>[PMC] B.12, B.15</td>
+<td>Pei § 4.2 (<code>CovolumeBoundOfX</code> : <span
+class="math inline">\((p_j-q_j)\sum_\rho w_j(\rho)\log\Omega\)</span>,
+<code>VolumeTheoremX</code>, constantes inconnues qui se
+compensent)</td>
+<td>même lecture, antérieure chez Pei ; il confirme notre interprétation
+de <span class="math inline">\(\tilde p_j\)</span>, que j’avais donnée
+comme non vérifiée</td>
+</tr>
+<tr>
+<td>Proportion de l’archive utile</td>
+<td>article (fermetures, dominateurs, au niveau des déclarations)</td>
+<td>Pei : 81 % de fond standard, 19 % d’argument candidat, 5 % de cœur,
+par dossiers ; Epstein : 191 des 195 théorèmes
+<code>*_of_literature</code> n’utilisent pas leur faisceau d’hypothèses
+; Brox : 753 261 arêtes d’import</td>
+<td>mesures différentes (dossiers, imports, déclarations) ; les nôtres
+sont sur l’export, donc sur types et valeurs</td>
+</tr>
+<tr>
+<td>Pas de la note d’Alpöge sans correspondant</td>
+<td>—</td>
+<td>Jaswal : pas 1, 3, 4 non trouvés (déterminant de Stepanov, quadrique
+des chemins, positivité), pas 14 par une tolérance ; Epstein : points 2,
+4, 17, 19 non résolus</td>
+<td>hors de notre travail ; nos outils (<code>revindex.py path</code>)
+permettraient de trancher par la fermeture plutôt que par les noms</td>
+</tr>
+<tr>
+<td>Principe organisateur</td>
+<td>synthèse (cinq questions)</td>
+<td>Pei § 3 : méthode de Stepanov sur <span
+class="math inline">\(\mathbb Z\)</span> (Frobenius, borne de degré,
+multiplicité, pigeonnier)</td>
+<td>complémentaires</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ce-qui-paraît-propre-à-nos-documents">10.3. Ce qui paraît propre
+à nos documents</h3>
+<p>À ma connaissance, et dans la limite de ce que j’ai lu :</p>
+<ul>
+<li>la démonstration complète de la frontière 1 à partir de seize
+énoncés certifiés ([PMC], partie A) ;</li>
+<li>sur la ligne A1, le seul cas des orbites servies (B.5, B.6 ; note
+A1) : la mise en évidence du lemme du coude, qui est dans l’archive, et
+le fait que le seuil du rang de Hecke est compensé terme à terme. Le
+reste de la ligne est dû à Rubinstein ou reste ouvert (voir § 10.8)
+;</li>
+<li>la séparation « formule du gain » contre « gain réalisé », avec la
+route complète de la clause d’intégralité (B.7, B.8) ;</li>
+<li>l’appariement systématique des hypothèses d’Adriazola à l’export
+(carnet E23 à E33), dont le constat que (H), (9.5), le lemme 10.2 et le
+passage des jets aux réseaux sont des théorèmes de Lean ;</li>
+<li>l’inégalité des diviseurs transcrite et la liste des six
+compensations exactes (B.12, B.15) ;</li>
+<li>la méthode : conclusions négatives établies sur la fermeture des
+dépendances, non sur les noms.</li>
+</ul>
+<p>Chacun de ces points est à confronter au texte de Rubinstein sur ζ
+avant d’être revendiqué : c’est, de tout ce qui est recensé, le travail
+le plus proche du nôtre par la méthode (archive d’origine, énoncés
+classiques, déclarations Lean citées, partage explicite entre « proved
+here », « quoted » et « assumed »).</p>
+<h3 id="corrections-à-apporter-aux-sections-1-à-9">10.4. Corrections à
+apporter aux sections 1 à 9</h3>
+<p>Les sept correctifs relevés ici le 29 novembre sont maintenant portés
+dans les notices concernées (§§ 1.1, 1.2, 1.4, 2.1, 2.2, 3.3, 4.2 et 8),
+sous la mention « Mise à jour (29/11/2026) ». Chaque mise à jour indique
+aussi la version consultée et les passages effectivement lus. Une
+absence constatée par recherche de mots-clés dans un texte n’y est pas
+donnée pour une absence démontrée.</p>
+<h3 id="suites-proposées">10.5. Suites proposées</h3>
+<ol type="1">
+<li>Lire le texte de Rubinstein sur ζ, § III.5 à III.8 et les
+propositions M4 à M7, contre [PMC] B.3, B.9 et D6 : c’est le recoupement
+le plus serré.</li>
+<li>Reprendre le § 11 de Slijepčević question par question et noter
+celles auxquelles [PMC] répond (au moins : le « bridge », le Landau en
+fenêtres, le déplacement des coupures, l’origine de (ON)).</li>
+<li>Dresser la table de correspondance entre nos lignes A1 à A7, les
+(H0) à (H12) de Rubinstein, les (S1) à (S5) de Slijepčević et les neuf
+hypothèses de la version condensée.</li>
+<li>Décider si la preuve lisible doit suivre l’archive d’origine ou la
+réécriture de Sernau ; pour cela, lire l’esquisse de Rubinstein en
+entier (48 pages) et en tirer la correspondance des théorèmes A, B, C
+avec notre bilan.</li>
+<li>Vérifier sur l’export la suppression du § 17 par la version
+condensée.</li>
+</ol>
+<h3
+id="lecture-de-lesquisse-de-rubinstein-preuve-raccourcie-de-sernau">10.6.
+Lecture de l’esquisse de Rubinstein (preuve raccourcie de Sernau)</h3>
+<p>Lue en entier pour les §§ 0 à 4 et 9 à 14, par extraits pour les §§ 5
+à 8 (version 1.5.6, 29/11/2026). Tout ce qui est marqué « [from the
+Lean] » chez lui est rapporté ici comme tel, sans vérification de notre
+part : nous n’avons pas consulté ici l’export (il existe dans le dépôt,
+<code>export_short/out_read</code> ; correction du 29/11 : une version
+antérieure de cette phrase disait à tort que nous ne l’avions pas) de la
+preuve raccourcie.</p>
+<p><strong>La structure.</strong> Elle tient en une page, là où notre
+partie A en prend douze.</p>
+<ul>
+<li><em>Réduction analytique.</em> Module fixe <span
+class="math inline">\(Q=18480\)</span>, un premier <span
+class="math inline">\(d\equiv Q/2-1\pmod Q\)</span>, la somme <span
+class="math inline">\(S_d(y)=\sum_{n\le y,\ n\equiv1\
+(Q)}\Lambda(n)(1-\chi_d(n))(\frac1n-\frac1y)\)</span> et son reste <span
+class="math inline">\(R(y)\)</span>. Les zéros des <span
+class="math inline">\(L(s,\psi)\)</span> et ceux des torsions <span
+class="math inline">\(L(s,\psi\chi_d)\)</span> entrent avec des signes
+opposés ; un théorème de densité de zéros, démontré par
+Pólya–Vinogradov, fournit un <span class="math inline">\(d\)</span> sans
+zéro de torsion dans une boîte fixée. Il suffit alors de <span
+class="math inline">\(R(y)\le y^{-1/2+\varepsilon}\)</span> pour tout
+<span class="math inline">\(d\)</span> de la classe. Ni fenêtres, ni
+hôtes dépendant de l’échelle, ni profil 4 : 3.</li>
+<li><em>Identité à deux échelles</em> (sa prop. 9.2, démontrée) : <span
+class="math inline">\(\mathrm{rem}=a\,[B_0(R(x)-R(x_1))+A_0R_1(x_1)]\)</span>.
+Les résidus de <span class="math inline">\(\Phi_b\)</span> lisent la
+somme à l’échelle <span class="math inline">\(x\)</span>, les autres à
+l’échelle <span
+class="math inline">\(x_1=\exp(x^{\varepsilon/6})\)</span> où le
+théorème des nombres premiers suffit. C’est notre partage épais/mince
+([PMC] D5b).</li>
+<li><em>Trois théorèmes</em>, relatifs à un même terme principal <span
+class="math inline">\(h\)</span> jamais évalué :
+<ul>
+<li><ol type="A">
+<li>les formes sources entières dont les relèvements ont une norme <span
+class="math inline">\(\le e^{h-m\cdot\mathrm{rem}+E}\)</span> engendrent
+la source ; et une borne d’indice ;</li>
+</ol></li>
+<li>(B) un nombre contrôlé de translatés de leurs images engendre une
+proportion <span class="math inline">\(1-4/b^2\)</span> de la cible
+;</li>
+<li>(C) pour une famille qui remplit presque la cible : <span
+class="math inline">\(D(h-3E)\le c+2\delta\)</span>, covolume plus deux
+fois l’indice.</li>
+</ul></li>
+<li><em>Déduction</em> : Hadamard donne <span
+class="math inline">\(c=n(h-m\cdot\mathrm{rem}+E)\)</span> ; avec (C),
+<span
+class="math inline">\(n\,m\,\mathrm{rem}\le(n-D)h+(3D+n)E+2\delta\)</span>
+; comme <span class="math inline">\(n\le D\)</span> et <span
+class="math inline">\(h\ge0\)</span>, <strong><span
+class="math inline">\(h\)</span> disparaît</strong>, et <span
+class="math inline">\(m\cdot\mathrm{rem}\le fa(\log b)^5\)</span>.</li>
+</ul>
+<p><strong>Correspondance avec notre bilan</strong> (proposée, par les
+rôles).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sernau, d’après Rubinstein</th>
+<th>Chez nous (archive d’origine)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(R(x)\le x^{-1/2+\varepsilon}\)</span>
+pour tout <span class="math inline">\(d\)</span>, puis choix de <span
+class="math inline">\(d\)</span> par densité de zéros</td>
+<td><span class="math inline">\(G_\psi(x)\le
+x^{1/2+C\varepsilon}\)</span> sur des fenêtres, familles d’hôtes,
+parasites bornés ([PMC] A.4, A.5)</td>
+</tr>
+<tr>
+<td>identité à deux échelles</td>
+<td>D5a, D5b, D5c</td>
+</tr>
+<tr>
+<td>(A)(a) : taille moins divisibilité, normalisation <span
+class="math inline">\(c_B\)</span>, premier <span
+class="math inline">\(N\)</span></td>
+<td>A1 (B.4 à B.6), A2 (B.7), hauteurs de A4 (B.12), A6 (B.13)</td>
+</tr>
+<tr>
+<td>(A)(b) : indice des familles translatées</td>
+<td>borne d’indice (B.1), pertes d’arrondi</td>
+</tr>
+<tr>
+<td>(B) : second moment, translatés</td>
+<td>A3 : théorème S, pente moyenne (B.3)</td>
+</tr>
+<tr>
+<td>(C) : formule du produit, torsions, valeurs <span
+class="math inline">\(L\)</span> de Hecke, dénominateurs</td>
+<td>pente de la cible (B.15), défaut de congruence (B.2), Ш</td>
+</tr>
+<tr>
+<td><span class="math inline">\(h_{\rm
+main}=mk\sum_\sigma(s_\infty(\kappa(\sigma))-s_{\rm
+fin}(\kappa(\sigma),\sigma))\)</span>, qui disparaît</td>
+<td>la réunion de trois de nos compensations : <span
+class="math inline">\(\mathcal L\)</span> (terme de flot), les termes
+<span class="math inline">\(k\,w_j\log\Omega\)</span>, les hauteurs
+<span class="math inline">\(h_u\)</span></td>
+</tr>
+<tr>
+<td>premier <span class="math inline">\(N\)</span>, <span
+class="math inline">\(\log N\approx m\log\bar\kappa+(m-1)G_0\)</span>, «
+pinned from below by (A) and from above by (B) »</td>
+<td>premier auxiliaire <span class="math inline">\(T_u\approx
+X_u\)</span> (B.13)</td>
+</tr>
+<tr>
+<td>rampe <span
+class="math inline">\((a/p^h-\kappa(-p^h\tau))_+\)</span> par le choix
+du moins cher de deux changements de directions, chacun au prix d’un
+déterminant</td>
+<td>gain tronqué par l’alternance du déterminant (B.9)</td>
+</tr>
+<tr>
+<td>« between two residues outside <span
+class="math inline">\(\Phi_a\)</span> the same choice costs <span
+class="math inline">\(k\min(\kappa(\sigma)/p^h,\kappa(\sigma&#39;))\)</span>
+»</td>
+<td>terme de flot sur les colonnes hautes (B.9)</td>
+</tr>
+<tr>
+<td>premiers exceptionnels, réparés par des opérateurs de Hecke</td>
+<td>orbites retenues, <span class="math inline">\(g^U\)</span>, lemme du
+coude (B.5, B.6)</td>
+</tr>
+<tr>
+<td>ensemble <span class="math inline">\(\Phi_b\)</span> de type
+Behrend</td>
+<td>ensemble épais <span class="math inline">\(T_2\)</span>, exposants
+exclus</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que la réécriture change vraiment.</strong> D’après son §
+« Background and status » : une formule explicite en un paramètre local
+remplace les estimations de divisibilité ; la sommation de Poisson
+remplace l’estimation de crible ; la formule du produit pour un
+déterminant de Gram remplace la comparaison des pentes ; la densité de
+zéros raccourcit la fin ; <strong>la borne cohomologique de type
+Vandiver est évitée</strong>, mais représentations galoisiennes, théorie
+de Hodge <span class="math inline">\(p\)</span>-adique et systèmes
+d’Euler restent dans le contrôle des dénominateurs.</p>
+<p><strong>Ce qu’il démontre et ce qu’il ne démontre pas.</strong>
+Démontrés ou esquissés : la réduction analytique, l’identité à deux
+échelles, la déduction de (M) à partir de (A), (B), (C), et la borne
+finale. Énoncés et commentés, non démontrés : (A), (B), (C), « where the
+length of the Lean development lies ». Il conclut : « Whether the proof
+can be simplified, for instance with classical theta series of quadratic
+forms or a more transparent proof of Theorem C, is open. »</p>
+<h3 id="le-texte-de-rubinstein-sur-ζ-contre-notre-bilan">10.7. Le texte
+de Rubinstein sur ζ contre notre bilan</h3>
+<p>Son tableau d’état (p. 196–197) donne treize hypothèses. La
+correspondance avec nos lignes se lit sur les libellés :</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rubinstein sur ζ</th>
+<th>Notre ligne</th>
+<th>Son statut</th>
+<th>Chez nous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(H0) tailles, densités de <span class="math inline">\(T_2\)</span>,
+<span class="math inline">\(T\)</span></td>
+<td>(P)</td>
+<td>démontré depuis une hypothèse admise</td>
+<td>admis (C5 à C7)</td>
+</tr>
+<tr>
+<td>(H1) taille de l’accouplement</td>
+<td>A4, pente et hauteurs</td>
+<td>démontré depuis onze énoncés cités</td>
+<td>comptabilité B.12, pente B.15</td>
+</tr>
+<tr>
+<td>(H2) correction de niveau</td>
+<td>A5</td>
+<td><strong>admis</strong></td>
+<td><strong>rédigé</strong> (B.14)</td>
+</tr>
+<tr>
+<td>(H3) hauteurs de deux mots</td>
+<td>H</td>
+<td><strong>admis</strong></td>
+<td>situé, non suivi</td>
+</tr>
+<tr>
+<td>(H4) premier de niveau, nombre de formes</td>
+<td>A6</td>
+<td>mixte</td>
+<td>terme principal (B.13)</td>
+</tr>
+<tr>
+<td>(H5) premier réseau de la chaîne</td>
+<td>A7</td>
+<td><strong>admis</strong></td>
+<td><strong>minoration démontrée</strong> (B.13)</td>
+</tr>
+<tr>
+<td>(H6)(i) intégralité sur le réseau recollé</td>
+<td>A4, intégralité</td>
+<td>démontré depuis des énoncés nommés</td>
+<td>route en cinq étages (B.8 à B.11)</td>
+</tr>
+<tr>
+<td>(H6)(ii), (iii) pente du réseau recollé</td>
+<td>A2, A2⁺</td>
+<td>démontré depuis des énoncés nommés</td>
+<td>B.1, B.7</td>
+</tr>
+<tr>
+<td>(H7) le gain contre la somme de premiers</td>
+<td>A1</td>
+<td><strong>cité</strong></td>
+<td><strong>rédigé</strong> (B.4 à B.6)</td>
+</tr>
+<tr>
+<td>(H8) pente moyenne</td>
+<td>A3</td>
+<td>démontré (sa prop. M4)</td>
+<td>B.3</td>
+</tr>
+<tr>
+<td>(H9), (H10), (H11)</td>
+<td>A3′, <span class="math inline">\(\delta\le\frac12\)</span>,
+rangs</td>
+<td>admis, démontré, démontré</td>
+<td>admis</td>
+</tr>
+<tr>
+<td>(H12) offre sur les fenêtres</td>
+<td>(F)</td>
+<td><strong>admis</strong></td>
+<td>admis (C1)</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux textes sont donc complémentaires presque ligne à ligne : là
+où il admet ou cite (H2, H5, H7), nous avons une rédaction ; là où il
+démontre depuis des énoncés nommés (H1, H8), nous avons une comptabilité
+ou une preuve à comparer. Aucun des deux ne démontre (H12)/(F).</p>
+<h3
+id="après-lecture-du-iii.6-de-rubinstein-sur-ζ-et-sondage-des-textes-de-b.-liu-et-y.-li">10.8.
+Après lecture du § III.6 de Rubinstein sur ζ et sondage des textes de B.
+Liu et Y. Li</h3>
+<p><strong>Rubinstein sur ζ, § III.5–III.6 (22/11).</strong> Il a déjà,
+avec les mêmes déclarations Lean : que l’inégalité par premier (sa
+(III.80), <code>AuxBlock8.Conclusion1</code>) est une inégalité entre
+nombres et non entre valuations ; sa démonstration aux premiers « signal
+» et sur les orbites non servies (proposition L10) ; le partage des
+premiers en classes et <code>unserved_bad</code> ; la route
+<code>adm2</code> → <code>val2AllAtRF</code> (<code>Tied</code>,
+<code>CutUp</code>) ; la borne totale <span
+class="math inline">\((3C+13)\lvert T\rvert mb\)</span> avec <span
+class="math inline">\(e_L=0\)</span>, citée. Nos sections [PMC] B.4, B.5
+et l’étage 2 de B.8 recoupent donc son texte, antérieur d’une semaine.
+Il laisse ouverts, dans « What remains » : (ii) l’inégalité sur les
+orbites servies, avec les termes pr, or et τ ; (iv) les onze sommes sur
+les premiers. <strong>Notre B.6 (lemme du coude) répond à (ii)</strong>
+; B.4 ne traite que quatre des sommes de (iv).</p>
+<p>Après lecture complète de ses formules (III.77) à (III.80) et
+(III.122) à (III.135) : nos lemmes de B.4 et B.5 ont chez lui des
+équivalents exacts (partage : sa proposition L11 ; borne d’un premier :
+son lemme L12 ; décalage des seuils : son lemme L7 ; orbites non servies
+: sa proposition L10). Sur les orbites servies il écrit « that proof was
+not read » et « that case is assumed ». Le dictionnaire des notations
+est dans la note, § 3.</p>
+<p>La ligne correspondante du tableau 10.2 est à lire avec cette
+restriction : ce qui nous est propre sur A1 est le cas des orbites
+servies, non la ligne entière. La note
+<code>note-A1-orbites-servies.md</code> est rédigée dans ce cadre.</p>
+<p><strong>B. Liu et Y. Li (sondage).</strong> Tous deux suivent
+l’arrangement de Sernau. Les « premiers exceptionnels » y sont réparés
+par des opérateurs de Hecke (B. Liu, § 21 ; une dizaine de mentions
+chacun), dans un autre formalisme que celui de l’archive d’origine ; je
+n’y ai trouvé ni l’inégalité par orbite servie sous la forme de
+l’archive, ni une correspondance avec le bilan en pentes. Sondage par
+sommaire et mots-clés seulement : cela ne vaut pas constat d’absence. Le
+manuscrit de V. Liu n’a pas été lu au-delà du début de sa table d’ancres
+Lean.</p>
+<h3 id="relecture-de-b.-liu-et-de-v.-liu">10.9. Relecture de B. Liu et
+de V. Liu</h3>
+<p><strong>Ce qui a été lu.</strong> B. Liu : introduction, § 3 («
+Outlines of proofs », quatre pages) et § 5 en entier ; débuts des §§ 7,
+21 et 28 ; liste des références. V. Liu : introduction et § 2.1 en
+entier ; table des sections avec modules Lean ; repérage des §§ 19 à 21
+; début de la table d’ancres. Les deux PDF sont extraits localement.
+Cela représente une trentaine de pages lues sur 1 100 : assez pour dire
+ce que chaque texte prétend et comment il est construit, pas pour juger
+de sa correction.</p>
+<p><strong>V. Liu, <em>The Rhythm of Primes</em> (497 p., v1.0.0 du
+27/11).</strong></p>
+<ul>
+<li><em>Nature</em> : exposition de la preuve raccourcie, énoncé par
+énoncé. « It introduces no new step: every theorem, proposition and
+lemma below corresponds to declarations of that development. » La table
+d’ancres relie chaque énoncé numéroté à ses déclarations Lean.</li>
+<li><em>Statut annoncé</em> : la correction est celle que la
+vérification formelle établit ; l’exposition n’est pas arbitrée ; «
+where it and the Lean text differ the Lean text is authoritative ». Les
+auteurs de <code>grh-lean</code> disent, selon lui, « that no
+mathematician has read the proof through and that no paper accompanies
+it ».</li>
+<li><em>Partage</em> : <code>grh-lean</code> a deux parties, environ 177
+000 lignes de résultats de la littérature absents de Mathlib, « often in
+a weaker form that suffices here », et environ 122 000 lignes
+d’argument. Son texte démontre la seconde partie en entier ; pour la
+première, l’appendice B énonce chaque résultat sous la forme utilisée,
+avec sa source.</li>
+<li><em>Provenance</em> : il attribue <code>grh-lean</code> à un travail
+« produced at Anthropic in collaboration with Claude » (référence
+[Ant26]), là où les autres textes écrivent « Sernau and collaborators
+».</li>
+<li><em>Structure</em> : celle de l’esquisse de Rubinstein (§ 10.6) :
+théorèmes A, B, C, inégalité principale <span
+class="math inline">\(m\cdot\mathrm{rem}\le fa\log^5b\)</span> (son
+théorème 9.4). Les premiers exceptionnels sont définis au § 19 (<span
+class="math inline">\(\chi_K(p)=-1\)</span>, <span
+class="math inline">\(p\not\equiv\pm1\pmod m\)</span>, ordre impair
+petit) et traités par des opérateurs de Hecke marqués, avec une borne de
+colongueur (théorème 19.9) et un sous-réseau source de la forme <span
+class="math inline">\(Y_\Lambda^{\,m}\mathcal S_{\rm int}+\dots\)</span>
+: c’est le rôle que jouent chez nous les orbites servies, le sous-réseau
+<span class="math inline">\(D_B\)</span> et la borne d’indice ([PMC]
+B.1, B.5, B.8).</li>
+<li><em>Comparaison avec l’archive d’origine</em> : aucune. Il note
+seulement que beaucoup d’étapes sont démontrées par d’autres
+arguments.</li>
+</ul>
+<p><strong>B. Liu, <em>On a complete written proof of the Riemann
+Hypothesis</em> (604 p., daté du 26/11).</strong></p>
+<ul>
+<li><em>Prétention</em> : une démonstration complète de RH (ζ
+seulement), qui « cite the published results on which they depend »,
+sans recours à la formalisation. C’est plus fort que V. Liu, qui
+s’adosse à Lean.</li>
+<li><em>Structure</em> : six parties qui suivent l’arrangement de
+Sernau. Ses propositions 5.1 à 5.3 sont exactement les théorèmes A et B
+réunis, le théorème C, et la compensation : <span
+class="math inline">\(\mathrm{Cov}(y)\le n(A-mR+L)\)</span>, <span
+class="math inline">\(\mathrm{Ind}(y)\le DI_0\)</span>, puis <span
+class="math inline">\(D(A-3L)\le c+2\delta\)</span>, d’où <span
+class="math inline">\(mR\le faB^5\)</span>. Les notations diffèrent de
+celles de Rubinstein et de V. Liu (<span
+class="math inline">\(A\)</span> pour <span class="math inline">\(h_{\rm
+main}\)</span>, <span class="math inline">\(R\)</span> pour <span
+class="math inline">\(\mathrm{rem}\)</span>), les inégalités sont les
+mêmes.</li>
+<li><em>Ce que j’ai pu contrôler</em> : la cohérence de ce squelette
+avec les deux autres lectures de la preuve raccourcie ; l’identité à
+deux échelles du § 5, qui est démontrée dans le texte et correcte à la
+lecture ; la présence, pour les entrées profondes, de références
+publiées (Caraiani, Clozel, Labesse, Harris–Labesse pour les
+représentations galoisiennes ; Gan–Qiu–Takeda, Yamana, Ichino pour
+Siegel–Weil et Rallis ; Rubin et Bloch–Kato pour les groupes de Selmer ;
+Bhatt–Morrow–Scholze pour la théorie de Hodge <span
+class="math inline">\(p\)</span>-adique entière).</li>
+<li><em>Ce que je n’ai pas pu contrôler</em> : si ces références
+couvrent bien les énoncés dans la généralité requise (rangs de l’ordre
+de <span class="math inline">\(x^5\)</span>, corps de degré <span
+class="math inline">\(x^{11}\)</span>, niveaux prescrits). C’est le
+point décisif pour une preuve qui se veut indépendante de Lean : V. Liu
+signale que la formalisation ne démontre souvent ces résultats que « in
+a weaker form that suffices », ce qui laisse entendre que la forme forte
+publiée n’est pas toujours celle dont on a besoin, ou pas toujours
+disponible telle quelle.</li>
+<li><em>Indices de statut</em> : la page Hexagon porte « A mix of
+human-written and AI-generated text » et « Human understanding: some
+parts » ; version révisée à la demande d’un modérateur ; pas
+d’arbitrage.</li>
+</ul>
+<p><strong>Ce que cela change pour nous.</strong></p>
+<ul>
+<li>Sur la route de Sernau, l’objectif « une preuve lisible complète »
+est déjà visé par deux textes longs, l’un adossé à Lean, l’autre non. Un
+troisième n’aurait pas d’intérêt.</li>
+<li>Aucun des deux ne fait le pont avec l’archive d’origine. La
+correspondance entre le bilan en pentes et les théorèmes A, B, C reste à
+écrire, et elle a maintenant un texte de référence précis du côté
+raccourci : V. Liu, dont chaque énoncé est ancré dans Lean.</li>
+<li>La note sur les orbites servies concerne l’archive d’origine ; elle
+n’est ni contredite ni rendue caduque. Son pendant du côté raccourci est
+le traitement des premiers exceptionnels (V. Liu §§ 19 à 21, B. Liu §§
+20 et 21). <em>Lu ensuite pour V. Liu, §§ 19.1 à 19.4</em> : la
+compensation y est présente sous une forme plus simple (un seul terme,
+<span class="math inline">\(e=1\)</span>, de taille <span
+class="math inline">\(a/x_1\)</span>, dans la preuve de son théorème
+19.4 (b) et son lemme 19.6 (d)) ; le dictionnaire « collision / exposant
+exclu », « marque pleine / sommets pairs », « premier exceptionnel /
+orbites servies » est au § 8 de la note.</li>
+<li>La table de correspondance est rédigée dans
+<code>correspondance-deux-preuves.md</code> (version 0.5 : les énoncés
+de V. Liu utilisés sont relus sur l’export
+<code>export_short/out_read</code> et trouvés fidèles, § 9) ; elle
+remplace et étend celle du § 10.6, avec V. Liu comme référence.</li>
+<li>Le travail utile sur B. Liu serait un audit ciblé de ses appels à la
+littérature, non une relecture linéaire : une liste des énoncés importés
+avec, pour chacun, la référence invoquée et la généralité requise. V.
+Liu fournit le point de comparaison (son appendice B).</li>
+</ul>
+</body>
+</html>

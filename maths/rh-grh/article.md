@@ -1,5 +1,5 @@
 
-*English version: translation of version 1.3 in preparation. Texte compagnon, consacré au contenu mathématique : [synthèse](synthese.html). Outils : [tools/](tools/). Le rôle de chacun est précisé dans la déclaration d'usage de l'IA, en fin d'article.*
+*English version: translation of version 1.3 in preparation. Texte compagnon, consacré au contenu mathématique : [synthèse](synthese.html). Depuis la version 1.4, l'[annexe technique](#annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse) reçoit les lectures détaillées de l'export que la synthèse ne garde plus. Outils : [tools/](tools/). Le rôle de chacun est précisé dans la déclaration d'usage de l'IA, en fin d'article.*
 
 > **Statut des énoncés.** La validité formelle n'est pas en cause : compilation complète, axiomes standard (`propext`, `Classical.choice`, `Quot.sound`), rejeu par plusieurs noyaux indépendants (Sutherland [Su], Rubinstein [R], état au 23/11/2026). Ce texte cherche à **comprendre**. On y distingue trois statuts :
 >
@@ -202,16 +202,20 @@ La structure `OpenLiteratureStatements` y est construite **anonymement**, par le
 *Nœud.*
 ```
 zeroFreeOn_of_tiedWin_cyc :
-  1 < λ → (∀ ψ, ChebyshevInequalityOnWindows core Tied (Level.cyc ψ))
-        → (∀ ψ, Level.FormB (Level.cyc ψ))
-        → (∀ ψ, ChebyshevInequalityAtWindowScale core Tied λ (Level.cyc ψ))
+  1 < λ → (∀ ψ, Q ψ → ChebyshevInequalityOnWindows core Tied (Level.cyc ψ))
+        → (∀ ψ, Q ψ → Level.FormB (Level.cyc ψ))
+        → (∀ ψ, Q ψ → ChebyshevInequalityAtWindowScale core Tied λ (Level.cyc ψ))
         → ZeroFreeOn Q
 ```
-`Level.FormBAt` énonce le critère de Landau localisé : si $\{y: G_\psi(y)\le y^\theta\}$ contient des fenêtres $[Y,Y^\lambda]$ pour des $Y$ arbitrairement grands, aucune des fonctions L du niveau n'a de zéro de partie réelle $>\theta$. La quantité majorée, `Level.Gm`, est une combinaison positive $G(y)+\sum_\psi\mathrm{wt}(\psi)\operatorname{Re}g(y,\chi_\psi)$. Sur le chemin principal (`Level.cyc`), tous les poids `wt` valent $1/(3o+1)$, et ce profil se retrouve dans l'échantillonnage des classes de Frobenius par l'hôte (`Frame.lam` : $4/(3o+1)$ pour la classe neutre, $3/(3o+1)$ ailleurs, consommé par `BernoulliSumsFrobeniusOrbits.topsFrame`).
+Prenons un caractère primitif $\psi$. L'hôte nous donne accès aux premiers sur certaines fenêtres $[Y,Y^\lambda]$, où $\lambda>1$ est fixé. L'énoncé `Level.FormBAt` dit ce que l'on peut en tirer. Pour $0<\theta<1$, si la somme $G_\psi(y)$ reste sous $y^\theta$ sur des fenêtres entières arbitrairement éloignées, aucune fonction L du niveau n'a de zéro de partie réelle $>\theta$. Les poids des caractères dans cette somme, $1/(3o+1)$ sur le niveau cyclique, se lisent aussi dans la fréquence des classes de Frobenius échantillonnées par l'hôte (§ 5.3).
 
-*Graphe.* Toute la réduction analytique pèse moins de 0,1 %. Le critère en fenêtres est démontré par `Comparison₂.formB` et `Deduction.zeroFree_of_rpow_window`, environ 140 000 lignes pour une centaine de déclarations propres ; on y lit un noyau gamma (`iteratedDeriv_laplace`), une borne de Chernoff (`landau_tails_chernoff`) et un lemme de dichotomie (`landau_dichotomy`). Le nœud demande en retour `ChebyshevInequalityOnWindows`, fourni par `level_gm_le_on_family_scales` (337 déclarations propres) dès qu'une famille porte une `ChainTied` à chaque échelle.
+*Graphe.* La réduction analytique pèse moins de 0,1 % du volume de la fermeture en lignes d'export (poids dominé). Le critère en fenêtres (`Comparison₂.formB`, `Deduction.zeroFree_of_rpow_window`) représente environ 140 000 lignes pour une centaine de déclarations propres. On y rencontre le noyau gamma, les bornes de Chernoff et la dichotomie sur les pôles. Le passage décisif se voit dans `landau_window_key`. Une fenêtre détermine un ordre de dérivation $k$ qui convient à **toutes** les hauteurs $\sigma+it$. On peut donc choisir ensuite $t$ pour isoler un pôle. L'estimation utilise seulement la partie positive de la somme sur la fenêtre, ce qui explique pourquoi une majoration suffit. La déduction sous les hypothèses de `PoleData` est exposée dans la [synthèse, § 1.5](synthese.html#sur-des-fenêtres-seulement).
 
-*Ouvert.* La nouveauté de la forme en fenêtres, que Slijepčević souligne [S], et la possibilité de la remplacer par un théorème d'oscillation classique [H]. C'est un premier candidat de court-circuit (§ 8).
+*Raccord.* On pourrait disposer d'un hôte qui échantillonne bien les caractères et d'un autre qui vérifie la borne de Tate–Shafarevich. Lequel servirait alors à construire la chaîne ? La requête `GChi` réunit les deux propriétés sur le même hôte. Avec cette requête et $\lambda=3/2$, `zeroFreeAll_of_topG` obtient les exposants $e_D,e_L$ avant le choix de $\varepsilon$. Fixons maintenant un point $s$ à droite de la droite critique. On choisit $\varepsilon$ assez petit pour ce point, puis `level_of_tiedWin` applique la majoration à la famille fournie pour ce $\varepsilon$.[^trace-famille] Chacune de ses fenêtres assez éloignées convient à Landau. Le changement de module achève la déduction pour tous les caractères sous la garde en $s=1$. La construction arithmétique des hôtes et des chaînes reste une hypothèse de cette reconstruction. [Synthèse, § 6.4](synthese.html#le-ε-et-la-conclusion).
+
+[^trace-famille]: Dans la trace de `level_of_tiedWin`, l'appel 507 fournit la famille, le 547 lui applique `ChebyshevInequalityOnWindows` et le 548 invoque le critère de Landau sur les fenêtres ainsi obtenues. La majoration sur la famille vient de `level_gm_le_on_family_scales` (337 déclarations propres).
+
+*Ouvert.* Slijepčević souligne la nouveauté de la forme en fenêtres [S]. Un remplacement par un théorème d'oscillation classique [H] serait un premier candidat de court-circuit (§ 8).
 
 ### 5.3 Une identité exacte : `ch_balance`
 
@@ -232,7 +236,9 @@ python3 -I tools/query.py OUT cl Deduction.ch_balance      # fermeture et poids 
 ```
 La première donne l'identité. La deuxième montre qu'elle repose sur `askExp` (le développement par orthogonalité) et sur les faits de ramification de l'hôte (`HostFactsS`). La troisième la situe sous `ch_core`, puis `core_gm`, sur le chemin de `allChi`. La traduction mathématique et l'explication du rôle (soustraire exactement le terme principal) restent le travail du lecteur.
 
-*Raccord.* Le passage de `De` à la majoration de `Level.Gm` est reconstruit à partir du terme de `core_gm`. Une objection naturelle est qu'une somme sur des colonnes ne borne qu'une moyenne, non chacun de ses termes. La preuve l'évite ainsi. Le lemme `gmA_eq` établit que la combinaison produite par la somme sur les colonnes, pondérée par $1/(3o+1)$ sur les caractères « gardés » du niveau, est **identiquement** `Level.Gm` : la cible est cette combinaison à coefficients positifs, celle sur laquelle Landau opère (§ 5.2). Les caractères parasites, non gardés, sont bornés **un par un** (`sigA_le`, par l'hypothèse ponctuelle `EAtH.bdG` que fournit le choix des paires ; synthèse, § 3.4). Et l'échantillonnage des colonnes respecte le profil 4 : 3 à $x^{-1+\varepsilon}$ près (`EAtH.shares`).
+*Raccord.* Une moyenne sur les colonnes semble nous éloigner de la somme précise que demande Landau. Or les caractères gardés ont exactement les poids de $G_\psi$ (`gmA_eq`). On peut majorer séparément les caractères parasites (`sigA_le`). Le profil d'échantillonnage de l'hôte est ici essentiel, avec un poids $4/(3o+1)$ pour la classe neutre et $3/(3o+1)$ ailleurs, à $x^{-1+\varepsilon}$ près.
+
+Il reste un facteur que le simple comptage des colonnes ne révèle pas. Quand on somme sur les translatés, l'orthogonalité fait apparaître **la densité des places épaisses**, $\delta_2=|T_2|/|H|$, avec le coefficient $\delta_2/2$. Pour revenir à $G_\psi$, il faut diviser par ce coefficient. L'hôte garantit $\delta_2\ge x^{-\varepsilon}$. C'est ainsi qu'une propriété de l'échantillon intervient dans l'exposant final $1/2+(e_D+e_L+7)\varepsilon$. [Synthèse, § 6.4](synthese.html#le-ε-et-la-conclusion).
 
 ### 5.4 Le cœur : quatorze interfaces
 
@@ -300,6 +306,8 @@ Ce cœur est lu : le module de Weyl dual y est réalisé par des polynômes inva
 
 Le lemme sur les mots est un énoncé de l'export, le Théorème B des arcs (`thmB_at`). Il borne l'exposant d'un morphisme de réseaux cristallins tant qu'il n'y a jamais trois lettres épaisses consécutives. Sans cette condition, la borne d'une suite de $R$ lettres épaisses est en $R^2$ : la propriété de fenêtre sert à éviter cette majoration quadratique.
 
+*Recoupement.* La reconstruction d'Adriazola [Ad, §§ 7 à 12] donne, pour ζ et sous hypothèses, le contenu mathématique que ces lectures encadrent sans l'atteindre : le gain tronqué sort du calcul de hauteur 2, avec pour seuil le nombre de colonnes du diagramme de Young à la position qu'atteint le Frobenius, c'est-à-dire le nœud du plus haut poids ; la somme de premiers lui est comparée terme à terme, avec un reste logarithmique ; et le gain renforcé se paie par un indice de réseaux de Hecke (synthèse, §§ 3.5 et 4.3). Le programme de flot (`lpF`), le rang à précision (`GoodRankK`) et l'assemblage des arêtes, reconstruits à partir de l'export, sont détaillés dans l'annexe technique (T.1). Le rapprochement entre son hypothèse de non-dégénérescence de Hecke et `LPprime` est une conjecture d'appariement (§ 9.5).
+
 *Ouvert.* Ce comptage (`cloud_count`), et les relèvements d'arcs (modules de Wach) qui démontrent le Théorème B. C'est la première des trois articulations ouvertes (§ 7.2).
 
 ### 5.6 La division et Ш
@@ -312,7 +320,7 @@ Le nœud `LinkN` borne, à chaque étage, la masse pondérée des places **tordu
 
 *Graphe.* La borne de Ш (8,2 %) a un unique référent direct (§ 2.3). Elle est consommée exactement à la construction de l'hôte : `zero_free_all_of_green_v_win` applique `supplyChi ψ (hV ψ)`. Le **même** corps $E$ porte la sélection des premiers inertes et la borne de Ш. Le chemin se lit donc : Ш borne ce que les places tordues coûtent à chaque étage, et ce coût entre dans le budget linéaire de la division.
 
-*Raccord.* Le terme de preuve précise la forme de la borne (`etaSum_le`). La masse des places tordues de l'étage $j$ est majorée par des termes de taille, par une somme sur les caractéristiques résiduelles des places tordues, où chaque premier ℓ n'est compté qu'une fois, et par $d_{Z_0}(j)\sum_\ell\mathrm{vvTerm}(\ell)$, avec $\mathrm{vvTerm}(\ell)=\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}(\ell,e)$. Ш entre donc une fois par premier, avec un **facteur de multiplicité explicite** $d_{Z_0}(j)$ : ce n'est pas une injection conjointe des défauts locaux dans un groupe de Tate–Shafarevich. Les places concernées sont celles dont la caractéristique est l'un des deux premiers de l'hôte, sous une condition de « caractères appariés » (`PairedCharacterConditionAlt`) qui exige la finitude des longueurs de Ш.
+*Raccord.* Le terme de preuve précise la forme de la borne (`etaSum_le`). La masse des places tordues de l'étage $j$ est majorée par des termes de taille, par une somme sur les caractéristiques résiduelles des places tordues, où chaque premier ℓ n'est compté qu'une fois, et par $d_{Z_0}(j)\sum_\ell\mathrm{vvTerm}(\ell)$, avec $\mathrm{vvTerm}(\ell)=\log\ell\sum_{1\le e<t}\operatorname{len}\text{Ш}(\ell,e)$. Ш entre donc une fois par premier, avec un **facteur de multiplicité explicite** $d_{Z_0}(j)$ : ce n'est pas une injection conjointe des défauts locaux dans un groupe de Tate–Shafarevich. Les places concernées sont celles dont la caractéristique est l'un des deux **premiers de niveau** de l'hôte, $g_0\ne g_1$ (`Host.g`, `Host.g_level`, `Host.g_ne`), et non $q$ ou $d$ : l'hypothèse de `PairedCharacterConditionAlt` est `NData.l i = Host.g host k`, avec `k : Fin 2` (relu sur l'export le 28/11/2026 ; la formulation antérieure, « l'un des deux premiers de l'hôte », était ambiguë). Cette condition de « caractères appariés » exige la finitude des longueurs de Ш. C'est aussi ce que dit la reconstruction d'Adriazola, où Ш n'intervient qu'aux deux « premiers générateurs » $g_0,g_1$ [Ad, § 17.2].
 
 La fiche de la donnée locale (`NData`) et la définition du défaut vont plus loin. Le défaut local `etaLoc` est la longueur du quotient de la projection du réseau de Hecke sur les espaces propres « bons » par la trace du réseau sur ces espaces : c'est **le module de congruences** de Ribet et Wiles, qui mesure les dénominateurs du projecteur de Hecke. L'analogie des dénominateurs de projection, présentée jusqu'ici comme une motivation, est donc la **définition** même de la quantité bornée. La condition de caractères appariés borne ce module par $\sum_\pi\mathrm{mult}(\pi)\,(\sum_{e<t}\operatorname{len}\text{Ш}(\ell,e)+\text{termes locaux})$, et le facteur $d_{Z_0}(j)$ est la dimension de l'espace de formes de l'étage, qui majore la multiplicité totale.
 
@@ -436,10 +444,11 @@ Si l'on ne devait garder qu'une poignée d'énoncés pour raconter la preuve, ce
 
 | Nœud | Ce qu'il dit | § | Niveau |
 |---|---|:-:|:-:|
-| `zeroFreeOn_of_tiedWin_cyc` | majoration sur des fenêtres ⇒ pas de zéro pour $\operatorname{Re}s>\tfrac12$ | 5.2 | 4 (global), 3 (fenêtres) |
-| `level_gm_le_on_family_scales` | chaîne liée à chaque échelle ⇒ $G_\psi(x)\le x^{1/2+O(\varepsilon)}$ | 5.2 | 3 |
+| `zeroFreeOn_of_tiedWin_cyc` | familles et majoration sur leurs fenêtres, critère de Landau ⇒ non-annulation pour $\operatorname{Re}s>\tfrac12$ | 5.2 | 4 pour la déduction sous ces trois hypothèses |
+| `Comparison₂.formB` | critère analytique de Landau sur des fenêtres arbitrairement éloignées | 5.2 | 4 sous les données de croissance, de prolongement et de résidus de `PoleData` |
+| `level_gm_le_on_family_scales` | chaîne et hôte compatibles à chaque échelle ⇒ $G_\psi(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}$ | 5.2–5.3 | 4 sous les certificats de pentes et de caractères |
 | `ch_balance` | $\mathrm{ASK}-\mathrm{MAIN}=\mathrm{De}$ | 5.3 | 4 (l'identité) |
-| `core_gm`, `gmA_eq` | la somme sur les colonnes est exactement `Level.Gm` ; parasites bornés un par un | 5.3 | 3 |
+| `core_gm`, `gmA_eq` | la somme gardée donne `Level.Gm` après normalisation, avec $\delta_2\ge x^{-\varepsilon}$ et contrôle des parasites | 5.3 | 4 pour cette déduction |
 | `frame_at_of`, `DivData.Bk` | intégralité, hauteur et rang portent sur un même champ | 5.7 | 3 |
 | `HostFactsS`, `HostRaw` | ramification de l'hôte hors d'un ensemble $S$ | 7.3 | 2 |
 | `ch_top` | `gapA` ≤ crochet d'erreur | 5.4 | 3 |
@@ -513,7 +522,9 @@ Aucun de ces candidats n'est un court-circuit tant qu'il n'a pas été substitu�
 - **Les noms.** Aucune déclaration du projet d'origine ne survit sous son nom complet, hors des énoncés.
 - **Les concepts.** On les cherche par le dernier composant du nom. Les noms de tout ce que nos contrôles désignaient comme inerte, porté ou vide n'y sont pas retrouvés : `anyGeometry`, le modèle dégénéré, le paquet de Behrend, `ExBL`, `hExpl6`. Ni ceux de `LPprime`, du Théorème B des arcs (modules de Wach) et de `divClausesR_of`. La route courte peut remplacer ou internaliser les propriétés correspondantes : une absence de nom n'est pas une absence de concept. Siegel–Weil, Selmer et les représentations galoisiennes restent ; la sélection des places éparses y utilise directement la construction de Behrend de Mathlib (`Behrend.map`), que la preuve d'origine utilisait aussi.
 - **Les clauses inertes.** La même analyse (`inertes.py` corrigé, 769 s, avec le filtre « projet » `New.*`) trouve 106 théorèmes concernés sur 2 354 candidats (4,50 %, contre 6,43 %) et 165 composantes inertes, contre 8 525 : le nombre absolu baisse d'un facteur 52, la fréquence beaucoup moins. L'inertie mesurée n'explique pas la compression globale.
-- **La structure.** L'épine dorsale est lisible : `New.grh` → `star_inequality` (l'inégalité principale $m\cdot\mathrm{rem}\le fa\log^5b$, 72 % des déclarations) → `integral_forms_long` (une borne inférieure de covolume plus indice, 45 %) → bornes de dénominateurs de Selmer → construction de représentations galoisiennes (19 %).
+- **La structure.** L'épine dorsale est lisible : `New.grh` → `star_inequality` (l'inégalité principale $m\cdot\mathrm{rem}\le fa\log^5b$, 72 % des déclarations) → `integral_forms_long` (une borne inférieure sur le logarithme du déterminant de Gram augmenté de deux fois le coût d'intégralité, 45 %) → bornes de dénominateurs de Selmer → construction de représentations galoisiennes (19 %).
+
+Le mot « indice » invite ici à un rapprochement trompeur. Chez Sernau, `IndexLe` mesure ce que coûtent, premier par premier, les combinaisons qui rendent les formes entières pour toutes les torsions admises. Dans la preuve d'origine, `IndefSide.boundsMu` part d'une majoration du covolume de chaque module et utilise les corrections de recollement pour borner la pente du dual. On sait suivre chaque quantité jusqu'à son emploi. Pour passer d'une preuve à l'autre, il faudrait encore identifier les réseaux, leurs métriques et les directions que Sernau doit ajouter quand la famille est de rang incomplet. Le cas de deux réseaux rationnels de même rang permet de faire le calcul à la main. [Synthèse, atelier 5](synthese.html#atelier-5.-la-comparaison-dans-un-réseau).
 
 **Une transformation locale, recompilée.** Sur l'édition compacte, compilée localement (2 h 15, 6,6 Go, axiomes standard), nous avons retiré du Théorème B court (`Data.enough_forms`) ses deux clauses de positivité, que son unique consommateur ignore. Le projet recompile (5 min), ce qui fait vérifier chaque déclaration par le noyau de Lean ; les axiomes sont inchangés et les fichiers d'énoncés identiques. Ce n'est pas une recertification au sens de [Su2, R3] : aucun noyau indépendant n'a rejoué la preuve modifiée, et le comparateur officiel, qui demande 64 Go, n'a pas été lancé. Le gain net est nul selon l'analyse des dépendances de l'export d'origine (aucun nouvel export n'a été produit), parce que les preuves retirées servent ailleurs. C'est le cas d'école de la distinction entre clause inerte et preuve morte : une clause inerte ne raccourcit la preuve que si sa démonstration n'est pas partagée (carnet, E22).
 
@@ -541,7 +552,7 @@ Plusieurs travaux ont paru dans les jours qui ont suivi l'annonce ; les descript
 
 **Vérifications de l'artefact.** Sutherland [Su] publie l'export et ses rejeux par plusieurs noyaux. Rubinstein [R] et Lipponen [Li] recompilent l'archive et en auditent les axiomes et les dépendances. Ces travaux certifient ; ils ne cherchent pas à expliquer.
 
-**Reconstructions mathématiques.** La version 2 du texte de Rubinstein [R2] (265 pages, écrite avec plusieurs modèles d'IA) explique la preuve dans le cas de ζ en **redémontrant** des implications : l'inégalité principale découle d'hypothèses H0–H11, l'application globale demande H12, et la construction de données satisfaisant simultanément ces contrats n'est pas reconstruite. Slijepčević [S] donne une esquisse complète, comparée au source ; Adriazola [Ad] remonte depuis `riemannHypothesis` et réécrit chaque mécanisme en mathématiques usuelles, en listant les énoncés internes encore admis. Ces textes sont plus complets que le nôtre sur le contenu ; ils suivent l'ordre déductif ou celui du code source.
+**Reconstructions mathématiques.** La version 2 du texte de Rubinstein [R2] (265 pages, écrite avec plusieurs modèles d'IA) explique la preuve dans le cas de ζ en **redémontrant** des implications : l'inégalité principale découle d'hypothèses H0–H11, l'application globale demande H12, et la construction de données satisfaisant simultanément ces contrats n'est pas reconstruite. Slijepčević [S] donne une esquisse complète, comparée au source ; Adriazola [Ad] remonte depuis `riemannHypothesis` et réécrit chaque mécanisme en mathématiques usuelles ; sa version du 27/11/2026 (73 pages, cas de ζ) démontre la réduction analytique et énonce un théorème conditionnel, sous vingt-deux hypothèses qu'il nomme *landmines* et qu'il dit ne pas avoir encore appariées aux déclarations Lean (§ 9.5). Ces textes sont plus complets que le nôtre sur le contenu ; ils suivent l'ordre déductif ou celui du code source.
 
 **Analyses du graphe.** Le « blueprint » de jae-63 [B] indexe le source et dessine les déclarations à profondeur au plus 4 de l'énoncé. Le dépôt de sounkou-bioinfo [G] lit l'export avec un outil en C, comme nous, pour tester une objection de vacuité : seules 85 déclarations dépendent des quatre témoins incriminés. Ces analyses mesurent et localisent ; elles ne traduisent pas les interfaces.
 
@@ -562,6 +573,53 @@ Il y a désormais trois manières de tenir cette preuve. La première est l'arte
 Ce passage n'est pas à sens unique. Chaque lecture est confrontée aux énoncés et à des contre-exemples, et la structure est réinterprétée quand une lecture tombe (§ 7.3). La dernière étape de la figure ci-dessous est un objectif : aucune relecture extérieure n'a encore eu lieu. Le récit ne remplace pas les conditions dont dépend la validité du mécanisme, et trois articulations restent à comprendre. Mais la méthode dit déjà où elles sont, ce qu'elles pèsent, et ce qu'il faudrait lire pour les franchir.
 
 ![Une reconstruction itérative. Le repérage des interfaces se calcule ; leur regroupement, leur traduction et leur interprétation sont des opérations sémantiques.](fig/reconstruction_iterative.svg){width=60%}
+
+### 9.5 Apparier une reconstruction conditionnelle à l'export
+
+La reconstruction d'Adriazola [Ad] et la lecture par le graphe ont des forces complémentaires. La première démontre, sous hypothèses, le contenu de l'étage de fabrication que nous n'atteignons pas ; la seconde sait dire si un énoncé figure dans l'artefact, sous quelle forme, et qui le consomme. Son auteur pose lui-même la condition : une hypothèse admise hérite du contrôle de Lean dès qu'on l'a **appariée** à une déclaration, ce qui demande que l'énoncé Lean dise ce que dit le texte et que les objets soient les mêmes. C'est un raccord au sens du § 7.1, et les outils du § 3.4 s'y appliquent. Trois issues sont possibles pour chaque hypothèse :
+
+1. **appariée** : énoncé équivalent, objets identifiés (niveau « identification » de l'échelle des raccords) ;
+2. **écart** : la différence est documentée, et l'on sait laquelle des deux formulations corriger ;
+3. **absente** : l'énoncé n'existe pas dans l'export, et l'hypothèse reste à démontrer.
+
+Le tableau qui suit est un point de départ, non un résultat (il suit une lecture complète de [Ad]). Toutes les lignes ont été confrontées énoncé contre énoncé, sauf les quatre énoncés de budget et d'existence (29/11/2026 : carnet, E23 à E29) ; l'état de chacune est indiqué. Ailleurs, les déclarations indiquées sont des **candidates**, repérées par leur rôle dans nos lectures.
+
+| Hypothèse de [Ad] | Contenu | Déclarations candidates | État |
+|---|---|---|---|
+| 17.3, théorème 17.10 | borne du défaut aux deux premiers générateurs par des longueurs de Ш, le nombre de classes et des termes de taille ; borne du défaut total par étage | `TwistedPlaces.GeneratorPrimeEtaBound`, `etaAt_le_g`, `etaLoc_le_rhs_alt` ; `etaSum_le`, `vvTerm`, `gset` | **appariés** (carnet, E28) : $\eta_{j,l}\le\log l\cdot d_j^0(Cx^C\eta_{\rm sz}+2/l^2+VV_r+v_{hE})$, terme pour terme ; `etaSum` $=H_j$, `vvTerm` $=V_l$. Lean somme `vvTerm` sur tous les premiers et remplace son $R_j^{\rm tw}$ par une table par classes de premiers |
+| 17.9, corollaire 17.19 | $V_{g_0}+V_{g_1}$ et le défaut hors des générateurs dans le budget par étage | `VVle`, `VWin` (toutes les longueurs finies, somme sur tout ensemble fini de premiers) ; table `lamB` et clauses de `AdmT` ; `LinkN_at`, `DIVinN_at` | première moitié **appariée** par un énoncé plus fort ; seconde moitié de forme différente (E28) ; le corollaire est `DIVinN_at` |
+| 8.3 | intégralité du noyau thêta renormalisé en coordonnées de groupe formel | `normalisedFamily_standardBases_integrality` (qui conclut `ThetaExpansionAllPlaces`) ; forme locale `Loc.B0`, dans `Loc.AdmB` | **appariée** (carnet, E23) : même énoncé, mêmes objets (idéal premier à $2d$, $\delta^{12}=\Delta$, signe $-1$), théorème démontré, sur le chemin de `allChi` par `hServ`. Les facteurs de cadre relèvent de 11.3 |
+| 10.1, 11.3 | des coefficients de jets aux réseaux de formes entières, sur un modèle local commun | `FormalGroupSystem.adm7` (10.1) et le groupe `adm2`–`adm7` de `FormalGroupSystem.admitted` ; pour la chaîne réelle : `admissible_at_each_site`, sous `AdmAtEnt2`, démontré par `inert_theta_admissibility_of_complex_multiplication` | **appariées dans leur forme, producteur identifié** (carnet, E25 et E26) : théorème sur le chemin de `allChi` par `servH_row` ; contenu non lu (environ 2 M de lignes) |
+| 10.3, lemme 10.4 | transport d'un opérateur de Hecke à travers un relèvement | `KernelCommutationUpToUnits` | **appariés** (E25) : même relation, mêmes polynômes symétriques élémentaires en $t_r+1$ variables ; démontré |
+| 12.3, et proposition 12.4 | non-dégénérescence locale de Hecke avec des parts $\kappa_v$ ; borne de l'indice de la source | `SelectionLemmas.Conclusion1`, démontré par `theta_kernel_expansion` à partir de `LPprime` (étape élémentaire : `RestJ`) ; instance réelle `LemmaVVolumeGeneral`, d'où les deux premières clauses de `admG1` | **appariées** (carnet, E23 et E24) : mêmes énoncés et mêmes constantes, $p^{\tau+\beta S}M\subseteq P+\operatorname{span}C_\beta$ avec $\lvert C_\beta\rvert\le d\,m^{\beta+1}e_{\beta+1}(\kappa)$, puis longueur $\le e(d\tau+2S\sigma d)$ ; `NP` est sa source $\Lambda$, `yProd` son $y_C^m$ |
+| 10.5 (démontré chez lui), corollaire 9.2 | divisibilité de la chaîne sur la source | `LowTermBound` (abstrait), `UAt` (chaîne tordue réelle), `Pend.LowAt` ; théorème `prv_and_kernel_commutation_up_to_units_of_rests` | **appariés** (E25), sur le chemin de `allChi` par les lignes servies. Sur la branche `LinkG`, la clause correspondante de `admG1` est satisfaite par une chaîne nulle (`zeroCh`, `vKge_zero`) : elle y est portée, non exploitée |
+| (théorème 9.1, démontré chez lui) | gain tronqué $g_A$ | `ThmAGauss`, `topTerm`, `capL`, `Fnum`, `split_bound_eleven_one` | **appariée dans sa forme** (E23) : même seuil (`capL` $=C_s$) ; Lean ajoute un terme de flot et retranche $\gamma\,\mathrm{Wcap}$ |
+| 10.6 | inclusions aux deux extrémités de la chaîne | source : `G.NP` (E24) ; cible, côté chaîne : `TwU.CmpLite` (E26) | **en partie** ; l'auteur signale qu'aucune déclaration ne correspond exactement |
+| 13.1 | l'application de périodes est entière, de hauteur bornée | `DivData.OneMapIntoCC` et la clause `htMap … ≤ h` de `LatGeom` ; clauses de `LinkDIV_at` | **appariée dans sa forme** (E26) ; producteur non remonté |
+| (théorème 13.4, démontré chez lui) | inégalité de pente moyenne pour une famille | `Formalism.HN.TheoremF`, `Lnk.Frame_at` | **apparié** hypothèse par hypothèse (E26) ; son reste est plus fort que celui de Lean |
+| 14.5 | bornes de Gram des périodes de Bessel | `LinkS_at` (conclusion du théorème S), `InputSG` | **appariée** (E26) : mêmes trois bornes, même normalisation par $D^*$, même $\sigma=x^{-C_H}$ ; sur le chemin de `allChi` |
+| 14.2, lemme 14.4 | colonnes de Bessel représentant les applications de périodes ; restriction par isométries | `BesselId` (clause de `LinkDIV_at`) ; `Lnk.MatReal_at`, `frame_at_of` | **appariée** (E27) : `Bu u φ F = a · besS u (U φ) (V F)`, $a\ne0$, une identification commune de la cible |
+| 15.1, théorème 15.2 | hauteur de l'application de périodes et pente de la cible | septième et neuvième clauses de `LinkDIV_at` (borne (3.5), variation de $h_u+A\log T_u$) ; producteur `linkDIVt_of_rowsF` | conséquence **appariée** (E27) ; l'hypothèse elle-même (normes des noyaux, facteurs de cadre) non confrontée ; producteur non lu |
+| théorème 16.5 (démontré chez lui) | correction finie par étage | huitième clause de `LinkDIV_at` | **apparié** (E27) : $\lvert E_{uj}-A\log(g_0g_1)\rvert\le C\,B_0$ |
+| 15.3, proposition 15.4 | formule de masse ; premier auxiliaire $T_u$ | `SiegelMassRatioCM`, théorème `massRatio_all_unramified_cmFields` ; `Lnk.Count_at`, `count_at_of` | **appariées** (E27) : même rapport de masses, avec $c=1$ ; `IsCMUnram` ne pose aucune condition en 2, ce qui tranche le point laissé ouvert par l'auteur ; mêmes encadrements de $\log T_u$ |
+| 15.5, proposition 15.6 | réseau de base ; minoration de sa pente | `Lnk.SlopesM_at`, `slopesMF_of_count` | conséquence **appariée** (E27), même erreur $N_TaL(1+m/k)$ ; la description du réseau par invariants non confrontée |
+| 17.16, proposition 17.17, 17.18 | cadre hermitien des réseaux de Hecke ; le discriminant du réseau projeté est le défaut plus un multiple du rang ; il entre dans la pente de la cible | `BlockDat.etaW` (longueur locale de `Tl` par `cutZ`) ; `DefFam.jw_le` ; `Indef.IndefSide.boundsMu` | **localisées et appariées dans leur forme** (carnet, E29) : `jw ≤ etaJW + dZ·(…)`, puis $\mu(R^\vee)\le\mathrm{meanLog}\,\kappa+\sum l_3+\dots+\sum_jE_2(j)$ où $E_2$ est la somme pondérée des indices tordus divisée par le rang. Réseaux et forme non dépliés |
+| 17.2, 17.5 | élagage des réseaux de Hecke ; comparaisons Hecke–Galois aux autres premiers | `restRowsFiniteGroupCard` ; hypothèses de `PairedCharacterConditionAlt`, `NLink.Hypotheses₂` | candidates, non comparées |
+| (16.4), (16.5), définitions | exposants de la correction finie, dont le programme de flot sur l'orbite | `EatC`, `EatI`, `EatX`, `EatT` (cités par l'auteur), `lpF`, `LemmaFe` | transcrites de la source par l'auteur ; un terme d'orbite non encore énoncé chez lui |
+| 18.3 | une même famille en chaque point de chaque fenêtre | `nonempty_hyps_definite_side_of_closed_bound`, `HypsAlt`, `GChi` | **écart** : un décalage par point chez lui, tous les décalages dans la source |
+| (§ 7, écart de nœuds) | $c_h\ge755$ pour coïncider avec la source | l'enregistrement standard cité par l'auteur ($T_O=\lceil x^{377}\rceil$, $4T_O^2+2t_r\le h_0$) | **écart** corrigé par l'auteur |
+
+La proposition 3.1 de [Ad] (le bilan des sept inégalités) n'est pas une hypothèse : elle est démontrée chez lui, et son analogue est `each_unit_bound_statement` (§ 5.4 ; annexe technique, T.5). Les deux dérivations ont le même certificat.
+
+**Bilan au 29/11/2026** (carnet, E23 à E28). Sur les vingt-deux hypothèses de [Ad], sept sont appariées (8.3, 10.3, 12.3, 14.2, 14.5, 15.3, 17.3), trois le sont dans leur forme avec un producteur identifié ou localisé (10.1, 11.3, 13.1), deux en partie (10.6, 17.9), deux ne le sont que par leur conséquence (15.1 par le théorème 15.2, 15.5 par la proposition 15.6), deux ont des candidates non comparées (17.2, 17.5), et quatre sont des énoncés de budget ou d'existence, non confrontés (6.1, 12.6, 13.5, 18.3). Les hypothèses 17.16 et 17.18 (le cadre hermitien des réseaux de Hecke, l'entrée du discriminant dans la pente de la cible) rejoignent le groupe « forme appariée », qui compte donc cinq hypothèses. Onze de ses théorèmes ont un analogue démontré dans l'export : 3.1, 9.1, 10.4, 10.5, 12.4, 13.4, 15.4, 15.6, 16.5, 17.10, 17.17. **Aucune hypothèse confrontée n'est absente de l'export.** Dans un cas l'appariement tranche une question que l'auteur laissait ouverte : la formule de masse est certifiée sans condition au premier 2 (`IsCMUnram` n'en contient pas). Aucune hypothèse confrontée ne s'est révélée absente.
+
+**Quand la reconstruction affirme plus que l'export.** L'appariement a un sens précis : il transfère la certification de Lean à l'énoncé de la reconstruction, pas à sa démonstration, et seulement dans la mesure où les énoncés coïncident. Deux cas montrent la limite. Le théorème 13.4 de [Ad] conclut avec un reste $4\min\{U,H\}$, sans terme $\log\lvert\mathcal W\rvert$ ; `TheoremF` conclut avec $4u\log(1+H/u)+\log\lvert\mathcal W\rvert$, qui est plus faible dès que $H\ge(e-1)u$. Sa proposition 12.4 borne l'indice par $d_u\tau_p+d_MJ$ ; `Conclusion1`, appliqué au sous-réseau ramifié, donne $d_M(\tau+\mathrm{io})$. Dans les deux cas l'énoncé de la reconstruction est plus fort : il n'est pas certifié, et sa preuve doit être relue pour elle-même. L'issue « écart » du début de ce paragraphe a donc deux sens, qu'il faut distinguer : l'export contient un énoncé différent (les nœuds, le décalage), ou un énoncé plus faible.
+
+Un troisième enseignement touche au § 8. La clause de divisibilité de `admG1` est satisfaite, sur la branche des gains, par une chaîne nulle (`zeroCh`, `vKge_zero`), parce que la conclusion de `linkG_at_core` ne dépend pas de la chaîne. Un appariement qui se serait arrêté à l'énoncé de `LatticeGrowthBound` aurait pris cette clause pour le théorème de composition ; c'est en remontant à son producteur qu'on trouve le vrai (`LowTermBound`, `UAt`), sur une autre branche. **Apparier un énoncé ne suffit pas : il faut suivre l'instance.**
+
+Un quatrième concerne les conclusions négatives. Les hypothèses 17.16 et 17.18 ont d'abord été déclarées « non localisées », après une recherche par nom sur « discriminant » et « congruence » (carnet, E28). C'était faux : dans l'export, l'indice local s'appelle `jw` et le défaut `etaW`. En remontant les consommateurs depuis un énoncé déjà apparié (`DIVinN_at` → `InEta` → `jw_le` → `boundsMu`), on les trouve en quatre étapes (E29). C'est la règle du § 5.1 appliquée à l'appariement : **une absence ne s'établit pas par une recherche textuelle, même sur l'export ; elle s'établit en suivant le graphe.**
+
+Ce programme a un intérêt de méthode, au-delà de ce cas. Une reconstruction en langue ordinaire et une preuve formelle ne se valident pas l'une l'autre globalement ; elles se raccordent énoncé par énoncé, et chaque raccord a un statut. Les écarts sont aussi instructifs que les appariements : celui des nœuds a été trouvé par l'auteur en confrontant sa chaîne à un enregistrement de la source, et il aurait rendu fausse, telle qu'énoncée, l'identification de ses objets à ceux de Lean.
 
 ---
 
@@ -603,7 +661,269 @@ L'exemple de descente du § 5.3 montre l'usage de `show.py`, `query.py` et `revi
 
 **Instantané et tests.** Les scripts, listes et résultats cités dans cette version sont figés dans `analysis/instantanes/rh-check-outils-v1.2-2026-11-27.tar.gz` (archive déterministe, empreinte SHA-256 commençant par `7573002f`, manifeste fichier par fichier). Les archives `v1.0-2026-11-25` et `v1.1-2026-11-26` ont été régénérées au fil des mises à jour et ne doivent pas être prises pour l'état de leur date ; `tools/tests.py` en vérifie le fonctionnement sans l'export, notamment en recalculant les poids publiés à partir de l'arbre des dominateurs. Le dossier `analysis/` contient aussi les empreintes des fichiers analysés (`checksums.sha256`).
 
-**Historique des correctifs.** 1.3 (26/11/2026) : version publiée. 1.3.1 (27/11/2026) : E22 décrite comme une transformation **recompilée** (non recertifiée par un noyau indépendant), gain de fermeture présenté comme une prévision ; caractère conservateur de `inertes.py` décrit comme un objectif de conception, faux positifs corrigés ; empreintes SHA-256 complètes des artefacts ; critères « expliquer les contraintes » et « transformer de façon vérifiée » au § 7.1.
+**Historique des correctifs.** 1.6.1 (30/11/2026) : annexe technique, T.9 ajoutée (vingt et un noms de déclarations retirés de la synthèse lors de son allègement) ; renvoi à l'atelier de la synthèse renuméroté (ancien atelier 6, maintenant atelier 5) ; la référence [Syn] désigne la version 5.6. 1.3 (26/11/2026) : version publiée. 1.3.1 (27/11/2026) : E22 décrite comme une transformation **recompilée** (non recertifiée par un noyau indépendant), gain de fermeture présenté comme une prévision ; caractère conservateur de `inertes.py` décrit comme un objectif de conception, faux positifs corrigés ; empreintes SHA-256 complètes des artefacts ; critères « expliquer les contraintes » et « transformer de façon vérifiée » au § 7.1.
+
+La révision de travail du 28/11/2026 précise le choix commun de l'hôte, le rôle de la densité des places épaisses et la localisation de Landau (§§ 5.2–5.3). La comparaison des covolumes figure au § 8.
+
+1.6 (29/11/2026) : § 9.5, appariement des tailles archimédiennes et de Ш (carnet, E27 à E29) : la formule de masse certifiée sans condition en 2 ; le lien de division comme porteur de 13.1, 14.2, 15.2, 16.5 ; la borne du défaut aux deux premiers générateurs ; l'entrée du défaut dans la pente de la cible, d'abord dite non localisée après une recherche par nom, puis trouvée en remontant les consommateurs.
+
+1.5 (29/11/2026) : § 9.5, appariement des hypothèses de [Ad] sur les premiers inertes et sur les pentes (carnet, E23 à E26) ; bilan sur les vingt-deux hypothèses ; deux cas où la reconstruction affirme plus que l'export ; la clause portée par une chaîne nulle.
+
+1.4 (28/11/2026, révision de travail) : l'annexe technique reçoit, sans changement de fond, les lectures de l'export que la synthèse 4.5 ne garde plus (T.1 à T.8) ; § 5.5, recoupement avec la reconstruction d'Adriazola ; § 5.6, les deux premiers où Ш intervient sont les premiers de niveau $g_0,g_1$ de l'hôte, relu sur l'export ; § 9.5, programme d'appariement des hypothèses de [Ad] aux déclarations ; premiers appariements : 8.3, 12.3, proposition 12.4, 10.3, 10.5, et la forme de 10.1 et 11.3 (29/11/2026, E23 à E25) ; la clause de divisibilité de `admG1` est portée par une chaîne nulle sur la branche `LinkG`.
+
+## Annexe technique. Lectures de l'export transférées de la synthèse
+
+*Cette annexe reçoit, sans changement de fond, les passages de la synthèse (version 4.4.1) qui citent les déclarations Lean : la synthèse 4.5 n'en garde que le contenu mathématique et renvoie ici. Sauf mention contraire, les renvois « § n », « atelier n » et « partie I » y désignent les paragraphes de la [synthèse](synthese.html), dans sa numérotation inchangée ; « carnet » désigne `analysis/raccords.md`. Les statuts (lu sur l'export, reconstruit, ⟦I⟧) sont ceux de la synthèse.*
+
+### T.1 La chaîne des gains : admissibilité, flot, rang à précision, assemblage, comptage (synthèse, § 3.5)
+
+**La chaîne des gains, lue sur l'export.** Le gain exigé par `LinkG_at` combine cinq éléments, que l'on lit séparément.
+
+*Admissibilité.* Le premier ingrédient est le Théorème A de la route d'origine, noté ici $A_{\rm orig}$ pour le distinguer des Théorèmes A, B, C de la réécriture de Sernau. Sous la forme d'une borne uniforme (sa conclusion avec une perte de constante 1, `SplitConstantsUniformBound 11 1`), il rend **admissibles** les lignes « servies » de la construction. Il n'est pas dans la fermeture des deux théorèmes de famille qui concluent `LPprime` : la divisibilité qu'il fournit et sa propagation aux réseaux sont démontrées séparément.
+
+*Le flot.* Le coût de troncature a, sur l'export, la forme exacte d'un **programme de flot** sur l'orbite de Frobenius. Sur une orbite de longueur $d$, avec des capacités $D_s\ge0$ aux positions $s\in\mathbb Z/d$ et un premier $l$, avec $d\ge2$, un flot attribue des quantités $x_{s,i}\ge0$ aux couches **impaires** $i<d$. Une couche lancée en $s$ pèse $l^i$ en $s$ et $1$ en $s+i$, d'où les contraintes $\sum_il^ix_{s,i}+\sum_ix_{s-i,i}\le D_s$. Le corollaire du Théorème A minore la valuation par le gain brut $\frac l{l^2-1}\sum_sD_s$ diminué du flot maximal $F^*$ (`lpF`). En sommant les contraintes, $\sum_{s,i}(l^i+1)x_{s,i}\le\sum_sD_s$, d'où $F^*\le\frac{\sum_sD_s}{l+1}$, puisque $l^i+1\ge l+1$ ; le certificat dual est la constante $y_s=\frac1{l+1}$. **Il y a égalité si et seulement si** la solution unique du système cyclique $l\,x_s+x_{s-1}=D_s$ est non négative, car l'égalité force la saturation de toutes les contraintes et l'annulation des couches $i\ge3$. Cette solution vaut
+$$x_s=\frac{\sum_{k=0}^{d-1}(-1)^kl^{d-1-k}D_{s-k}}{l^d-(-1)^d}.$$
+La condition locale $D_{s-1}\le l\,D_s$ pour tout $s$ suffit, en groupant les termes deux par deux. Elle n'est pas nécessaire : pour $l=3$ et $D=(3,1,0,0)$, la solution $x=(1,0,0,0)$ est non négative sans que l'équilibre ait lieu. Le lemme lu sur l'export (`LemmaFe`) suppose $d$ pair et $D_{a'}\le l\,D_a$ pour tous $a,a'$, ce qui est un cas particulier. Dans le cas saturé, le gain restant vaut $\frac l{l^2-1}\sum_sD_s-\frac{\sum_sD_s}{l+1}=\frac{\sum_sD_s}{l^2-1}$. Si la solution cyclique a une composante négative, la borne n'est pas atteinte, et il faut résoudre le programme général. Le théorème nommé `linear_programming_input_of_hypotheses` n'utilise pas ce programme : il empaquette les deux théorèmes de famille (E8). Les deux « programmations linéaires » ne doivent pas être confondues, et le lien entre les capacités $D_s$, les seuils `cap` et les gains effectifs reste à établir.
+
+*Le rang à précision.* Le second ingrédient est une propriété de **rang $p$-adique**, `LPprime`, que concluent les deux théorèmes de famille. Pour tout réseau $L$ de $\mathbb Q_q^{m+1}$, avec $\mathbb Q_q$ non ramifiée sur $\mathbb Q_p$, il existe des arêtes de Hecke en $p$ aboutissant à $L$ et des fonctionnelles attachées à leurs sources, séparées modulo une puissance de l'uniformisante, dont l'accouplement avec l'espace cible est de rang au moins $(1-\kappa)\dim$ à la précision $p^D$. Cette propriété est exigée sous une condition de pavage des orbites de Frobenius. Le « rang à la précision $p^D$ » a un sens exact. `GoodRankK` demande une application $O$-linéaire $u:O^n\to A$ et une matrice $M$ à coefficients dans $O$ telles que $M\,\Phi(u(x))=p^Dx$ pour tout $x\in O^n$, où $\Phi$ rassemble les fonctionnelles. Pour la matrice entière $B=\Phi\circ u$, cela **équivaut** à : $B$ est injective et ses $n$ facteurs invariants vérifient $s_i\le D$. En effet, si $B=U\,\big[\mathrm{diag}(p^{s_i});0\big]\,V$ (forme de Smith), $M=V^{-1}\big[\mathrm{diag}(p^{D-s_i})\mid0\big]U^{-1}$ convient quand tous les $s_i\le D$. Réciproquement, $MB=p^DI_n$ force l'injectivité, et la colonne $i$ de $MU$, restreinte aux $n$ premières composantes, vaut $p^{D-s_i}$ fois la colonne $i$ de $V^{-1}$, qui a un coefficient inversible : d'où $D-s_i\ge0$. Comme la longueur de l'image de $B$ modulo $p^{D'}$ est $\sum_i(D'-s_i)_+$, on en tire $\operatorname{len}\ge n(D'-D)$ pour $D'\ge D$ : le rang à précision est une borne inférieure sur une longueur tronquée, de la même forme que les profils ci-dessus. C'est une caractérisation de la restriction $B=\Phi\circ u$, non du rang de $\Phi$ en général ; et que l'accouplement réel soit entier n'a pas été vérifié.
+
+*L'assemblage des arêtes.* La preuve de `LPprime` a deux étages, et le premier est élémentaire et reconstruit. Tout réseau de rang $k$ reçoit au moins $\frac{q^k-1}{q-1}$ arêtes de Hecke de type 1, avec $q=p^{n'}$ : c'est le nombre d'hyperplans de $\mathbb F_q^k$. Si chaque arête fournit, à la précision $p^D$, un rang au moins égal à $(1-\kappa)\dim V$ divisé par ce nombre, les rangs s'additionnent. Le lemme qui le permet tient en deux lignes. Soit $R$ un anneau de valuation discrète d'uniformisante $\pi$. Si les blocs diagonaux vérifient $M_jB_j=\pi^DI_{r_j}$ et si les blocs croisés de $MB$, pour $M=\operatorname{diag}(M_j)$, sont dans $\pi^{D+1}R$, alors $MB=\pi^D(I+\pi C)$ avec $C$ entière. Comme $I+\pi C$ est inversible sur $R$, $M'=(I+\pi C)^{-1}M$ vérifie $M'B=\pi^DI$. C'est la matrice **normalisée** qui est inversible, non nécessairement la matrice brute. Sur l'export, la séparation se fait modulo $w^{c^*}$ avec $c^*>8D$ (`isUnit_det_of_one_add`, `goodRank_core`) ; les unités relatives de $w$, $p$, $D$ et $c^*$ sont à vérifier.
+
+*Le comptage des poids.* Le second étage, le rang par arête, est obtenu par une récurrence sur le plus haut poids $\lambda$ d'un module de Weyl de $\mathrm{GL}_{m+1}$. Elle part des poids « plats » $(A,0,\dots,0,-B)$, avec une perte de précision explicite et logarithmique en $a$ à chaque pas, et compare les dimensions par la formule de dimension de Weyl. Les poids de base portent, aux positions retenues, des coefficients $a_s$ en tête et $-b_s$ en queue, qui rappellent la paire $(a,b)$ de la troncature de Riesz ⟦I⟧. Lu sur l'export, le cœur de cette récurrence est un énoncé classique de théorie des représentations. Le module de Weyl dual est réalisé comme espace de polynômes en les coefficients d'une matrice, homogènes d'un poids donné et invariants par addition de colonnes (`dualWeyl`). Le réseau attaché à un réseau $L$ est le produit tensoriel, sur les positions de l'orbite de Frobenius, de ces modules tordus par les puissances de σ (`HL`). Pour chaque arête, le modèle local fournit une base commune aux deux réseaux de l'arête, $(x_i)$ pour la source et $(p^{\pi_i}x_i)$ pour le but (`elementary_divisor_basis`) : la dilatation de l'arête agit diagonalement sur des vecteurs de poids ⟦I⟧. Le rang par arête revient alors à compter les vecteurs de cette base dont l'exposant tient dans la précision. La formule de dimension de Weyl ne contrôle pas, à elle seule, la distribution de ces exposants : ce comptage (`cloud_count`) et la base de produit tensoriel (`ten_basis`) ne sont pas lus.
+
+### T.2 L'hôte : conditions exactes (synthèse, § 3.4)
+
+**Les conditions exactes, lues sur l'export.**
+
+- **La paire.** Elle vérifie `HostHyp` : $q$ et $d$ premiers, $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ et $\left(\frac{-d}q\right)=1$.
+- **Une condition plus forte** (`Top.pairHyp`) : tout premier impair $p\le Y^{\varepsilon/5}$ est décomposé dans $\mathbb Q(\sqrt{-d})$. S'y ajoutent les identités de réciprocité $\left(\frac{-q}a\right)=\left(\frac aq\right)$ et $\left(\frac{-d}a\right)=\left(\frac ad\right)$ pour $a$ impair, qui reflètent $q,d\equiv3\pmod4$.
+- **La structure galoisienne.** Le groupe est modélisé comme $E_0\times H$, avec $E_0=\mathbb Z/2\times\mathbb Z/2$ et un sous-groupe Φ d'indice 2 (`D5.InPhi`). Un premier est inerte (`IsInert`) s'il diffère de 2, $q$ et $d$, et si son Frobenius sort de Φ.
+- **Les faits de ramification** (`HostFactsS`). Ils portent sur un **ensemble exceptionnel** fini $S$, qui contient 2 et $q$ mais pas $d$. Hors de $S\cup\{d\}$, tout est non ramifié ; $d$ est ramifié avec une inertie d'ordre 2 ; pour $p\in S$, l'inertie et le Frobenius restent dans Φ, et ces premiers ne sont jamais comptés comme inertes. La construction (`HostRaw.mk`, `hostFactsS`) prend $S$ égal à l'ensemble des premiers divisant $Q_Sq$, où le module $Q_S$ est premier à $qd$, divisible par $2^{e+2}$, et n'a que des facteurs impairs $\ell$ avec $\left(\frac{-d}\ell\right)=1$. Pour les premiers du conducteur de ψ (par exemple 5 pour $\psi=(\frac\cdot5)$), deux raisons distinctes jouent : ils sont ramifiés dans le corps découpé par ψ, que $E$ contient, donc dans $E$ ; et, comme facteurs de $Q_S$, ils sont décomposés dans $\mathbb Q(\sqrt{-d})$ par hypothèse de construction, donc absents des sommes. Le sous-groupe Φ est exactement $\mathrm{Gal}(E/\mathbb Q(\sqrt{-d}))$ (`toE` en fait la coordonnée testée par `InPhi`). La version 3.2 écrivait « hors de $\{2,q\}$ et de $d$, tout est non ramifié » : c'était une transcription erronée.
+- **Les sommes tronquées** (`askExp`). `ASK` se développe par orthogonalité en sommes $\sum_n\Lambda(n)\psi(n)\,(a/n-w)_+$ : la troncature de Riesz est écrite dans la définition même.
+
+### T.3 Les normalisations de la période Ω (synthèse, § 5.5)
+
+**Les normalisations, lues sur l'export.** Le $\log\Omega$ du bilan (atelier 5) et le `logOm` du théorème CM sont la même quantité, à condition de bien lire trois définitions. Le corps $E$ n'est pas le corps quadratique : c'est le **grand corps hôte**, de degré environ $x^{2+8\varepsilon}$, et $\mathrm{rd}_E$ est son discriminant racine.
+
+| Objet | Expression | Déclaration |
+|---------------------|-----------------------------------------|------------------------|
+| discriminant racine de l'hôte | $\mathrm{rd}_E=\lvert d_E\rvert^{1/[E:\mathbb Q]}$ | `Host.rdE`, `NumberField.rootDiscr` |
+| paramètre $v$ | $v=\mathrm{rd}_E/2$, par définition | `Host.v` |
+| caractère | $\chi_{-d}$, caractère quadratique modulo $d$ premier, $d\equiv3\pmod4$ | `chiK`, `IsKroneckerChar` |
+| constante $\ell$ | $\ell=\operatorname{Re}\,L'/L(1,\chi_{-d})$ | `dlogL D 1`, `logDerivativeAtOne` |
+| $\log\Omega$ du bilan | $\gamma+\log(\pi/v)-\ell$ | `SizeData₂.logOm`, `NumDatum.logOm` |
+| `logOm` du théorème CM | $\gamma+\log(2\pi/\mathrm{rd}_E)-L'/L(1,\chi)$ | `CM.logOm` |
+| raccord | $\operatorname{Re}\,\mathtt{CM.logOm}(E,\chi_{-d})=\log\Omega$, par dépliage des définitions | `exists_kronecker_logOm_re`, `exists_kronecker_cmLogPeriod_eq` |
+| degré d'une droite propre | $2\deg_h=\mathtt{CM.logOm}(E,\chi)$ | `CM.DegSt` (`eigLat`) |
+| degré normalisé | $\mathrm{ndeg}=\deg/[K:\mathbb Q]=\tfrac12\log\Omega$ | `MLine.ndeg`, `LamDegSt`, `lamDegSt_logOm₂` |
+| usage dans le bilan | $-a\log\Omega$, par colonne et par étage | `SizeData₂.MAIN`, `RecNums.logOm`, `HtNums.logOmτ` |
+
+Pour $E=\mathbb Q(i)$, $\mathrm{rd}_E=2$ et $v=1$ : on retrouve la ligne $\frac12(\gamma+\log\frac{2\pi}2-L'/L(1,\chi_{-4}))$ du tableau précédent. Deux points restent non lus. Le passage du degré $\deg_h$ de `CM.DegSt` au degré normalisé de `LamDegSt` se fait par `lam_ind_len_deg` et `cmLieStatements_iff_library`, dont nous n'avons lu que les énoncés. Et l'identification du degré d'Arakelov à l'opposé d'une hauteur de Faltings reste une interprétation ⟦I⟧ : un degré n'est pas, en général, le logarithme d'une période individuelle.
+
+### T.4 L'étape des pages dans l'export (synthèse, § 5.5)
+
+**Ce que fait l'export.** C'est un argument de déterminant à la Siegel, où les fonctionnelles sont des dérivées en des points CM. `NumGood` porte sur une forme `φ : V →ₗ[K] K₁` à valeurs dans un corps de nombres $K_1$ quelconque, avec des longueurs comptées aux places de $K_1$ (indice de ramification compris) et des degrés normalisés par $[K_1:\mathbb Q]$ ; `DetectQ` quantifie sur tous ces $K_1$. Le lemme de séparation est `FreeQuotientRank.kerCore_holds` (19 621 lignes propres), démontré par clôture normale du compositum et descente galoisienne (`GaloisDescentStatement`). Le pont `qbridge_of_numGood` démontre la condition (3) pour `NumGood` (témoin `comp (AlgHom.toLinearMap e) f`) et conclut `QBridgeAt`, qui contient exactement les hypothèses de la proposition sur un corps commun. Les constantes coïncident : l'hypothèse du pont est « hauteur de $t_i$ $+\,C_{\rm arch}+B_{\rm deg}+\frac12\log\rho\le$ borne visée », et la constante finale de `qat_of_kill_detect` est $C_c=C_h+3C_0+C_d$ ($C_h$ pour les hauteurs des $t_i$, $3C_0$ pour les trois bornes archimédiennes de `RoomAt`, $C_d$ pour $\log\dim$). Le lemme et la proposition sont des reconstructions indépendantes : les preuves Lean de `kerCore_holds` et de l'étape du déterminant (`qat_of_bridge'`) ne sont pas lues ligne à ligne. Une première version de cette reconstruction avait omis le changement de corps ; le contre-exemple ci-dessus l'a révélé, et l'export montrait que le lemme de séparation y pourvoit (article, § 7.4). Ce qui reste est l'**existence** de fonctionnelles CM numériquement bonnes, avec $B_{\rm deg}$ relié à $\frac12\log\Omega$ par le théorème CM (`cmArcDatumFamily_functional_bounded_linear_on_cuspForms`, `numGood_of_famQ`).
+
+### T.5 Le contrat de comptabilité : prédicats et interfaces (synthèse, § 6.2)
+
+| Nelson | Prédicat Lean | Ce qu'il borne | Interface de `linkCore` |
+|---|---|---|---|
+| A1 | `LossBounds` | $S-\Gamma$ et l'excès de colongueur $I$ | `LossFS` |
+| A2, A2⁺ | `QuotientSlopeBoundsWith` | pente moyenne de $N_u$ minorée, pente maximale majorée | `SlopesNF` |
+| A3 | `SlopeIneq`, `HHBound`, `FParams` | théorème des cadres : $\mu_R$ minorée par la pente moyenne des sources | `FrameF`, `LatF`, `LinkDIV`, `LinkIRR` |
+| A4 | `DIV` | $\mu_R+h_u-\mathcal L$ majorée par Stirling, la période CM et $\log T_u$ | `LinkDIV` |
+| A5, A5⁻ | `EComp5` | $\lvert E_u-mAg\rvert\le c\,mB_0$ | `LinkDIV` |
+| A6, A6′ | `Count5` | $\log T_u$ minoré ; ses variations et sa majoration | `CountF` |
+| A7, A7⁺ | `Slopes` | $\mu(M_u)$ minorée ; $\mu_{\max}(M_u)$ majorée | `SlopesMF` |
+| H | `HComp` | écart des $h_u+A\log T_u$ entre mots | `LinkDIV` |
+| signes | `HidaSetting` | positivité des paramètres | — |
+
+Le `HidaSetting` du record n'est qu'un paquet de conditions de signe, sans rapport avec le cadre de Hida du Théorème B des arcs. Trois entrées, la borne de division, les termes locaux et l'écart des hauteurs, sortent du même lien, `LinkDIV`.
+
+### T.6 Anatomie : les trois étages et les quatorze interfaces (synthèse, ancienne partie II)
+
+
+L'arbre des dominateurs donne le **poids** des organes. Il ne dit pas comment ils communiquent. Pour cela, on lit sur l'export un second graphe, celui des **interfaces**.
+
+- **Les nœuds** sont les prédicats à valeur dans `Prop` de `Formalism.MainNotions`, comme `Count_at`, `LinkG_at` ou `ChainTied` : 207 interfaces.
+- **Les arêtes** sont les théorèmes de l'export qui prennent certaines interfaces en hypothèse et en concluent d'autres. Il y en a 390, extraites automatiquement des types par [`tools/interfaces.py`](tools/interfaces.py) (sortie : `analysis/interfaces.tsv`).
+- **Les points d'entrée des organes**, c'est-à-dire la déclaration où chaque gros théorème est consommé, sont établis par remontée dans l'index inverse ([`tools/organes.py`](tools/organes.py), `revindex.py`).
+
+**Une architecture en trois étages**
+
+**1. Les organes sont branchés comme hypothèses.** Chaque gros théorème (Ш, covolume, théorème S, masses, Galois) n'est consommé qu'en **un seul point d'entrée** : il a un unique référent direct dans l'export (`analysis/points_entree.txt`). Langlands local fait exception : `recTExists` est interrogé directement par 25 déclarations, dans les représentations galoisiennes et la borne de Ш. Le mécanisme ne les appelle pas : il est écrit **sous hypothèses**, et les organes sont injectés tout en haut. Le cœur a pour type
+```
+every_character_of_theta_integrals_local_matching :
+  UnitaryGroupThirdPlaceHypotheses → ThetaLocalInputs → ThetaIntegralsAgree → LocalMatching
+  → CovolumeBoundOfX → RecTExists → VWin → EveryCharacter
+```
+Ce sont sept entrées, dont le covolume, Langlands local et Ш. C'est la structure d'un argument « abstrait puis instancié ». Elle explique pourquoi ce qui appartient en propre au mécanisme est si léger dans l'arbre des dominateurs (§§ 2 à 6, moins de 0,5 %) : son sous-arbre dominé ne contient ni les grandes théories injectées en hypothèse, ni ses dépendances partagées, rattachées plus haut.
+
+**2. Deux plaques tournantes redistribuent les organes.**
+
+- **Le corps hôte** (`supplyChi`, § 3.4) reçoit les paires $(q,d)$ choisies en moyenne (`QH.pair_share` → `pairEx` → `supplyOfAdmOf`), les orbites de Frobenius « épaisses » de **Behrend** (`hostThickExists` → `hostOfFieldOf`) et la borne de **Ш**. Celle-ci est consommée exactement là : `zero_free_all_of_green_v_win` applique `supplyChi ψ (hV ψ)`.
+- **La structure `HypsAlt`** (46 champs, produite par `nonempty_hyps_definite_side_of_closed_bound`, 35,8 %) reçoit le théorème S (champs `sO`, `sLp`), les masses (`hG`, `hU`), le Théorème A (par les lignes servies, `hServ`), le covolume (bornes `L3` des termes, `eventual_L3_of_covolume_alt`) et Langlands local.
+
+**3. Les Link transmettent des inégalités au cœur du mécanisme.** `HypsAlt` est dépliée en neuf Link (`goal_of_shape_of_hyps`, puis `topDesWin`). Ceux-ci alimentent les quatorze interfaces de `linkCore`, qui conclut `ChainTied`. `level_gm_le_on_family_scales` en déduit l'inégalité de Tchebychev sur les fenêtres, et Landau conclut.
+
+**Les quatorze interfaces de `linkCore`, lues comme un bilan de pentes.** Elles se lisent comme un seul raisonnement. Les réseaux en jeu sont, pour chaque mot $u$, un réseau « membre » `lat_u` de formes automorphes, et le réseau $N_u$ obtenu en l'**agrandissant par division** : il contient `lat_u`.
+
+- **`PlacesF` puis `SlopesNF` : la pente monte.** Passer de `lat_u` à $N_u$ change la pente par une somme sur les places finies, longueurs locales fois $\log N(w)$. Le saut principal s'appelle `Ga` :
+  $$\mathrm{Ga}=\sum_w\mathrm{sz}\Big(w,\ \sum_j\mathrm{gainD}(j,w)-\tau(w)\Big),$$
+  c'est la somme, sur les places $w$, des **gains locaux de tous les étages $j$** moins un exposant de division $\tau(w)$. Le lemme `placesF_min'` (196 000 lignes) organise ce calcul.
+- **`FrameF` : la pente est plafonnée.** C'est l'inégalité de pentes, appliquée aux accouplements de périodes $B_u:N_u\to R^\vee$, à valeurs dans un réseau cible entier. Elle n'est utile que si la hauteur des $B_u$ est petite, donc si les $B_u$ sont presque des isométries. C'est le rôle d'une condition de **quasi-orthogonalité** : les périodes de formes différentes doivent être presque orthogonales (le théorème S, § 5.4).
+- **`LatF` et `SlopesMF` : les réseaux de départ sont sous contrôle.** Rangs positifs, dualité du réseau cible, et pentes des réseaux membres encadrées par $\pm C|TT|a\,L_a$. C'est le coût fixe du § 6.2.
+- **`CountF` : les tailles archimédiennes.** La taille $\log T(u)$ d'une colonne est encadrée par une somme de termes de type Γ, $\sum_j\frac1f\sum_\tau\log(w_{j,\tau}v/\pi)$, un terme par étage et par place CM.
+- **`LossFS` : premiers ≤ gains.** La somme de von Mangoldt `ASK` est majorée par `Ga` plus une perte $C|TT|\,m\,b\,x^{e_L\varepsilon}$.
+- **`WinF` : la fenêtre des paramètres**, avec $x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2}$, $x\,m\le k$, etc.
+- **`CharF` : la constante du terme principal**, $\ell(\psi)=(L'/L)(1,\chi)$, fournie inconditionnellement par `Lnk.char_at`.
+
+Mis bout à bout, cela donne :
+$$\mathrm{ASK}\;\lesssim\;\mathrm{Ga}\;\lesssim\;\Delta\widehat\mu\;\lesssim\;\text{(plafond de Bost)}\;=\;\text{(termes archimédiens)}+\text{pertes}.$$
+Le premier membre est la somme de premiers ; le dernier est calculable sans les premiers. C'est la structure de Tchebychev, $\sum v_p\log p=\log|M|\le\log H$, réalisée par des pentes.
+
+*(Figure : le graphe des interfaces, § 5.4.)*
+
+Quelques arêtes, lues telles quelles :
+
+| Arête | Théorème (poids dominé) | Ce qui passe |
+|---|---|---|
+| `LinkS` → `FrameRealF` → `FrameF` | `frameRealF_of''`, `frameF_of` (231 k) | la quasi-orthogonalité rend le repère presque unitaire, donc l'inégalité de pentes utilisable |
+| `LinkS` → `RRRankF`, `MatKF` | `rrRankF_of`, `matKF_of` | rangs et matrices de la division : la **non-dégénérescence** |
+| `LinkG` → `LossesSmallShares` → `LossFS` | `losses_of_small_share_weight` (392 k) | premiers inertes ≤ gains locaux + perte |
+| `LinkG`, `LinkMu` → `PlacesF` → `SlopesNF` | `placesF_min'` (196 k), `slopesNF_of` | Δ pente = Σ longueurs locales × log N𝔭 |
+| `LinkDIV` → `LinkMu` | `linkMu_of_linkDIV` | la division fixe les sauts de pente |
+| `LinkN` → `DIVinN` | `divinN_of_hypV` | la borne sur les places tordues conditionne la division |
+| Galois → `LinkN` | `linkN_of_twGood_galoisPreconditions` (24,8 M lignes) | représentations galoisiennes ⇒ `LinkN` |
+| `ColChain.fact` → `LinkDIVt` | `height_chain_atR` → `divClausesR_of` → … → `linkDIVt_of_bridge_kernel` | la factorisation par la chaîne sert la **division** |
+| Behrend → `LinkG` | `field_lemmas_except_seven` → `linkG_fam_noKer` (1,3 M) | les orbites de Frobenius épaisses servent les **gains** |
+
+
+### T.7 Interprétations soutenues, corrigées ou encore ouvertes
+
+
+La partie I contient plusieurs interprétations, marquées ⟦I⟧. Le graphe des interfaces permet d'en tester certaines. « Soutenue » signifie qu'un chemin de dépendances est établi et que les énoncés lus sont compatibles avec l'interprétation ; cela ne démontre pas que le rôle est exactement celui décrit (niveaux 1 à 3 de l'échelle de validation de l'article). Les flèches de la dernière colonne suivent le flux des résultats vers leur usage, c'est-à-dire le sens inverse du graphe de dépendances.
+
+| Interprétation (partie I) | Verdict | Sur l'export |
+|---|---|---|
+| La non-nullité passe par la quasi-orthogonalité (§§ 2.4, 5.4) | **soutenue** | théorème S → `LinkS` → conditions de rang (`RRRankF`, `MatKF`) et repère presque unitaire (`FrameRealF`) → inégalité de pentes |
+| Behrend sert les couches impaires des gains (§ 3.5) | **soutenue** | `Behrend.box` → orbites de Frobenius épaisses → `LinkG` (les gains) et l'hôte |
+| La chaîne sert la division (§§ 4.3, 5.4) | **soutenue** | `ColChain.fact` → `divClausesR_of` → `LinkDIVt` |
+| Les masses donnent des tailles exactes (§ 5) | **soutenue** | `SiegelMassRatioCM` (une égalité) → `HypsAlt` (`hG`, `hU`) → `NuFull ∧ MuRank`, `LinkGLOBAL` |
+| Ш contrôle le profil, et par là les pertes (§§ 2.5, 3.6, 6.5, 7) | **précisée** | Ш entre en deux points : il est fourni avec l'**hôte** (`supplyChi`), et il apparaît comme terme `vvTerm` dans `LinkN` (« somme sur les places tordues ≤ taille + Ш »), qui conditionne la **division** (`DIVinN`). Par `DIVinN`, cette masse doit tenir, pour chaque relèvement, dans le budget $x^\varepsilon(B_0+N_c)$, celui-là même qui forme le coût marginal du § 6 (voir ci-dessous). Ш n'entre pas dans `LossFS`. La lecture « Ш borne les dénominateurs de Hecke » reste ⟦I⟧ |
+| Le covolume donne la taille calculable sans les premiers (§ 2.5) | **précisée** | les bornes `L3` sur chaque module contribuent, avec les corrections de recollement et de places finies, à la borne de pente duale utilisée dans (A4) (atelier 6) |
+| Théorème A ⇒ gains (§ 3) | **précisée** | le Théorème A entre par les lignes servies de la sélection (`hServ_of_linkR` → `allRows_of_open0_alt`) et par le lien admissible tordu de la forme de Green (`closed_family_admissible_twist_link_alt`), pas directement par `LinkG` |
+
+La correction principale porte sur Ш : dans l'export, il accompagne le **corps hôte** et protège la **division**, en bornant la masse des places tordues dans le budget par relèvement. La section suivante suit ce chemin jusqu'au lien de division.
+
+
+### T.8 Cinq points éclaircis sur l'export
+
+
+La version 3.0 signalait plusieurs zones obscures : pourquoi la chaîne aide vraiment, d'où vient le terme principal côté archimédien, ce que sont les « places tordues », ce que dit exactement le lien entre premiers et gains, et comment la formule CM atteint la division. Les choix fins de l'hôte, la preuve de Landau en fenêtres et la présence de Rallis sont traités aux §§ 3.4, 1.5 et 5.3. Les énoncés de l'export y répondent en grande partie.
+
+**1. L'amortissement.** La quantité que borne `Deduction.ch_top` est
+```
+gapA = Σ_{t ∈ TT} Σ_{j < m} ( ASK(a_t, t, w_j) − Re MAIN(a_t, w_j) )
+MAIN(a, w) = a · ( log a − 1 − γ + ℓ(χ) − (1/|Φ|) Σ_{ρ∈Φ} log w(ρ) )
+```
+- **Le terme principal est écrit en toutes lettres.** $a(\log a-1-\gamma)$ est exactement le terme principal de Riesz $y\log y-(1+\gamma)y$ de l'atelier 5. $\ell(\chi)=(L'/L)(1,\chi)$ est la constante du § 1.2. La moyenne des $\log w(\rho)$ vient de ce que la somme est prise aux échelles $a/w(\rho)$.
+- **Côté premiers, la soustraction est une identité exacte.** `ch_balance` établit $\mathrm{ASK}-\mathrm{MAIN}=\mathrm{De}$, où `De` est une combinaison, par orthogonalité des caractères de l'hôte, de sommes de Riesz centrées $G_\psi$ aux échelles $a/w$. `gapA` est donc une somme de $n_T\,m$ valeurs de $G_\psi$ : une par colonne $t$ et **une par relèvement $j$**. Borner une somme ne borne pas chacun de ses termes : $\frac12(u_1+u_2)\le1$ n'exclut pas $u_1=100$, $u_2=-98$. Le terme de preuve de `core_gm` montre comment l'écueil est évité. Le lemme `gmA_eq` établit que la combinaison produite par la somme sur les colonnes, pondérée par $1/(3o+1)$ sur les caractères gardés du niveau, est **identiquement** `Level.Gm`, la quantité du § 1.3 : la cible est cette combinaison à coefficients positifs, celle sur laquelle Landau opère. Les caractères parasites sont bornés **un par un** (`sigA_le`, par l'hypothèse ponctuelle `EAtH.bdG` que fournit le choix des paires, § 3.4), et l'échantillonnage des colonnes respecte le profil 4 : 3 à $x^{-1+\varepsilon}$ près (`EAtH.shares`).
+- **Côté pentes, les erreurs sont payées une fois.** `LErr.core_ineq` énumère les restes, chacun avec sa constante. Ceux qui sont en $n_T\,a$, sans facteur $m$, viennent de la division (`cDiv`), de la pente des réseaux de départ (`cSlope`), de la taille des colonnes (`cCount`) et des arrondis : ce sont des propriétés **du réseau**. Ceux qui portent un facteur $m$ viennent des pertes par relèvement.
+
+C'est le mécanisme de Stepanov, lu sur l'export. La somme de premiers est comparée $m$ fois, mais l'inégalité de pentes ne s'applique qu'une fois au réseau divisé, dont le saut de pente additionne les gains des $m$ couches ($\mathrm{Ga}=\sum_w\mathrm{sz}(w,\sum_j\mathrm{gainD}(j,w)-\tau(w))$). Le coût fixe se répartit donc sur $m$ termes : c'est le $x/m$ du § 6.
+
+**2. La compensation du terme principal : Stirling plus Chowla–Selberg.** Côté archimédien, l'hypothèse `DIV` borne la pente du réseau divisé par
+$$\sum_t\Big[m\big(\mathrm{ph}(a_t)-a_t\log\Omega\big)-a_t\log T(u)\Big]+\mathrm{EDiv},\qquad\mathrm{ph}(y)=y\log y-y,\qquad\log\Omega:=\gamma+\log\frac{\pi}{v}-\ell(\chi).$$
+Ici $v=\mathrm{rd}_E/2$, la moitié du discriminant racine du grand corps hôte (par définition, `Host.v`), et ℓ porte sur le caractère quadratique modulo $d$ ; le tableau complet des normalisations est au § 5.5. Trois ingrédients se lisent dans cette expression.
+
+- **$\mathrm{ph}(a)$ est le terme principal de Stirling**, $\log a!\approx a\log a-a$. C'est la taille archimédienne de la factorielle $a!$ qui fournit aussi la divisibilité de Legendre (§ 3).
+- **$-a\log\Omega$ est la contribution d'une période** élevée à la puissance $a$ : la taille de « $D^a\,\Omega\cdot\theta(0)$ », selon la formule même de la note d'Alpöge.
+- **$\log T(u)$ porte les termes de type Γ** des colonnes. `Count5` n'est pas une égalité : il minore $\log T(u)$ par $\sum_j\frac1f\sum_\rho\log(w_{j\rho}v/\pi)+m\,\mathrm{lg}-c_{\mathrm{Count}}(L_a+m^2L_a/k)$ (la quantité `Lam5`), et le majore par $c_{\mathrm{Count}}\,m\,L$. La minoration suffit, puisque $\log T(u)$ entre avec le signe moins.
+
+L'identité algébrique `key_identity5` vérifie alors
+$$\mathrm{SDiv}-\mathrm{sumA}\cdot\mathrm{Lam5}+m\cdot\mathrm{sumA}\cdot\mathrm{lg}\;=\;\mathrm{Main}+\mathrm{sumA}\cdot c_{\mathrm{Count}}\big(L_a+m^2L_a/k\big) :$$
+la taille archimédienne reproduit **exactement** le terme principal, à une erreur près. Reste à savoir pourquoi $\log\Omega$, défini comme ci-dessus, est bien la taille d'une période. C'est le contenu de `GlobalTheory.CM.DegSt`, démontré dans le projet (`CM.PureDeg.degSt`, fermeture de 114 806 déclarations) :
+$$2\,\widehat{\deg}\big(\text{droite propre d'un objet CM de type }(1,0)\big)\;=\;\gamma+\log\frac{2\pi}{\mathrm{rd}_E}-\frac{L'(1,\chi)}{L(1,\chi)},$$
+où χ est le caractère de Kronecker du corps CM et $\mathrm{rd}_E$ son discriminant racine. Le second membre est `CM.logOm`, écrit avec `LFunction` et `deriv` de Mathlib. **C'est une formule de Chowla–Selberg pour la hauteur** : le degré d'Arakelov d'une droite CM s'exprime par la dérivée logarithmique de $L(s,\chi)$ en 1. Elle est construite à partir d'une courbe elliptique à multiplication complexe par $\mathbb Q(\sqrt{-d})$, $d\equiv3\pmod4$ (`CMCurve`, réseau $\mathbb Z+\frac{1+i\sqrt d}2\mathbb Z$), et elle entre dans le cœur par `ArcCM.known_holds`, sur la branche `ontoX` de la fabrication.
+
+Le terme principal $a\log a-(1+\gamma)a+a\,\ell(\chi)$ de la somme de premiers est donc reproduit, côté archimédien, par trois sources indépendantes : **Stirling** pour $a\log a-a$, **Chowla–Selberg** pour $-\gamma+\ell(\chi)$ (à $\log(\pi/v)$ près, compensé par les termes Γ), et **les termes Γ des colonnes** pour la moyenne des $\log w$. C'est la réponse précise à la question 4, au niveau de la compensation **symbolique** : les preuves de `numGood_of_famQ` et des bornes par pages ne sont pas lues.
+
+**3. Le budget par relèvement, les places tordues et Ш.** Le coût marginal a une source explicite : `BNBoundsU` impose $B_0\le2\,n\,m\,b\,x^{\varepsilon}$, où $B_0$ est le **budget de pertes par relèvement**. Plusieurs familles de pertes doivent y tenir :
+
+- les valuations « mangées » aux premiers spéciaux (`OtherLoss.inertLoss_primeSum` : $\sum_p2\log p\,|\mathrm{EatI}(j,p)|\le C\,B_0$) ;
+- les termes ramifiés hors diagonale et de niveau ;
+- la masse des places tordues.
+
+En chaque place $w$ du support, la donnée locale $\mu_w$ (`Rows.Data.muAt`) vaut soit la valeur de base $\mu_0$, soit une valeur tordue (`muAt_or`), et ce choix est stable par conjugaison. Une place est **tordue** (`TwistedAt`) si $\mu_w\neq\mu_0$. En une telle place, la composante locale des données thêta est tordue par un caractère ψ qui doit vérifier `IntegralHeckeForms.TwOK` : ψ est autodual conjugué, de noyau ouvert, ramifié exactement en un ensemble de places décomposées, à valeurs dans des racines de l'unité, et trivial au-dessus de ℓ (`BlochKatoReduction.Gen.TrivAbove`). `LinkN` borne la masse pondérée de ces places,
+$$\mathrm{etaSum}(j)=\sum_{w\ \text{tordue}}\mathrm{lwP}(w)\,e_w\,\eta_j(w)\;\le\;d_{Z_0}(j)\Big(C\,(f\,m\,b\,L^2+\log^2x\cdot N_c)+\sum_\ell\log\ell\sum_{1\le e<t}\mathrm{len}\,\text{Ш}(\ell,e)\Big),$$
+`DIVinN` en déduit $\mathrm{etaSum}(j)\le D_0\,C\,x^\varepsilon(B_0+N_c)$, et `DIVinN` est consommé par `linkDIVt_of_rowsF`, qui produit le lien de division `LinkDIVt`. L'erreur de division `EDiv` contient précisément le terme $c_{\mathrm{Div}}\,m\,(B_0+N_c)\,x^{e_{\mathrm{Div}}\varepsilon}$.
+
+Le chemin complet est donc : **Ш borne la masse des places tordues, et cette masse doit tenir dans le budget par relèvement de la division, qui forme le coût marginal en $m$.** Le rôle de Ш est plus central que ne le disait la version 2.0. La lecture « Ш borne les dénominateurs de Hecke » reçoit un appui : les places tordues sont celles où l'intégralité de formes de Hecke tordues (`IntegralHeckeForms`) est exigée. Le mécanisme cohomologique précis (pourquoi des longueurs de Ш bornent ces masses) n'a pas été lu ⟦I⟧.
+
+**4. Ce que dit `LinkG_at`.** C'est l'inégalité « premiers ≤ gains », place par place. Pour toute place inerte $w$ de caractéristique $p\le X''$, et pour chaque relèvement $j$, on a $0\le\mathrm{gain}(j,w)\le4\,|TT|\,a/p$, et
+$$\sum_{j}\sum_{t}\mathrm{vonMangoldtClassSum}(j,t,p)\;-\;\mathrm{loG}(p)\;-\;m\,\mathrm{flG}(p)\;\le\;\sum_{j}\mathrm{gain}(j,w)\;-\;\tau(w),$$
+où $\mathrm{flG}(p)=C f N^2\log_pa+Cf(\log_pa)^2$ est la **perte logarithmique par premier et par relèvement** : le $O(\log a)$ du Théorème A (§ 3.5), payé une fois par couche. S'y ajoutent des conditions de division ($\mathrm{lenMN}\le\mathrm{duS}\,(\tau+\mathrm{io})$, et aucune division aux places non servies). La contribution d'un premier à la somme de von Mangoldt, sommée sur les $m$ relèvements, est donc majorée par les gains locaux moins l'exposant de division $\tau(w)$. Le lien est produit par `linkG_fam_noKer` (1,3 M lignes), qui utilise Behrend.
+
+**5. Le transport de la formule CM jusqu'à la division.** Le chemin se lit dans l'index inverse.
+
+1. `CM.DegSt` alimente `ArcCM.Known` (`known_holds`), puis `lamDegSt_logOm₂` : pour les objets CM de l'hôte, le degré normalisé de chaque droite vaut $\tfrac12\log\Omega$.
+2. `numGood_of_famQ` (1,65 M lignes) et `cmArcDatumFamily_functional_bounded_linear_on_cuspForms` en déduisent une borne sur une **fonctionnelle linéaire sur les formes paraboliques**. Cette fonctionnelle est un coefficient du jet de F **en un point CM** (`cfOf` d'une donnée `ArcDatum`), c'est-à-dire une dérivée au point CM. Elle est « numériquement bonne » (`NumGood`) : bornée aux places infinies, avec un terme de degré `BdegAt` qui fait intervenir $\log\Omega$, et contrôlée en valuation aux places finies.
+3. Ces bornes remontent par des bornes de réseaux par pages (`quotientBound_of_kill_detect_constantRoom`, `recursive_page_lattice_bound`) jusqu'à la fabrication (`ontoX`, `HypsAlt`).
+4. Elles reviennent dans les enregistrements numériques de la division (`RecNums.logOm`, `HtNums.logOmτ`, `HtNums.le_hu`), puis dans `LinkDIV_at`, qui exige $\widehat\mu_{\mathrm{dual}}(R)+h(u)-\mathrm{Fo}\le\texttt{SizeData₂.MAIN}(u)+\text{erreurs}$, avec $\texttt{SizeData₂.MAIN}(u)=\sum_t\big[m(\mathrm{ph}(a_t)-a_t\log\Omega)-a_t\log T(u)\big]$.
+
+`Lnk.Mod.data_DIV` n'est qu'une traduction de cette inégalité dans les données du bilan. **La taille archimédienne qui plafonne la pente est celle des fonctionnelles « dérivée en un point CM », et le théorème CM la calcule** : le graphe appuie ainsi le schéma $a!\,\Omega^{-a}$, sans le démontrer. L'étape du déterminant est reconstruite indépendamment à partir des hypothèses lues (§ 5.5) ; le terme Lean de `qat_of_bridge'` n'a pas été lu en entier. La construction des fonctionnelles `NumGood` et le transport des normalisations restent ouverts.
+
+**Ce qui reste ouvert.**
+
+- Pourquoi des longueurs de Ш bornent la masse des places tordues.
+- La réalisation des gains $\mathrm{gain}(j,w)$ par les relèvements.
+
+**Faits établis sur l'export.**
+
+- **Fermeture.** L'environnement de `Main` compte 2 701 132 constantes ; 1 484 733 sont utilisées (55 %), dont 86 % appartiennent au projet. L'export ne contient que celles-là, regroupées en 1 468 418 déclarations (un bloc inductif, avec ses constructeurs et récurseurs, compte pour une) : c'est ce dernier univers qui sert de dénominateur dans tout le texte. Les axiomes sont standard.
+- **Échafaudage « littérature » hors du chemin.** `LitN`, `published_inputs_combined`, `Published.LocalLanglandsGL` n'apparaissent pas dans l'export. La structure `OpenLiteratureStatements` est construite **anonymement** à partir de théorèmes démontrés ; sur les 259 déclarations de l'espace de noms `UpperTheory.LiteratureTheorems`, 4 seulement lisent un champ du paquet d'hypothèses. Ce décompte ne porte pas sur la même population que celui de [B] (191 sur 195 théorèmes de suffixe `_of_literature`) : les deux chiffres ne se contredisent pas, mais ne sont pas interchangeables. Un seul énoncé `Published.*` est vide : `UnusedSlot72 := True`, sous le nom « pôle simple de Siegel–Eisenstein ».
+- **Aucun énoncé de la littérature n'entre comme axiome.** Tout est démontré dans le projet.
+
+**Ce que chaque étape lit sur l'export** (détails dans la [carte de la preuve](carte.html), § 11).
+
+- **Le gain de Legendre.** `gam p = p/(p^2−1)` ; `gB = gam(p)·Σα − Σ_e min(α/p^{2e+1}, cap) − de`.
+- **La perte d'automorphismes.** `dG_spec : v_p(|Stab_Γ(L)|) ≤ dG j`.
+- **La chaîne de relèvements.** `lifts D = Icc 1 m` ; `yProd` itère `yv` m fois ; `ColChain` factorise la période par `chainMat K_1 … K_m`.
+- **L'arrondi de la division.** `round_le` : $|\Delta\widehat\mu-\sum_w$ `sz w (sg u w)`$|\le 2\sum_{w:\,\mathrm{sg}\neq0}$ `lwP w` ; `nprimeMu_at` majore le membre de droite par $2(X''\log4+\log T+\log g_0+\log g_1+\log d+\log D_\Gamma)$ ; d'où `NprimeMuR L C` (erreur $\le C\cdot X''$), exigée par `LinkMu` et utilisée dans `places_at_of`. Échelles (`Scale`) : $b=e^{x^\varepsilon}$, $a=x\,b$, $b'=a/e^{x^{\varepsilon/3}}$, $w''=b'/(x\,n)$, donc $X''=a/w''=x\,n\,e^{x^{\varepsilon/3}}$, avec `n = Frame.ord`. Taille de $n$ : `HC.Der.finrank_E` donne $[E:\mathbb Q]=4\,$`ord` (le groupe de Galois est $(\mathbb Z^\times)^2\times\mathbb Z/\mathrm{ord}$, `card_GG`) ; `Ranks.mk` impose $2\,$`ord`$\le k$, et `size_window_at_five` établit `Win_at L 5`, donc $k\le x^5$ et $n\le x^5/2$. Plus précisément, la construction de la famille (`T3.supplyOfAdmOf`, sur le chemin de `riemannHypothesis` via `supplyOfAdm` → `supplyChi` → … → `everyCharacter`) appelle `Top.winPairs` et pose `hord : ord = c·2^e`, où `WinDatum` impose $x^{2+8\varepsilon}\le c\cdot2^e\le2x^{2+8\varepsilon}$ ; sa conclusion (`HostExW`) contient la borne de Ш `VVle` pour **le même** corps `E`. Dans `Lnk.Places_at`, le défaut d'arrondi vérifie `Rd ≤ RX ≤ C·X''`, à côté de `LT ≤ C·|TT|·m·(a/k + b')·log T` ; avec $k\ge x\,m$ (`Win_at`), $m\,a/k\le b$ : `LT` est d'ordre $b$.
+- **La condition de taille.** `Win_at` impose `x^{1/2−ε} ≤ m ≤ x^{1/2+ε/2}` et `x·m ≤ k`.
+- **La factorisation par la chaîne, mot pour mot** (synthèse, § 4.3).
+
+```
+chainMat Kj i  :=  Fin.induction 1 (fun j A => Kj j * A)      -- K_i ⋯ K_1
+ColChain.fact  :  Pt(φ)(F) = PtL( chainMat Kj (last) · φ )(F)
+```
+
+### T.9 Noms de déclarations retirés de la synthèse (versions 5.0 à 5.6)
+
+En s'allégeant, la synthèse a cessé de citer les déclarations Lean ci-dessous, qui ne figuraient dans aucun autre document. Elles sont consignées ici pour que chaque énoncé reste retrouvable dans l'export. Les sections sont celles de la synthèse ; les rôles sont ceux que la synthèse 4.9 leur donnait, sans relecture nouvelle de l'export.
+
+| Déclaration | Section de la synthèse | Rôle |
+|---|---|---|
+| `UpperTheory.Top.imprimitive` | § 1.1 | identité de changement de niveau, sous la garde $\chi^\ast\ne1$ ou $s\ne1$ |
+| `BernoulliSumsFrobeniusOrbits.topsFrame` | § 1.3 | consommateur du profil 4 : 3, lu sur les orbites de Frobenius de l'hôte |
+| `landau_tails_chernoff`, `landau_tails` | § 1.5 | queues de la transformée hors de la fenêtre, $O_\delta(\sigma^{-k})$ |
+| `Level.mem_cyc` | § 1.6 | ψ appartient à son propre niveau |
+| `DivIntoDualShift` | § 2.5 | la division du réseau de formes (avec `divClausesR_of`) |
+| `mu_diff` | § 2.5 | une différence de pentes est une somme de $\log p$ |
+| `ramifiedPrimeTerm_eq_zero_of_lt_ramifiedPrime` | § 3.3 | la part du premier ramifié $d$ dans la somme est nulle dès que les échelles $a/w(\rho)$ restent sous $d$ |
+| `QH.meanSqK` | § 3.4 | moyenne quadratique de type grand crible |
+| `QH.count_bad` | § 3.4 | estimation de densité de zéros |
+| `excBound` | § 3.4 | théorème de Siegel, $\beta\le1-c\,q^{-\varepsilon}$ |
+| `theorem_A_one_monomial_log_loss` | §§ 3.5, 3.6 | le Théorème A pour un monôme, avec sa perte logarithmique |
+| `FormalGroupSystem.Pf.sx_dwork` | §§ 3.5, 3.6 | l'entrée « lemme de Dwork » du Théorème A |
+| `FormalGroupSystem.LowTermBound` | § 4 | borne des termes bas du système de groupes formels, à l'origine de la divisibilité de la chaîne |
+| `St.kink` | § 4.3 | le lemme du coude (voir aussi la note sur les orbites servies) |
+| `New.Data.le_divisibilityBound` | § 4.3 | son pendant dans la preuve raccourcie : minoration de la borne de divisibilité, avec le terme en $a/x_1$ |
+| `rallis_of_dm` | § 5.3 | convergence du produit scalaire de Rallis par la méthode du doublement |
+| `LowerLiftsZero` | § 5.3 | propriété de tour : les relèvements vers des rangs inférieurs sont nuls |
+| `ArchimedeanRallisFirst` à `Fifth` | § 5.3 | facteurs archimédiens de la formule de Rallis |
+| `trivPar_euler` | § 5.3 | facteurs de normalisation, produits de fonctions L de Hecke en convergence absolue |
 
 ## Outils et déclaration d'usage de l'IA
 
@@ -622,7 +942,7 @@ L'exemple de descente du § 5.3 montre l'usage de `show.py`, `query.py` et `revi
 - [S] S. Slijepčević, *Outline of Alpöge's proof of the generalised Riemann hypothesis*, hexagon:2611.00812.
 - [H] twinheterodox, *Three simplifications in the Alpöge–Claude argument for Dirichlet GRH*, hexagon:2611.00828.
 - [Li] A. Lipponen, *Independent check of Alpöge's Lean formalization of RH/GRH, run on the LUMI supercomputer*, 2026 : <https://github.com/aapolipponen/rh-lean-check-lumi>
-- [Ad] J. Adriazola, *RH-Alpoge-Reconstruction*, 2026 : <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>
+- [Ad] J. Adriazola, *On Alpöge's Proof of the Riemann Hypothesis*, 73 p., 27/11/2026, dans le dépôt *RH-Alpoge-Reconstruction* : <https://github.com/jimjamzola/RH-Alpoge-Reconstruction>. Cas de ζ ; théorème conditionnel sous vingt-deux hypothèses non encore appariées aux déclarations Lean.
 - [Ne] P. D. Nelson (dir.), *GRH via exercises*, 26/11/2026 : <https://ultronozm.github.io/grh-workbook/>
 - [Ne0] P. D. Nelson (dir.), *GRH via exercises*, instantané « original-route » du 25/11/2026 : <https://ultronozm.github.io/grh-workbook/original-route/>
 - [M] mjtb49, *The Alpöge–Claude argument for Dirichlet GRH*, 2026 : <https://github.com/mjtb49/GRH>
@@ -633,4 +953,4 @@ L'exemple de descente du § 5.3 montre l'usage de `show.py`, `query.py` et `revi
 - [B] jae-63, *Human-readable blueprint of the Alpöge RH Lean formalization*, 2026 : <https://github.com/jae-63/rh-alpoge-blueprint>
 - [G] sounkou-bioinfo, *Dependency graph of the compiled Lean proof of the Riemann Hypothesis*, 2026 : <https://github.com/sounkou-bioinfo/rh-claude-alpoge-graphs>
 - [CHK] K. D. Cooper, T. J. Harvey, K. Kennedy, *A Simple, Fast Dominance Algorithm*, Rice University, Computer Science, rapport technique TR06-33870, 2006 (texte diffusé dès 2002) : <https://hdl.handle.net/1911/96345>. L'attribution fréquente à *Software Practice and Experience* (2001) n'a pas pu être vérifiée.
-- [Syn] G. Rozsavolgyi, avec Claude (Anthropic), *Comprendre la preuve formelle d'Alpöge de l'hypothèse de Riemann généralisée — une exposition en cinq questions*, version 4.4.1, 27 novembre 2026 : [synthèse](synthese.html).
+- [Syn] G. Rozsavolgyi, avec Claude (Anthropic), *Comprendre la preuve formelle d'Alpöge de l'hypothèse de Riemann généralisée — une exposition en cinq questions*, version 5.7, 30 novembre 2026 : [synthèse](synthese.html).

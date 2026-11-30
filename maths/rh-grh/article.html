@@ -251,7 +251,7 @@ de dix-sept millions de lignes</h1>
 Riemann généralisée</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
 <p class="author">Relecture : ChatGPT (OpenAI)</p>
-<p class="date">Article de méthode, version 1.3.1, 27 novembre 2026</p>
+<p class="date">Article de méthode, version 1.6.1, 30 novembre 2026</p>
 <div class="abstract">
 <div class="abstract-title">Résumé</div>
 <p>En novembre 2026, L. Alpöge a publié une preuve formelle, en Lean, de
@@ -309,6 +309,10 @@ portées, remplaçables</a></li>
 <li><a href="#discussion" id="toc-discussion">9. Discussion</a></li>
 <li><a href="#annexe.-reproductibilité"
 id="toc-annexe.-reproductibilité">Annexe. Reproductibilité</a></li>
+<li><a
+href="#annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse"
+id="toc-annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse">Annexe
+technique. Lectures de l’export transférées de la synthèse</a></li>
 <li><a href="#outils-et-déclaration-dusage-de-lia"
 id="toc-outils-et-déclaration-dusage-de-lia">Outils et déclaration
 d’usage de l’IA</a></li>
@@ -317,9 +321,12 @@ d’usage de l’IA</a></li>
 </nav>
 <p><em>English version: translation of version 1.3 in preparation. Texte
 compagnon, consacré au contenu mathématique : <a
-href="synthese.html">synthèse</a>. Outils : <a href="tools/">tools/</a>.
-Le rôle de chacun est précisé dans la déclaration d’usage de l’IA, en
-fin d’article.</em></p>
+href="synthese.html">synthèse</a>. Depuis la version 1.4, l’<a
+href="#annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse">annexe
+technique</a> reçoit les lectures détaillées de l’export que la synthèse
+ne garde plus. Outils : <a href="tools/">tools/</a>. Le rôle de chacun
+est précisé dans la déclaration d’usage de l’IA, en fin
+d’article.</em></p>
 <blockquote>
 <p><strong>Statut des énoncés.</strong> La validité formelle n’est pas
 en cause : compilation complète, axiomes standard (<code>propext</code>,
@@ -991,39 +998,62 @@ suffit-elle à exclure les zéros, et pourquoi seulement sur des fenêtres
 ? (synthèse, §§ 1.4–1.5).</p>
 <p><em>Nœud.</em></p>
 <pre><code>zeroFreeOn_of_tiedWin_cyc :
-  1 &lt; λ → (∀ ψ, ChebyshevInequalityOnWindows core Tied (Level.cyc ψ))
-        → (∀ ψ, Level.FormB (Level.cyc ψ))
-        → (∀ ψ, ChebyshevInequalityAtWindowScale core Tied λ (Level.cyc ψ))
+  1 &lt; λ → (∀ ψ, Q ψ → ChebyshevInequalityOnWindows core Tied (Level.cyc ψ))
+        → (∀ ψ, Q ψ → Level.FormB (Level.cyc ψ))
+        → (∀ ψ, Q ψ → ChebyshevInequalityAtWindowScale core Tied λ (Level.cyc ψ))
         → ZeroFreeOn Q</code></pre>
-<p><code>Level.FormBAt</code> énonce le critère de Landau localisé : si
-<span class="math inline">\(\{y: G_\psi(y)\le y^\theta\}\)</span>
-contient des fenêtres <span class="math inline">\([Y,Y^\lambda]\)</span>
-pour des <span class="math inline">\(Y\)</span> arbitrairement grands,
-aucune des fonctions L du niveau n’a de zéro de partie réelle <span
-class="math inline">\(&gt;\theta\)</span>. La quantité majorée,
-<code>Level.Gm</code>, est une combinaison positive <span
-class="math inline">\(G(y)+\sum_\psi\mathrm{wt}(\psi)\operatorname{Re}g(y,\chi_\psi)\)</span>.
-Sur le chemin principal (<code>Level.cyc</code>), tous les poids
-<code>wt</code> valent <span class="math inline">\(1/(3o+1)\)</span>, et
-ce profil se retrouve dans l’échantillonnage des classes de Frobenius
-par l’hôte (<code>Frame.lam</code> : <span
-class="math inline">\(4/(3o+1)\)</span> pour la classe neutre, <span
-class="math inline">\(3/(3o+1)\)</span> ailleurs, consommé par
-<code>BernoulliSumsFrobeniusOrbits.topsFrame</code>).</p>
-<p><em>Graphe.</em> Toute la réduction analytique pèse moins de 0,1 %.
-Le critère en fenêtres est démontré par <code>Comparison₂.formB</code>
-et <code>Deduction.zeroFree_of_rpow_window</code>, environ 140 000
-lignes pour une centaine de déclarations propres ; on y lit un noyau
-gamma (<code>iteratedDeriv_laplace</code>), une borne de Chernoff
-(<code>landau_tails_chernoff</code>) et un lemme de dichotomie
-(<code>landau_dichotomy</code>). Le nœud demande en retour
-<code>ChebyshevInequalityOnWindows</code>, fourni par
-<code>level_gm_le_on_family_scales</code> (337 déclarations propres) dès
-qu’une famille porte une <code>ChainTied</code> à chaque échelle.</p>
-<p><em>Ouvert.</em> La nouveauté de la forme en fenêtres, que
-Slijepčević souligne [S], et la possibilité de la remplacer par un
-théorème d’oscillation classique [H]. C’est un premier candidat de
-court-circuit (§ 8).</p>
+<p>Prenons un caractère primitif <span
+class="math inline">\(\psi\)</span>. L’hôte nous donne accès aux
+premiers sur certaines fenêtres <span
+class="math inline">\([Y,Y^\lambda]\)</span>, où <span
+class="math inline">\(\lambda&gt;1\)</span> est fixé. L’énoncé
+<code>Level.FormBAt</code> dit ce que l’on peut en tirer. Pour <span
+class="math inline">\(0&lt;\theta&lt;1\)</span>, si la somme <span
+class="math inline">\(G_\psi(y)\)</span> reste sous <span
+class="math inline">\(y^\theta\)</span> sur des fenêtres entières
+arbitrairement éloignées, aucune fonction L du niveau n’a de zéro de
+partie réelle <span class="math inline">\(&gt;\theta\)</span>. Les poids
+des caractères dans cette somme, <span
+class="math inline">\(1/(3o+1)\)</span> sur le niveau cyclique, se
+lisent aussi dans la fréquence des classes de Frobenius échantillonnées
+par l’hôte (§ 5.3).</p>
+<p><em>Graphe.</em> La réduction analytique pèse moins de 0,1 % du
+volume de la fermeture en lignes d’export (poids dominé). Le critère en
+fenêtres (<code>Comparison₂.formB</code>,
+<code>Deduction.zeroFree_of_rpow_window</code>) représente environ 140
+000 lignes pour une centaine de déclarations propres. On y rencontre le
+noyau gamma, les bornes de Chernoff et la dichotomie sur les pôles. Le
+passage décisif se voit dans <code>landau_window_key</code>. Une fenêtre
+détermine un ordre de dérivation <span class="math inline">\(k\)</span>
+qui convient à <strong>toutes</strong> les hauteurs <span
+class="math inline">\(\sigma+it\)</span>. On peut donc choisir ensuite
+<span class="math inline">\(t\)</span> pour isoler un pôle. L’estimation
+utilise seulement la partie positive de la somme sur la fenêtre, ce qui
+explique pourquoi une majoration suffit. La déduction sous les
+hypothèses de <code>PoleData</code> est exposée dans la <a
+href="synthese.html#sur-des-fenêtres-seulement">synthèse, § 1.5</a>.</p>
+<p><em>Raccord.</em> On pourrait disposer d’un hôte qui échantillonne
+bien les caractères et d’un autre qui vérifie la borne de
+Tate–Shafarevich. Lequel servirait alors à construire la chaîne ? La
+requête <code>GChi</code> réunit les deux propriétés sur le même hôte.
+Avec cette requête et <span class="math inline">\(\lambda=3/2\)</span>,
+<code>zeroFreeAll_of_topG</code> obtient les exposants <span
+class="math inline">\(e_D,e_L\)</span> avant le choix de <span
+class="math inline">\(\varepsilon\)</span>. Fixons maintenant un point
+<span class="math inline">\(s\)</span> à droite de la droite critique.
+On choisit <span class="math inline">\(\varepsilon\)</span> assez petit
+pour ce point, puis <code>level_of_tiedWin</code> applique la majoration
+à la famille fournie pour ce <span
+class="math inline">\(\varepsilon\)</span>.<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+Chacune de ses fenêtres assez éloignées convient à Landau. Le changement
+de module achève la déduction pour tous les caractères sous la garde en
+<span class="math inline">\(s=1\)</span>. La construction arithmétique
+des hôtes et des chaînes reste une hypothèse de cette reconstruction. <a
+href="synthese.html#le-ε-et-la-conclusion">Synthèse, § 6.4</a>.</p>
+<p><em>Ouvert.</em> Slijepčević souligne la nouveauté de la forme en
+fenêtres [S]. Un remplacement par un théorème d’oscillation classique
+[H] serait un premier candidat de court-circuit (§ 8).</p>
 <h3 id="une-identité-exacte-ch_balance">5.3 Une identité exacte :
 <code>ch_balance</code></h3>
 <p><em>Question.</em> Qu’est-ce que la chaîne compare exactement à son
@@ -1057,21 +1087,26 @@ la situe sous <code>ch_core</code>, puis <code>core_gm</code>, sur le
 chemin de <code>allChi</code>. La traduction mathématique et
 l’explication du rôle (soustraire exactement le terme principal) restent
 le travail du lecteur.</p>
-<p><em>Raccord.</em> Le passage de <code>De</code> à la majoration de
-<code>Level.Gm</code> est reconstruit à partir du terme de
-<code>core_gm</code>. Une objection naturelle est qu’une somme sur des
-colonnes ne borne qu’une moyenne, non chacun de ses termes. La preuve
-l’évite ainsi. Le lemme <code>gmA_eq</code> établit que la combinaison
-produite par la somme sur les colonnes, pondérée par <span
-class="math inline">\(1/(3o+1)\)</span> sur les caractères « gardés » du
-niveau, est <strong>identiquement</strong> <code>Level.Gm</code> : la
-cible est cette combinaison à coefficients positifs, celle sur laquelle
-Landau opère (§ 5.2). Les caractères parasites, non gardés, sont bornés
-<strong>un par un</strong> (<code>sigA_le</code>, par l’hypothèse
-ponctuelle <code>EAtH.bdG</code> que fournit le choix des paires ;
-synthèse, § 3.4). Et l’échantillonnage des colonnes respecte le profil 4
-: 3 à <span class="math inline">\(x^{-1+\varepsilon}\)</span> près
-(<code>EAtH.shares</code>).</p>
+<p><em>Raccord.</em> Une moyenne sur les colonnes semble nous éloigner
+de la somme précise que demande Landau. Or les caractères gardés ont
+exactement les poids de <span class="math inline">\(G_\psi\)</span>
+(<code>gmA_eq</code>). On peut majorer séparément les caractères
+parasites (<code>sigA_le</code>). Le profil d’échantillonnage de l’hôte
+est ici essentiel, avec un poids <span
+class="math inline">\(4/(3o+1)\)</span> pour la classe neutre et <span
+class="math inline">\(3/(3o+1)\)</span> ailleurs, à <span
+class="math inline">\(x^{-1+\varepsilon}\)</span> près.</p>
+<p>Il reste un facteur que le simple comptage des colonnes ne révèle
+pas. Quand on somme sur les translatés, l’orthogonalité fait apparaître
+<strong>la densité des places épaisses</strong>, <span
+class="math inline">\(\delta_2=|T_2|/|H|\)</span>, avec le coefficient
+<span class="math inline">\(\delta_2/2\)</span>. Pour revenir à <span
+class="math inline">\(G_\psi\)</span>, il faut diviser par ce
+coefficient. L’hôte garantit <span class="math inline">\(\delta_2\ge
+x^{-\varepsilon}\)</span>. C’est ainsi qu’une propriété de l’échantillon
+intervient dans l’exposant final <span
+class="math inline">\(1/2+(e_D+e_L+7)\varepsilon\)</span>. <a
+href="synthese.html#le-ε-et-la-conclusion">Synthèse, § 6.4</a>.</p>
 <h3 id="le-cœur-quatorze-interfaces">5.4 Le cœur : quatorze
 interfaces</h3>
 <p><em>Question.</em> Comment la majoration de <code>gapA</code>
@@ -1307,6 +1342,19 @@ consécutives. Sans cette condition, la borne d’une suite de <span
 class="math inline">\(R\)</span> lettres épaisses est en <span
 class="math inline">\(R^2\)</span> : la propriété de fenêtre sert à
 éviter cette majoration quadratique.</p>
+<p><em>Recoupement.</em> La reconstruction d’Adriazola [Ad, §§ 7 à 12]
+donne, pour ζ et sous hypothèses, le contenu mathématique que ces
+lectures encadrent sans l’atteindre : le gain tronqué sort du calcul de
+hauteur 2, avec pour seuil le nombre de colonnes du diagramme de Young à
+la position qu’atteint le Frobenius, c’est-à-dire le nœud du plus haut
+poids ; la somme de premiers lui est comparée terme à terme, avec un
+reste logarithmique ; et le gain renforcé se paie par un indice de
+réseaux de Hecke (synthèse, §§ 3.5 et 4.3). Le programme de flot
+(<code>lpF</code>), le rang à précision (<code>GoodRankK</code>) et
+l’assemblage des arêtes, reconstruits à partir de l’export, sont
+détaillés dans l’annexe technique (T.1). Le rapprochement entre son
+hypothèse de non-dégénérescence de Hecke et <code>LPprime</code> est une
+conjecture d’appariement (§ 9.5).</p>
 <p><em>Ouvert.</em> Ce comptage (<code>cloud_count</code>), et les
 relèvements d’arcs (modules de Wach) qui démontrent le Théorème B. C’est
 la première des trois articulations ouvertes (§ 7.2).</p>
@@ -1349,9 +1397,19 @@ fois par premier, avec un <strong>facteur de multiplicité
 explicite</strong> <span class="math inline">\(d_{Z_0}(j)\)</span> : ce
 n’est pas une injection conjointe des défauts locaux dans un groupe de
 Tate–Shafarevich. Les places concernées sont celles dont la
-caractéristique est l’un des deux premiers de l’hôte, sous une condition
-de « caractères appariés » (<code>PairedCharacterConditionAlt</code>)
-qui exige la finitude des longueurs de Ш.</p>
+caractéristique est l’un des deux <strong>premiers de niveau</strong> de
+l’hôte, <span class="math inline">\(g_0\ne g_1\)</span>
+(<code>Host.g</code>, <code>Host.g_level</code>,
+<code>Host.g_ne</code>), et non <span class="math inline">\(q\)</span>
+ou <span class="math inline">\(d\)</span> : l’hypothèse de
+<code>PairedCharacterConditionAlt</code> est
+<code>NData.l i = Host.g host k</code>, avec <code>k : Fin 2</code>
+(relu sur l’export le 28/11/2026 ; la formulation antérieure, « l’un des
+deux premiers de l’hôte », était ambiguë). Cette condition de «
+caractères appariés » exige la finitude des longueurs de Ш. C’est aussi
+ce que dit la reconstruction d’Adriazola, où Ш n’intervient qu’aux deux
+« premiers générateurs » <span class="math inline">\(g_0,g_1\)</span>
+[Ad, § 17.2].</p>
 <p>La fiche de la donnée locale (<code>NData</code>) et la définition du
 défaut vont plus loin. Le défaut local <code>etaLoc</code> est la
 longueur du quotient de la projection du réseau de Hecke sur les espaces
@@ -1803,17 +1861,29 @@ preuve, ce seraient ceux-ci.</p>
 <tbody>
 <tr>
 <td><code>zeroFreeOn_of_tiedWin_cyc</code></td>
-<td>majoration sur des fenêtres ⇒ pas de zéro pour <span
+<td>familles et majoration sur leurs fenêtres, critère de Landau ⇒
+non-annulation pour <span
 class="math inline">\(\operatorname{Re}s&gt;\tfrac12\)</span></td>
 <td style="text-align: center;">5.2</td>
-<td style="text-align: center;">4 (global), 3 (fenêtres)</td>
+<td style="text-align: center;">4 pour la déduction sous ces trois
+hypothèses</td>
+</tr>
+<tr>
+<td><code>Comparison₂.formB</code></td>
+<td>critère analytique de Landau sur des fenêtres arbitrairement
+éloignées</td>
+<td style="text-align: center;">5.2</td>
+<td style="text-align: center;">4 sous les données de croissance, de
+prolongement et de résidus de <code>PoleData</code></td>
 </tr>
 <tr>
 <td><code>level_gm_le_on_family_scales</code></td>
-<td>chaîne liée à chaque échelle ⇒ <span
-class="math inline">\(G_\psi(x)\le x^{1/2+O(\varepsilon)}\)</span></td>
-<td style="text-align: center;">5.2</td>
-<td style="text-align: center;">3</td>
+<td>chaîne et hôte compatibles à chaque échelle ⇒ <span
+class="math inline">\(G_\psi(x)\le
+x^{1/2+(e_D+e_L+7)\varepsilon}\)</span></td>
+<td style="text-align: center;">5.2–5.3</td>
+<td style="text-align: center;">4 sous les certificats de pentes et de
+caractères</td>
 </tr>
 <tr>
 <td><code>ch_balance</code></td>
@@ -1824,10 +1894,11 @@ class="math inline">\(\mathrm{ASK}-\mathrm{MAIN}=\mathrm{De}\)</span></td>
 </tr>
 <tr>
 <td><code>core_gm</code>, <code>gmA_eq</code></td>
-<td>la somme sur les colonnes est exactement <code>Level.Gm</code> ;
-parasites bornés un par un</td>
+<td>la somme gardée donne <code>Level.Gm</code> après normalisation,
+avec <span class="math inline">\(\delta_2\ge x^{-\varepsilon}\)</span>
+et contrôle des parasites</td>
 <td style="text-align: center;">5.3</td>
-<td style="text-align: center;">3</td>
+<td style="text-align: center;">4 pour cette déduction</td>
 </tr>
 <tr>
 <td><code>frame_at_of</code>, <code>DivData.Bk</code></td>
@@ -2185,10 +2256,24 @@ L’inertie mesurée n’explique pas la compression globale.</li>
 <code>New.grh</code> → <code>star_inequality</code> (l’inégalité
 principale <span class="math inline">\(m\cdot\mathrm{rem}\le
 fa\log^5b\)</span>, 72 % des déclarations) →
-<code>integral_forms_long</code> (une borne inférieure de covolume plus
-indice, 45 %) → bornes de dénominateurs de Selmer → construction de
-représentations galoisiennes (19 %).</li>
+<code>integral_forms_long</code> (une borne inférieure sur le logarithme
+du déterminant de Gram augmenté de deux fois le coût d’intégralité, 45
+%) → bornes de dénominateurs de Selmer → construction de représentations
+galoisiennes (19 %).</li>
 </ul>
+<p>Le mot « indice » invite ici à un rapprochement trompeur. Chez
+Sernau, <code>IndexLe</code> mesure ce que coûtent, premier par premier,
+les combinaisons qui rendent les formes entières pour toutes les
+torsions admises. Dans la preuve d’origine,
+<code>IndefSide.boundsMu</code> part d’une majoration du covolume de
+chaque module et utilise les corrections de recollement pour borner la
+pente du dual. On sait suivre chaque quantité jusqu’à son emploi. Pour
+passer d’une preuve à l’autre, il faudrait encore identifier les
+réseaux, leurs métriques et les directions que Sernau doit ajouter quand
+la famille est de rang incomplet. Le cas de deux réseaux rationnels de
+même rang permet de faire le calcul à la main. <a
+href="synthese.html#atelier-5.-la-comparaison-dans-un-réseau">Synthèse,
+atelier 5</a>.</p>
 <p><strong>Une transformation locale, recompilée.</strong> Sur l’édition
 compacte, compilée localement (2 h 15, 6,6 Go, axiomes standard), nous
 avons retiré du Théorème B court (<code>Data.enough_forms</code>) ses
@@ -2268,9 +2353,13 @@ l’application globale demande H12, et la construction de données
 satisfaisant simultanément ces contrats n’est pas reconstruite.
 Slijepčević [S] donne une esquisse complète, comparée au source ;
 Adriazola [Ad] remonte depuis <code>riemannHypothesis</code> et réécrit
-chaque mécanisme en mathématiques usuelles, en listant les énoncés
-internes encore admis. Ces textes sont plus complets que le nôtre sur le
-contenu ; ils suivent l’ordre déductif ou celui du code source.</p>
+chaque mécanisme en mathématiques usuelles ; sa version du 27/11/2026
+(73 pages, cas de ζ) démontre la réduction analytique et énonce un
+théorème conditionnel, sous vingt-deux hypothèses qu’il nomme
+<em>landmines</em> et qu’il dit ne pas avoir encore appariées aux
+déclarations Lean (§ 9.5). Ces textes sont plus complets que le nôtre
+sur le contenu ; ils suivent l’ordre déductif ou celui du code
+source.</p>
 <p><strong>Analyses du graphe.</strong> Le « blueprint » de jae-63 [B]
 indexe le source et dessine les déclarations à profondeur au plus 4 de
 l’énoncé. Le dépôt de sounkou-bioinfo [G] lit l’export avec un outil en
@@ -2329,6 +2418,357 @@ alt="Une reconstruction itérative. Le repérage des interfaces se calcule ; leu
 des interfaces se calcule ; leur regroupement, leur traduction et leur
 interprétation sont des opérations sémantiques.</figcaption>
 </figure>
+<h3 id="apparier-une-reconstruction-conditionnelle-à-lexport">9.5
+Apparier une reconstruction conditionnelle à l’export</h3>
+<p>La reconstruction d’Adriazola [Ad] et la lecture par le graphe ont
+des forces complémentaires. La première démontre, sous hypothèses, le
+contenu de l’étage de fabrication que nous n’atteignons pas ; la seconde
+sait dire si un énoncé figure dans l’artefact, sous quelle forme, et qui
+le consomme. Son auteur pose lui-même la condition : une hypothèse
+admise hérite du contrôle de Lean dès qu’on l’a
+<strong>appariée</strong> à une déclaration, ce qui demande que l’énoncé
+Lean dise ce que dit le texte et que les objets soient les mêmes. C’est
+un raccord au sens du § 7.1, et les outils du § 3.4 s’y appliquent.
+Trois issues sont possibles pour chaque hypothèse :</p>
+<ol type="1">
+<li><strong>appariée</strong> : énoncé équivalent, objets identifiés
+(niveau « identification » de l’échelle des raccords) ;</li>
+<li><strong>écart</strong> : la différence est documentée, et l’on sait
+laquelle des deux formulations corriger ;</li>
+<li><strong>absente</strong> : l’énoncé n’existe pas dans l’export, et
+l’hypothèse reste à démontrer.</li>
+</ol>
+<p>Le tableau qui suit est un point de départ, non un résultat (il suit
+une lecture complète de [Ad]). Toutes les lignes ont été confrontées
+énoncé contre énoncé, sauf les quatre énoncés de budget et d’existence
+(29/11/2026 : carnet, E23 à E29) ; l’état de chacune est indiqué.
+Ailleurs, les déclarations indiquées sont des
+<strong>candidates</strong>, repérées par leur rôle dans nos
+lectures.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hypothèse de [Ad]</th>
+<th>Contenu</th>
+<th>Déclarations candidates</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17.3, théorème 17.10</td>
+<td>borne du défaut aux deux premiers générateurs par des longueurs de
+Ш, le nombre de classes et des termes de taille ; borne du défaut total
+par étage</td>
+<td><code>TwistedPlaces.GeneratorPrimeEtaBound</code>,
+<code>etaAt_le_g</code>, <code>etaLoc_le_rhs_alt</code> ;
+<code>etaSum_le</code>, <code>vvTerm</code>, <code>gset</code></td>
+<td><strong>appariés</strong> (carnet, E28) : <span
+class="math inline">\(\eta_{j,l}\le\log l\cdot d_j^0(Cx^C\eta_{\rm
+sz}+2/l^2+VV_r+v_{hE})\)</span>, terme pour terme ; <code>etaSum</code>
+<span class="math inline">\(=H_j\)</span>, <code>vvTerm</code> <span
+class="math inline">\(=V_l\)</span>. Lean somme <code>vvTerm</code> sur
+tous les premiers et remplace son <span class="math inline">\(R_j^{\rm
+tw}\)</span> par une table par classes de premiers</td>
+</tr>
+<tr>
+<td>17.9, corollaire 17.19</td>
+<td><span class="math inline">\(V_{g_0}+V_{g_1}\)</span> et le défaut
+hors des générateurs dans le budget par étage</td>
+<td><code>VVle</code>, <code>VWin</code> (toutes les longueurs finies,
+somme sur tout ensemble fini de premiers) ; table <code>lamB</code> et
+clauses de <code>AdmT</code> ; <code>LinkN_at</code>,
+<code>DIVinN_at</code></td>
+<td>première moitié <strong>appariée</strong> par un énoncé plus fort ;
+seconde moitié de forme différente (E28) ; le corollaire est
+<code>DIVinN_at</code></td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>intégralité du noyau thêta renormalisé en coordonnées de groupe
+formel</td>
+<td><code>normalisedFamily_standardBases_integrality</code> (qui conclut
+<code>ThetaExpansionAllPlaces</code>) ; forme locale
+<code>Loc.B0</code>, dans <code>Loc.AdmB</code></td>
+<td><strong>appariée</strong> (carnet, E23) : même énoncé, mêmes objets
+(idéal premier à <span class="math inline">\(2d\)</span>, <span
+class="math inline">\(\delta^{12}=\Delta\)</span>, signe <span
+class="math inline">\(-1\)</span>), théorème démontré, sur le chemin de
+<code>allChi</code> par <code>hServ</code>. Les facteurs de cadre
+relèvent de 11.3</td>
+</tr>
+<tr>
+<td>10.1, 11.3</td>
+<td>des coefficients de jets aux réseaux de formes entières, sur un
+modèle local commun</td>
+<td><code>FormalGroupSystem.adm7</code> (10.1) et le groupe
+<code>adm2</code>–<code>adm7</code> de
+<code>FormalGroupSystem.admitted</code> ; pour la chaîne réelle :
+<code>admissible_at_each_site</code>, sous <code>AdmAtEnt2</code>,
+démontré par
+<code>inert_theta_admissibility_of_complex_multiplication</code></td>
+<td><strong>appariées dans leur forme, producteur identifié</strong>
+(carnet, E25 et E26) : théorème sur le chemin de <code>allChi</code> par
+<code>servH_row</code> ; contenu non lu (environ 2 M de lignes)</td>
+</tr>
+<tr>
+<td>10.3, lemme 10.4</td>
+<td>transport d’un opérateur de Hecke à travers un relèvement</td>
+<td><code>KernelCommutationUpToUnits</code></td>
+<td><strong>appariés</strong> (E25) : même relation, mêmes polynômes
+symétriques élémentaires en <span class="math inline">\(t_r+1\)</span>
+variables ; démontré</td>
+</tr>
+<tr>
+<td>12.3, et proposition 12.4</td>
+<td>non-dégénérescence locale de Hecke avec des parts <span
+class="math inline">\(\kappa_v\)</span> ; borne de l’indice de la
+source</td>
+<td><code>SelectionLemmas.Conclusion1</code>, démontré par
+<code>theta_kernel_expansion</code> à partir de <code>LPprime</code>
+(étape élémentaire : <code>RestJ</code>) ; instance réelle
+<code>LemmaVVolumeGeneral</code>, d’où les deux premières clauses de
+<code>admG1</code></td>
+<td><strong>appariées</strong> (carnet, E23 et E24) : mêmes énoncés et
+mêmes constantes, <span class="math inline">\(p^{\tau+\beta S}M\subseteq
+P+\operatorname{span}C_\beta\)</span> avec <span
+class="math inline">\(\lvert C_\beta\rvert\le
+d\,m^{\beta+1}e_{\beta+1}(\kappa)\)</span>, puis longueur <span
+class="math inline">\(\le e(d\tau+2S\sigma d)\)</span> ; <code>NP</code>
+est sa source <span class="math inline">\(\Lambda\)</span>,
+<code>yProd</code> son <span class="math inline">\(y_C^m\)</span></td>
+</tr>
+<tr>
+<td>10.5 (démontré chez lui), corollaire 9.2</td>
+<td>divisibilité de la chaîne sur la source</td>
+<td><code>LowTermBound</code> (abstrait), <code>UAt</code> (chaîne
+tordue réelle), <code>Pend.LowAt</code> ; théorème
+<code>prv_and_kernel_commutation_up_to_units_of_rests</code></td>
+<td><strong>appariés</strong> (E25), sur le chemin de
+<code>allChi</code> par les lignes servies. Sur la branche
+<code>LinkG</code>, la clause correspondante de <code>admG1</code> est
+satisfaite par une chaîne nulle (<code>zeroCh</code>,
+<code>vKge_zero</code>) : elle y est portée, non exploitée</td>
+</tr>
+<tr>
+<td>(théorème 9.1, démontré chez lui)</td>
+<td>gain tronqué <span class="math inline">\(g_A\)</span></td>
+<td><code>ThmAGauss</code>, <code>topTerm</code>, <code>capL</code>,
+<code>Fnum</code>, <code>split_bound_eleven_one</code></td>
+<td><strong>appariée dans sa forme</strong> (E23) : même seuil
+(<code>capL</code> <span class="math inline">\(=C_s\)</span>) ; Lean
+ajoute un terme de flot et retranche <span
+class="math inline">\(\gamma\,\mathrm{Wcap}\)</span></td>
+</tr>
+<tr>
+<td>10.6</td>
+<td>inclusions aux deux extrémités de la chaîne</td>
+<td>source : <code>G.NP</code> (E24) ; cible, côté chaîne :
+<code>TwU.CmpLite</code> (E26)</td>
+<td><strong>en partie</strong> ; l’auteur signale qu’aucune déclaration
+ne correspond exactement</td>
+</tr>
+<tr>
+<td>13.1</td>
+<td>l’application de périodes est entière, de hauteur bornée</td>
+<td><code>DivData.OneMapIntoCC</code> et la clause
+<code>htMap … ≤ h</code> de <code>LatGeom</code> ; clauses de
+<code>LinkDIV_at</code></td>
+<td><strong>appariée dans sa forme</strong> (E26) ; producteur non
+remonté</td>
+</tr>
+<tr>
+<td>(théorème 13.4, démontré chez lui)</td>
+<td>inégalité de pente moyenne pour une famille</td>
+<td><code>Formalism.HN.TheoremF</code>, <code>Lnk.Frame_at</code></td>
+<td><strong>apparié</strong> hypothèse par hypothèse (E26) ; son reste
+est plus fort que celui de Lean</td>
+</tr>
+<tr>
+<td>14.5</td>
+<td>bornes de Gram des périodes de Bessel</td>
+<td><code>LinkS_at</code> (conclusion du théorème S),
+<code>InputSG</code></td>
+<td><strong>appariée</strong> (E26) : mêmes trois bornes, même
+normalisation par <span class="math inline">\(D^*\)</span>, même <span
+class="math inline">\(\sigma=x^{-C_H}\)</span> ; sur le chemin de
+<code>allChi</code></td>
+</tr>
+<tr>
+<td>14.2, lemme 14.4</td>
+<td>colonnes de Bessel représentant les applications de périodes ;
+restriction par isométries</td>
+<td><code>BesselId</code> (clause de <code>LinkDIV_at</code>) ;
+<code>Lnk.MatReal_at</code>, <code>frame_at_of</code></td>
+<td><strong>appariée</strong> (E27) :
+<code>Bu u φ F = a · besS u (U φ) (V F)</code>, <span
+class="math inline">\(a\ne0\)</span>, une identification commune de la
+cible</td>
+</tr>
+<tr>
+<td>15.1, théorème 15.2</td>
+<td>hauteur de l’application de périodes et pente de la cible</td>
+<td>septième et neuvième clauses de <code>LinkDIV_at</code> (borne
+(3.5), variation de <span class="math inline">\(h_u+A\log T_u\)</span>)
+; producteur <code>linkDIVt_of_rowsF</code></td>
+<td>conséquence <strong>appariée</strong> (E27) ; l’hypothèse elle-même
+(normes des noyaux, facteurs de cadre) non confrontée ; producteur non
+lu</td>
+</tr>
+<tr>
+<td>théorème 16.5 (démontré chez lui)</td>
+<td>correction finie par étage</td>
+<td>huitième clause de <code>LinkDIV_at</code></td>
+<td><strong>apparié</strong> (E27) : <span class="math inline">\(\lvert
+E_{uj}-A\log(g_0g_1)\rvert\le C\,B_0\)</span></td>
+</tr>
+<tr>
+<td>15.3, proposition 15.4</td>
+<td>formule de masse ; premier auxiliaire <span
+class="math inline">\(T_u\)</span></td>
+<td><code>SiegelMassRatioCM</code>, théorème
+<code>massRatio_all_unramified_cmFields</code> ;
+<code>Lnk.Count_at</code>, <code>count_at_of</code></td>
+<td><strong>appariées</strong> (E27) : même rapport de masses, avec
+<span class="math inline">\(c=1\)</span> ; <code>IsCMUnram</code> ne
+pose aucune condition en 2, ce qui tranche le point laissé ouvert par
+l’auteur ; mêmes encadrements de <span class="math inline">\(\log
+T_u\)</span></td>
+</tr>
+<tr>
+<td>15.5, proposition 15.6</td>
+<td>réseau de base ; minoration de sa pente</td>
+<td><code>Lnk.SlopesM_at</code>, <code>slopesMF_of_count</code></td>
+<td>conséquence <strong>appariée</strong> (E27), même erreur <span
+class="math inline">\(N_TaL(1+m/k)\)</span> ; la description du réseau
+par invariants non confrontée</td>
+</tr>
+<tr>
+<td>17.16, proposition 17.17, 17.18</td>
+<td>cadre hermitien des réseaux de Hecke ; le discriminant du réseau
+projeté est le défaut plus un multiple du rang ; il entre dans la pente
+de la cible</td>
+<td><code>BlockDat.etaW</code> (longueur locale de <code>Tl</code> par
+<code>cutZ</code>) ; <code>DefFam.jw_le</code> ;
+<code>Indef.IndefSide.boundsMu</code></td>
+<td><strong>localisées et appariées dans leur forme</strong> (carnet,
+E29) : <code>jw ≤ etaJW + dZ·(…)</code>, puis <span
+class="math inline">\(\mu(R^\vee)\le\mathrm{meanLog}\,\kappa+\sum
+l_3+\dots+\sum_jE_2(j)\)</span> où <span
+class="math inline">\(E_2\)</span> est la somme pondérée des indices
+tordus divisée par le rang. Réseaux et forme non dépliés</td>
+</tr>
+<tr>
+<td>17.2, 17.5</td>
+<td>élagage des réseaux de Hecke ; comparaisons Hecke–Galois aux autres
+premiers</td>
+<td><code>restRowsFiniteGroupCard</code> ; hypothèses de
+<code>PairedCharacterConditionAlt</code>,
+<code>NLink.Hypotheses₂</code></td>
+<td>candidates, non comparées</td>
+</tr>
+<tr>
+<td>(16.4), (16.5), définitions</td>
+<td>exposants de la correction finie, dont le programme de flot sur
+l’orbite</td>
+<td><code>EatC</code>, <code>EatI</code>, <code>EatX</code>,
+<code>EatT</code> (cités par l’auteur), <code>lpF</code>,
+<code>LemmaFe</code></td>
+<td>transcrites de la source par l’auteur ; un terme d’orbite non encore
+énoncé chez lui</td>
+</tr>
+<tr>
+<td>18.3</td>
+<td>une même famille en chaque point de chaque fenêtre</td>
+<td><code>nonempty_hyps_definite_side_of_closed_bound</code>,
+<code>HypsAlt</code>, <code>GChi</code></td>
+<td><strong>écart</strong> : un décalage par point chez lui, tous les
+décalages dans la source</td>
+</tr>
+<tr>
+<td>(§ 7, écart de nœuds)</td>
+<td><span class="math inline">\(c_h\ge755\)</span> pour coïncider avec
+la source</td>
+<td>l’enregistrement standard cité par l’auteur (<span
+class="math inline">\(T_O=\lceil x^{377}\rceil\)</span>, <span
+class="math inline">\(4T_O^2+2t_r\le h_0\)</span>)</td>
+<td><strong>écart</strong> corrigé par l’auteur</td>
+</tr>
+</tbody>
+</table>
+<p>La proposition 3.1 de [Ad] (le bilan des sept inégalités) n’est pas
+une hypothèse : elle est démontrée chez lui, et son analogue est
+<code>each_unit_bound_statement</code> (§ 5.4 ; annexe technique, T.5).
+Les deux dérivations ont le même certificat.</p>
+<p><strong>Bilan au 29/11/2026</strong> (carnet, E23 à E28). Sur les
+vingt-deux hypothèses de [Ad], sept sont appariées (8.3, 10.3, 12.3,
+14.2, 14.5, 15.3, 17.3), trois le sont dans leur forme avec un
+producteur identifié ou localisé (10.1, 11.3, 13.1), deux en partie
+(10.6, 17.9), deux ne le sont que par leur conséquence (15.1 par le
+théorème 15.2, 15.5 par la proposition 15.6), deux ont des candidates
+non comparées (17.2, 17.5), et quatre sont des énoncés de budget ou
+d’existence, non confrontés (6.1, 12.6, 13.5, 18.3). Les hypothèses
+17.16 et 17.18 (le cadre hermitien des réseaux de Hecke, l’entrée du
+discriminant dans la pente de la cible) rejoignent le groupe « forme
+appariée », qui compte donc cinq hypothèses. Onze de ses théorèmes ont
+un analogue démontré dans l’export : 3.1, 9.1, 10.4, 10.5, 12.4, 13.4,
+15.4, 15.6, 16.5, 17.10, 17.17. <strong>Aucune hypothèse confrontée
+n’est absente de l’export.</strong> Dans un cas l’appariement tranche
+une question que l’auteur laissait ouverte : la formule de masse est
+certifiée sans condition au premier 2 (<code>IsCMUnram</code> n’en
+contient pas). Aucune hypothèse confrontée ne s’est révélée absente.</p>
+<p><strong>Quand la reconstruction affirme plus que l’export.</strong>
+L’appariement a un sens précis : il transfère la certification de Lean à
+l’énoncé de la reconstruction, pas à sa démonstration, et seulement dans
+la mesure où les énoncés coïncident. Deux cas montrent la limite. Le
+théorème 13.4 de [Ad] conclut avec un reste <span
+class="math inline">\(4\min\{U,H\}\)</span>, sans terme <span
+class="math inline">\(\log\lvert\mathcal W\rvert\)</span> ;
+<code>TheoremF</code> conclut avec <span
+class="math inline">\(4u\log(1+H/u)+\log\lvert\mathcal W\rvert\)</span>,
+qui est plus faible dès que <span
+class="math inline">\(H\ge(e-1)u\)</span>. Sa proposition 12.4 borne
+l’indice par <span class="math inline">\(d_u\tau_p+d_MJ\)</span> ;
+<code>Conclusion1</code>, appliqué au sous-réseau ramifié, donne <span
+class="math inline">\(d_M(\tau+\mathrm{io})\)</span>. Dans les deux cas
+l’énoncé de la reconstruction est plus fort : il n’est pas certifié, et
+sa preuve doit être relue pour elle-même. L’issue « écart » du début de
+ce paragraphe a donc deux sens, qu’il faut distinguer : l’export
+contient un énoncé différent (les nœuds, le décalage), ou un énoncé plus
+faible.</p>
+<p>Un troisième enseignement touche au § 8. La clause de divisibilité de
+<code>admG1</code> est satisfaite, sur la branche des gains, par une
+chaîne nulle (<code>zeroCh</code>, <code>vKge_zero</code>), parce que la
+conclusion de <code>linkG_at_core</code> ne dépend pas de la chaîne. Un
+appariement qui se serait arrêté à l’énoncé de
+<code>LatticeGrowthBound</code> aurait pris cette clause pour le
+théorème de composition ; c’est en remontant à son producteur qu’on
+trouve le vrai (<code>LowTermBound</code>, <code>UAt</code>), sur une
+autre branche. <strong>Apparier un énoncé ne suffit pas : il faut suivre
+l’instance.</strong></p>
+<p>Un quatrième concerne les conclusions négatives. Les hypothèses 17.16
+et 17.18 ont d’abord été déclarées « non localisées », après une
+recherche par nom sur « discriminant » et « congruence » (carnet, E28).
+C’était faux : dans l’export, l’indice local s’appelle <code>jw</code>
+et le défaut <code>etaW</code>. En remontant les consommateurs depuis un
+énoncé déjà apparié (<code>DIVinN_at</code> → <code>InEta</code> →
+<code>jw_le</code> → <code>boundsMu</code>), on les trouve en quatre
+étapes (E29). C’est la règle du § 5.1 appliquée à l’appariement :
+<strong>une absence ne s’établit pas par une recherche textuelle, même
+sur l’export ; elle s’établit en suivant le graphe.</strong></p>
+<p>Ce programme a un intérêt de méthode, au-delà de ce cas. Une
+reconstruction en langue ordinaire et une preuve formelle ne se valident
+pas l’une l’autre globalement ; elles se raccordent énoncé par énoncé,
+et chaque raccord a un statut. Les écarts sont aussi instructifs que les
+appariements : celui des nœuds a été trouvé par l’auteur en confrontant
+sa chaîne à un enregistrement de la source, et il aurait rendu fausse,
+telle qu’énoncée, l’identification de ses objets à ceux de Lean.</p>
 <hr />
 <h2 id="annexe.-reproductibilité">Annexe. Reproductibilité</h2>
 <p><strong>Les données.</strong> L’export
@@ -2518,14 +2958,1288 @@ fonctionnement sans l’export, notamment en recalculant les poids publiés
 à partir de l’arbre des dominateurs. Le dossier <code>analysis/</code>
 contient aussi les empreintes des fichiers analysés
 (<code>checksums.sha256</code>).</p>
-<p><strong>Historique des correctifs.</strong> 1.3 (26/11/2026) :
-version publiée. 1.3.1 (27/11/2026) : E22 décrite comme une
-transformation <strong>recompilée</strong> (non recertifiée par un noyau
-indépendant), gain de fermeture présenté comme une prévision ; caractère
-conservateur de <code>inertes.py</code> décrit comme un objectif de
-conception, faux positifs corrigés ; empreintes SHA-256 complètes des
-artefacts ; critères « expliquer les contraintes » et « transformer de
-façon vérifiée » au § 7.1.</p>
+<p><strong>Historique des correctifs.</strong> 1.6.1 (30/11/2026) :
+annexe technique, T.9 ajoutée (vingt et un noms de déclarations retirés
+de la synthèse lors de son allègement) ; renvoi à l’atelier de la
+synthèse renuméroté (ancien atelier 6, maintenant atelier 5) ; la
+référence [Syn] désigne la version 5.6. 1.3 (26/11/2026) : version
+publiée. 1.3.1 (27/11/2026) : E22 décrite comme une transformation
+<strong>recompilée</strong> (non recertifiée par un noyau indépendant),
+gain de fermeture présenté comme une prévision ; caractère conservateur
+de <code>inertes.py</code> décrit comme un objectif de conception, faux
+positifs corrigés ; empreintes SHA-256 complètes des artefacts ;
+critères « expliquer les contraintes » et « transformer de façon
+vérifiée » au § 7.1.</p>
+<p>La révision de travail du 28/11/2026 précise le choix commun de
+l’hôte, le rôle de la densité des places épaisses et la localisation de
+Landau (§§ 5.2–5.3). La comparaison des covolumes figure au § 8.</p>
+<p>1.6 (29/11/2026) : § 9.5, appariement des tailles archimédiennes et
+de Ш (carnet, E27 à E29) : la formule de masse certifiée sans condition
+en 2 ; le lien de division comme porteur de 13.1, 14.2, 15.2, 16.5 ; la
+borne du défaut aux deux premiers générateurs ; l’entrée du défaut dans
+la pente de la cible, d’abord dite non localisée après une recherche par
+nom, puis trouvée en remontant les consommateurs.</p>
+<p>1.5 (29/11/2026) : § 9.5, appariement des hypothèses de [Ad] sur les
+premiers inertes et sur les pentes (carnet, E23 à E26) ; bilan sur les
+vingt-deux hypothèses ; deux cas où la reconstruction affirme plus que
+l’export ; la clause portée par une chaîne nulle.</p>
+<p>1.4 (28/11/2026, révision de travail) : l’annexe technique reçoit,
+sans changement de fond, les lectures de l’export que la synthèse 4.5 ne
+garde plus (T.1 à T.8) ; § 5.5, recoupement avec la reconstruction
+d’Adriazola ; § 5.6, les deux premiers où Ш intervient sont les premiers
+de niveau <span class="math inline">\(g_0,g_1\)</span> de l’hôte, relu
+sur l’export ; § 9.5, programme d’appariement des hypothèses de [Ad] aux
+déclarations ; premiers appariements : 8.3, 12.3, proposition 12.4,
+10.3, 10.5, et la forme de 10.1 et 11.3 (29/11/2026, E23 à E25) ; la
+clause de divisibilité de <code>admG1</code> est portée par une chaîne
+nulle sur la branche <code>LinkG</code>.</p>
+<h2
+id="annexe-technique.-lectures-de-lexport-transférées-de-la-synthèse">Annexe
+technique. Lectures de l’export transférées de la synthèse</h2>
+<p><em>Cette annexe reçoit, sans changement de fond, les passages de la
+synthèse (version 4.4.1) qui citent les déclarations Lean : la synthèse
+4.5 n’en garde que le contenu mathématique et renvoie ici. Sauf mention
+contraire, les renvois « § n », « atelier n » et « partie I » y
+désignent les paragraphes de la <a href="synthese.html">synthèse</a>,
+dans sa numérotation inchangée ; « carnet » désigne
+<code>analysis/raccords.md</code>. Les statuts (lu sur l’export,
+reconstruit, ⟦I⟧) sont ceux de la synthèse.</em></p>
+<h3
+id="t.1-la-chaîne-des-gains-admissibilité-flot-rang-à-précision-assemblage-comptage-synthèse-3.5">T.1
+La chaîne des gains : admissibilité, flot, rang à précision, assemblage,
+comptage (synthèse, § 3.5)</h3>
+<p><strong>La chaîne des gains, lue sur l’export.</strong> Le gain exigé
+par <code>LinkG_at</code> combine cinq éléments, que l’on lit
+séparément.</p>
+<p><em>Admissibilité.</em> Le premier ingrédient est le Théorème A de la
+route d’origine, noté ici <span class="math inline">\(A_{\rm
+orig}\)</span> pour le distinguer des Théorèmes A, B, C de la réécriture
+de Sernau. Sous la forme d’une borne uniforme (sa conclusion avec une
+perte de constante 1, <code>SplitConstantsUniformBound 11 1</code>), il
+rend <strong>admissibles</strong> les lignes « servies » de la
+construction. Il n’est pas dans la fermeture des deux théorèmes de
+famille qui concluent <code>LPprime</code> : la divisibilité qu’il
+fournit et sa propagation aux réseaux sont démontrées séparément.</p>
+<p><em>Le flot.</em> Le coût de troncature a, sur l’export, la forme
+exacte d’un <strong>programme de flot</strong> sur l’orbite de
+Frobenius. Sur une orbite de longueur <span
+class="math inline">\(d\)</span>, avec des capacités <span
+class="math inline">\(D_s\ge0\)</span> aux positions <span
+class="math inline">\(s\in\mathbb Z/d\)</span> et un premier <span
+class="math inline">\(l\)</span>, avec <span
+class="math inline">\(d\ge2\)</span>, un flot attribue des quantités
+<span class="math inline">\(x_{s,i}\ge0\)</span> aux couches
+<strong>impaires</strong> <span class="math inline">\(i&lt;d\)</span>.
+Une couche lancée en <span class="math inline">\(s\)</span> pèse <span
+class="math inline">\(l^i\)</span> en <span
+class="math inline">\(s\)</span> et <span
+class="math inline">\(1\)</span> en <span
+class="math inline">\(s+i\)</span>, d’où les contraintes <span
+class="math inline">\(\sum_il^ix_{s,i}+\sum_ix_{s-i,i}\le D_s\)</span>.
+Le corollaire du Théorème A minore la valuation par le gain brut <span
+class="math inline">\(\frac l{l^2-1}\sum_sD_s\)</span> diminué du flot
+maximal <span class="math inline">\(F^*\)</span> (<code>lpF</code>). En
+sommant les contraintes, <span
+class="math inline">\(\sum_{s,i}(l^i+1)x_{s,i}\le\sum_sD_s\)</span>,
+d’où <span class="math inline">\(F^*\le\frac{\sum_sD_s}{l+1}\)</span>,
+puisque <span class="math inline">\(l^i+1\ge l+1\)</span> ; le
+certificat dual est la constante <span
+class="math inline">\(y_s=\frac1{l+1}\)</span>. <strong>Il y a égalité
+si et seulement si</strong> la solution unique du système cyclique <span
+class="math inline">\(l\,x_s+x_{s-1}=D_s\)</span> est non négative, car
+l’égalité force la saturation de toutes les contraintes et l’annulation
+des couches <span class="math inline">\(i\ge3\)</span>. Cette solution
+vaut <span
+class="math display">\[x_s=\frac{\sum_{k=0}^{d-1}(-1)^kl^{d-1-k}D_{s-k}}{l^d-(-1)^d}.\]</span>
+La condition locale <span class="math inline">\(D_{s-1}\le
+l\,D_s\)</span> pour tout <span class="math inline">\(s\)</span> suffit,
+en groupant les termes deux par deux. Elle n’est pas nécessaire : pour
+<span class="math inline">\(l=3\)</span> et <span
+class="math inline">\(D=(3,1,0,0)\)</span>, la solution <span
+class="math inline">\(x=(1,0,0,0)\)</span> est non négative sans que
+l’équilibre ait lieu. Le lemme lu sur l’export (<code>LemmaFe</code>)
+suppose <span class="math inline">\(d\)</span> pair et <span
+class="math inline">\(D_{a&#39;}\le l\,D_a\)</span> pour tous <span
+class="math inline">\(a,a&#39;\)</span>, ce qui est un cas particulier.
+Dans le cas saturé, le gain restant vaut <span
+class="math inline">\(\frac
+l{l^2-1}\sum_sD_s-\frac{\sum_sD_s}{l+1}=\frac{\sum_sD_s}{l^2-1}\)</span>.
+Si la solution cyclique a une composante négative, la borne n’est pas
+atteinte, et il faut résoudre le programme général. Le théorème nommé
+<code>linear_programming_input_of_hypotheses</code> n’utilise pas ce
+programme : il empaquette les deux théorèmes de famille (E8). Les deux «
+programmations linéaires » ne doivent pas être confondues, et le lien
+entre les capacités <span class="math inline">\(D_s\)</span>, les seuils
+<code>cap</code> et les gains effectifs reste à établir.</p>
+<p><em>Le rang à précision.</em> Le second ingrédient est une propriété
+de <strong>rang <span class="math inline">\(p\)</span>-adique</strong>,
+<code>LPprime</code>, que concluent les deux théorèmes de famille. Pour
+tout réseau <span class="math inline">\(L\)</span> de <span
+class="math inline">\(\mathbb Q_q^{m+1}\)</span>, avec <span
+class="math inline">\(\mathbb Q_q\)</span> non ramifiée sur <span
+class="math inline">\(\mathbb Q_p\)</span>, il existe des arêtes de
+Hecke en <span class="math inline">\(p\)</span> aboutissant à <span
+class="math inline">\(L\)</span> et des fonctionnelles attachées à leurs
+sources, séparées modulo une puissance de l’uniformisante, dont
+l’accouplement avec l’espace cible est de rang au moins <span
+class="math inline">\((1-\kappa)\dim\)</span> à la précision <span
+class="math inline">\(p^D\)</span>. Cette propriété est exigée sous une
+condition de pavage des orbites de Frobenius. Le « rang à la précision
+<span class="math inline">\(p^D\)</span> » a un sens exact.
+<code>GoodRankK</code> demande une application <span
+class="math inline">\(O\)</span>-linéaire <span
+class="math inline">\(u:O^n\to A\)</span> et une matrice <span
+class="math inline">\(M\)</span> à coefficients dans <span
+class="math inline">\(O\)</span> telles que <span
+class="math inline">\(M\,\Phi(u(x))=p^Dx\)</span> pour tout <span
+class="math inline">\(x\in O^n\)</span>, où <span
+class="math inline">\(\Phi\)</span> rassemble les fonctionnelles. Pour
+la matrice entière <span class="math inline">\(B=\Phi\circ u\)</span>,
+cela <strong>équivaut</strong> à : <span
+class="math inline">\(B\)</span> est injective et ses <span
+class="math inline">\(n\)</span> facteurs invariants vérifient <span
+class="math inline">\(s_i\le D\)</span>. En effet, si <span
+class="math inline">\(B=U\,\big[\mathrm{diag}(p^{s_i});0\big]\,V\)</span>
+(forme de Smith), <span
+class="math inline">\(M=V^{-1}\big[\mathrm{diag}(p^{D-s_i})\mid0\big]U^{-1}\)</span>
+convient quand tous les <span class="math inline">\(s_i\le D\)</span>.
+Réciproquement, <span class="math inline">\(MB=p^DI_n\)</span> force
+l’injectivité, et la colonne <span class="math inline">\(i\)</span> de
+<span class="math inline">\(MU\)</span>, restreinte aux <span
+class="math inline">\(n\)</span> premières composantes, vaut <span
+class="math inline">\(p^{D-s_i}\)</span> fois la colonne <span
+class="math inline">\(i\)</span> de <span
+class="math inline">\(V^{-1}\)</span>, qui a un coefficient inversible :
+d’où <span class="math inline">\(D-s_i\ge0\)</span>. Comme la longueur
+de l’image de <span class="math inline">\(B\)</span> modulo <span
+class="math inline">\(p^{D&#39;}\)</span> est <span
+class="math inline">\(\sum_i(D&#39;-s_i)_+\)</span>, on en tire <span
+class="math inline">\(\operatorname{len}\ge n(D&#39;-D)\)</span> pour
+<span class="math inline">\(D&#39;\ge D\)</span> : le rang à précision
+est une borne inférieure sur une longueur tronquée, de la même forme que
+les profils ci-dessus. C’est une caractérisation de la restriction <span
+class="math inline">\(B=\Phi\circ u\)</span>, non du rang de <span
+class="math inline">\(\Phi\)</span> en général ; et que l’accouplement
+réel soit entier n’a pas été vérifié.</p>
+<p><em>L’assemblage des arêtes.</em> La preuve de <code>LPprime</code> a
+deux étages, et le premier est élémentaire et reconstruit. Tout réseau
+de rang <span class="math inline">\(k\)</span> reçoit au moins <span
+class="math inline">\(\frac{q^k-1}{q-1}\)</span> arêtes de Hecke de type
+1, avec <span class="math inline">\(q=p^{n&#39;}\)</span> : c’est le
+nombre d’hyperplans de <span class="math inline">\(\mathbb
+F_q^k\)</span>. Si chaque arête fournit, à la précision <span
+class="math inline">\(p^D\)</span>, un rang au moins égal à <span
+class="math inline">\((1-\kappa)\dim V\)</span> divisé par ce nombre,
+les rangs s’additionnent. Le lemme qui le permet tient en deux lignes.
+Soit <span class="math inline">\(R\)</span> un anneau de valuation
+discrète d’uniformisante <span class="math inline">\(\pi\)</span>. Si
+les blocs diagonaux vérifient <span
+class="math inline">\(M_jB_j=\pi^DI_{r_j}\)</span> et si les blocs
+croisés de <span class="math inline">\(MB\)</span>, pour <span
+class="math inline">\(M=\operatorname{diag}(M_j)\)</span>, sont dans
+<span class="math inline">\(\pi^{D+1}R\)</span>, alors <span
+class="math inline">\(MB=\pi^D(I+\pi C)\)</span> avec <span
+class="math inline">\(C\)</span> entière. Comme <span
+class="math inline">\(I+\pi C\)</span> est inversible sur <span
+class="math inline">\(R\)</span>, <span
+class="math inline">\(M&#39;=(I+\pi C)^{-1}M\)</span> vérifie <span
+class="math inline">\(M&#39;B=\pi^DI\)</span>. C’est la matrice
+<strong>normalisée</strong> qui est inversible, non nécessairement la
+matrice brute. Sur l’export, la séparation se fait modulo <span
+class="math inline">\(w^{c^*}\)</span> avec <span
+class="math inline">\(c^*&gt;8D\)</span>
+(<code>isUnit_det_of_one_add</code>, <code>goodRank_core</code>) ; les
+unités relatives de <span class="math inline">\(w\)</span>, <span
+class="math inline">\(p\)</span>, <span class="math inline">\(D\)</span>
+et <span class="math inline">\(c^*\)</span> sont à vérifier.</p>
+<p><em>Le comptage des poids.</em> Le second étage, le rang par arête,
+est obtenu par une récurrence sur le plus haut poids <span
+class="math inline">\(\lambda\)</span> d’un module de Weyl de <span
+class="math inline">\(\mathrm{GL}_{m+1}\)</span>. Elle part des poids «
+plats » <span class="math inline">\((A,0,\dots,0,-B)\)</span>, avec une
+perte de précision explicite et logarithmique en <span
+class="math inline">\(a\)</span> à chaque pas, et compare les dimensions
+par la formule de dimension de Weyl. Les poids de base portent, aux
+positions retenues, des coefficients <span
+class="math inline">\(a_s\)</span> en tête et <span
+class="math inline">\(-b_s\)</span> en queue, qui rappellent la paire
+<span class="math inline">\((a,b)\)</span> de la troncature de Riesz
+⟦I⟧. Lu sur l’export, le cœur de cette récurrence est un énoncé
+classique de théorie des représentations. Le module de Weyl dual est
+réalisé comme espace de polynômes en les coefficients d’une matrice,
+homogènes d’un poids donné et invariants par addition de colonnes
+(<code>dualWeyl</code>). Le réseau attaché à un réseau <span
+class="math inline">\(L\)</span> est le produit tensoriel, sur les
+positions de l’orbite de Frobenius, de ces modules tordus par les
+puissances de σ (<code>HL</code>). Pour chaque arête, le modèle local
+fournit une base commune aux deux réseaux de l’arête, <span
+class="math inline">\((x_i)\)</span> pour la source et <span
+class="math inline">\((p^{\pi_i}x_i)\)</span> pour le but
+(<code>elementary_divisor_basis</code>) : la dilatation de l’arête agit
+diagonalement sur des vecteurs de poids ⟦I⟧. Le rang par arête revient
+alors à compter les vecteurs de cette base dont l’exposant tient dans la
+précision. La formule de dimension de Weyl ne contrôle pas, à elle
+seule, la distribution de ces exposants : ce comptage
+(<code>cloud_count</code>) et la base de produit tensoriel
+(<code>ten_basis</code>) ne sont pas lus.</p>
+<h3 id="t.2-lhôte-conditions-exactes-synthèse-3.4">T.2 L’hôte :
+conditions exactes (synthèse, § 3.4)</h3>
+<p><strong>Les conditions exactes, lues sur l’export.</strong></p>
+<ul>
+<li><strong>La paire.</strong> Elle vérifie <code>HostHyp</code> : <span
+class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span> premiers, <span
+class="math inline">\(q\equiv3\pmod8\)</span>, <span
+class="math inline">\(d\equiv7\pmod{16}\)</span> et <span
+class="math inline">\(\left(\frac{-d}q\right)=1\)</span>.</li>
+<li><strong>Une condition plus forte</strong> (<code>Top.pairHyp</code>)
+: tout premier impair <span class="math inline">\(p\le
+Y^{\varepsilon/5}\)</span> est décomposé dans <span
+class="math inline">\(\mathbb Q(\sqrt{-d})\)</span>. S’y ajoutent les
+identités de réciprocité <span
+class="math inline">\(\left(\frac{-q}a\right)=\left(\frac
+aq\right)\)</span> et <span
+class="math inline">\(\left(\frac{-d}a\right)=\left(\frac
+ad\right)\)</span> pour <span class="math inline">\(a\)</span> impair,
+qui reflètent <span
+class="math inline">\(q,d\equiv3\pmod4\)</span>.</li>
+<li><strong>La structure galoisienne.</strong> Le groupe est modélisé
+comme <span class="math inline">\(E_0\times H\)</span>, avec <span
+class="math inline">\(E_0=\mathbb Z/2\times\mathbb Z/2\)</span> et un
+sous-groupe Φ d’indice 2 (<code>D5.InPhi</code>). Un premier est inerte
+(<code>IsInert</code>) s’il diffère de 2, <span
+class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span>, et si son Frobenius sort de Φ.</li>
+<li><strong>Les faits de ramification</strong>
+(<code>HostFactsS</code>). Ils portent sur un <strong>ensemble
+exceptionnel</strong> fini <span class="math inline">\(S\)</span>, qui
+contient 2 et <span class="math inline">\(q\)</span> mais pas <span
+class="math inline">\(d\)</span>. Hors de <span
+class="math inline">\(S\cup\{d\}\)</span>, tout est non ramifié ; <span
+class="math inline">\(d\)</span> est ramifié avec une inertie d’ordre 2
+; pour <span class="math inline">\(p\in S\)</span>, l’inertie et le
+Frobenius restent dans Φ, et ces premiers ne sont jamais comptés comme
+inertes. La construction (<code>HostRaw.mk</code>,
+<code>hostFactsS</code>) prend <span class="math inline">\(S\)</span>
+égal à l’ensemble des premiers divisant <span
+class="math inline">\(Q_Sq\)</span>, où le module <span
+class="math inline">\(Q_S\)</span> est premier à <span
+class="math inline">\(qd\)</span>, divisible par <span
+class="math inline">\(2^{e+2}\)</span>, et n’a que des facteurs impairs
+<span class="math inline">\(\ell\)</span> avec <span
+class="math inline">\(\left(\frac{-d}\ell\right)=1\)</span>. Pour les
+premiers du conducteur de ψ (par exemple 5 pour <span
+class="math inline">\(\psi=(\frac\cdot5)\)</span>), deux raisons
+distinctes jouent : ils sont ramifiés dans le corps découpé par ψ, que
+<span class="math inline">\(E\)</span> contient, donc dans <span
+class="math inline">\(E\)</span> ; et, comme facteurs de <span
+class="math inline">\(Q_S\)</span>, ils sont décomposés dans <span
+class="math inline">\(\mathbb Q(\sqrt{-d})\)</span> par hypothèse de
+construction, donc absents des sommes. Le sous-groupe Φ est exactement
+<span class="math inline">\(\mathrm{Gal}(E/\mathbb
+Q(\sqrt{-d}))\)</span> (<code>toE</code> en fait la coordonnée testée
+par <code>InPhi</code>). La version 3.2 écrivait « hors de <span
+class="math inline">\(\{2,q\}\)</span> et de <span
+class="math inline">\(d\)</span>, tout est non ramifié » : c’était une
+transcription erronée.</li>
+<li><strong>Les sommes tronquées</strong> (<code>askExp</code>).
+<code>ASK</code> se développe par orthogonalité en sommes <span
+class="math inline">\(\sum_n\Lambda(n)\psi(n)\,(a/n-w)_+\)</span> : la
+troncature de Riesz est écrite dans la définition même.</li>
+</ul>
+<h3 id="t.3-les-normalisations-de-la-période-ω-synthèse-5.5">T.3 Les
+normalisations de la période Ω (synthèse, § 5.5)</h3>
+<p><strong>Les normalisations, lues sur l’export.</strong> Le <span
+class="math inline">\(\log\Omega\)</span> du bilan (atelier 5) et le
+<code>logOm</code> du théorème CM sont la même quantité, à condition de
+bien lire trois définitions. Le corps <span
+class="math inline">\(E\)</span> n’est pas le corps quadratique : c’est
+le <strong>grand corps hôte</strong>, de degré environ <span
+class="math inline">\(x^{2+8\varepsilon}\)</span>, et <span
+class="math inline">\(\mathrm{rd}_E\)</span> est son discriminant
+racine.</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 47%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Expression</th>
+<th>Déclaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>discriminant racine de l’hôte</td>
+<td><span class="math inline">\(\mathrm{rd}_E=\lvert
+d_E\rvert^{1/[E:\mathbb Q]}\)</span></td>
+<td><code>Host.rdE</code>, <code>NumberField.rootDiscr</code></td>
+</tr>
+<tr>
+<td>paramètre <span class="math inline">\(v\)</span></td>
+<td><span class="math inline">\(v=\mathrm{rd}_E/2\)</span>, par
+définition</td>
+<td><code>Host.v</code></td>
+</tr>
+<tr>
+<td>caractère</td>
+<td><span class="math inline">\(\chi_{-d}\)</span>, caractère
+quadratique modulo <span class="math inline">\(d\)</span> premier, <span
+class="math inline">\(d\equiv3\pmod4\)</span></td>
+<td><code>chiK</code>, <code>IsKroneckerChar</code></td>
+</tr>
+<tr>
+<td>constante <span class="math inline">\(\ell\)</span></td>
+<td><span
+class="math inline">\(\ell=\operatorname{Re}\,L&#39;/L(1,\chi_{-d})\)</span></td>
+<td><code>dlogL D 1</code>, <code>logDerivativeAtOne</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\log\Omega\)</span> du bilan</td>
+<td><span class="math inline">\(\gamma+\log(\pi/v)-\ell\)</span></td>
+<td><code>SizeData₂.logOm</code>, <code>NumDatum.logOm</code></td>
+</tr>
+<tr>
+<td><code>logOm</code> du théorème CM</td>
+<td><span
+class="math inline">\(\gamma+\log(2\pi/\mathrm{rd}_E)-L&#39;/L(1,\chi)\)</span></td>
+<td><code>CM.logOm</code></td>
+</tr>
+<tr>
+<td>raccord</td>
+<td><span
+class="math inline">\(\operatorname{Re}\,\mathtt{CM.logOm}(E,\chi_{-d})=\log\Omega\)</span>,
+par dépliage des définitions</td>
+<td><code>exists_kronecker_logOm_re</code>,
+<code>exists_kronecker_cmLogPeriod_eq</code></td>
+</tr>
+<tr>
+<td>degré d’une droite propre</td>
+<td><span
+class="math inline">\(2\deg_h=\mathtt{CM.logOm}(E,\chi)\)</span></td>
+<td><code>CM.DegSt</code> (<code>eigLat</code>)</td>
+</tr>
+<tr>
+<td>degré normalisé</td>
+<td><span class="math inline">\(\mathrm{ndeg}=\deg/[K:\mathbb
+Q]=\tfrac12\log\Omega\)</span></td>
+<td><code>MLine.ndeg</code>, <code>LamDegSt</code>,
+<code>lamDegSt_logOm₂</code></td>
+</tr>
+<tr>
+<td>usage dans le bilan</td>
+<td><span class="math inline">\(-a\log\Omega\)</span>, par colonne et
+par étage</td>
+<td><code>SizeData₂.MAIN</code>, <code>RecNums.logOm</code>,
+<code>HtNums.logOmτ</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pour <span class="math inline">\(E=\mathbb Q(i)\)</span>, <span
+class="math inline">\(\mathrm{rd}_E=2\)</span> et <span
+class="math inline">\(v=1\)</span> : on retrouve la ligne <span
+class="math inline">\(\frac12(\gamma+\log\frac{2\pi}2-L&#39;/L(1,\chi_{-4}))\)</span>
+du tableau précédent. Deux points restent non lus. Le passage du degré
+<span class="math inline">\(\deg_h\)</span> de <code>CM.DegSt</code> au
+degré normalisé de <code>LamDegSt</code> se fait par
+<code>lam_ind_len_deg</code> et
+<code>cmLieStatements_iff_library</code>, dont nous n’avons lu que les
+énoncés. Et l’identification du degré d’Arakelov à l’opposé d’une
+hauteur de Faltings reste une interprétation ⟦I⟧ : un degré n’est pas,
+en général, le logarithme d’une période individuelle.</p>
+<h3 id="t.4-létape-des-pages-dans-lexport-synthèse-5.5">T.4 L’étape des
+pages dans l’export (synthèse, § 5.5)</h3>
+<p><strong>Ce que fait l’export.</strong> C’est un argument de
+déterminant à la Siegel, où les fonctionnelles sont des dérivées en des
+points CM. <code>NumGood</code> porte sur une forme
+<code>φ : V →ₗ[K] K₁</code> à valeurs dans un corps de nombres <span
+class="math inline">\(K_1\)</span> quelconque, avec des longueurs
+comptées aux places de <span class="math inline">\(K_1\)</span> (indice
+de ramification compris) et des degrés normalisés par <span
+class="math inline">\([K_1:\mathbb Q]\)</span> ; <code>DetectQ</code>
+quantifie sur tous ces <span class="math inline">\(K_1\)</span>. Le
+lemme de séparation est <code>FreeQuotientRank.kerCore_holds</code> (19
+621 lignes propres), démontré par clôture normale du compositum et
+descente galoisienne (<code>GaloisDescentStatement</code>). Le pont
+<code>qbridge_of_numGood</code> démontre la condition (3) pour
+<code>NumGood</code> (témoin <code>comp (AlgHom.toLinearMap e) f</code>)
+et conclut <code>QBridgeAt</code>, qui contient exactement les
+hypothèses de la proposition sur un corps commun. Les constantes
+coïncident : l’hypothèse du pont est « hauteur de <span
+class="math inline">\(t_i\)</span> <span class="math inline">\(+\,C_{\rm
+arch}+B_{\rm deg}+\frac12\log\rho\le\)</span> borne visée », et la
+constante finale de <code>qat_of_kill_detect</code> est <span
+class="math inline">\(C_c=C_h+3C_0+C_d\)</span> (<span
+class="math inline">\(C_h\)</span> pour les hauteurs des <span
+class="math inline">\(t_i\)</span>, <span
+class="math inline">\(3C_0\)</span> pour les trois bornes archimédiennes
+de <code>RoomAt</code>, <span class="math inline">\(C_d\)</span> pour
+<span class="math inline">\(\log\dim\)</span>). Le lemme et la
+proposition sont des reconstructions indépendantes : les preuves Lean de
+<code>kerCore_holds</code> et de l’étape du déterminant
+(<code>qat_of_bridge'</code>) ne sont pas lues ligne à ligne. Une
+première version de cette reconstruction avait omis le changement de
+corps ; le contre-exemple ci-dessus l’a révélé, et l’export montrait que
+le lemme de séparation y pourvoit (article, § 7.4). Ce qui reste est
+l’<strong>existence</strong> de fonctionnelles CM numériquement bonnes,
+avec <span class="math inline">\(B_{\rm deg}\)</span> relié à <span
+class="math inline">\(\frac12\log\Omega\)</span> par le théorème CM
+(<code>cmArcDatumFamily_functional_bounded_linear_on_cuspForms</code>,
+<code>numGood_of_famQ</code>).</p>
+<h3
+id="t.5-le-contrat-de-comptabilité-prédicats-et-interfaces-synthèse-6.2">T.5
+Le contrat de comptabilité : prédicats et interfaces (synthèse, §
+6.2)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nelson</th>
+<th>Prédicat Lean</th>
+<th>Ce qu’il borne</th>
+<th>Interface de <code>linkCore</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>LossBounds</code></td>
+<td><span class="math inline">\(S-\Gamma\)</span> et l’excès de
+colongueur <span class="math inline">\(I\)</span></td>
+<td><code>LossFS</code></td>
+</tr>
+<tr>
+<td>A2, A2⁺</td>
+<td><code>QuotientSlopeBoundsWith</code></td>
+<td>pente moyenne de <span class="math inline">\(N_u\)</span> minorée,
+pente maximale majorée</td>
+<td><code>SlopesNF</code></td>
+</tr>
+<tr>
+<td>A3</td>
+<td><code>SlopeIneq</code>, <code>HHBound</code>,
+<code>FParams</code></td>
+<td>théorème des cadres : <span class="math inline">\(\mu_R\)</span>
+minorée par la pente moyenne des sources</td>
+<td><code>FrameF</code>, <code>LatF</code>, <code>LinkDIV</code>,
+<code>LinkIRR</code></td>
+</tr>
+<tr>
+<td>A4</td>
+<td><code>DIV</code></td>
+<td><span class="math inline">\(\mu_R+h_u-\mathcal L\)</span> majorée
+par Stirling, la période CM et <span class="math inline">\(\log
+T_u\)</span></td>
+<td><code>LinkDIV</code></td>
+</tr>
+<tr>
+<td>A5, A5⁻</td>
+<td><code>EComp5</code></td>
+<td><span class="math inline">\(\lvert E_u-mAg\rvert\le
+c\,mB_0\)</span></td>
+<td><code>LinkDIV</code></td>
+</tr>
+<tr>
+<td>A6, A6′</td>
+<td><code>Count5</code></td>
+<td><span class="math inline">\(\log T_u\)</span> minoré ; ses
+variations et sa majoration</td>
+<td><code>CountF</code></td>
+</tr>
+<tr>
+<td>A7, A7⁺</td>
+<td><code>Slopes</code></td>
+<td><span class="math inline">\(\mu(M_u)\)</span> minorée ; <span
+class="math inline">\(\mu_{\max}(M_u)\)</span> majorée</td>
+<td><code>SlopesMF</code></td>
+</tr>
+<tr>
+<td>H</td>
+<td><code>HComp</code></td>
+<td>écart des <span class="math inline">\(h_u+A\log T_u\)</span> entre
+mots</td>
+<td><code>LinkDIV</code></td>
+</tr>
+<tr>
+<td>signes</td>
+<td><code>HidaSetting</code></td>
+<td>positivité des paramètres</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Le <code>HidaSetting</code> du record n’est qu’un paquet de
+conditions de signe, sans rapport avec le cadre de Hida du Théorème B
+des arcs. Trois entrées, la borne de division, les termes locaux et
+l’écart des hauteurs, sortent du même lien, <code>LinkDIV</code>.</p>
+<h3
+id="t.6-anatomie-les-trois-étages-et-les-quatorze-interfaces-synthèse-ancienne-partie-ii">T.6
+Anatomie : les trois étages et les quatorze interfaces (synthèse,
+ancienne partie II)</h3>
+<p>L’arbre des dominateurs donne le <strong>poids</strong> des organes.
+Il ne dit pas comment ils communiquent. Pour cela, on lit sur l’export
+un second graphe, celui des <strong>interfaces</strong>.</p>
+<ul>
+<li><strong>Les nœuds</strong> sont les prédicats à valeur dans
+<code>Prop</code> de <code>Formalism.MainNotions</code>, comme
+<code>Count_at</code>, <code>LinkG_at</code> ou <code>ChainTied</code> :
+207 interfaces.</li>
+<li><strong>Les arêtes</strong> sont les théorèmes de l’export qui
+prennent certaines interfaces en hypothèse et en concluent d’autres. Il
+y en a 390, extraites automatiquement des types par <a
+href="tools/interfaces.py"><code>tools/interfaces.py</code></a> (sortie
+: <code>analysis/interfaces.tsv</code>).</li>
+<li><strong>Les points d’entrée des organes</strong>, c’est-à-dire la
+déclaration où chaque gros théorème est consommé, sont établis par
+remontée dans l’index inverse (<a
+href="tools/organes.py"><code>tools/organes.py</code></a>,
+<code>revindex.py</code>).</li>
+</ul>
+<p><strong>Une architecture en trois étages</strong></p>
+<p><strong>1. Les organes sont branchés comme hypothèses.</strong>
+Chaque gros théorème (Ш, covolume, théorème S, masses, Galois) n’est
+consommé qu’en <strong>un seul point d’entrée</strong> : il a un unique
+référent direct dans l’export (<code>analysis/points_entree.txt</code>).
+Langlands local fait exception : <code>recTExists</code> est interrogé
+directement par 25 déclarations, dans les représentations galoisiennes
+et la borne de Ш. Le mécanisme ne les appelle pas : il est écrit
+<strong>sous hypothèses</strong>, et les organes sont injectés tout en
+haut. Le cœur a pour type</p>
+<pre><code>every_character_of_theta_integrals_local_matching :
+  UnitaryGroupThirdPlaceHypotheses → ThetaLocalInputs → ThetaIntegralsAgree → LocalMatching
+  → CovolumeBoundOfX → RecTExists → VWin → EveryCharacter</code></pre>
+<p>Ce sont sept entrées, dont le covolume, Langlands local et Ш. C’est
+la structure d’un argument « abstrait puis instancié ». Elle explique
+pourquoi ce qui appartient en propre au mécanisme est si léger dans
+l’arbre des dominateurs (§§ 2 à 6, moins de 0,5 %) : son sous-arbre
+dominé ne contient ni les grandes théories injectées en hypothèse, ni
+ses dépendances partagées, rattachées plus haut.</p>
+<p><strong>2. Deux plaques tournantes redistribuent les
+organes.</strong></p>
+<ul>
+<li><strong>Le corps hôte</strong> (<code>supplyChi</code>, § 3.4)
+reçoit les paires <span class="math inline">\((q,d)\)</span> choisies en
+moyenne (<code>QH.pair_share</code> → <code>pairEx</code> →
+<code>supplyOfAdmOf</code>), les orbites de Frobenius « épaisses » de
+<strong>Behrend</strong> (<code>hostThickExists</code> →
+<code>hostOfFieldOf</code>) et la borne de <strong>Ш</strong>. Celle-ci
+est consommée exactement là : <code>zero_free_all_of_green_v_win</code>
+applique <code>supplyChi ψ (hV ψ)</code>.</li>
+<li><strong>La structure <code>HypsAlt</code></strong> (46 champs,
+produite par <code>nonempty_hyps_definite_side_of_closed_bound</code>,
+35,8 %) reçoit le théorème S (champs <code>sO</code>, <code>sLp</code>),
+les masses (<code>hG</code>, <code>hU</code>), le Théorème A (par les
+lignes servies, <code>hServ</code>), le covolume (bornes <code>L3</code>
+des termes, <code>eventual_L3_of_covolume_alt</code>) et Langlands
+local.</li>
+</ul>
+<p><strong>3. Les Link transmettent des inégalités au cœur du
+mécanisme.</strong> <code>HypsAlt</code> est dépliée en neuf Link
+(<code>goal_of_shape_of_hyps</code>, puis <code>topDesWin</code>).
+Ceux-ci alimentent les quatorze interfaces de <code>linkCore</code>, qui
+conclut <code>ChainTied</code>.
+<code>level_gm_le_on_family_scales</code> en déduit l’inégalité de
+Tchebychev sur les fenêtres, et Landau conclut.</p>
+<p><strong>Les quatorze interfaces de <code>linkCore</code>, lues comme
+un bilan de pentes.</strong> Elles se lisent comme un seul raisonnement.
+Les réseaux en jeu sont, pour chaque mot <span
+class="math inline">\(u\)</span>, un réseau « membre »
+<code>lat_u</code> de formes automorphes, et le réseau <span
+class="math inline">\(N_u\)</span> obtenu en l’<strong>agrandissant par
+division</strong> : il contient <code>lat_u</code>.</p>
+<ul>
+<li><strong><code>PlacesF</code> puis <code>SlopesNF</code> : la pente
+monte.</strong> Passer de <code>lat_u</code> à <span
+class="math inline">\(N_u\)</span> change la pente par une somme sur les
+places finies, longueurs locales fois <span class="math inline">\(\log
+N(w)\)</span>. Le saut principal s’appelle <code>Ga</code> : <span
+class="math display">\[\mathrm{Ga}=\sum_w\mathrm{sz}\Big(w,\
+\sum_j\mathrm{gainD}(j,w)-\tau(w)\Big),\]</span> c’est la somme, sur les
+places <span class="math inline">\(w\)</span>, des <strong>gains locaux
+de tous les étages <span class="math inline">\(j\)</span></strong> moins
+un exposant de division <span class="math inline">\(\tau(w)\)</span>. Le
+lemme <code>placesF_min'</code> (196 000 lignes) organise ce
+calcul.</li>
+<li><strong><code>FrameF</code> : la pente est plafonnée.</strong> C’est
+l’inégalité de pentes, appliquée aux accouplements de périodes <span
+class="math inline">\(B_u:N_u\to R^\vee\)</span>, à valeurs dans un
+réseau cible entier. Elle n’est utile que si la hauteur des <span
+class="math inline">\(B_u\)</span> est petite, donc si les <span
+class="math inline">\(B_u\)</span> sont presque des isométries. C’est le
+rôle d’une condition de <strong>quasi-orthogonalité</strong> : les
+périodes de formes différentes doivent être presque orthogonales (le
+théorème S, § 5.4).</li>
+<li><strong><code>LatF</code> et <code>SlopesMF</code> : les réseaux de
+départ sont sous contrôle.</strong> Rangs positifs, dualité du réseau
+cible, et pentes des réseaux membres encadrées par <span
+class="math inline">\(\pm C|TT|a\,L_a\)</span>. C’est le coût fixe du §
+6.2.</li>
+<li><strong><code>CountF</code> : les tailles archimédiennes.</strong>
+La taille <span class="math inline">\(\log T(u)\)</span> d’une colonne
+est encadrée par une somme de termes de type Γ, <span
+class="math inline">\(\sum_j\frac1f\sum_\tau\log(w_{j,\tau}v/\pi)\)</span>,
+un terme par étage et par place CM.</li>
+<li><strong><code>LossFS</code> : premiers ≤ gains.</strong> La somme de
+von Mangoldt <code>ASK</code> est majorée par <code>Ga</code> plus une
+perte <span
+class="math inline">\(C|TT|\,m\,b\,x^{e_L\varepsilon}\)</span>.</li>
+<li><strong><code>WinF</code> : la fenêtre des paramètres</strong>, avec
+<span class="math inline">\(x^{1/2-\varepsilon}\le m\le
+x^{1/2+\varepsilon/2}\)</span>, <span class="math inline">\(x\,m\le
+k\)</span>, etc.</li>
+<li><strong><code>CharF</code> : la constante du terme
+principal</strong>, <span
+class="math inline">\(\ell(\psi)=(L&#39;/L)(1,\chi)\)</span>, fournie
+inconditionnellement par <code>Lnk.char_at</code>.</li>
+</ul>
+<p>Mis bout à bout, cela donne : <span
+class="math display">\[\mathrm{ASK}\;\lesssim\;\mathrm{Ga}\;\lesssim\;\Delta\widehat\mu\;\lesssim\;\text{(plafond
+de Bost)}\;=\;\text{(termes archimédiens)}+\text{pertes}.\]</span> Le
+premier membre est la somme de premiers ; le dernier est calculable sans
+les premiers. C’est la structure de Tchebychev, <span
+class="math inline">\(\sum v_p\log p=\log|M|\le\log H\)</span>, réalisée
+par des pentes.</p>
+<p><em>(Figure : le graphe des interfaces, § 5.4.)</em></p>
+<p>Quelques arêtes, lues telles quelles :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Arête</th>
+<th>Théorème (poids dominé)</th>
+<th>Ce qui passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LinkS</code> → <code>FrameRealF</code> →
+<code>FrameF</code></td>
+<td><code>frameRealF_of''</code>, <code>frameF_of</code> (231 k)</td>
+<td>la quasi-orthogonalité rend le repère presque unitaire, donc
+l’inégalité de pentes utilisable</td>
+</tr>
+<tr>
+<td><code>LinkS</code> → <code>RRRankF</code>, <code>MatKF</code></td>
+<td><code>rrRankF_of</code>, <code>matKF_of</code></td>
+<td>rangs et matrices de la division : la
+<strong>non-dégénérescence</strong></td>
+</tr>
+<tr>
+<td><code>LinkG</code> → <code>LossesSmallShares</code> →
+<code>LossFS</code></td>
+<td><code>losses_of_small_share_weight</code> (392 k)</td>
+<td>premiers inertes ≤ gains locaux + perte</td>
+</tr>
+<tr>
+<td><code>LinkG</code>, <code>LinkMu</code> → <code>PlacesF</code> →
+<code>SlopesNF</code></td>
+<td><code>placesF_min'</code> (196 k), <code>slopesNF_of</code></td>
+<td>Δ pente = Σ longueurs locales × log N𝔭</td>
+</tr>
+<tr>
+<td><code>LinkDIV</code> → <code>LinkMu</code></td>
+<td><code>linkMu_of_linkDIV</code></td>
+<td>la division fixe les sauts de pente</td>
+</tr>
+<tr>
+<td><code>LinkN</code> → <code>DIVinN</code></td>
+<td><code>divinN_of_hypV</code></td>
+<td>la borne sur les places tordues conditionne la division</td>
+</tr>
+<tr>
+<td>Galois → <code>LinkN</code></td>
+<td><code>linkN_of_twGood_galoisPreconditions</code> (24,8 M
+lignes)</td>
+<td>représentations galoisiennes ⇒ <code>LinkN</code></td>
+</tr>
+<tr>
+<td><code>ColChain.fact</code> → <code>LinkDIVt</code></td>
+<td><code>height_chain_atR</code> → <code>divClausesR_of</code> → … →
+<code>linkDIVt_of_bridge_kernel</code></td>
+<td>la factorisation par la chaîne sert la
+<strong>division</strong></td>
+</tr>
+<tr>
+<td>Behrend → <code>LinkG</code></td>
+<td><code>field_lemmas_except_seven</code> →
+<code>linkG_fam_noKer</code> (1,3 M)</td>
+<td>les orbites de Frobenius épaisses servent les
+<strong>gains</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="t.7-interprétations-soutenues-corrigées-ou-encore-ouvertes">T.7
+Interprétations soutenues, corrigées ou encore ouvertes</h3>
+<p>La partie I contient plusieurs interprétations, marquées ⟦I⟧. Le
+graphe des interfaces permet d’en tester certaines. « Soutenue »
+signifie qu’un chemin de dépendances est établi et que les énoncés lus
+sont compatibles avec l’interprétation ; cela ne démontre pas que le
+rôle est exactement celui décrit (niveaux 1 à 3 de l’échelle de
+validation de l’article). Les flèches de la dernière colonne suivent le
+flux des résultats vers leur usage, c’est-à-dire le sens inverse du
+graphe de dépendances.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Interprétation (partie I)</th>
+<th>Verdict</th>
+<th>Sur l’export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La non-nullité passe par la quasi-orthogonalité (§§ 2.4, 5.4)</td>
+<td><strong>soutenue</strong></td>
+<td>théorème S → <code>LinkS</code> → conditions de rang
+(<code>RRRankF</code>, <code>MatKF</code>) et repère presque unitaire
+(<code>FrameRealF</code>) → inégalité de pentes</td>
+</tr>
+<tr>
+<td>Behrend sert les couches impaires des gains (§ 3.5)</td>
+<td><strong>soutenue</strong></td>
+<td><code>Behrend.box</code> → orbites de Frobenius épaisses →
+<code>LinkG</code> (les gains) et l’hôte</td>
+</tr>
+<tr>
+<td>La chaîne sert la division (§§ 4.3, 5.4)</td>
+<td><strong>soutenue</strong></td>
+<td><code>ColChain.fact</code> → <code>divClausesR_of</code> →
+<code>LinkDIVt</code></td>
+</tr>
+<tr>
+<td>Les masses donnent des tailles exactes (§ 5)</td>
+<td><strong>soutenue</strong></td>
+<td><code>SiegelMassRatioCM</code> (une égalité) → <code>HypsAlt</code>
+(<code>hG</code>, <code>hU</code>) → <code>NuFull ∧ MuRank</code>,
+<code>LinkGLOBAL</code></td>
+</tr>
+<tr>
+<td>Ш contrôle le profil, et par là les pertes (§§ 2.5, 3.6, 6.5,
+7)</td>
+<td><strong>précisée</strong></td>
+<td>Ш entre en deux points : il est fourni avec l’<strong>hôte</strong>
+(<code>supplyChi</code>), et il apparaît comme terme <code>vvTerm</code>
+dans <code>LinkN</code> (« somme sur les places tordues ≤ taille + Ш »),
+qui conditionne la <strong>division</strong> (<code>DIVinN</code>). Par
+<code>DIVinN</code>, cette masse doit tenir, pour chaque relèvement,
+dans le budget <span
+class="math inline">\(x^\varepsilon(B_0+N_c)\)</span>, celui-là même qui
+forme le coût marginal du § 6 (voir ci-dessous). Ш n’entre pas dans
+<code>LossFS</code>. La lecture « Ш borne les dénominateurs de Hecke »
+reste ⟦I⟧</td>
+</tr>
+<tr>
+<td>Le covolume donne la taille calculable sans les premiers (§
+2.5)</td>
+<td><strong>précisée</strong></td>
+<td>les bornes <code>L3</code> sur chaque module contribuent, avec les
+corrections de recollement et de places finies, à la borne de pente
+duale utilisée dans (A4) (atelier 6)</td>
+</tr>
+<tr>
+<td>Théorème A ⇒ gains (§ 3)</td>
+<td><strong>précisée</strong></td>
+<td>le Théorème A entre par les lignes servies de la sélection
+(<code>hServ_of_linkR</code> → <code>allRows_of_open0_alt</code>) et par
+le lien admissible tordu de la forme de Green
+(<code>closed_family_admissible_twist_link_alt</code>), pas directement
+par <code>LinkG</code></td>
+</tr>
+</tbody>
+</table>
+<p>La correction principale porte sur Ш : dans l’export, il accompagne
+le <strong>corps hôte</strong> et protège la <strong>division</strong>,
+en bornant la masse des places tordues dans le budget par relèvement. La
+section suivante suit ce chemin jusqu’au lien de division.</p>
+<h3 id="t.8-cinq-points-éclaircis-sur-lexport">T.8 Cinq points éclaircis
+sur l’export</h3>
+<p>La version 3.0 signalait plusieurs zones obscures : pourquoi la
+chaîne aide vraiment, d’où vient le terme principal côté archimédien, ce
+que sont les « places tordues », ce que dit exactement le lien entre
+premiers et gains, et comment la formule CM atteint la division. Les
+choix fins de l’hôte, la preuve de Landau en fenêtres et la présence de
+Rallis sont traités aux §§ 3.4, 1.5 et 5.3. Les énoncés de l’export y
+répondent en grande partie.</p>
+<p><strong>1. L’amortissement.</strong> La quantité que borne
+<code>Deduction.ch_top</code> est</p>
+<pre><code>gapA = Σ_{t ∈ TT} Σ_{j &lt; m} ( ASK(a_t, t, w_j) − Re MAIN(a_t, w_j) )
+MAIN(a, w) = a · ( log a − 1 − γ + ℓ(χ) − (1/|Φ|) Σ_{ρ∈Φ} log w(ρ) )</code></pre>
+<ul>
+<li><strong>Le terme principal est écrit en toutes lettres.</strong>
+<span class="math inline">\(a(\log a-1-\gamma)\)</span> est exactement
+le terme principal de Riesz <span class="math inline">\(y\log
+y-(1+\gamma)y\)</span> de l’atelier 5. <span
+class="math inline">\(\ell(\chi)=(L&#39;/L)(1,\chi)\)</span> est la
+constante du § 1.2. La moyenne des <span class="math inline">\(\log
+w(\rho)\)</span> vient de ce que la somme est prise aux échelles <span
+class="math inline">\(a/w(\rho)\)</span>.</li>
+<li><strong>Côté premiers, la soustraction est une identité
+exacte.</strong> <code>ch_balance</code> établit <span
+class="math inline">\(\mathrm{ASK}-\mathrm{MAIN}=\mathrm{De}\)</span>,
+où <code>De</code> est une combinaison, par orthogonalité des caractères
+de l’hôte, de sommes de Riesz centrées <span
+class="math inline">\(G_\psi\)</span> aux échelles <span
+class="math inline">\(a/w\)</span>. <code>gapA</code> est donc une somme
+de <span class="math inline">\(n_T\,m\)</span> valeurs de <span
+class="math inline">\(G_\psi\)</span> : une par colonne <span
+class="math inline">\(t\)</span> et <strong>une par relèvement <span
+class="math inline">\(j\)</span></strong>. Borner une somme ne borne pas
+chacun de ses termes : <span
+class="math inline">\(\frac12(u_1+u_2)\le1\)</span> n’exclut pas <span
+class="math inline">\(u_1=100\)</span>, <span
+class="math inline">\(u_2=-98\)</span>. Le terme de preuve de
+<code>core_gm</code> montre comment l’écueil est évité. Le lemme
+<code>gmA_eq</code> établit que la combinaison produite par la somme sur
+les colonnes, pondérée par <span class="math inline">\(1/(3o+1)\)</span>
+sur les caractères gardés du niveau, est <strong>identiquement</strong>
+<code>Level.Gm</code>, la quantité du § 1.3 : la cible est cette
+combinaison à coefficients positifs, celle sur laquelle Landau opère.
+Les caractères parasites sont bornés <strong>un par un</strong>
+(<code>sigA_le</code>, par l’hypothèse ponctuelle <code>EAtH.bdG</code>
+que fournit le choix des paires, § 3.4), et l’échantillonnage des
+colonnes respecte le profil 4 : 3 à <span
+class="math inline">\(x^{-1+\varepsilon}\)</span> près
+(<code>EAtH.shares</code>).</li>
+<li><strong>Côté pentes, les erreurs sont payées une fois.</strong>
+<code>LErr.core_ineq</code> énumère les restes, chacun avec sa
+constante. Ceux qui sont en <span class="math inline">\(n_T\,a\)</span>,
+sans facteur <span class="math inline">\(m\)</span>, viennent de la
+division (<code>cDiv</code>), de la pente des réseaux de départ
+(<code>cSlope</code>), de la taille des colonnes (<code>cCount</code>)
+et des arrondis : ce sont des propriétés <strong>du réseau</strong>.
+Ceux qui portent un facteur <span class="math inline">\(m\)</span>
+viennent des pertes par relèvement.</li>
+</ul>
+<p>C’est le mécanisme de Stepanov, lu sur l’export. La somme de premiers
+est comparée <span class="math inline">\(m\)</span> fois, mais
+l’inégalité de pentes ne s’applique qu’une fois au réseau divisé, dont
+le saut de pente additionne les gains des <span
+class="math inline">\(m\)</span> couches (<span
+class="math inline">\(\mathrm{Ga}=\sum_w\mathrm{sz}(w,\sum_j\mathrm{gainD}(j,w)-\tau(w))\)</span>).
+Le coût fixe se répartit donc sur <span class="math inline">\(m\)</span>
+termes : c’est le <span class="math inline">\(x/m\)</span> du § 6.</p>
+<p><strong>2. La compensation du terme principal : Stirling plus
+Chowla–Selberg.</strong> Côté archimédien, l’hypothèse <code>DIV</code>
+borne la pente du réseau divisé par <span
+class="math display">\[\sum_t\Big[m\big(\mathrm{ph}(a_t)-a_t\log\Omega\big)-a_t\log
+T(u)\Big]+\mathrm{EDiv},\qquad\mathrm{ph}(y)=y\log
+y-y,\qquad\log\Omega:=\gamma+\log\frac{\pi}{v}-\ell(\chi).\]</span> Ici
+<span class="math inline">\(v=\mathrm{rd}_E/2\)</span>, la moitié du
+discriminant racine du grand corps hôte (par définition,
+<code>Host.v</code>), et ℓ porte sur le caractère quadratique modulo
+<span class="math inline">\(d\)</span> ; le tableau complet des
+normalisations est au § 5.5. Trois ingrédients se lisent dans cette
+expression.</p>
+<ul>
+<li><strong><span class="math inline">\(\mathrm{ph}(a)\)</span> est le
+terme principal de Stirling</strong>, <span class="math inline">\(\log
+a!\approx a\log a-a\)</span>. C’est la taille archimédienne de la
+factorielle <span class="math inline">\(a!\)</span> qui fournit aussi la
+divisibilité de Legendre (§ 3).</li>
+<li><strong><span class="math inline">\(-a\log\Omega\)</span> est la
+contribution d’une période</strong> élevée à la puissance <span
+class="math inline">\(a\)</span> : la taille de « <span
+class="math inline">\(D^a\,\Omega\cdot\theta(0)\)</span> », selon la
+formule même de la note d’Alpöge.</li>
+<li><strong><span class="math inline">\(\log T(u)\)</span> porte les
+termes de type Γ</strong> des colonnes. <code>Count5</code> n’est pas
+une égalité : il minore <span class="math inline">\(\log T(u)\)</span>
+par <span
+class="math inline">\(\sum_j\frac1f\sum_\rho\log(w_{j\rho}v/\pi)+m\,\mathrm{lg}-c_{\mathrm{Count}}(L_a+m^2L_a/k)\)</span>
+(la quantité <code>Lam5</code>), et le majore par <span
+class="math inline">\(c_{\mathrm{Count}}\,m\,L\)</span>. La minoration
+suffit, puisque <span class="math inline">\(\log T(u)\)</span> entre
+avec le signe moins.</li>
+</ul>
+<p>L’identité algébrique <code>key_identity5</code> vérifie alors <span
+class="math display">\[\mathrm{SDiv}-\mathrm{sumA}\cdot\mathrm{Lam5}+m\cdot\mathrm{sumA}\cdot\mathrm{lg}\;=\;\mathrm{Main}+\mathrm{sumA}\cdot
+c_{\mathrm{Count}}\big(L_a+m^2L_a/k\big) :\]</span> la taille
+archimédienne reproduit <strong>exactement</strong> le terme principal,
+à une erreur près. Reste à savoir pourquoi <span
+class="math inline">\(\log\Omega\)</span>, défini comme ci-dessus, est
+bien la taille d’une période. C’est le contenu de
+<code>GlobalTheory.CM.DegSt</code>, démontré dans le projet
+(<code>CM.PureDeg.degSt</code>, fermeture de 114 806 déclarations) :
+<span class="math display">\[2\,\widehat{\deg}\big(\text{droite propre
+d&#39;un objet CM de type
+}(1,0)\big)\;=\;\gamma+\log\frac{2\pi}{\mathrm{rd}_E}-\frac{L&#39;(1,\chi)}{L(1,\chi)},\]</span>
+où χ est le caractère de Kronecker du corps CM et <span
+class="math inline">\(\mathrm{rd}_E\)</span> son discriminant racine. Le
+second membre est <code>CM.logOm</code>, écrit avec
+<code>LFunction</code> et <code>deriv</code> de Mathlib. <strong>C’est
+une formule de Chowla–Selberg pour la hauteur</strong> : le degré
+d’Arakelov d’une droite CM s’exprime par la dérivée logarithmique de
+<span class="math inline">\(L(s,\chi)\)</span> en 1. Elle est construite
+à partir d’une courbe elliptique à multiplication complexe par <span
+class="math inline">\(\mathbb Q(\sqrt{-d})\)</span>, <span
+class="math inline">\(d\equiv3\pmod4\)</span> (<code>CMCurve</code>,
+réseau <span class="math inline">\(\mathbb Z+\frac{1+i\sqrt d}2\mathbb
+Z\)</span>), et elle entre dans le cœur par
+<code>ArcCM.known_holds</code>, sur la branche <code>ontoX</code> de la
+fabrication.</p>
+<p>Le terme principal <span class="math inline">\(a\log
+a-(1+\gamma)a+a\,\ell(\chi)\)</span> de la somme de premiers est donc
+reproduit, côté archimédien, par trois sources indépendantes :
+<strong>Stirling</strong> pour <span class="math inline">\(a\log
+a-a\)</span>, <strong>Chowla–Selberg</strong> pour <span
+class="math inline">\(-\gamma+\ell(\chi)\)</span> (à <span
+class="math inline">\(\log(\pi/v)\)</span> près, compensé par les termes
+Γ), et <strong>les termes Γ des colonnes</strong> pour la moyenne des
+<span class="math inline">\(\log w\)</span>. C’est la réponse précise à
+la question 4, au niveau de la compensation <strong>symbolique</strong>
+: les preuves de <code>numGood_of_famQ</code> et des bornes par pages ne
+sont pas lues.</p>
+<p><strong>3. Le budget par relèvement, les places tordues et
+Ш.</strong> Le coût marginal a une source explicite :
+<code>BNBoundsU</code> impose <span
+class="math inline">\(B_0\le2\,n\,m\,b\,x^{\varepsilon}\)</span>, où
+<span class="math inline">\(B_0\)</span> est le <strong>budget de pertes
+par relèvement</strong>. Plusieurs familles de pertes doivent y tenir
+:</p>
+<ul>
+<li>les valuations « mangées » aux premiers spéciaux
+(<code>OtherLoss.inertLoss_primeSum</code> : <span
+class="math inline">\(\sum_p2\log p\,|\mathrm{EatI}(j,p)|\le
+C\,B_0\)</span>) ;</li>
+<li>les termes ramifiés hors diagonale et de niveau ;</li>
+<li>la masse des places tordues.</li>
+</ul>
+<p>En chaque place <span class="math inline">\(w\)</span> du support, la
+donnée locale <span class="math inline">\(\mu_w\)</span>
+(<code>Rows.Data.muAt</code>) vaut soit la valeur de base <span
+class="math inline">\(\mu_0\)</span>, soit une valeur tordue
+(<code>muAt_or</code>), et ce choix est stable par conjugaison. Une
+place est <strong>tordue</strong> (<code>TwistedAt</code>) si <span
+class="math inline">\(\mu_w\neq\mu_0\)</span>. En une telle place, la
+composante locale des données thêta est tordue par un caractère ψ qui
+doit vérifier <code>IntegralHeckeForms.TwOK</code> : ψ est autodual
+conjugué, de noyau ouvert, ramifié exactement en un ensemble de places
+décomposées, à valeurs dans des racines de l’unité, et trivial au-dessus
+de ℓ (<code>BlochKatoReduction.Gen.TrivAbove</code>). <code>LinkN</code>
+borne la masse pondérée de ces places, <span
+class="math display">\[\mathrm{etaSum}(j)=\sum_{w\
+\text{tordue}}\mathrm{lwP}(w)\,e_w\,\eta_j(w)\;\le\;d_{Z_0}(j)\Big(C\,(f\,m\,b\,L^2+\log^2x\cdot
+N_c)+\sum_\ell\log\ell\sum_{1\le
+e&lt;t}\mathrm{len}\,\text{Ш}(\ell,e)\Big),\]</span> <code>DIVinN</code>
+en déduit <span class="math inline">\(\mathrm{etaSum}(j)\le
+D_0\,C\,x^\varepsilon(B_0+N_c)\)</span>, et <code>DIVinN</code> est
+consommé par <code>linkDIVt_of_rowsF</code>, qui produit le lien de
+division <code>LinkDIVt</code>. L’erreur de division <code>EDiv</code>
+contient précisément le terme <span
+class="math inline">\(c_{\mathrm{Div}}\,m\,(B_0+N_c)\,x^{e_{\mathrm{Div}}\varepsilon}\)</span>.</p>
+<p>Le chemin complet est donc : <strong>Ш borne la masse des places
+tordues, et cette masse doit tenir dans le budget par relèvement de la
+division, qui forme le coût marginal en <span
+class="math inline">\(m\)</span>.</strong> Le rôle de Ш est plus central
+que ne le disait la version 2.0. La lecture « Ш borne les dénominateurs
+de Hecke » reçoit un appui : les places tordues sont celles où
+l’intégralité de formes de Hecke tordues
+(<code>IntegralHeckeForms</code>) est exigée. Le mécanisme cohomologique
+précis (pourquoi des longueurs de Ш bornent ces masses) n’a pas été lu
+⟦I⟧.</p>
+<p><strong>4. Ce que dit <code>LinkG_at</code>.</strong> C’est
+l’inégalité « premiers ≤ gains », place par place. Pour toute place
+inerte <span class="math inline">\(w\)</span> de caractéristique <span
+class="math inline">\(p\le X&#39;&#39;\)</span>, et pour chaque
+relèvement <span class="math inline">\(j\)</span>, on a <span
+class="math inline">\(0\le\mathrm{gain}(j,w)\le4\,|TT|\,a/p\)</span>, et
+<span
+class="math display">\[\sum_{j}\sum_{t}\mathrm{vonMangoldtClassSum}(j,t,p)\;-\;\mathrm{loG}(p)\;-\;m\,\mathrm{flG}(p)\;\le\;\sum_{j}\mathrm{gain}(j,w)\;-\;\tau(w),\]</span>
+où <span class="math inline">\(\mathrm{flG}(p)=C f
+N^2\log_pa+Cf(\log_pa)^2\)</span> est la <strong>perte logarithmique par
+premier et par relèvement</strong> : le <span
+class="math inline">\(O(\log a)\)</span> du Théorème A (§ 3.5), payé une
+fois par couche. S’y ajoutent des conditions de division (<span
+class="math inline">\(\mathrm{lenMN}\le\mathrm{duS}\,(\tau+\mathrm{io})\)</span>,
+et aucune division aux places non servies). La contribution d’un premier
+à la somme de von Mangoldt, sommée sur les <span
+class="math inline">\(m\)</span> relèvements, est donc majorée par les
+gains locaux moins l’exposant de division <span
+class="math inline">\(\tau(w)\)</span>. Le lien est produit par
+<code>linkG_fam_noKer</code> (1,3 M lignes), qui utilise Behrend.</p>
+<p><strong>5. Le transport de la formule CM jusqu’à la
+division.</strong> Le chemin se lit dans l’index inverse.</p>
+<ol type="1">
+<li><code>CM.DegSt</code> alimente <code>ArcCM.Known</code>
+(<code>known_holds</code>), puis <code>lamDegSt_logOm₂</code> : pour les
+objets CM de l’hôte, le degré normalisé de chaque droite vaut <span
+class="math inline">\(\tfrac12\log\Omega\)</span>.</li>
+<li><code>numGood_of_famQ</code> (1,65 M lignes) et
+<code>cmArcDatumFamily_functional_bounded_linear_on_cuspForms</code> en
+déduisent une borne sur une <strong>fonctionnelle linéaire sur les
+formes paraboliques</strong>. Cette fonctionnelle est un coefficient du
+jet de F <strong>en un point CM</strong> (<code>cfOf</code> d’une donnée
+<code>ArcDatum</code>), c’est-à-dire une dérivée au point CM. Elle est «
+numériquement bonne » (<code>NumGood</code>) : bornée aux places
+infinies, avec un terme de degré <code>BdegAt</code> qui fait intervenir
+<span class="math inline">\(\log\Omega\)</span>, et contrôlée en
+valuation aux places finies.</li>
+<li>Ces bornes remontent par des bornes de réseaux par pages
+(<code>quotientBound_of_kill_detect_constantRoom</code>,
+<code>recursive_page_lattice_bound</code>) jusqu’à la fabrication
+(<code>ontoX</code>, <code>HypsAlt</code>).</li>
+<li>Elles reviennent dans les enregistrements numériques de la division
+(<code>RecNums.logOm</code>, <code>HtNums.logOmτ</code>,
+<code>HtNums.le_hu</code>), puis dans <code>LinkDIV_at</code>, qui exige
+<span
+class="math inline">\(\widehat\mu_{\mathrm{dual}}(R)+h(u)-\mathrm{Fo}\le\texttt{SizeData₂.MAIN}(u)+\text{erreurs}\)</span>,
+avec <span
+class="math inline">\(\texttt{SizeData₂.MAIN}(u)=\sum_t\big[m(\mathrm{ph}(a_t)-a_t\log\Omega)-a_t\log
+T(u)\big]\)</span>.</li>
+</ol>
+<p><code>Lnk.Mod.data_DIV</code> n’est qu’une traduction de cette
+inégalité dans les données du bilan. <strong>La taille archimédienne qui
+plafonne la pente est celle des fonctionnelles « dérivée en un point CM
+», et le théorème CM la calcule</strong> : le graphe appuie ainsi le
+schéma <span class="math inline">\(a!\,\Omega^{-a}\)</span>, sans le
+démontrer. L’étape du déterminant est reconstruite indépendamment à
+partir des hypothèses lues (§ 5.5) ; le terme Lean de
+<code>qat_of_bridge'</code> n’a pas été lu en entier. La construction
+des fonctionnelles <code>NumGood</code> et le transport des
+normalisations restent ouverts.</p>
+<p><strong>Ce qui reste ouvert.</strong></p>
+<ul>
+<li>Pourquoi des longueurs de Ш bornent la masse des places
+tordues.</li>
+<li>La réalisation des gains <span
+class="math inline">\(\mathrm{gain}(j,w)\)</span> par les
+relèvements.</li>
+</ul>
+<p><strong>Faits établis sur l’export.</strong></p>
+<ul>
+<li><strong>Fermeture.</strong> L’environnement de <code>Main</code>
+compte 2 701 132 constantes ; 1 484 733 sont utilisées (55 %), dont 86 %
+appartiennent au projet. L’export ne contient que celles-là, regroupées
+en 1 468 418 déclarations (un bloc inductif, avec ses constructeurs et
+récurseurs, compte pour une) : c’est ce dernier univers qui sert de
+dénominateur dans tout le texte. Les axiomes sont standard.</li>
+<li><strong>Échafaudage « littérature » hors du chemin.</strong>
+<code>LitN</code>, <code>published_inputs_combined</code>,
+<code>Published.LocalLanglandsGL</code> n’apparaissent pas dans
+l’export. La structure <code>OpenLiteratureStatements</code> est
+construite <strong>anonymement</strong> à partir de théorèmes démontrés
+; sur les 259 déclarations de l’espace de noms
+<code>UpperTheory.LiteratureTheorems</code>, 4 seulement lisent un champ
+du paquet d’hypothèses. Ce décompte ne porte pas sur la même population
+que celui de [B] (191 sur 195 théorèmes de suffixe
+<code>_of_literature</code>) : les deux chiffres ne se contredisent pas,
+mais ne sont pas interchangeables. Un seul énoncé
+<code>Published.*</code> est vide : <code>UnusedSlot72 := True</code>,
+sous le nom « pôle simple de Siegel–Eisenstein ».</li>
+<li><strong>Aucun énoncé de la littérature n’entre comme
+axiome.</strong> Tout est démontré dans le projet.</li>
+</ul>
+<p><strong>Ce que chaque étape lit sur l’export</strong> (détails dans
+la <a href="carte.html">carte de la preuve</a>, § 11).</p>
+<ul>
+<li><strong>Le gain de Legendre.</strong> <code>gam p = p/(p^2−1)</code>
+; <code>gB = gam(p)·Σα − Σ_e min(α/p^{2e+1}, cap) − de</code>.</li>
+<li><strong>La perte d’automorphismes.</strong>
+<code>dG_spec : v_p(|Stab_Γ(L)|) ≤ dG j</code>.</li>
+<li><strong>La chaîne de relèvements.</strong>
+<code>lifts D = Icc 1 m</code> ; <code>yProd</code> itère
+<code>yv</code> m fois ; <code>ColChain</code> factorise la période par
+<code>chainMat K_1 … K_m</code>.</li>
+<li><strong>L’arrondi de la division.</strong> <code>round_le</code> :
+<span class="math inline">\(|\Delta\widehat\mu-\sum_w\)</span>
+<code>sz w (sg u w)</code><span class="math inline">\(|\le
+2\sum_{w:\,\mathrm{sg}\neq0}\)</span> <code>lwP w</code> ;
+<code>nprimeMu_at</code> majore le membre de droite par <span
+class="math inline">\(2(X&#39;&#39;\log4+\log T+\log g_0+\log g_1+\log
+d+\log D_\Gamma)\)</span> ; d’où <code>NprimeMuR L C</code> (erreur
+<span class="math inline">\(\le C\cdot X&#39;&#39;\)</span>), exigée par
+<code>LinkMu</code> et utilisée dans <code>places_at_of</code>. Échelles
+(<code>Scale</code>) : <span
+class="math inline">\(b=e^{x^\varepsilon}\)</span>, <span
+class="math inline">\(a=x\,b\)</span>, <span
+class="math inline">\(b&#39;=a/e^{x^{\varepsilon/3}}\)</span>, <span
+class="math inline">\(w&#39;&#39;=b&#39;/(x\,n)\)</span>, donc <span
+class="math inline">\(X&#39;&#39;=a/w&#39;&#39;=x\,n\,e^{x^{\varepsilon/3}}\)</span>,
+avec <code>n = Frame.ord</code>. Taille de <span
+class="math inline">\(n\)</span> : <code>HC.Der.finrank_E</code> donne
+<span class="math inline">\([E:\mathbb Q]=4\,\)</span><code>ord</code>
+(le groupe de Galois est <span class="math inline">\((\mathbb
+Z^\times)^2\times\mathbb Z/\mathrm{ord}\)</span>, <code>card_GG</code>)
+; <code>Ranks.mk</code> impose <span
+class="math inline">\(2\,\)</span><code>ord</code><span
+class="math inline">\(\le k\)</span>, et
+<code>size_window_at_five</code> établit <code>Win_at L 5</code>, donc
+<span class="math inline">\(k\le x^5\)</span> et <span
+class="math inline">\(n\le x^5/2\)</span>. Plus précisément, la
+construction de la famille (<code>T3.supplyOfAdmOf</code>, sur le chemin
+de <code>riemannHypothesis</code> via <code>supplyOfAdm</code> →
+<code>supplyChi</code> → … → <code>everyCharacter</code>) appelle
+<code>Top.winPairs</code> et pose <code>hord : ord = c·2^e</code>, où
+<code>WinDatum</code> impose <span
+class="math inline">\(x^{2+8\varepsilon}\le
+c\cdot2^e\le2x^{2+8\varepsilon}\)</span> ; sa conclusion
+(<code>HostExW</code>) contient la borne de Ш <code>VVle</code> pour
+<strong>le même</strong> corps <code>E</code>. Dans
+<code>Lnk.Places_at</code>, le défaut d’arrondi vérifie
+<code>Rd ≤ RX ≤ C·X''</code>, à côté de
+<code>LT ≤ C·|TT|·m·(a/k + b')·log T</code> ; avec <span
+class="math inline">\(k\ge x\,m\)</span> (<code>Win_at</code>), <span
+class="math inline">\(m\,a/k\le b\)</span> : <code>LT</code> est d’ordre
+<span class="math inline">\(b\)</span>.</li>
+<li><strong>La condition de taille.</strong> <code>Win_at</code> impose
+<code>x^{1/2−ε} ≤ m ≤ x^{1/2+ε/2}</code> et <code>x·m ≤ k</code>.</li>
+<li><strong>La factorisation par la chaîne, mot pour mot</strong>
+(synthèse, § 4.3).</li>
+</ul>
+<pre><code>chainMat Kj i  :=  Fin.induction 1 (fun j A =&gt; Kj j * A)      -- K_i ⋯ K_1
+ColChain.fact  :  Pt(φ)(F) = PtL( chainMat Kj (last) · φ )(F)</code></pre>
+<h3
+id="t.9-noms-de-déclarations-retirés-de-la-synthèse-versions-5.0-à-5.6">T.9
+Noms de déclarations retirés de la synthèse (versions 5.0 à 5.6)</h3>
+<p>En s’allégeant, la synthèse a cessé de citer les déclarations Lean
+ci-dessous, qui ne figuraient dans aucun autre document. Elles sont
+consignées ici pour que chaque énoncé reste retrouvable dans l’export.
+Les sections sont celles de la synthèse ; les rôles sont ceux que la
+synthèse 4.9 leur donnait, sans relecture nouvelle de l’export.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Déclaration</th>
+<th>Section de la synthèse</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UpperTheory.Top.imprimitive</code></td>
+<td>§ 1.1</td>
+<td>identité de changement de niveau, sous la garde <span
+class="math inline">\(\chi^\ast\ne1\)</span> ou <span
+class="math inline">\(s\ne1\)</span></td>
+</tr>
+<tr>
+<td><code>BernoulliSumsFrobeniusOrbits.topsFrame</code></td>
+<td>§ 1.3</td>
+<td>consommateur du profil 4 : 3, lu sur les orbites de Frobenius de
+l’hôte</td>
+</tr>
+<tr>
+<td><code>landau_tails_chernoff</code>, <code>landau_tails</code></td>
+<td>§ 1.5</td>
+<td>queues de la transformée hors de la fenêtre, <span
+class="math inline">\(O_\delta(\sigma^{-k})\)</span></td>
+</tr>
+<tr>
+<td><code>Level.mem_cyc</code></td>
+<td>§ 1.6</td>
+<td>ψ appartient à son propre niveau</td>
+</tr>
+<tr>
+<td><code>DivIntoDualShift</code></td>
+<td>§ 2.5</td>
+<td>la division du réseau de formes (avec
+<code>divClausesR_of</code>)</td>
+</tr>
+<tr>
+<td><code>mu_diff</code></td>
+<td>§ 2.5</td>
+<td>une différence de pentes est une somme de <span
+class="math inline">\(\log p\)</span></td>
+</tr>
+<tr>
+<td><code>ramifiedPrimeTerm_eq_zero_of_lt_ramifiedPrime</code></td>
+<td>§ 3.3</td>
+<td>la part du premier ramifié <span class="math inline">\(d\)</span>
+dans la somme est nulle dès que les échelles <span
+class="math inline">\(a/w(\rho)\)</span> restent sous <span
+class="math inline">\(d\)</span></td>
+</tr>
+<tr>
+<td><code>QH.meanSqK</code></td>
+<td>§ 3.4</td>
+<td>moyenne quadratique de type grand crible</td>
+</tr>
+<tr>
+<td><code>QH.count_bad</code></td>
+<td>§ 3.4</td>
+<td>estimation de densité de zéros</td>
+</tr>
+<tr>
+<td><code>excBound</code></td>
+<td>§ 3.4</td>
+<td>théorème de Siegel, <span
+class="math inline">\(\beta\le1-c\,q^{-\varepsilon}\)</span></td>
+</tr>
+<tr>
+<td><code>theorem_A_one_monomial_log_loss</code></td>
+<td>§§ 3.5, 3.6</td>
+<td>le Théorème A pour un monôme, avec sa perte logarithmique</td>
+</tr>
+<tr>
+<td><code>FormalGroupSystem.Pf.sx_dwork</code></td>
+<td>§§ 3.5, 3.6</td>
+<td>l’entrée « lemme de Dwork » du Théorème A</td>
+</tr>
+<tr>
+<td><code>FormalGroupSystem.LowTermBound</code></td>
+<td>§ 4</td>
+<td>borne des termes bas du système de groupes formels, à l’origine de
+la divisibilité de la chaîne</td>
+</tr>
+<tr>
+<td><code>St.kink</code></td>
+<td>§ 4.3</td>
+<td>le lemme du coude (voir aussi la note sur les orbites servies)</td>
+</tr>
+<tr>
+<td><code>New.Data.le_divisibilityBound</code></td>
+<td>§ 4.3</td>
+<td>son pendant dans la preuve raccourcie : minoration de la borne de
+divisibilité, avec le terme en <span
+class="math inline">\(a/x_1\)</span></td>
+</tr>
+<tr>
+<td><code>rallis_of_dm</code></td>
+<td>§ 5.3</td>
+<td>convergence du produit scalaire de Rallis par la méthode du
+doublement</td>
+</tr>
+<tr>
+<td><code>LowerLiftsZero</code></td>
+<td>§ 5.3</td>
+<td>propriété de tour : les relèvements vers des rangs inférieurs sont
+nuls</td>
+</tr>
+<tr>
+<td><code>ArchimedeanRallisFirst</code> à <code>Fifth</code></td>
+<td>§ 5.3</td>
+<td>facteurs archimédiens de la formule de Rallis</td>
+</tr>
+<tr>
+<td><code>trivPar_euler</code></td>
+<td>§ 5.3</td>
+<td>facteurs de normalisation, produits de fonctions L de Hecke en
+convergence absolue</td>
+</tr>
+</tbody>
+</table>
 <h2 id="outils-et-déclaration-dusage-de-lia">Outils et déclaration
 d’usage de l’IA</h2>
 <p><strong>Outils.</strong> L’export a été lu en flux par <a
@@ -2593,9 +4307,13 @@ argument for Dirichlet GRH</em>, hexagon:2611.00828.</li>
 formalization of RH/GRH, run on the LUMI supercomputer</em>, 2026 : <a
 href="https://github.com/aapolipponen/rh-lean-check-lumi"
 class="uri">https://github.com/aapolipponen/rh-lean-check-lumi</a></li>
-<li>[Ad] J. Adriazola, <em>RH-Alpoge-Reconstruction</em>, 2026 : <a
+<li>[Ad] J. Adriazola, <em>On Alpöge’s Proof of the Riemann
+Hypothesis</em>, 73 p., 27/11/2026, dans le dépôt
+<em>RH-Alpoge-Reconstruction</em> : <a
 href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
-class="uri">https://github.com/jimjamzola/RH-Alpoge-Reconstruction</a></li>
+class="uri">https://github.com/jimjamzola/RH-Alpoge-Reconstruction</a>.
+Cas de ζ ; théorème conditionnel sous vingt-deux hypothèses non encore
+appariées aux déclarations Lean.</li>
 <li>[Ne] P. D. Nelson (dir.), <em>GRH via exercises</em>, 26/11/2026 :
 <a href="https://ultronozm.github.io/grh-workbook/"
 class="uri">https://ultronozm.github.io/grh-workbook/</a></li>
@@ -2637,8 +4355,21 @@ fréquente à <em>Software Practice and Experience</em> (2001) n’a pas pu
 être vérifiée.</li>
 <li>[Syn] G. Rozsavolgyi, avec Claude (Anthropic), <em>Comprendre la
 preuve formelle d’Alpöge de l’hypothèse de Riemann généralisée — une
-exposition en cinq questions</em>, version 4.4.1, 27 novembre 2026 : <a
+exposition en cinq questions</em>, version 5.7, 30 novembre 2026 : <a
 href="synthese.html">synthèse</a>.</li>
 </ul>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Dans la trace de <code>level_of_tiedWin</code>, l’appel
+507 fournit la famille, le 547 lui applique
+<code>ChebyshevInequalityOnWindows</code> et le 548 invoque le critère
+de Landau sur les fenêtres ainsi obtenues. La majoration sur la famille
+vient de <code>level_gm_le_on_family_scales</code> (337 déclarations
+propres).<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 </body>
 </html>

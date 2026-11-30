@@ -19,6 +19,6 @@
 <text x="342.0" y="292" text-anchor="middle">a (échelle logarithmique)</text>
 <text x="14" y="138.0" transform="rotate(-90 14 138.0)" text-anchor="middle">borne − p/2</text>
 <rect x="252.0" y="20" width="14" height="3" fill="#2b5c8a"/><text x="272.0" y="25">coût fixe amorti : 2p/a</text>
-<rect x="252.0" y="38" width="14" height="3" fill="#b0413e"/><text x="272.0" y="43">coût marginal : 2a</text>
+<rect x="252.0" y="38" width="14" height="3" fill="#b0413e"/><text x="272.0" y="43">contribution croissante : 2a</text>
 <rect x="252.0" y="56" width="14" height="3" fill="black"/><text x="272.0" y="61">somme</text>
 </svg>

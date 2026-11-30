@@ -2,6 +2,8 @@
 
 # Carte de la preuve RH/GRH (archive alpo.ge, 20 novembre 2026)
 
+> **Document ancien, conservé comme archive de travail.** Cette carte date des 21 à 23 novembre 2026 et n'a pas été mise à jour depuis. Plusieurs de ses lectures ont été corrigées ou précisées par la suite : voir la synthèse (`synthese.md`, version 5.6), l'article (`article.md`, version 1.6.1), le carnet (`raccords.md`) et la preuve modulo des énoncés certifiés (`preuve-modulo-certifies.md`). En cas de désaccord, ces documents font foi.
+
 > **Statut de ce document.** Cette carte est une cartographie **issue de la lecture textuelle des sources**, faite le 21 novembre 2026, alors que le projet n'était compilé qu'à 4 % environ. Les interprétations mathématiques reposent sur les **noms et les signatures** des déclarations : ce sont des hypothèses de lecture, pas des vérifications.
 >
 > **Mise à jour du 21 novembre 2026 (soir) : analyse de l'export de la preuve.** L'export `solution.ndjson.zst` de Sutherland (lean4export 3.1.0, 1 080 769 508 lignes, 1 065 214 335 expressions) a été lu en flux, et les dépendances ont été calculées **au niveau des déclarations, sur les types et les valeurs**. Outils : `tools/deps.c`, `tools/analyse_export.py`, `tools/show.py` et `tools/query.py`. Les sorties sont `analysis/report_decl.md`, `analysis/decl_spine.txt` et `analysis/decl_domtree.tsv.gz`. Les passages marqués **[export]** sont établis sur l'export et non plus par lecture textuelle. Nouvelles sections : [§ 3.4](#s-3-4), [§ 10](#s-10) (dominateurs) et [§ 11](#s-11) (le cœur, question 5).

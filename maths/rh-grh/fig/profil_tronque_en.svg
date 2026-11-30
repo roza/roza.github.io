@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#283748">
+<rect width="520" height="300" fill="white"/>
+<line x1="58.0" y1="250.0" x2="58.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="58.0" y="266.0" text-anchor="middle">0</text>
+<line x1="113.0" y1="250.0" x2="113.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="113.0" y="266.0" text-anchor="middle">1</text>
+<line x1="168.0" y1="250.0" x2="168.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="168.0" y="266.0" text-anchor="middle">2</text>
+<line x1="223.0" y1="250.0" x2="223.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="223.0" y="266.0" text-anchor="middle">3</text>
+<line x1="278.0" y1="250.0" x2="278.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="278.0" y="266.0" text-anchor="middle">4</text>
+<line x1="333.0" y1="250.0" x2="333.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="333.0" y="266.0" text-anchor="middle">5</text>
+<line x1="388.0" y1="250.0" x2="388.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="388.0" y="266.0" text-anchor="middle">6</text>
+<line x1="443.0" y1="250.0" x2="443.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="443.0" y="266.0" text-anchor="middle">7</text>
+<line x1="498.0" y1="250.0" x2="498.0" y2="22.0" stroke="#e6e9ee"/>
+<text x="498.0" y="266.0" text-anchor="middle">8</text>
+<line x1="58.0" y1="250.0" x2="498.0" y2="250.0" stroke="#e6e9ee"/>
+<text x="50.0" y="254.0" text-anchor="end">0</text>
+<line x1="58.0" y1="206.6" x2="498.0" y2="206.6" stroke="#e6e9ee"/>
+<text x="50.0" y="210.6" text-anchor="end">2</text>
+<line x1="58.0" y1="163.1" x2="498.0" y2="163.1" stroke="#e6e9ee"/>
+<text x="50.0" y="167.1" text-anchor="end">4</text>
+<line x1="58.0" y1="119.7" x2="498.0" y2="119.7" stroke="#e6e9ee"/>
+<text x="50.0" y="123.7" text-anchor="end">6</text>
+<line x1="58.0" y1="76.3" x2="498.0" y2="76.3" stroke="#e6e9ee"/>
+<text x="50.0" y="80.3" text-anchor="end">8</text>
+<line x1="58.0" y1="32.9" x2="498.0" y2="32.9" stroke="#e6e9ee"/>
+<text x="50.0" y="36.9" text-anchor="end">10</text>
+<rect x="58" y="22" width="440" height="228" fill="none" stroke="#8a94a3"/>
+<line x1="278.0" y1="250.0" x2="278.0" y2="22.0" stroke="#8a94a3" stroke-dasharray="2 4"/>
+<polyline points="58.0,32.9 168.0,119.7 498.0,250.0" fill="none" stroke="#437aab" stroke-width="2.4"/>
+<circle cx="278.0" cy="163.1" r="4" fill="#437aab"/>
+<text x="286.0" y="157.1" fill="#437aab">4</text>
+<polyline points="58.0,32.9 333.0,250.0 498.0,250.0" fill="none" stroke="#b77826" stroke-width="2.4" stroke-dasharray="7 4"/>
+<circle cx="278.0" cy="206.6" r="4" fill="#b77826"/>
+<text x="286.0" y="200.6" fill="#b77826">2</text>
+<line x1="402.0" y1="40" x2="430.0" y2="40" stroke="#437aab" stroke-width="2.4"/><text x="438.0" y="44">(8, 2)</text>
+<line x1="402.0" y1="58" x2="430.0" y2="58" stroke="#b77826" stroke-width="2.4" stroke-dasharray="7 4"/><text x="438.0" y="62">(5, 5)</text>
+<text x="278.0" y="292" text-anchor="middle">Truncation threshold b</text>
+<text transform="translate(16,136.0) rotate(-90)" text-anchor="middle">Truncated profile F(b)</text>
+</svg>
