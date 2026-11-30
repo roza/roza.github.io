@@ -59,6 +59,11 @@ defaults:
       layout: post
       comments: false
       toc: true
+  # Fichier de validation Search Console : hors du sitemap
+  - scope:
+      path: "googlef14f163c8f089d4e.html"
+    values:
+      sitemap: false
 
 plugins:
   - jekyll-archives
