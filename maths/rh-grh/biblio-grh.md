@@ -261,7 +261,7 @@ Il ne s'agit pas pour autant d'un invariant mathématique déjà défini ou dém
 - Álvaro Lozano-Robledo, [Updates on the claims about the Riemann Hypothesis](https://mathandcobb.org/rh-claims/) — page de suivi des annonces et publications, mise à jour recensée le 28 novembre 2026.
 - [Hexagon](https://hexagonmath.org/) — prépublications mathématiques.
 - [Zenodo](https://zenodo.org/) — archivage et versionnage de manuscrits.
-- [Notre projet de reconstruction](https://roza.github.io/maths/) — travaux de synthèse et de compression conceptuelle.
+- [Notre projet de reconstruction](https://aleph1.fr/maths/) — travaux de synthèse et de compression conceptuelle.
 
 Pour les prochaines mises à jour de cette bibliographie, conserver les numéros de versions ou identifiants de commits, noter la date de consultation, distinguer les affirmations des auteurs des résultats effectivement vérifiés et documenter les hypothèses ouvertes.
 

@@ -9,7 +9,7 @@ date-released: "2026-11-30"
 license:
   - "CC-BY-NC-4.0"   # textes, figures, données
   - "MIT"            # outils de tools/
-url: "https://roza.github.io/maths/rh-grh/"
+url: "https://aleph1.fr/maths/rh-grh/"
 keywords: ["Lean", "formal proof", "Riemann hypothesis", "dependency graph", "dominator tree", "proof comprehension"]
 notes: >
   Rédigé avec Claude (Anthropic), qui a écrit les scripts d'analyse, lu l'export et rédigé sous la direction de l'auteur ;
