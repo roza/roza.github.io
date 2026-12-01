@@ -224,6 +224,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="La preuve RH/GRH d&#x27;Alpöge : une lecture structurelle">
   <meta name="twitter:description" content="Lecture structurelle de la preuve Lean de l&#x27;hypothèse de Riemann et de GRH (Dirichlet) d&#x27;Alpöge : synthèse, carte de la preuve, outils et données tirées de l&#x27;export.">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
 </head>
 <body>
 <nav style="font-family:system-ui,sans-serif;font-size:.85em;margin-bottom:1.2em"><a href="/">Accueil</a> › <a href="/maths/">Maths</a> › <a href="/maths/rh-grh/">RH/GRH</a></nav>
@@ -290,7 +293,7 @@ applications)</td>
 </tr>
 <tr>
 <td>Expériences numérotées dans le carnet</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">37</td>
 </tr>
 </tbody>
 </table>
@@ -304,21 +307,24 @@ href="article.html">article</a>.</li>
 href="analysis/raccords.md">carnet</a>, les <a href="tools/">outils</a>
 et les <a href="analysis/">données</a>.</li>
 </ul>
-<p><strong>Dernière expérience (E22).</strong> Deux clauses inutilisées
-du Théorème B de la réécriture courte de L. Sernau ont été retirées, et
-le projet a été <strong>recompilé</strong> avec succès (vérification par
-le noyau de Lean, axiomes inchangés). Ce n’est pas une recertification
-par un noyau indépendant, et le gain est nul : les preuves retirées
-servent ailleurs. L’expérience a surtout révélé, puis permis de
-corriger, des faux positifs de l’analyseur de clauses inertes.</p>
+<p><strong>Dernière expérience (E37).</strong> Une question laissée
+ouverte par E34 et E36 a été tranchée sur les deux exports : dans
+l’archive d’origine, les <span class="math inline">\(m\)</span>
+relèvements de la chaîne portent le <strong>même</strong> caractère de
+torsion <span class="math inline">\(\xi\)</span> ; dans la réécriture
+courte de L. Sernau (<code>grh-lean</code>), le <span
+class="math inline">\(j\)</span>-ième relèvement porte <span
+class="math inline">\(\xi^j\)</span>. Reste à examiner si un changement
+de variables relie les deux conventions, et la forme du facteur
+croisé.</p>
 <p><em>In English.</em> These pages try to <strong>understand</strong>,
 not re-verify, L. Alpöge’s Lean proof of the Riemann hypothesis and of
 GRH for Dirichlet L-functions, by reading its export at the level of
 declarations: dependency closure, dominator tree, interfaces between
 components, instantiated applications, and inert clauses. They also
-compare it with L. Sernau’s short rewriting. The mathematical synthesis
-is available in English; the methods article is in French, with an
-English translation in preparation.</p>
+compare it with L. Sernau’s short rewriting. Both the <a
+href="synthese_en.html">mathematical synthesis</a> and the <a
+href="article_en.html">methods article</a> are available in English.</p>
 <h2 id="synthèse-comprendre-la-preuve-formelle-dalpöge">Synthèse : «
 Comprendre la preuve formelle d’Alpöge »</h2>
 <p>L’exposition mathématique : la réduction à une inégalité sur les
