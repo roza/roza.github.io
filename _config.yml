@@ -64,6 +64,11 @@ defaults:
       path: "googlef14f163c8f089d4e.html"
     values:
       sitemap: false
+  # PDF de maths/rh-grh : doublons des pages HTML, hors du sitemap (ils restent publiés et liés)
+  - scope:
+      path: "maths/rh-grh/**/*.pdf"
+    values:
+      sitemap: false
 
 plugins:
   - jekyll-archives
