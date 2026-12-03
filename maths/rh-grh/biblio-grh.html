@@ -430,6 +430,24 @@ expose les limites de sa vérification.</p>
 <p><strong>Intérêt pour le projet :</strong> encyclopédie technique et
 outil de contrôle ponctuel plutôt que texte de référence pour une
 première compréhension globale.</p>
+<p><em>Mise à jour (3/12/2026).</em> O. Holtz, <em>The Riemann
+Hypothesis for humans</em>, <a
+href="https://arxiv.org/abs/2612.03144">arXiv:2612.03144</a> (v1,
+2/12/2026, 6 pages ; produit avec ChatGPT, rédaction comprise, d’après
+sa mention finale) : lu en entier. Le texte suit la réécriture de
+Sernau. Il redémontre la réduction analytique et l’identité à deux
+échelles déjà présentes dans l’esquisse de Rubinstein (§ 10.6).
+L’estimation arithmétique reste en hypothèse (borne (A) sur la
+contribution des places finies), et les inégalités (10) et (11)
+renvoient à un « supplément » qui n’est ni cité ni joint. Deux variantes
+lui sont propres : l’hypothèse est affaiblie en une moyenne unilatérale
+sur les <span class="math inline">\(j^4\)</span>, pour une famille dense
+de <span class="math inline">\(d\)</span> ; la comparaison des volumes
+est énoncée sous une forme invariante par changement de base. Calculs
+refaits par nous : formule (4) et signe du résidu, exposants des lemmes
+2.1 et 3.1, algèbre du lemme 4.1 ; énoncés cités non vérifiés.
+<strong>Intérêt pour le projet :</strong> faible, pas d’entrée
+dédiée.</p>
 <h2 id="synthèses-et-reconstructions-conceptuelles">2. Synthèses et
 reconstructions conceptuelles</h2>
 <table>
@@ -655,6 +673,90 @@ Hypothesis after Alpöge</a></td>
 (<code>rh-alpoge-blueprint</code>) et Brox
 (<code>GRH_distillation</code>, qui suit Sernau et déclare sa
 reconstruction incomplète), présents sur la page de recension.</p>
+<h3 id="leanprover-community-riemann-hypothesis">3.4.
+leanprover-community — <em>riemann-hypothesis</em></h3>
+<ul>
+<li><a
+href="https://github.com/leanprover-community/riemann-hypothesis">Dépôt
+GitHub</a> ; statistiques non officielles : <a
+href="https://rh-shrink.github.io">rh-shrink.github.io</a>.</li>
+<li><strong>Consulté le :</strong> 3 décembre 2026 (jusqu’à la PR
+#14421).</li>
+</ul>
+<p>Nettoyage communautaire de la formalisation. Trois branches :
+<code>original</code> (l’archive telle que publiée le 20/11),
+<code>alpoge</code> (nettoyage de cette archive, arrêté le 26/11) et
+<code>main</code>, repartie le 25/11 de l’édition lisible de
+<code>grh-lean</code> (commit <code>72fead1</code>) et passée depuis à
+Lean 4.37.0-rc1.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>État</th>
+<th style="text-align: right;">Fichiers</th>
+<th style="text-align: right;">Lignes</th>
+<th style="text-align: right;">Lignes de code</th>
+<th style="text-align: right;">Théorèmes</th>
+<th style="text-align: right;">Énoncés répétés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive d’origine (20/11)</td>
+<td style="text-align: right;">175 187</td>
+<td style="text-align: right;">17 374 215</td>
+<td style="text-align: right;">14 621 937</td>
+<td style="text-align: right;">818 755</td>
+<td style="text-align: right;">85 992</td>
+</tr>
+<tr>
+<td>Branche <code>alpoge</code> (26/11)</td>
+<td style="text-align: right;">58 947</td>
+<td style="text-align: right;">13 710 054</td>
+<td style="text-align: right;">11 000 328</td>
+<td style="text-align: right;">569 590</td>
+<td style="text-align: right;">21 460</td>
+</tr>
+<tr>
+<td><code>main</code>, édition lisible (25/11)</td>
+<td style="text-align: right;">803</td>
+<td style="text-align: right;">477 124</td>
+<td style="text-align: right;">298 160</td>
+<td style="text-align: right;">18 227</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td><code>main</code> (3/12)</td>
+<td style="text-align: right;">806</td>
+<td style="text-align: right;">485 911</td>
+<td style="text-align: right;">297 823</td>
+<td style="text-align: right;">18 354</td>
+<td style="text-align: right;">62</td>
+</tr>
+</tbody>
+</table>
+<p>Ces chiffres viennent de <code>rh-shrink</code> : recherche textuelle
+dans les sources, sans exécuter Lean, donc sans les déclarations
+engendrées par des commandes ou des macros. Les lignes de code excluent
+lignes vides, commentaires et imports. Nous ne les avons pas
+recalculés.</p>
+<p>Toute la réduction vient du remplacement du 25/11. Depuis, environ
+300 commits sur <code>main</code> ont laissé la taille inchangée (−0,1 %
+de lignes de code) : le travail porte sur le style, la modularité (1 733
+→ 4 722 instructions d’import) et la chaîne d’outils.</p>
+<p><strong>Intérêt pour le projet :</strong> version vivante de la
+preuve raccourcie. Nos lectures de celle-ci (E22, E36, E37) restent
+épinglées sur <code>grh-lean</code> <code>72fead1</code>, dont les noms
+vont diverger. L’archive d’origine, notre objet principal, n’y est plus
+travaillée.</p>
 <h2 id="adriazola-et-sa-reconstruction-condensée">4. Adriazola et sa
 reconstruction condensée</h2>
 <h3 id="adriazola-rh-alpoge-reconstruction">4.1. Adriazola —

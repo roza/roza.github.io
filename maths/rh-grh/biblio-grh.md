@@ -87,6 +87,8 @@ Reconstruction très détaillée destinée à faciliter un examen par des rappor
 
 **Intérêt pour le projet :** encyclopédie technique et outil de contrôle ponctuel plutôt que texte de référence pour une première compréhension globale.
 
+*Mise à jour (3/12/2026).* O. Holtz, *The Riemann Hypothesis for humans*, [arXiv:2612.03144](https://arxiv.org/abs/2612.03144) (v1, 2/12/2026, 6 pages ; produit avec ChatGPT, rédaction comprise, d'après sa mention finale) : lu en entier. Le texte suit la réécriture de Sernau. Il redémontre la réduction analytique et l'identité à deux échelles déjà présentes dans l'esquisse de Rubinstein (§ 10.6). L'estimation arithmétique reste en hypothèse (borne (A) sur la contribution des places finies), et les inégalités (10) et (11) renvoient à un « supplément » qui n'est ni cité ni joint. Deux variantes lui sont propres : l'hypothèse est affaiblie en une moyenne unilatérale sur les $j^4$, pour une famille dense de $d$ ; la comparaison des volumes est énoncée sous une forme invariante par changement de base. Calculs refaits par nous : formule (4) et signe du résidu, exposants des lemmes 2.1 et 3.1, algèbre du lemme 4.1 ; énoncés cités non vérifiés. **Intérêt pour le projet :** faible, pas d'entrée dédiée.
+
 ## 2. Synthèses et reconstructions conceptuelles
 
 | Auteur | Document | Volume annoncé | Intérêt principal |
@@ -169,6 +171,26 @@ Le projet propose :
 | [The Riemann Hypothesis after Alpöge](https://github.com/antieau/rh-after-alpoge) | Livre navigable avec explorateur des dépendances entre énoncés. |
 
 *Mise à jour (29/11/2026).* À ajouter : Epstein (`rh-alpoge-blueprint`) et Brox (`GRH_distillation`, qui suit Sernau et déclare sa reconstruction incomplète), présents sur la page de recension.
+
+### 3.4. leanprover-community — *riemann-hypothesis*
+
+- [Dépôt GitHub](https://github.com/leanprover-community/riemann-hypothesis) ; statistiques non officielles : [rh-shrink.github.io](https://rh-shrink.github.io).
+- **Consulté le :** 3 décembre 2026 (jusqu'à la PR #14421).
+
+Nettoyage communautaire de la formalisation. Trois branches : `original` (l'archive telle que publiée le 20/11), `alpoge` (nettoyage de cette archive, arrêté le 26/11) et `main`, repartie le 25/11 de l'édition lisible de `grh-lean` (commit `72fead1`) et passée depuis à Lean 4.37.0-rc1.
+
+| État | Fichiers | Lignes | Lignes de code | Théorèmes | Énoncés répétés |
+|---|---:|---:|---:|---:|---:|
+| Archive d'origine (20/11) | 175 187 | 17 374 215 | 14 621 937 | 818 755 | 85 992 |
+| Branche `alpoge` (26/11) | 58 947 | 13 710 054 | 11 000 328 | 569 590 | 21 460 |
+| `main`, édition lisible (25/11) | 803 | 477 124 | 298 160 | 18 227 | 47 |
+| `main` (3/12) | 806 | 485 911 | 297 823 | 18 354 | 62 |
+
+Ces chiffres viennent de `rh-shrink` : recherche textuelle dans les sources, sans exécuter Lean, donc sans les déclarations engendrées par des commandes ou des macros. Les lignes de code excluent lignes vides, commentaires et imports. Nous ne les avons pas recalculés.
+
+Toute la réduction vient du remplacement du 25/11. Depuis, environ 300 commits sur `main` ont laissé la taille inchangée (−0,1 % de lignes de code) : le travail porte sur le style, la modularité (1 733 → 4 722 instructions d'import) et la chaîne d'outils.
+
+**Intérêt pour le projet :** version vivante de la preuve raccourcie. Nos lectures de celle-ci (E22, E36, E37) restent épinglées sur `grh-lean` `72fead1`, dont les noms vont diverger. L'archive d'origine, notre objet principal, n'y est plus travaillée.
 
 ## 4. Adriazola et sa reconstruction condensée
 
