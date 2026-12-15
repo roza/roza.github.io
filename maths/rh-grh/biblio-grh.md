@@ -1,6 +1,6 @@
 # Bibliographie commentée autour de la preuve d'Alpöge de RH et GRH
 
-**État de la veille : 29 novembre 2026**  
+**État de la veille : 3 décembre 2026**  
 **Objet :** reconstructions mathématiques, analyses conceptuelles, audits formels et compression de la preuve.
 
 ## 0. Périmètre et précautions
