@@ -2540,3 +2540,68 @@ python3 -IB tools/show.py export/out_sol GlobalTheory.EX.LevelPrime UpperTheory.
 python3 -IB tools/show.py export/out_sol Formalism.MainNotions.StandardLattice.vand Formalism.MainNotions.StandardLattice.dimV Formalism.MainNotions.StandardLattice.duStarP Formalism.MainNotions.StandardLattice.DstarP Formalism.MainNotions.StandardLattice.RowsA Formalism.MainNotions.StandardLattice.VandermondeVariationExplicitBound Formalism.MainNotions.StandardLattice.IndexProductFormulasAndRatio Formalism.MainNotions.StandardLattice.LocalIndexFormulasAndBounds Formalism.MainNotions.StandardLattice.idxLoc --value | python3 -IB tools/squash.py
 python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.HCParam
 ~~~
+
+## E109. Taille du premier auxiliaire : minoration fine et majoration grossière redémontrées ; la dimension de la cible est une donnée encadrée (original ; énoncés lus, deux démonstrations à la main)
+
+22 décembre 2026. Réduit le trou 25 à un seul point ; corrige B.13 de [PMC]. Lus : `VandermondeCountExplicit`, `Conclusion5Sharp`, `LogXuLowerBoundOfWeightFloor`, `DataA`, `DataB`, `lowS`, `volY0`, `facProd` ; les champs `vol`, `vol_pos`, `dsig`, `dsig_pos` de `D7` ; `FactDstar`, `FactDuStar` ; les énoncés de `part_five_explicit_of_propositions`, `division_level_prime_family`, `part_five_bound_of_explicit`, `part_five_all_of_explicit` ; `MassRatio₂`, `BaseVolumeEqualsMass`, `SigmaDegreeTwoSidedBoundOfGap` ; `rowLam`, `rowSgn`, `dTau`, `rhoN`, `nPlus`, `nMinus`, `pY`, `qY`, `lamAbs`, `spectralGapLowerBound`, `GapAtLeast` ; dans `LogVandermondeBounds.StandardLattice` : `PlaceData`, `VandPlace`, `UpperPlace`, `rowPar`, `dimVN`, `vandN`, `dTau`, `plusSign`, `nBetween`, `LogRatioLowerBound`, et les énoncés de `place_bound`, `log_dimVN`, `sum_log_factorial` ; `FamilyVandermondeCountExplicit` ; les énoncés des producteurs `siegel_mass_ratio_family`, `volume_eq_mass_rank_two`, `theorem_three_family_of_gapped_multiplicity`, `GlobalTheory.hermRepUnram`, `lowKMultOneG_of_cas` ; `Scale` (champs `x`, `eps`, `J` ; `L = x^eps`, `b = exp L`, `a = x·b`).
+
+**1. Ce que l'export définit (correction de B.13).** $D^*=\mathrm{vol}(Y_0)\cdot I_\Sigma\cdot\prod_\rho d_\sigma(\rho)$ (`DstarP`, `volY0`, `D7.dsig`). Le volume et le degré `dsig` sont des **champs du record**, sans autre contrainte que leur positivité. [PMC] écrivait $D^*=\mathrm{mass}(r)\,I_\Sigma\prod\dim\lambda^{\rm row}$ : c'est faux tel quel. Trois hypothèses de famille font le lien, et `division_level_prime_family` en tire l'énoncé de comptage pour $x\ge x_0$ (`FamilyVandermondeCountExplicit`) :
+
+- `MassRatio₂` : $\mathrm{mass}(M)/\mathrm{mass}(M-1)$ = le membre de droite de la formule de Siegel ; produite par `siegel_mass_ratio_family` à partir de `HermRepUnram`, lui-même théorème sans hypothèse (`GlobalTheory.hermRepUnram`) ;
+- `BaseVolumeEqualsMass` : $\mathrm{vol}(Y_0)=\mathrm{mass}(r)$ ; produite par `volume_eq_mass_rank_two` à partir de `HermRepUnram`, `Conclusion2 D` et `volumeAtLevelZero D 2` ;
+- `SigmaDegreeTwoSidedBoundOfGap` : pour $e^{-r}\le\varepsilon_0<\frac12$, si les paramètres de signes opposés de `rowLam` sont écartés d'au moins $8192\min(p,q)(pq)^3\log r/\varepsilon_0^2$, alors $(1-\varepsilon_0)\,\texttt{dimV}(\texttt{rowLam})\le\texttt{dsig}\le4\,\texttt{dTau}\cdot(3pq\,\texttt{lamAbs})^{pq}$ ; produite par `theorem_three_family_of_gapped_multiplicity` à partir de `LowKMultOneG`.
+
+Signature de la cible : `rowSgn` met le signe $+$ sur les $k-1$ premiers indices et sur les nœuds d'indice pair, donc $(p,q)=(k-1+\frac m2,\frac m2)$ pour $m$ pair. `dTau` est le produit, sur les paires de même signe, de $\lambda_a-\lambda_b+{}$(nombre d'indices de signe opposé entre $a$ et $b$), divisé par `facProd p · facProd q` : la dimension du plus petit type compact.
+
+**2. Ce que l'export certifie sur $\log X_u$.** `Conclusion5Sharp` : $\texttt{lowS}\le\log X_u\le(15+3C_Y)\,m\,L$, avec $\texttt{lowS}=\sum_j\frac1f\sum_\rho\log\frac{w_j(\rho)v}\pi+m\sum_i\log g_i-11L$. **Seule la minoration est fine.** La proposition de B.13 énonçait un encadrement à $C(L+m^2L/k)$ près des deux côtés : la majoration fine n'est pas dans l'export, et ne peut pas se déduire de (S), dont la borne supérieure passe par le plus petit type compact. Par place, les deux énoncés certifiés sont `VandPlace` (minoration : $(k-1)\sum_j\log b_j-2k\log(8a)-2k(1+\log k)$) et `UpperPlace` (majoration : $km(\log C_3+5\log(2k)+5x^\varepsilon+10)$).
+
+**3. Démonstrations à la main** (rédigées dans [PMC], B.13, lemmes A et B).
+
+- *Lemme A.* $\log V^{\rm row}-\log V^{\rm col}\ge k\sum_j\log w_j-(k+m-1)\log(2b)-(2k-3)\log(8a)$. Le produit des différences des $v_i$ compense exactement la borne des paires intérieures de la colonne (quotient $(4\Delta)^{k-2}$) ; les $2k-3$ paires de bord sont au plus $8a$ ; le passage des $b_j$ aux $w_j$ est télescopique par l'entrelacement des nœuds. La borne obtenue est meilleure que `VandPlace` de $2k(1+\log k)$.
+- *Lemme B.* $\log(4\dim\tau\,(3pq\Lambda)^{pq})-\log\dim\lambda^{\rm col}\le km(3L+3\log(2k)+5)\le11kmL$.
+- *Assemblage.* Minoration : erreur totale $\le6L+2\log x+7$, donc $\le11L$ dès que $2\log x+7\le5L$. Majoration : $4mL$ (masses) $+\,3C_YmL$ (indices) $+\,11mL$ (lemme B) $=(15+3C_Y)mL$. Les deux constantes de l'export sont retrouvées.
+
+**4. La fenêtre.** `VandermondeCountExplicit` : si $X_u\Gamma^{-2/(fk)}\le T\le(1+\frac1{fk})X_u\Gamma^{-2/(fk)}$, $T\ge2$ et $f\le2^{k-1}$, alors $\frac12D^*\Gamma^{-2}\le d^*_u(T^k-1)^f\le e\,D^*\Gamma^{-2}$ et $\log T\le\log X_u+1$. Vérifié à la main : $(1+\frac1{fk})^{fk}\le e$, et $(1-T^{-k})^f\ge1-f2^{-k}\ge\frac12$.
+
+**Ce qui reste du trou 25.** La majoration de $\mu_{\max}(M_u)$ (`Conclusion6`), qui demande la théorie du réseau des mineurs.
+
+Limites : la décharge de `LowKMultOneG`, de `Conclusion2` et de `volumeAtLevelZero` n'est pas suivie ; la valeur $\varepsilon_0=\frac13$ est déduite du facteur $(\frac23)^f$ de `LogRatioLowerBound`, pas lue dans une preuve ; la vérification que l'écart `GapA` suffit pour (S) est faite à la main ($576\,r^7\log r\le r^{19}f^5L/C_0$ pour $r$ grand) ; la nature exacte de `dsig` (degré de quoi) n'est pas établie, seul son encadrement est lu ; preuves de l'export non lues.
+
+~~~sh
+P=Formalism.MainNotions.StandardLattice; Q=Formalism.LogVandermondeBounds.StandardLattice
+python3 -IB tools/show.py export/out_sol $P.VandermondeCountExplicit $P.Conclusion5Sharp $P.DataA $P.DataB $P.lowS $P.volY0 --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $P.division_level_prime_family $P.part_five_explicit_of_propositions
+python3 -IB tools/show.py export/out_sol $P.MassRatio₂ $P.BaseVolumeEqualsMass $P.SigmaDegreeTwoSidedBoundOfGap $P.rowLam $P.rowSgn $P.dTau $P.rhoN $P.lamAbs $P.spectralGapLowerBound $P.GapAtLeast --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $Q.PlaceData $Q.VandPlace $Q.UpperPlace $Q.rowPar $Q.dimVN $Q.vandN $Q.dTau $Q.plusSign $Q.nBetween $Q.LogRatioLowerBound --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $P.FamilyVandermondeCountExplicit --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.L2.GlobalTheoryTheory.GenusMassVolumes.siegel_mass_ratio_family Formalism.L2.GlobalTheoryTheory.GenusMassVolumes.volume_eq_mass_rank_two Formalism.MainNotions.GappedMultiplicityBounds.theorem_three_family_of_gapped_multiplicity GlobalTheory.hermRepUnram
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.Scale
+~~~
+
+## E110. Majoration de la pente maximale du réseau de base : repère court du dual, plongement dans les monômes (original ; énoncés lus, chaîne de preuve relevée, démonstration à la main)
+
+22 décembre 2026. Comble le trou 25. Lus : `flipTwoThree.Conclusion6`, `ConclusionF6`, `familySlopeMax_of_open`, `FamilySlopeMaxOpenPart`, `SlopeMaxOpenPart`, `SlopeMax`, `SlopeMaxC`, `SlopeMaxGiven`, `Wts`, `ShortAt`, `ShortDual`, `LatT`, `dualSub`, `HookBound`, `cNu`, `colAbsP`, `firstColumnSpread`, `lamCol`, `Tu` ; les énoncés de `slopeMaxOpen_of_hook`, `slopeMaxOpen_of_hook_two_le_v`, `slopeMaxC_of`, `classMap_estimate_of_partial`, `shortDual_holds`, `hookBound_holds`, `two_le_half_rootDiscr`, `exists_short_basis_dual`, `exists_short_basis_of_dual_lower`, `trace_form_lower_bound_dual` ; `PI.TransferenceMinima`, `transference_successive_minima` ; dans `TraceIntegrality` : `SlopeMaxClass`, `ClassMap`, `ClassMapT`, `QFrameDeg`, `NC`, `monCnu`, et les énoncés de `slopeMaxGiven_free`, `slopeMaxGiven_of_class`, `slopeMaxClass_of_map`, `classMapT_of`, `class_map_of_archimedean`, `class_map_archimedean`, `shortAt_mean_log`, `muMax_le_mon`, `monW_ge_cNu`, `log_monCnu` ; `L2.Col.MonI`, `MonOK`, `monW`, `monD`, `dW`. Têtes d'application relevées pour `slopeMaxGiven_free`, `shortDual_holds`, `exists_short_basis_dual`, `class_map_archimedean`, `slopeMaxClass_of_map`.
+
+**1. La chaîne de l'export.** Tout est démontré sans hypothèse, sauf la description `ColVal` du réseau de base, qui est l'hypothèse de l'énoncé.
+
+`Conclusion6` $\Leftarrow$ `classMap_estimate_of_partial` $\Leftarrow$ `SlopeMaxOpenPart D 4` $\Leftarrow$ `slopeMaxOpen_of_hook` (`hookBound_holds`, `two_le_half_rootDiscr`) $\Leftarrow$ **`SlopeMaxC`** $\Leftarrow$ `slopeMaxC_of` (`shortDual_holds`, `slopeMaxGiven_free`).
+
+- `SlopeMaxC` : $\mu_{\max}(M_u)\le\sum_\tau\big(\texttt{colAbsP}_\tau\log(4k^4v^2)+\log c_\nu(\lambda_\tau)\big)-\sum_\tau\lambda_{\tau,k-1}\log T_u$, où `colAbsP` $=\sum_i(\lambda_{\tau,i}-\lambda_{\tau,k-1})=|\nu_\tau|$ et `cNu` $=$ norme de Fock du vecteur de plus haut poids divisée par $\prod_l\nu_l!$.
+- `ShortAt D u c y` : $k$ vecteurs $y_a$ du dual du réseau de la classe $c$, $E$-indépendants, avec $\frac1{2f}\operatorname{Tr}h(y_a,y_a)\le k^2(2v)^2$. `dualSub` est le dual pour $h$ à valeurs dans $O_E$, pas le dual pour la trace.
+- `shortDual_holds` $\Leftarrow$ `exists_short_basis_dual` : si $L\subseteq L^\#$, le dual contient $k$ vecteurs indépendants avec $\operatorname{Tr}h(y,y)\le n\,k^2\,\mathrm{rd}_E^2$. Deux ingrédients : `trace_form_lower_bound_dual` ($\operatorname{Tr}h(x,x)\ge n/\mathrm{rd}_E^2$ sur le dual euclidien) et `PI.TransferenceMinima`, le théorème de transférence de Banaszczyk $\lambda_i(M)\lambda_{N+1-i}(M^*)\le N$, **démontré** (`transference_successive_minima`).
+- `slopeMaxGiven_free` $=$ `slopeMaxGiven_of_class` $\circ$ `slopeMaxClass_of_map` $\circ$ `class_map_of_archimedean` $\circ$ `class_map_archimedean`. `ClassMapT` : pour un repère court $y$, une application $\varphi$ du bloc de la classe vers $I^{\texttt{MonI}}$, injective, de distorsion $\prod_\tau(\sum_ah(y_a,y_a))^{|\nu_\tau|}D_v$, avec $-\frac{2\log N(I)}{[K:\mathbb Q]}+\operatorname{moy}\log D_v\le-\sum_\tau\lambda_{\tau,k-1}\log T_u$. `muMax_le_mon` : $\mu_{\max}\le-\log c_0-\frac{2\log N(I)}{[K:\mathbb Q]}+\operatorname{moy}\log B_v$ dès que les poids des monômes sont $\ge c_0$. `log_monCnu` : $-\log c_0=\sum_\tau(|\nu_\tau|\log k+\log c_\nu)$. `shortAt_mean_log` : la moyenne de $\log\sum_ah_w(y_a,y_a)$ est $\le\log(k^3(2v)^2)$.
+
+**2. Démonstration à la main** (rédigée dans [PMC], B.13, lemmes C et D, proposition, corollaire). Lemme C : inégalité de pentes pour un plongement dans un réseau diagonal, par puissance extérieure et formule du produit. Lemme D : intégralité de $L$, inégalité des moyennes, transférence en $i=N$. Proposition : coordonnées dans le repère dual, coefficients entiers des produits de mineurs, poids de Fock des monômes minorés par un coefficient multinomial ($\sum_am_{as}=\nu_s$, lu dans `MonOK`), distorsion par $\operatorname{tr}G$, torsion par le déterminant de degré $-\log T_u$. Les constantes de l'export sont retrouvées exactement : $k\cdot k^3(2v)^2=4k^4v^2$.
+
+**3. Remarques.** Le premier $T_u$ n'intervient dans la majoration que par la torsion du déterminant : le repère court ne dépend que de l'intégralité de $L$. La borne inférieure de `trace_form_lower_bound_dual` est $n/\mathrm{rd}^2$ et non $n/\mathrm{rd}$ parce que le dual euclidien de $L^\#$ est $\mathfrak d^{-1}L$.
+
+Limites : la construction du plongement dans l'export (`classMapT_of`, `q_frame_degree`) n'est pas lue, seul son énoncé l'est ; la démonstration à la main de ses propriétés est faite dans le modèle (M1), (M2) de [PMC], dont l'accord avec `ColVal` est admis depuis E107 ; $\mathrm{rd}_E\le2v$ est déduit de la forme des énoncés, la définition de `Host.v` n'étant pas relue ; la borne des crochets est citée ; le décompte des places-sommets dans le corollaire n'est pas vérifié contre `host.TT` ; `Nums` non déplié.
+
+~~~sh
+P=Formalism.MainNotions.flipTwoThree; T=Formalism.L2.GlobalTheoryTheory.TraceIntegrality
+python3 -IB tools/show.py export/out_sol $P.Conclusion6 $P.SlopeMax $P.SlopeMaxC $P.SlopeMaxGiven $P.ShortAt $P.ShortDual $P.LatT $P.dualSub $P.HookBound $P.cNu $P.colAbsP $P.Wts --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $P.familySlopeMax_of_open $P.classMap_estimate_of_partial $P.slopeMaxOpen_of_hook $P.slopeMaxC_of $P.shortDual_holds $P.hookBound_holds $P.exists_short_basis_dual $P.exists_short_basis_of_dual_lower $P.trace_form_lower_bound_dual transference_successive_minima
+python3 -IB tools/show.py export/out_sol PI.TransferenceMinima $T.SlopeMaxClass $T.ClassMap $T.ClassMapT $T.QFrameDeg $T.monCnu Formalism.L2.Col.MonOK Formalism.L2.Col.monW --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $T.slopeMaxGiven_free $T.slopeMaxClass_of_map $T.class_map_archimedean $T.muMax_le_mon $T.monW_ge_cNu $T.log_monCnu $T.shortAt_mean_log
+python3 -IB tools/trace_app.py export/out_sol $T.slopeMaxGiven_free --callee 'TraceIntegrality\.[a-z][A-Za-z0-9_]*$' --width 100
+~~~

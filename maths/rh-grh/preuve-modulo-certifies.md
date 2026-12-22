@@ -1,5 +1,5 @@
 
-*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E108).*
+*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E110).*
 
 ## 0. Ce que ce document doit devenir
 
@@ -39,6 +39,10 @@ En deçà de la frontière 2 se trouve la fabrication, sans version lisible à c
 **Version 0.28.** Trous 3 et 17 comblés : huit sur vingt-sept. Deux des trois réserves de conformité de A.7 sont levées, la troisième est réduite ; la ligne A3 et son exposant sont corrigés d'après l'export.
 
 **Version 0.29.** Les trois réserves de A.7 sont levées. L'énoncé C2 est lu en entier ; la description des caractères gardés en A.1 est corrigée (ils ne sont pas triviaux sur $(\mathbb Z/2)^2$ quand le caractère est impair).
+
+**Version 0.39.** Trou 25 comblé : vingt sur vingt-sept. La majoration de $\mu_{\max}(M_u)$ est rédigée, avec les constantes de l'export ; elle repose sur le théorème de transférence de Banaszczyk, que l'export démontre (carnet, E110).
+
+**Version 0.38.** Trou 25 réduit à une démonstration (la majoration de $\mu_{\max}(M_u)$). La taille de $X_u$ est redémontrée ; *correction* : la dimension de la cible est une donnée encadrée, et l'export ne certifie de fin que la minoration (carnet, E109).
 
 **Version 0.37.** Trou 25 réduit à deux démonstrations ; aucun trou fermé (dix-neuf sur vingt-sept). Le premier auxiliaire est produit sans hypothèse, et ce n'est pas un énoncé de type Linnik (carnet, E108).
 
@@ -201,8 +205,8 @@ En deçà de la frontière 2 se trouve la fabrication, sans version lisible à c
 | D14 | Pente de la source agrandie, arrondi compris | C10 | C22, C24, C25 | ● partie B (B.7), modulo (N1)–(N6) | [Ad, théorème 12.5] ; synthèse § 5.4 |
 | D15 | Pente moyenne : comptage des directions manquées | C26 | — | ● partie B | [Ad, lemmes 13.2, 13.3, théorème 13.4] ; le reste démontré est plus fin que celui de Lean |
 | D16 | Des colonnes complètes aux colonnes retenues | C11 | C26, C27, C28 | ● partie B | [Ad, lemme 14.4, corollaire 14.6] |
-| D17 | Premier auxiliaire, degré formel, rapport des masses | C13 | C29 | ◐ terme principal rédigé (B.13) ; estimations citées | [Ad, proposition 15.4] |
-| D18 | Pente du réseau de base | C14 | C13 | ● partie B (B.13) pour la minoration ; majoration de $\mu_{\max}$ admise | [Ad, proposition 15.6] |
+| D17 | Premier auxiliaire, tailles de la source et de la cible, rapport des masses | C13 | C29 | ● rédigé (B.13), modulo (V) et (S) | [Ad, proposition 15.4] |
+| D18 | Pente du réseau de base | C14 | C13 | ● partie B (B.13), modulo (M1), (M2) et la borne de $\mu_{\rm std}$ | [Ad, proposition 15.6] |
 | D19 | Étape des pages : borne de réseau par déterminant | partie de C12 | C30, C31 | ● | synthèse § 5.5 (lemme de séparation, proposition) |
 | D20 | Hauteur de $B_u$ et pente de la cible | C12 | C30, C32, C33 | ◐ comptabilité rédigée (B.12) ; pente de la cible et hauteurs admises | [Ad, théorème 15.2], sous son hypothèse 15.1 |
 | D21 | Correction finie par étage | partie de C12 | définitions | ● partie B (B.14) pour A5, tailles citées ; ligne H certifiée sans hypothèse (`rbCompl3`), preuve non lue | [Ad, § 16] |
@@ -1236,29 +1240,55 @@ Ces deux lignes portent sur le niveau zéro de la chaîne : le premier auxiliair
 **Pourquoi $T_u$ a cette taille.** Le groupe source d'un mot $u$ est un groupe unitaire défini de rang $k$ ; le groupe cible est de rang $r=k+m-1$. On note
 
 - $d^*_u=\mathrm{mass}(k)\cdot I_\Pi\cdot\prod_{\rho\in\Phi}\dim(\lambda^{\rm col}_{u,\rho})$, le nombre de colonnes complètes de la source avant le niveau en $T_u$ ;
-- $D^*=\mathrm{mass}(r)\cdot I_\Sigma\cdot\prod_{\rho\in\Phi}\dim(\lambda^{\rm row}_\rho)$, la dimension formelle de la cible ;
+- $D^*=\mathrm{vol}(Y_0)\cdot I_\Sigma\cdot\prod_{\rho\in\Phi}d_\sigma(\rho)$, la taille de la cible : le volume $\mathrm{vol}(Y_0)$ et les degrés $d_\sigma(\rho)$ sont des données du record, que trois énoncés certifiés relient à $\mathrm{mass}(r)$ et à $\dim\lambda^{\rm row}_\rho$ (ci-dessous) ;
 - $X_u=(D^*/d^*_u)^{1/(fk)}$.
 
 Ce sont les définitions de l'export (`DstarP`, `duStarP`, `logXu`). Le niveau en $T_u$ est le stabilisateur d'un vecteur non nul modulo chacune des $f$ places au-dessus de $T_u$ ; il multiplie le nombre de colonnes par $(T_u^k-1)^f$. Donc $n_u=d^*_u(T_u^k-1)^f$, et **$T_u\approx X_u$ est la condition pour que la source ait la dimension de la cible** : $n_u\approx D^*$. C'est ce que demande le théorème S (B.3), où $\lambda=D^*/\Delta_S$ doit être petit sans que la source déborde.
 
-> **Proposition (terme principal de $\log X_u$).** Avec $g=\log(g_0g_1)$ :
-> $$\Big|\log X_u-\sum_{j=1}^m\frac1f\sum_{\rho\in\Phi}\log\frac{w_j(\rho)\,v}\pi-m\,g\Big|\ \le\ C\Big(L+\frac{m^2L}k\Big).$$
+> **Proposition (taille de $X_u$ ; version 0.38).** Avec $g=\log(g_0g_1)$ et $\log g_i\le C_YL$, pour $x$ assez grand :
+> $$\sum_{j=1}^m\frac1f\sum_{\rho\in\Phi}\log\frac{w_j(\rho)\,v}\pi+m\,g-11L\ \le\ \log X_u\ \le\ (15+3C_Y)\,m\,L.$$
+> Seule la minoration est fine. Les versions précédentes énonçaient un encadrement à $C(L+m^2L/k)$ près des deux côtés : l'export ne certifie pas la majoration fine, et le corollaire ci-dessous ne s'en sert pas.
 
-*Démonstration (termes principaux ; les estimations d'erreur sont citées).* On écrit
-$$\log\frac{D^*}{d^*_u}=\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}+\log\frac{I_\Sigma}{I_\Pi}+\sum_\rho\log\frac{\dim\lambda^{\rm row}_\rho}{\dim\lambda^{\rm col}_{u,\rho}}.$$
+*Démonstration.* C'est l'énoncé `Conclusion5Sharp` de l'export, avec ses constantes ; on le redémontre ici (carnet, E109). Trois énoncés certifiés servent d'entrées :
+
+- (M) le rapport des masses (C29 ; `MassRatio₂`) ;
+- (V) $\mathrm{vol}(Y_0)=\mathrm{mass}(r)$ (`BaseVolumeEqualsMass`) ;
+- (S) l'encadrement du degré (`SigmaDegreeTwoSidedBoundOfGap`) : si les paramètres de signes opposés de $\lambda^{\rm row}_\rho$ sont écartés d'au moins $h(\varepsilon_0)=8192\min(p,q)(pq)^3\log r/\varepsilon_0^2$, alors
+$$(1-\varepsilon_0)\,\dim\lambda^{\rm row}_\rho\ \le\ d_\sigma(\rho)\ \le\ 4\,\dim\tau_\rho\cdot\big(3pq\,\Lambda_\rho\big)^{pq}.$$
+
+Ici la cible a la signature $(p,q)=(k-1+\frac m2,\frac m2)$, avec $m$ pair ; $\lambda^{\rm row}_\rho=(v_0,\dots,v_{k-2},-b_0,\dots,-b_{m-1})$, les $v_i$ et les $b_j$ d'indice pair portant le signe $+$ ; $\Lambda_\rho=v_0+b_{m-1}$ est son étendue ; $\dim\lambda=\prod_{a<a'}(\lambda_a-\lambda_{a'})/\prod_{M\le N}(M-1)!$ est le polynôme de Weyl en rang $N$ ; et $\dim\tau$ est la dimension du plus petit type compact, $\prod(\lambda_a-\lambda_{a'}+n_{aa'})/\big(\prod_{M\le p}(M-1)!\prod_{M\le q}(M-1)!\big)$, le produit portant sur les paires de même signe et $n_{aa'}$ comptant les indices de signe opposé entre $a$ et $a'$. Avec $\varepsilon_0=\frac13$, valeur que suggère le facteur $(\frac23)^f$ de `LogRatioLowerBound`, l'écart demandé est au plus $576\,r^7\log r$ ; l'écart des nœuds, que la grille minore par $r^{19}f^5L/C_0$, le dépasse largement. On écrit
+$$\log\frac{D^*}{d^*_u}=\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}+\log\frac{I_\Sigma}{I_\Pi}+\sum_\rho\log\frac{d_\sigma(\rho)}{\dim\lambda^{\rm col}_{u,\rho}}.$$
 
 *Le rapport des masses.* Par la formule certifiée (C29), pour $k<M\le r$ : $\frac{\mathrm{mass}(M)}{\mathrm{mass}(M-1)}=\frac{((M-1)!\,(v/\pi)^M)^f}{(2v)^{f/2}}L(M)$, avec $|\log L(M)|\le f\log\zeta(M)$. Donc
 $$\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}=\sum_{M=k+1}^r\Big(f\log(M-1)!+fM\log\frac v\pi-\frac f2\log(2v)+\log L(M)\Big).$$
 
-*Les dimensions.* Par la formule de Weyl, $\dim\lambda=\prod_{i<i'}\frac{\lambda_i-\lambda_{i'}+i'-i}{i'-i}$ ; le dénominateur en rang $N$ est $\prod_{M=1}^N(M-1)!$. Le rapport des dénominateurs, du rang $r$ au rang $k$, est $\prod_{M=k+1}^r(M-1)!$, à chacune des $f$ places : **les factorielles du rapport des masses sont compensées exactement.** Il reste le rapport des produits de différences. Les paramètres de $\lambda^{\rm row}_\rho$ sont ceux de $\lambda^{\rm col}_{u,\rho}$, à un entrelacement près, et $m-1$ paramètres de plus, les nœuds ; les différences nouvelles sont, pour chaque nœud $w_l(\rho)$, $k$ différences de taille $w_l(\rho)(1+O(1/x))$, et les différences entre nœuds. D'où $\log\frac{\dim\lambda^{\rm row}_\rho}{\dim\lambda^{\rm col}_{u,\rho}}=-\sum_{M=k+1}^r\log(M-1)!+k\sum_l\log w_l(\rho)+{}$erreur.
+*Les dimensions, minoration.* Par (S), $d_\sigma(\rho)\ge\frac23\dim\lambda^{\rm row}_\rho$. Le dénominateur de $\dim\lambda$ en rang $N$ est $\prod_{M=1}^N(M-1)!$ ; le rapport des dénominateurs, du rang $r$ au rang $k$, est $\prod_{M=k+1}^r(M-1)!$, à chacune des $f$ places : **les factorielles du rapport des masses sont compensées exactement.** Il reste le rapport des produits de différences, ligne sur colonne.
+
+> **Lemme A (ligne sur colonne, minoration ; version 0.38).** En une place, soient $v_0>\dots>v_{k-2}\ge0$ de pas $4\Delta$, $\Delta\ge1$ ; $u_0>v_0>u_1>\dots>v_{k-2}>u_{k-1}>-b_0$ ; des nœuds $b_0<w_0<b_1<\dots<b_{m-1}<w_{m-1}\le2b$ avec $b_{j+1}-b_j\ge1$ et $4k\Delta\le b_0/x$ ; et soit $u_0\le2a$ et $u_{k-1}\ge-a$, soit $u_0-v_0\le8k\Delta$ et $u_{k-1}=v_{k-2}-\frac12$. Notons $V^{\rm row}$ le produit des différences de $(v_0,\dots,v_{k-2},-b_0,\dots,-b_{m-1})$ et $V^{\rm col}=\prod_{i<i'}(u_i-u_{i'})$. Alors
+> $$\log V^{\rm row}-\log V^{\rm col}\ \ge\ k\sum_{j<m}\log w_j-(k+m-1)\log(2b)-(2k-3)\log(8a).$$
+
+*Démonstration.* (i) $V^{\rm row}=\prod_{i<i'}(v_i-v_{i'})\prod_{i,j}(v_i+b_j)\prod_{j<j'}(b_{j'}-b_j)\ge\prod_{i<i'}(v_i-v_{i'})\prod_jb_j^{\,k-1}$, puisque $v_i\ge0$ et $b_{j'}-b_j\ge1$. (ii) Dans $V^{\rm col}$, pour $1\le l<l'\le k-2$ l'entrelacement donne $0<u_l-u_{l'}<v_{l-1}-v_{l'}=4\Delta(l'-l+1)$ ; les $2k-3$ paires qui contiennent $0$ ou $k-1$ sont au plus $8a$, car $4k\Delta\le b_0/x\le2b/x$ et $b\le a$. (iii) $\prod_{i<i'}(v_i-v_{i'})=\prod_{n=1}^{k-2}(4\Delta n)^{k-1-n}$, et la borne de (ii) sur les paires intérieures vaut $\prod_{n=1}^{k-3}(4\Delta(n+1))^{k-2-n}=\prod_{n=2}^{k-2}(4\Delta n)^{k-1-n}$ : le quotient est $(4\Delta)^{k-2}\ge1$. Donc $\log V^{\rm row}-\log V^{\rm col}\ge(k-1)\sum_j\log b_j-(2k-3)\log(8a)$. (iv) Par l'entrelacement des nœuds la somme $\sum_j(\log w_j-\log b_j)$ est télescopique, au plus $\log w_{m-1}-\log b_0\le\log(2b)$ ; et $\sum_j\log w_j\le m\log(2b)$. D'où $(k-1)\sum_j\log b_j\ge k\sum_j\log w_j-(k+m-1)\log(2b)$. $\square$
+
+Les hypothèses du lemme sont celles de l'export (`PlaceData`), et sa conclusion est un peu meilleure que l'énoncé certifié correspondant (`VandPlace`, qui perd en plus $2k(1+\log k)$). Les $k$ différences nouvelles par nœud donnent le terme $k\sum_j\log w_j$ ; tout le reste est dans l'erreur.
+
+*Les dimensions, majoration.* Par (S), il suffit de majorer $4\dim\tau\,(3pq\Lambda)^{pq}/\dim\lambda^{\rm col}$.
+
+> **Lemme B (majoration grossière ; version 0.38).** Sous les hypothèses du lemme A, si de plus $2\le m\le k$, $m$ pair, $u_i-u_{i'}\ge1$ pour $i<i'$ et $\log(2k)\le L$ :
+> $$\log\Big(4\dim\tau\,(3pq\Lambda)^{pq}\Big)-\log\dim\lambda^{\rm col}\ \le\ k\,m\,\big(3L+3\log(2k)+5\big)\ \le\ 11\,k\,m\,L.$$
+
+*Démonstration.* Les dénominateurs : $\prod_{M\le k}(M-1)!\le\prod_{M\le p}(M-1)!$ car $p\ge k$. Le numérateur de $\dim\tau$ a trois sortes de facteurs. Les paires $(v_i,v_{i'})$ : leur produit, divisé par celui des paires intérieures de $V^{\rm col}$, est au plus $(4k\Delta)^{2k}$, car $u_l-u_{l'}\ge\max(1,4\Delta(l'-l-1))$ ; et $\log(4k\Delta)\le\log(2b)$. Les paires $(v_i,b_j)$, $j$ pair, et les paires $(b_j,b_{j'})$ de même parité : au plus $pq$ facteurs, chacun au plus $\Lambda+k\le8bk$. Les autres paires de $V^{\rm col}$ sont au moins 1. Enfin $pq\le\frac34km$ et $3pq\Lambda\le3(2k)^2\cdot4b$. On additionne, avec $\log b=L$. $\square$
+
+L'énoncé certifié correspondant est `UpperPlace`, avec la borne $km(\log3+5\log(2k)+5L+10)$. La condition $u_i-u_{i'}\ge1$ tient parce que les $u_i$ sont des demi-entiers distincts. La majoration est grossière par construction : le plus petit type compact ne voit que les paires de même signe, et le facteur $(3pq\Lambda)^{pq}$ majore les $pq$ autres sans les compenser.
 
 *Les indices.* $I_\Pi$ est l'indice du groupe unitriangulaire dans $GL_k(\mathbb Z/g_i)$, à la puissance $f$, pour $i=0,1$ ; $I_\Sigma$ celui d'un sous-groupe par blocs de $GL_r$. L'export certifie (`index_product_formulas_and_ratio` ; carnet, E108)
 $$\frac{I_\Sigma}{I_\Pi}=(g_0g_1)^{f\,m(2k+m-1)/2}\prod_i\prod_{j=k+1}^r\big(1-g_i^{-j}\big)^f,$$
 et le produit est compris entre $\prod_i(1-2g_i^{-(k+1)})^f$ et 1, puisque $\sum_{j>k}g^{-j}\le2g^{-(k+1)}$. (Les versions précédentes écrivaient une majoration avec un facteur $2^{2f}$ et citaient la minoration.)
 
-*On divise par $fk$.* Le terme $fM\log(v/\pi)$, sommé sur $m-1$ valeurs de $M\approx k$, donne $m\log(v/\pi)$ à $O(L+m^2L/k)$ près ; les nœuds donnent $\sum_l\frac1f\sum_\rho\log w_l(\rho)$ ; les indices donnent $m\,g$ à $O(m^2g/k)$ près ; les $\log L(M)$ et $\log(2v)$ donnent $O(m/k)$ et $O(mL/k)$. $\square$
+*On divise par $fk$, minoration.* Les masses donnent, outre les factorielles, $\sum_{M=k+1}^rM\log\frac v\pi\ge(m-1)k\log\frac v\pi$ : il manque au plus $\log\frac v\pi\le L$. Les termes $\log(2v)$ et $\log L(M)$ coûtent au plus $\frac{L+1}2$ et $\frac1k$, le facteur $\frac23$ de (S) moins de $\frac1k$. Les indices donnent $m\,g$, à $4\sum_ig_i^{-(k+1)}/k$ près, puisque $m(2k+m-1)/2\ge mk$. Le lemme A donne $\frac1f\sum_\rho\sum_j\log w_j(\rho)$, moins $(1+\frac mk)\log(2b)+2\log(8a)$. Au total l'erreur est au plus $6L+2\log x+7$, car $\log b=L$ et $\log a=\log x+L$ ; c'est moins que $11L$ dès que $2\log x+7\le5L$, donc pour $x$ assez grand. C'est la constante de l'export, dont l'énoncé est lui aussi un énoncé « pour $x\ge x_0$ » (`FamilyVandermondeCountExplicit`).
 
-Deux des trois compensations sont exactes (les factorielles) ou lisibles sur la formule (les puissances de $v/\pi$, qui viennent des facteurs Γ de l'équation fonctionnelle). L'estimation que je cite sans la refaire : l'encadrement du rapport des produits de différences, ligne sur colonne ([Ad] le fait par l'entrelacement ; dans l'export, `VandermondeCountExplicit`). La minoration des indices est faite ci-dessus, et la variation d'un mot à l'autre ci-dessous.
+*On divise par $fk$, majoration.* Les masses donnent au plus $4mL$ : $(m-1)$ termes, chacun au plus $r\log r+rL$ par place, avec $r\le2k$ et $\log(2k)\le L$. Les indices donnent au plus $\frac32m\,g\le3C_YmL$. Le lemme B donne au plus $11mL$. Total : $(15+3C_Y)\,mL$, la constante de l'export. $\square$
+
+Deux des trois compensations sont exactes (les factorielles) ou lisibles sur la formule (les puissances de $v/\pi$, qui viennent des facteurs Γ de l'équation fonctionnelle) ; la troisième, le rapport des produits de différences, est le lemme A. Rien n'est plus cité sans démonstration dans cette proposition, hormis les trois entrées (M), (V), (S) et la formule des indices. La variation d'un mot à l'autre est traitée ci-dessous.
 
 **Le choix de $T_u$.** On prend pour $T_u$ un premier $\varpi\bar\varpi$, congru à 1 modulo le conducteur et les premiers de niveau, dans l'intervalle $X_u\Gamma_0^{-2/(fk)}<T_u\le(1+\frac1{fk})X_u\Gamma_0^{-2/(fk)}$, où $\log\Gamma_0\le fk$. Alors $|\log T_u-\log X_u|\le3$, et $\frac12D^*\Gamma_0^{-2}\le n_u\le3D^*\Gamma_0^{-2}$.
 
@@ -1272,7 +1302,7 @@ La majoration vient de $0\le\log\frac{w_j(\rho)v}\pi\le2L+1$ et $g\le18L$. La va
 
 Les hypothèses du lemme sont celles de l'export (`HCParam`, `DataB`, `RowsA`, et les champs de `D7` qui disent que $u_0$, $u_{k-1}$ et les $v_i$ ne dépendent pas du mot), et sa borne est celle de `VandermondeVariationExplicitBound`. Comme $d^*_u$ ne dépend du mot que par $\prod_\rho V(u,\rho)$ et que $D^*$ n'en dépend pas, $\lvert\log X_u-\log X_{u'}\rvert\le\frac1{fk}\cdot f\big(k(1+\log k)+2\big)=1+\log k+\frac2k$, borne de l'export à l'identique (carnet, E108).
 
-**Ce qui reste admis pour A6.** La formule de masse (C29, certifiée). L'existence d'un premier dans l'intervalle court avec les congruences voulues : c'est l'énoncé (C9) du manuscrit de [Ad]. Dans l'export il est démontré sans hypothèse (version 0.37 ; carnet, E108) : `EX.LevelPrime` donne, pour $\log T^*\ge c\,m\,L$, un premier $T\in[T^*,(1+\frac1{fk})T^*]$ qui est la norme d'un entier de $\mathbb Q(\sqrt{-d})$ congru à 1 modulo $N(g_0g_1)^2$ ; il vient de `T3.ShortNorm`, un théorème des nombres premiers dans les intervalles courts pour ces normes, valable quand le logarithme du module est $\le c\sqrt{\log X}$. Ce n'est pas un énoncé de type Linnik, contrairement à ce qu'écrivaient les versions précédentes : comme $m\ge x^{1/3}$, le premier est de taille $\exp(x^{1/3+\varepsilon})$ au moins, bien au-delà de toute puissance du module. La trivialité des stabilisateurs, qui donne $n_u=d^*_u(T_u^k-1)^f$ : elle vient de $g_0\ge(kb)^8$, un élément d'ordre premier $p$ d'un stabilisateur ayant $p-1\le4nk$ et $p=g_0$. Les deux estimations citées plus haut.
+**Ce qui reste admis pour A6.** La formule de masse (C29, certifiée), l'égalité (V) du volume et de la masse et l'encadrement (S) du degré de la cible, certifiés eux aussi : dans l'export, (M) vient d'un énoncé de représentation des formes hermitiennes non ramifiées (`HermRepUnram`, démontré sans hypothèse) ; (V) en vient aussi, sous deux conditions sur le record que je n'ai pas suivies ; (S) vient de la multiplicité un du plus petit type compact d'une série discrète (`LowKMultOneG`), dont je n'ai pas suivi la décharge. L'existence d'un premier dans l'intervalle court avec les congruences voulues : c'est l'énoncé (C9) du manuscrit de [Ad]. Dans l'export il est démontré sans hypothèse (version 0.37 ; carnet, E108) : `EX.LevelPrime` donne, pour $\log T^*\ge c\,m\,L$, un premier $T\in[T^*,(1+\frac1{fk})T^*]$ qui est la norme d'un entier de $\mathbb Q(\sqrt{-d})$ congru à 1 modulo $N(g_0g_1)^2$ ; il vient de `T3.ShortNorm`, un théorème des nombres premiers dans les intervalles courts pour ces normes, valable quand le logarithme du module est $\le c\sqrt{\log X}$. Ce n'est pas un énoncé de type Linnik, contrairement à ce qu'écrivaient les versions précédentes : comme $m\ge x^{1/3}$, le premier est de taille $\exp(x^{1/3+\varepsilon})$ au moins, bien au-delà de toute puissance du module. La trivialité des stabilisateurs, qui donne $n_u=d^*_u(T_u^k-1)^f$ : elle vient de $g_0\ge(kb)^8$, un élément d'ordre premier $p$ d'un stabilisateur ayant $p-1\le4nk$ et $p=g_0$. Les deux estimations citées plus haut.
 
 *À leur source (version 0.36 ; carnet, E107).* Les deux estimations sont des énoncés démontrés de l'export, sous la grille de paramètres `DataB` : `TorusPairsWithVariant` (si $T_u$ est dans la fenêtre, alors $\lvert\log\frac{d^*_u(T_u^k-1)^f}{D^*\Gamma^{-2}}\rvert\le C$, avec les deux bornes de $\log T_u$) et `VandermondeVariationBound` (variation $\le C\,k\log k$ du produit de différences, $\le C\log k$ de $\log X_u$). Le premier n'est pas une hypothèse de la ligne : c'est une donnée du record `D7`, dont les champs `T_win` et `T_norm` donnent la fenêtre $T^*\le T_u\le(1+\frac1{fk})T^*$, $T^*=X_u\Gamma_P^{-2/(fk)}$, et $T_u=\pi\bar\pi$ avec $\pi\equiv1$ modulo $Q_S\,q\,d\,(g_0g_1)^2$. Son existence est à la charge de la construction du record : `Mem.assemble` tire ces champs du choix de niveau `Mem.LevCh`, produit par `exists_levCh_of_levelPrime` à partir de `EX.LevelPrime` (carnet, E108).
 
@@ -1300,9 +1330,47 @@ Dans l'export, (M2) est le champ `latT`, avec $T_u^{2f}$, et (M1) les champs `co
 
 La distinction entre les deux réseaux de B.11 sert donc une seconde fois : la formule du déterminant est pour le réseau de Weyl, et si le réseau des formes est celui des mineurs, comme le pose [Ad], l'inclusion va dans le bon sens pour une minoration. Réserve : l'export définit deux réseaux de coefficients (`Htup` et `HtupW`) ; `adm7` porte sur `HtupW`, qui est le réseau de Weyl (`deltaL`), et je n'ai pas vérifié lequel des deux sert au réseau de base. Si c'est le réseau de Weyl, l'étape précédente est une égalité.
 
-La majoration $\mu_{\max}(M_u)\le C\,n_Ta_0L_a$ est l'énoncé `Conclusion6` de l'export ; [Ad] la cite comme sa borne (K7) sans la démontrer, et je ne l'ai pas rédigée.
+> **Proposition (majoration de la pente maximale ; version 0.39).** Sous (M1), (M2), avec $\nu_\rho=\lambda_\rho-\lambda_{\rho,k}(1,\dots,1)$ et $c_\nu$ la norme de Fock du vecteur de plus haut poids de poids ν, divisée par $\prod_l\nu_l!$ :
+> $$\mu_{\max}(M_u)\ \le\ \sum_\rho\Big(|\nu_\rho|\log(4k^4v^2)+\log c_{\nu_\rho}\Big)-\sum_\rho\lambda_{\rho,k}\,\log T_u.$$
 
-**Ce qui reste admis pour A7.** (M1) et (M2) ; la borne de $\mu_{\rm std}$ ; la majoration de $\mu_{\max}$. Dans l'export, `slopesMF_of_count` déduit A7 de A6, de deux conclusions de famille (`ConclusionF5`, `ConclusionF6`) et de données de taille ; je n'ai lu que leurs énoncés. Ils sont transcrits dans le carnet (E107) : la minoration a pour terme principal $-\sum_{t}\frac{a_t}k\log T_u$, comme la proposition ci-dessus ; la majoration est $\mu_{\max}(M_u)\le C\,n_T\,x\,b\log(kv)+C\,f(b'+S_c)(k\log(kv)+\log T_u)+C\,f\,k^2L$.
+C'est l'énoncé `SlopeMaxC` de l'export, à l'identique. La démonstration suit la chaîne de l'export (carnet, E110) : un repère court du dual, puis un plongement du réseau des formes dans un réseau de monômes, dont la pente maximale se lit sur les coordonnées.
+
+> **Lemme C (pente maximale et plongement).** Soient $N$ un réseau hermitien sur $O_K$, $K$ totalement complexe, et $\varphi$ une application $K$-linéaire, injective sur $N$, à valeurs dans $K^S$, avec $\varphi(N)\subseteq I^S$ pour un idéal fractionnaire $I$. On munit $K^S$ de la métrique diagonale $\|z\|_v^2=\sum_{m\in S}\omega_m|z_m|_v^2$, avec $\omega_m\ge c_0>0$, et l'on suppose $\|\varphi(x)\|_v^2\le B_v\|x\|_v^2$ à chaque place. Alors, pentes doublées,
+> $$\mu_{\max}(N)\ \le\ -\log c_0-\frac{2\log N(I)}{[K:\mathbb Q]}+\operatorname{moy}_v\log B_v.$$
+
+*Démonstration.* Soit $P\subseteq N$ de rang $s$. Comme $\varphi$ est injective, il existe $m_1,\dots,m_s$ tels que la projection de $\varphi(P)$ sur ces coordonnées soit encore de rang $s$. La puissance extérieure donne une application non nulle entre modules de rang 1, de $\bigwedge^sP$ vers $\bigotimes_iI\,e_{m_i}$, de norme au plus $B_v^{s/2}$ en $v$ (la projection diminue la norme diagonale ; inégalité de Hadamard). Une application non nulle entre modules hermitiens de rang 1 augmente le degré d'au plus la somme des logarithmes de ses normes : c'est la formule du produit. La pente de $I\,e_m$ est $-\frac{2\log N(I)}{[K:\mathbb Q]}-\log\omega_m\le-\frac{2\log N(I)}{[K:\mathbb Q]}-\log c_0$. On divise par $s$. $\square$
+
+> **Lemme D (repère court du dual).** Soient $E$ un corps CM de degré $n$, de discriminant-racine $\mathrm{rd}_E$, et $L\subseteq L^\#$ un réseau hermitien défini positif de rang $k$ sur $O_E$, où $L^\#=\{y:\ h(x,y)\in O_E\ \forall x\in L\}$. Alors $L^\#$ contient $k$ vecteurs $E$-indépendants $y_a$ avec $\operatorname{Tr}_{E/\mathbb Q}h(y_a,y_a)\le n\,k^2\,\mathrm{rd}_E^2$.
+
+*Démonstration.* On regarde $Y=L^\#$ comme réseau euclidien de rang $nk$ pour $\operatorname{Tr}h$. Son dual euclidien est $\mathfrak d_E^{-1}L$. Pour $x\ne0$ dans ce dual, $h(x,x)$ est un élément totalement positif de $(\mathfrak d_E\bar{\mathfrak d}_E)^{-1}$, puisque $h(L,L)\subseteq O_E$ ; sa norme est au moins $|\mathrm{disc}_E|^{-2}$, et l'inégalité des moyennes donne $\operatorname{Tr}h(x,x)\ge n/\mathrm{rd}_E^2$. Le théorème de transférence de Banaszczyk, $\lambda_i(Y)\,\lambda_{N+1-i}(Y^*)\le N$ en rang $N$, pris en $i=N=nk$, donne $\lambda_{nk}(Y)^2\le(nk)^2\,\mathrm{rd}_E^2/n$. Les $nk$ vecteurs indépendants sur $\mathbb Z$ ainsi obtenus engendrent l'espace ; $k$ d'entre eux sont indépendants sur $E$. $\square$
+
+Dans l'export : `exists_short_basis_dual`, à partir de `trace_form_lower_bound_dual` et du théorème de transférence, qui y est **démontré sans hypothèse** (`transference_successive_minima`). La condition $L\subseteq L^\#$ est la première moitié de (M2). Avec $n=2f$ et $\mathrm{rd}_E\le2v$, on obtient $\frac1{2f}\operatorname{Tr}h(y_a,y_a)\le k^2(2v)^2$ : c'est `ShortAt`. Le premier $T_u$ n'y figure pas : seule l'intégralité de $L$ sert.
+
+*Démonstration de la proposition.* On fixe une classe $c'$, son réseau $L$ et un repère $(y_a)$ du lemme D.
+
+*(a) Coordonnées.* L'application $x\mapsto(h(x,y_a))_a$ envoie $L$ dans $O_E^k$. Donc $L\subseteq L_y:=\bigoplus_aO_E\,y_a^*$, où $(y_a^*)$ est la base duale de $(y_a)$ ; sa matrice de Gram en une place $w$ est $G_w^{-1}$, avec $G_w=(h_w(y_a,y_b))$.
+
+*(b) Monômes.* Dans les coordonnées de $(y_a^*)$, les formes de poids $\nu_\rho$ sont des polynômes en une matrice $k\times k$ de variables $z_{as}$, homogènes de degré $\nu_{\rho,s}$ dans la colonne $s$ ; les produits de mineurs y ont des coefficients entiers. Donc $W_{\nu_\rho}(Q_\rho)\subseteq W_{\nu_\rho}(L_y\otimes O_K)$ est contenu dans le réseau $O_K^S$ des polynômes à coefficients entiers, $S$ étant l'ensemble des monômes de ces degrés (`MonI`, `MonOK`). C'est $\varphi$, avec $I=O_K$.
+
+*(c) Poids des monômes.* La norme de Fock du monôme $z^m$ est $m!=\prod_{a,s}m_{as}!$ ; normalisée au vecteur de plus haut poids, elle vaut $\omega_m=m!/(c_\nu\prod_s\nu_s!)$. Comme $\sum_am_{as}=\nu_s$, le coefficient multinomial donne $\prod_s\nu_s!/m!\le k^{|\nu|}$, donc $\omega_m\ge c_0=(k^{|\nu|}c_\nu)^{-1}$ (`monW_ge_cNu`).
+
+*(d) Distorsion.* La norme de Fock en degré $d$ est la forme induite sur une puissance symétrique ; passer de la base $(y_a^*)$ à une base orthonormée la multiplie au moins par $\lambda_{\min}(G_w^{-1})^d=\|G_w\|^{-d}$. Donc $B_v=\prod_\rho(\operatorname{tr}G_{v,\rho})^{|\nu_\rho|}$ convient, puisque $\|G\|\le\operatorname{tr}G=\sum_ah(y_a,y_a)$.
+
+*(e) Moyenne.* Par concavité du logarithme, $\operatorname{moy}_w\log\operatorname{tr}G_w\le\log\big(\frac1{2f}\sum_a\operatorname{Tr}h(y_a,y_a)\big)\le\log\big(k^3(2v)^2\big)$ (`shortAt_mean_log`).
+
+*(f) Torsion par le déterminant.* $W_{\lambda}(Q)=W_\nu(Q)\otimes(\det Q)^{\otimes\lambda_k}$, et tordre par un module de rang 1 décale toutes les pentes de son degré. Par (M2), $k\,\mu(Q)=-\log T_u$ : le décalage est $-\lambda_{\rho,k}\log T_u$. (Dans l'export, cette torsion est portée par l'idéal $I$ et un facteur $D_v$ ; `QFrameDeg` calcule le degré de $Q$ dans le repère.)
+
+Le lemme C, appliqué au produit tensoriel sur $\rho$, donne pour le bloc de la classe $c'$ la borne $\sum_\rho\big(|\nu_\rho|\log k+\log c_{\nu_\rho}+|\nu_\rho|\log(k^3(2v)^2)\big)-\sum_\rho\lambda_{\rho,k}\log T_u$, et $k\cdot k^3(2v)^2=4k^4v^2$. Enfin $M_u$ est la somme orthogonale des blocs, et la pente maximale d'une somme orthogonale est le maximum de celles des termes. $\square$
+
+On retrouve la borne de l'export avec ses constantes, ce qui confirme la lecture ; mais les étapes (a), (b), (d) et (f) sont démontrées ici dans le modèle (M1), (M2), et je n'ai pas lu la construction du plongement dans l'export (`classMapT_of`), seulement son énoncé (`ClassMapT`), qui a cette forme : injectivité, coefficients dans $I$, distorsion $\prod_\rho(\sum_ah(y_a,y_a))^{|\nu_\rho|}D_v$.
+
+> **Corollaire (ligne A7, majoration).** $\mu_{\max}(M_u)\le C\,n_T\,x\,b\,\log(kv)+C\,f\,(b'+S_c)\big(k\log(kv)+\log T_u\big)+C\,f\,k^2L$.
+
+*Démonstration.* La borne des crochets, $1\le c_\nu\le(\nu_1+k)^{k(k-1)/2}$, est démontrée dans l'export (`hookBound_holds`) ; je la cite. Comme $v\ge2$, $\log(4k^4v^2)\le4\log(kv)$. On somme sur les places avec la grille des poids (`Wts`). À un sommet : $\nu_1\le2xb+2b'$, $|\nu|\le\nu_1+k(S_c+2b')$ et $-\lambda_k<2b'$. Ailleurs les entrées sont dans $[0,C_nS_c]$ : $|\nu|\le kC_nS_c$ et $-\lambda_k\le0$. Avec $\log(\nu_1+k)\le CL$, on obtient les trois termes. $\square$
+
+C'est `Conclusion6`, que l'export déduit de même (`slopeMaxOpen_of_hook`, `classMap_estimate_of_partial`). Je n'ai pas vérifié que le nombre de places-sommets est bien $n_T$ à une constante près : l'export compte l'ensemble `TT` de l'hôte.
+
+**Ce qui reste admis pour A7.** (M1) et (M2) ; la borne de $\mu_{\rm std}$ ; pour la majoration, le théorème de transférence et la borne des crochets, démontrés tous deux dans l'export. Dans l'export, `slopesMF_of_count` déduit A7 de A6, de deux conclusions de famille (`ConclusionF5`, `ConclusionF6`) et de données de taille. Pour la minoration (`ConclusionF5`) je n'ai lu que l'énoncé ; la chaîne de la majoration est relevée dans le carnet (E110). Les deux énoncés sont transcrits dans le carnet (E107) : la minoration a pour terme principal $-\sum_{t}\frac{a_t}k\log T_u$, comme la proposition ci-dessus ; la majoration est $\mu_{\max}(M_u)\le C\,n_T\,x\,b\log(kv)+C\,f(b'+S_c)(k\log(kv)+\log T_u)+C\,f\,k^2L$.
 
 ## B.14 La correction finie et la variation des hauteurs (D21 ; lignes A5 et H)
 
@@ -1516,7 +1584,7 @@ et, comme hypothèses de l'énoncé, les bornes sur $G$ et sur $\mathrm{disc}_y(
 | ▢ 22 | B.9, *comblé (0.15)* pour l'appariement : (H), $g_A$, $g_B$, lemme 10.2 certifiés sous les formes de [Ad]. Restent, comme déductions : preuve lisible de (9.5) et du théorème de flot ; pour le passage des jets aux réseaux (B.11), l'identité `XMid` et la dualité | déduction | `FGS.Pf.restGc` ; `lemmaS`, `ThmAAssembly` ; `FGS.Pf.FormB`, `adm7` |
 | ▢ 23 | B.10 : rédiger (M) (`adm5`, caractère de pas), le passage aux classes (`adm6`), l'estimation des coefficients $c_i$. *`FGS.Pr` $=\delta_{vj}$ vérifié (B.9)* | énoncé, déduction | `FGS.adm5`, `FGS.adm6`, `KernelCommutationUpToUnits` ; [Ad], propositions 11.4, 11.5 |
 | ▢ 24 | *comblé (0.36)* : `HtNums` lu (E101), (W1), (W2) rattachés (E103), décompte des erreurs de `divIneq` refait à la main (E106). Le rattachement de `HtNums` aux trois erreurs de hauteur n'est pas fait | — | — |
-| ▢ 25 | B.13 : *faits (0.36, 0.37 ; E107, E108)* : le premier auxiliaire est produit sans hypothèse (`EX.LevelPrime`, `T3.shortNorm`) ; variation du produit de différences démontrée ; indices par une formule certifiée. Restent : l'encadrement du rapport des produits de différences ligne sur colonne ; la majoration de $\mu_{\max}(M_u)$ | déduction | `VandermondeCountExplicit`, `Conclusion5Sharp` ; `Conclusion6`, `familySlopeMax_of_open` |
+| ▢ 25 | *comblé (0.39)* : premier auxiliaire produit sans hypothèse ; variation du produit de différences ; indices ; taille de $X_u$ ; majoration de $\mu_{\max}(M_u)$ par un repère court du dual et un plongement dans les monômes (E107 à E110). La construction du plongement dans l'export n'est pas lue | — | — |
 | ▢ 26 | *comblé (0.35)* : les deux degrés lus sur leurs définitions, formule du degré de ligne corrigée ; identité des degrés et ligne H certifiées (`DegreeCountBound`, `rbCompl3`) (E103) | — | — |
 | ▢ 27 | *comblé (0.35)* : $Q_t$, $T_{j,t}$, $H_{j,t}$, $M_j$ et les parts dépliés sur leurs définitions (E95, E102). L'instanciation du cadre `CSD` pour la chaîne n'est pas suivie | — | — |
 
@@ -1554,6 +1622,10 @@ Les deux économies de [Ad] (un seul décalage, le maillage) sont des simplifica
 - Synthèse, version 4.7 ; article, version 1.6 ; carnet `raccords.md`, E1 à E33 ; `travail/fenetres/` (séances 1 à 3, `preuve-conditionnelle.md`).
 
 ## Journal
+
+- **0.39** (22/12/2026) : B.13, majoration de $\mu_{\max}(M_u)$ rédigée (lemmes C et D, proposition, corollaire A7) ; D18 passe à ● ; trou 25 comblé (E110).
+
+- **0.38** (22/12/2026) : B.13, proposition sur la taille de $X_u$ corrigée (minoration fine, majoration grossière) et redémontrée par deux lemmes ; $D^*$ défini par le volume et le degré de la cible, reliés à la masse et à la dimension par trois énoncés certifiés ; D17 passe à ● ; trou 25 réduit (E109).
 
 - **0.37** (22/12/2026) : producteur du premier auxiliaire localisé (`EX.LevelPrime`, `T3.shortNorm`), correction sur « type Linnik » ; lemme de variation du produit de différences démontré ; formule certifiée des indices ; trou 25 réduit, candidat pour (C9) du trou 12 (E108).
 

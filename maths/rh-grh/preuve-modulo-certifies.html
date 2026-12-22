@@ -242,7 +242,7 @@ partir d'énoncés certifiés</title>
 lisible à partir d’énoncés certifiés</h1>
 <p class="subtitle">Document de travail</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
-<p class="date">Version 0.37, 22 décembre 2026</p>
+<p class="date">Version 0.39, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -348,7 +348,7 @@ dit ce qui est démontré, ce qui est lu sur l’export et ce qui reste
 admis. Textes liés : <a href="synthese.html">synthèse</a> (récit et
 modèles), <a href="article.html">article</a> (méthode), carnet
 <code>raccords.md</code> (lectures de l’export, entrées E1 à E33, E89 à
-E108).</em></p>
+E110).</em></p>
 <h2 id="ce-que-ce-document-doit-devenir">0. Ce que ce document doit
 devenir</h2>
 <p><strong>But.</strong> Une démonstration, lisible d’un bout à l’autre
@@ -444,6 +444,16 @@ L’énoncé C2 est lu en entier ; la description des caractères gardés en
 A.1 est corrigée (ils ne sont pas triviaux sur <span
 class="math inline">\((\mathbb Z/2)^2\)</span> quand le caractère est
 impair).</p>
+<p><strong>Version 0.39.</strong> Trou 25 comblé : vingt sur vingt-sept.
+La majoration de <span class="math inline">\(\mu_{\max}(M_u)\)</span>
+est rédigée, avec les constantes de l’export ; elle repose sur le
+théorème de transférence de Banaszczyk, que l’export démontre (carnet,
+E110).</p>
+<p><strong>Version 0.38.</strong> Trou 25 réduit à une démonstration (la
+majoration de <span class="math inline">\(\mu_{\max}(M_u)\)</span>). La
+taille de <span class="math inline">\(X_u\)</span> est redémontrée ;
+<em>correction</em> : la dimension de la cible est une donnée encadrée,
+et l’export ne certifie de fin que la minoration (carnet, E109).</p>
 <p><strong>Version 0.37.</strong> Trou 25 réduit à deux démonstrations ;
 aucun trou fermé (dix-neuf sur vingt-sept). Le premier auxiliaire est
 produit sans hypothèse, et ce n’est pas un énoncé de type Linnik
@@ -1384,10 +1394,11 @@ fin que celui de Lean</td>
 </tr>
 <tr>
 <td>D17</td>
-<td>Premier auxiliaire, degré formel, rapport des masses</td>
+<td>Premier auxiliaire, tailles de la source et de la cible, rapport des
+masses</td>
 <td>C13</td>
 <td>C29</td>
-<td>◐ terme principal rédigé (B.13) ; estimations citées</td>
+<td>● rédigé (B.13), modulo (V) et (S)</td>
 <td>[Ad, proposition 15.4]</td>
 </tr>
 <tr>
@@ -1395,8 +1406,8 @@ fin que celui de Lean</td>
 <td>Pente du réseau de base</td>
 <td>C14</td>
 <td>C13</td>
-<td>● partie B (B.13) pour la minoration ; majoration de <span
-class="math inline">\(\mu_{\max}\)</span> admise</td>
+<td>● partie B (B.13), modulo (M1), (M2) et la borne de <span
+class="math inline">\(\mu_{\rm std}\)</span></td>
 <td>[Ad, proposition 15.6]</td>
 </tr>
 <tr>
@@ -6044,9 +6055,14 @@ class="math inline">\(u\)</span> est un groupe unitaire défini de rang
 I_\Pi\cdot\prod_{\rho\in\Phi}\dim(\lambda^{\rm col}_{u,\rho})\)</span>,
 le nombre de colonnes complètes de la source avant le niveau en <span
 class="math inline">\(T_u\)</span> ;</li>
-<li><span class="math inline">\(D^*=\mathrm{mass}(r)\cdot
-I_\Sigma\cdot\prod_{\rho\in\Phi}\dim(\lambda^{\rm row}_\rho)\)</span>,
-la dimension formelle de la cible ;</li>
+<li><span class="math inline">\(D^*=\mathrm{vol}(Y_0)\cdot
+I_\Sigma\cdot\prod_{\rho\in\Phi}d_\sigma(\rho)\)</span>, la taille de la
+cible : le volume <span class="math inline">\(\mathrm{vol}(Y_0)\)</span>
+et les degrés <span class="math inline">\(d_\sigma(\rho)\)</span> sont
+des données du record, que trois énoncés certifiés relient à <span
+class="math inline">\(\mathrm{mass}(r)\)</span> et à <span
+class="math inline">\(\dim\lambda^{\rm row}_\rho\)</span> (ci-dessous)
+;</li>
 <li><span class="math inline">\(X_u=(D^*/d^*_u)^{1/(fk)}\)</span>.</li>
 </ul>
 <p>Ce sont les définitions de l’export (<code>DstarP</code>,
@@ -6063,17 +6079,66 @@ demande le théorème S (B.3), où <span
 class="math inline">\(\lambda=D^*/\Delta_S\)</span> doit être petit sans
 que la source déborde.</p>
 <blockquote>
-<p><strong>Proposition (terme principal de <span
-class="math inline">\(\log X_u\)</span>).</strong> Avec <span
-class="math inline">\(g=\log(g_0g_1)\)</span> : <span
-class="math display">\[\Big|\log
-X_u-\sum_{j=1}^m\frac1f\sum_{\rho\in\Phi}\log\frac{w_j(\rho)\,v}\pi-m\,g\Big|\
-\le\ C\Big(L+\frac{m^2L}k\Big).\]</span></p>
+<p><strong>Proposition (taille de <span
+class="math inline">\(X_u\)</span> ; version 0.38).</strong> Avec <span
+class="math inline">\(g=\log(g_0g_1)\)</span> et <span
+class="math inline">\(\log g_i\le C_YL\)</span>, pour <span
+class="math inline">\(x\)</span> assez grand : <span
+class="math display">\[\sum_{j=1}^m\frac1f\sum_{\rho\in\Phi}\log\frac{w_j(\rho)\,v}\pi+m\,g-11L\
+\le\ \log X_u\ \le\ (15+3C_Y)\,m\,L.\]</span> Seule la minoration est
+fine. Les versions précédentes énonçaient un encadrement à <span
+class="math inline">\(C(L+m^2L/k)\)</span> près des deux côtés :
+l’export ne certifie pas la majoration fine, et le corollaire ci-dessous
+ne s’en sert pas.</p>
 </blockquote>
-<p><em>Démonstration (termes principaux ; les estimations d’erreur sont
-citées).</em> On écrit <span
-class="math display">\[\log\frac{D^*}{d^*_u}=\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}+\log\frac{I_\Sigma}{I_\Pi}+\sum_\rho\log\frac{\dim\lambda^{\rm
-row}_\rho}{\dim\lambda^{\rm col}_{u,\rho}}.\]</span></p>
+<p><em>Démonstration.</em> C’est l’énoncé <code>Conclusion5Sharp</code>
+de l’export, avec ses constantes ; on le redémontre ici (carnet, E109).
+Trois énoncés certifiés servent d’entrées :</p>
+<ul>
+<li>(M) le rapport des masses (C29 ; <code>MassRatio₂</code>) ;</li>
+<li>(V) <span
+class="math inline">\(\mathrm{vol}(Y_0)=\mathrm{mass}(r)\)</span>
+(<code>BaseVolumeEqualsMass</code>) ;</li>
+<li>(S) l’encadrement du degré
+(<code>SigmaDegreeTwoSidedBoundOfGap</code>) : si les paramètres de
+signes opposés de <span class="math inline">\(\lambda^{\rm
+row}_\rho\)</span> sont écartés d’au moins <span
+class="math inline">\(h(\varepsilon_0)=8192\min(p,q)(pq)^3\log
+r/\varepsilon_0^2\)</span>, alors <span
+class="math display">\[(1-\varepsilon_0)\,\dim\lambda^{\rm row}_\rho\
+\le\ d_\sigma(\rho)\ \le\
+4\,\dim\tau_\rho\cdot\big(3pq\,\Lambda_\rho\big)^{pq}.\]</span></li>
+</ul>
+<p>Ici la cible a la signature <span
+class="math inline">\((p,q)=(k-1+\frac m2,\frac m2)\)</span>, avec <span
+class="math inline">\(m\)</span> pair ; <span
+class="math inline">\(\lambda^{\rm
+row}_\rho=(v_0,\dots,v_{k-2},-b_0,\dots,-b_{m-1})\)</span>, les <span
+class="math inline">\(v_i\)</span> et les <span
+class="math inline">\(b_j\)</span> d’indice pair portant le signe <span
+class="math inline">\(+\)</span> ; <span
+class="math inline">\(\Lambda_\rho=v_0+b_{m-1}\)</span> est son étendue
+; <span
+class="math inline">\(\dim\lambda=\prod_{a&lt;a&#39;}(\lambda_a-\lambda_{a&#39;})/\prod_{M\le
+N}(M-1)!\)</span> est le polynôme de Weyl en rang <span
+class="math inline">\(N\)</span> ; et <span
+class="math inline">\(\dim\tau\)</span> est la dimension du plus petit
+type compact, <span
+class="math inline">\(\prod(\lambda_a-\lambda_{a&#39;}+n_{aa&#39;})/\big(\prod_{M\le
+p}(M-1)!\prod_{M\le q}(M-1)!\big)\)</span>, le produit portant sur les
+paires de même signe et <span class="math inline">\(n_{aa&#39;}\)</span>
+comptant les indices de signe opposé entre <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(a&#39;\)</span>. Avec <span
+class="math inline">\(\varepsilon_0=\frac13\)</span>, valeur que suggère
+le facteur <span class="math inline">\((\frac23)^f\)</span> de
+<code>LogRatioLowerBound</code>, l’écart demandé est au plus <span
+class="math inline">\(576\,r^7\log r\)</span> ; l’écart des nœuds, que
+la grille minore par <span
+class="math inline">\(r^{19}f^5L/C_0\)</span>, le dépasse largement. On
+écrit <span
+class="math display">\[\log\frac{D^*}{d^*_u}=\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}+\log\frac{I_\Sigma}{I_\Pi}+\sum_\rho\log\frac{d_\sigma(\rho)}{\dim\lambda^{\rm
+col}_{u,\rho}}.\]</span></p>
 <p><em>Le rapport des masses.</em> Par la formule certifiée (C29), pour
 <span class="math inline">\(k&lt;M\le r\)</span> : <span
 class="math inline">\(\frac{\mathrm{mass}(M)}{\mathrm{mass}(M-1)}=\frac{((M-1)!\,(v/\pi)^M)^f}{(2v)^{f/2}}L(M)\)</span>,
@@ -6081,27 +6146,123 @@ avec <span class="math inline">\(|\log L(M)|\le f\log\zeta(M)\)</span>.
 Donc <span
 class="math display">\[\log\frac{\mathrm{mass}(r)}{\mathrm{mass}(k)}=\sum_{M=k+1}^r\Big(f\log(M-1)!+fM\log\frac
 v\pi-\frac f2\log(2v)+\log L(M)\Big).\]</span></p>
-<p><em>Les dimensions.</em> Par la formule de Weyl, <span
-class="math inline">\(\dim\lambda=\prod_{i&lt;i&#39;}\frac{\lambda_i-\lambda_{i&#39;}+i&#39;-i}{i&#39;-i}\)</span>
-; le dénominateur en rang <span class="math inline">\(N\)</span> est
-<span class="math inline">\(\prod_{M=1}^N(M-1)!\)</span>. Le rapport des
+<p><em>Les dimensions, minoration.</em> Par (S), <span
+class="math inline">\(d_\sigma(\rho)\ge\frac23\dim\lambda^{\rm
+row}_\rho\)</span>. Le dénominateur de <span
+class="math inline">\(\dim\lambda\)</span> en rang <span
+class="math inline">\(N\)</span> est <span
+class="math inline">\(\prod_{M=1}^N(M-1)!\)</span> ; le rapport des
 dénominateurs, du rang <span class="math inline">\(r\)</span> au rang
 <span class="math inline">\(k\)</span>, est <span
 class="math inline">\(\prod_{M=k+1}^r(M-1)!\)</span>, à chacune des
 <span class="math inline">\(f\)</span> places : <strong>les factorielles
 du rapport des masses sont compensées exactement.</strong> Il reste le
-rapport des produits de différences. Les paramètres de <span
-class="math inline">\(\lambda^{\rm row}_\rho\)</span> sont ceux de <span
-class="math inline">\(\lambda^{\rm col}_{u,\rho}\)</span>, à un
-entrelacement près, et <span class="math inline">\(m-1\)</span>
-paramètres de plus, les nœuds ; les différences nouvelles sont, pour
-chaque nœud <span class="math inline">\(w_l(\rho)\)</span>, <span
-class="math inline">\(k\)</span> différences de taille <span
-class="math inline">\(w_l(\rho)(1+O(1/x))\)</span>, et les différences
-entre nœuds. D’où <span class="math inline">\(\log\frac{\dim\lambda^{\rm
-row}_\rho}{\dim\lambda^{\rm
-col}_{u,\rho}}=-\sum_{M=k+1}^r\log(M-1)!+k\sum_l\log
-w_l(\rho)+{}\)</span>erreur.</p>
+rapport des produits de différences, ligne sur colonne.</p>
+<blockquote>
+<p><strong>Lemme A (ligne sur colonne, minoration ; version
+0.38).</strong> En une place, soient <span
+class="math inline">\(v_0&gt;\dots&gt;v_{k-2}\ge0\)</span> de pas <span
+class="math inline">\(4\Delta\)</span>, <span
+class="math inline">\(\Delta\ge1\)</span> ; <span
+class="math inline">\(u_0&gt;v_0&gt;u_1&gt;\dots&gt;v_{k-2}&gt;u_{k-1}&gt;-b_0\)</span>
+; des nœuds <span
+class="math inline">\(b_0&lt;w_0&lt;b_1&lt;\dots&lt;b_{m-1}&lt;w_{m-1}\le2b\)</span>
+avec <span class="math inline">\(b_{j+1}-b_j\ge1\)</span> et <span
+class="math inline">\(4k\Delta\le b_0/x\)</span> ; et soit <span
+class="math inline">\(u_0\le2a\)</span> et <span
+class="math inline">\(u_{k-1}\ge-a\)</span>, soit <span
+class="math inline">\(u_0-v_0\le8k\Delta\)</span> et <span
+class="math inline">\(u_{k-1}=v_{k-2}-\frac12\)</span>. Notons <span
+class="math inline">\(V^{\rm row}\)</span> le produit des différences de
+<span
+class="math inline">\((v_0,\dots,v_{k-2},-b_0,\dots,-b_{m-1})\)</span>
+et <span class="math inline">\(V^{\rm
+col}=\prod_{i&lt;i&#39;}(u_i-u_{i&#39;})\)</span>. Alors <span
+class="math display">\[\log V^{\rm row}-\log V^{\rm col}\ \ge\
+k\sum_{j&lt;m}\log w_j-(k+m-1)\log(2b)-(2k-3)\log(8a).\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> (i) <span class="math inline">\(V^{\rm
+row}=\prod_{i&lt;i&#39;}(v_i-v_{i&#39;})\prod_{i,j}(v_i+b_j)\prod_{j&lt;j&#39;}(b_{j&#39;}-b_j)\ge\prod_{i&lt;i&#39;}(v_i-v_{i&#39;})\prod_jb_j^{\,k-1}\)</span>,
+puisque <span class="math inline">\(v_i\ge0\)</span> et <span
+class="math inline">\(b_{j&#39;}-b_j\ge1\)</span>. (ii) Dans <span
+class="math inline">\(V^{\rm col}\)</span>, pour <span
+class="math inline">\(1\le l&lt;l&#39;\le k-2\)</span> l’entrelacement
+donne <span
+class="math inline">\(0&lt;u_l-u_{l&#39;}&lt;v_{l-1}-v_{l&#39;}=4\Delta(l&#39;-l+1)\)</span>
+; les <span class="math inline">\(2k-3\)</span> paires qui contiennent
+<span class="math inline">\(0\)</span> ou <span
+class="math inline">\(k-1\)</span> sont au plus <span
+class="math inline">\(8a\)</span>, car <span
+class="math inline">\(4k\Delta\le b_0/x\le2b/x\)</span> et <span
+class="math inline">\(b\le a\)</span>. (iii) <span
+class="math inline">\(\prod_{i&lt;i&#39;}(v_i-v_{i&#39;})=\prod_{n=1}^{k-2}(4\Delta
+n)^{k-1-n}\)</span>, et la borne de (ii) sur les paires intérieures vaut
+<span
+class="math inline">\(\prod_{n=1}^{k-3}(4\Delta(n+1))^{k-2-n}=\prod_{n=2}^{k-2}(4\Delta
+n)^{k-1-n}\)</span> : le quotient est <span
+class="math inline">\((4\Delta)^{k-2}\ge1\)</span>. Donc <span
+class="math inline">\(\log V^{\rm row}-\log V^{\rm
+col}\ge(k-1)\sum_j\log b_j-(2k-3)\log(8a)\)</span>. (iv) Par
+l’entrelacement des nœuds la somme <span
+class="math inline">\(\sum_j(\log w_j-\log b_j)\)</span> est
+télescopique, au plus <span class="math inline">\(\log w_{m-1}-\log
+b_0\le\log(2b)\)</span> ; et <span class="math inline">\(\sum_j\log
+w_j\le m\log(2b)\)</span>. D’où <span
+class="math inline">\((k-1)\sum_j\log b_j\ge k\sum_j\log
+w_j-(k+m-1)\log(2b)\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Les hypothèses du lemme sont celles de l’export
+(<code>PlaceData</code>), et sa conclusion est un peu meilleure que
+l’énoncé certifié correspondant (<code>VandPlace</code>, qui perd en
+plus <span class="math inline">\(2k(1+\log k)\)</span>). Les <span
+class="math inline">\(k\)</span> différences nouvelles par nœud donnent
+le terme <span class="math inline">\(k\sum_j\log w_j\)</span> ; tout le
+reste est dans l’erreur.</p>
+<p><em>Les dimensions, majoration.</em> Par (S), il suffit de majorer
+<span
+class="math inline">\(4\dim\tau\,(3pq\Lambda)^{pq}/\dim\lambda^{\rm
+col}\)</span>.</p>
+<blockquote>
+<p><strong>Lemme B (majoration grossière ; version 0.38).</strong> Sous
+les hypothèses du lemme A, si de plus <span class="math inline">\(2\le
+m\le k\)</span>, <span class="math inline">\(m\)</span> pair, <span
+class="math inline">\(u_i-u_{i&#39;}\ge1\)</span> pour <span
+class="math inline">\(i&lt;i&#39;\)</span> et <span
+class="math inline">\(\log(2k)\le L\)</span> : <span
+class="math display">\[\log\Big(4\dim\tau\,(3pq\Lambda)^{pq}\Big)-\log\dim\lambda^{\rm
+col}\ \le\ k\,m\,\big(3L+3\log(2k)+5\big)\ \le\
+11\,k\,m\,L.\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Les dénominateurs : <span
+class="math inline">\(\prod_{M\le k}(M-1)!\le\prod_{M\le
+p}(M-1)!\)</span> car <span class="math inline">\(p\ge k\)</span>. Le
+numérateur de <span class="math inline">\(\dim\tau\)</span> a trois
+sortes de facteurs. Les paires <span
+class="math inline">\((v_i,v_{i&#39;})\)</span> : leur produit, divisé
+par celui des paires intérieures de <span class="math inline">\(V^{\rm
+col}\)</span>, est au plus <span
+class="math inline">\((4k\Delta)^{2k}\)</span>, car <span
+class="math inline">\(u_l-u_{l&#39;}\ge\max(1,4\Delta(l&#39;-l-1))\)</span>
+; et <span class="math inline">\(\log(4k\Delta)\le\log(2b)\)</span>. Les
+paires <span class="math inline">\((v_i,b_j)\)</span>, <span
+class="math inline">\(j\)</span> pair, et les paires <span
+class="math inline">\((b_j,b_{j&#39;})\)</span> de même parité : au plus
+<span class="math inline">\(pq\)</span> facteurs, chacun au plus <span
+class="math inline">\(\Lambda+k\le8bk\)</span>. Les autres paires de
+<span class="math inline">\(V^{\rm col}\)</span> sont au moins 1. Enfin
+<span class="math inline">\(pq\le\frac34km\)</span> et <span
+class="math inline">\(3pq\Lambda\le3(2k)^2\cdot4b\)</span>. On
+additionne, avec <span class="math inline">\(\log b=L\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>L’énoncé certifié correspondant est <code>UpperPlace</code>, avec la
+borne <span class="math inline">\(km(\log3+5\log(2k)+5L+10)\)</span>. La
+condition <span class="math inline">\(u_i-u_{i&#39;}\ge1\)</span> tient
+parce que les <span class="math inline">\(u_i\)</span> sont des
+demi-entiers distincts. La majoration est grossière par construction :
+le plus petit type compact ne voit que les paires de même signe, et le
+facteur <span class="math inline">\((3pq\Lambda)^{pq}\)</span> majore
+les <span class="math inline">\(pq\)</span> autres sans les
+compenser.</p>
 <p><em>Les indices.</em> <span class="math inline">\(I_\Pi\)</span> est
 l’indice du groupe unitriangulaire dans <span
 class="math inline">\(GL_k(\mathbb Z/g_i)\)</span>, à la puissance <span
@@ -6117,29 +6278,51 @@ class="math inline">\(\prod_i(1-2g_i^{-(k+1)})^f\)</span> et 1, puisque
 (Les versions précédentes écrivaient une majoration avec un facteur
 <span class="math inline">\(2^{2f}\)</span> et citaient la
 minoration.)</p>
-<p><em>On divise par <span class="math inline">\(fk\)</span>.</em> Le
-terme <span class="math inline">\(fM\log(v/\pi)\)</span>, sommé sur
-<span class="math inline">\(m-1\)</span> valeurs de <span
-class="math inline">\(M\approx k\)</span>, donne <span
-class="math inline">\(m\log(v/\pi)\)</span> à <span
-class="math inline">\(O(L+m^2L/k)\)</span> près ; les nœuds donnent
-<span class="math inline">\(\sum_l\frac1f\sum_\rho\log
-w_l(\rho)\)</span> ; les indices donnent <span
-class="math inline">\(m\,g\)</span> à <span
-class="math inline">\(O(m^2g/k)\)</span> près ; les <span
-class="math inline">\(\log L(M)\)</span> et <span
-class="math inline">\(\log(2v)\)</span> donnent <span
-class="math inline">\(O(m/k)\)</span> et <span
-class="math inline">\(O(mL/k)\)</span>. <span
-class="math inline">\(\square\)</span></p>
+<p><em>On divise par <span class="math inline">\(fk\)</span>,
+minoration.</em> Les masses donnent, outre les factorielles, <span
+class="math inline">\(\sum_{M=k+1}^rM\log\frac v\pi\ge(m-1)k\log\frac
+v\pi\)</span> : il manque au plus <span class="math inline">\(\log\frac
+v\pi\le L\)</span>. Les termes <span
+class="math inline">\(\log(2v)\)</span> et <span
+class="math inline">\(\log L(M)\)</span> coûtent au plus <span
+class="math inline">\(\frac{L+1}2\)</span> et <span
+class="math inline">\(\frac1k\)</span>, le facteur <span
+class="math inline">\(\frac23\)</span> de (S) moins de <span
+class="math inline">\(\frac1k\)</span>. Les indices donnent <span
+class="math inline">\(m\,g\)</span>, à <span
+class="math inline">\(4\sum_ig_i^{-(k+1)}/k\)</span> près, puisque <span
+class="math inline">\(m(2k+m-1)/2\ge mk\)</span>. Le lemme A donne <span
+class="math inline">\(\frac1f\sum_\rho\sum_j\log w_j(\rho)\)</span>,
+moins <span class="math inline">\((1+\frac
+mk)\log(2b)+2\log(8a)\)</span>. Au total l’erreur est au plus <span
+class="math inline">\(6L+2\log x+7\)</span>, car <span
+class="math inline">\(\log b=L\)</span> et <span
+class="math inline">\(\log a=\log x+L\)</span> ; c’est moins que <span
+class="math inline">\(11L\)</span> dès que <span
+class="math inline">\(2\log x+7\le5L\)</span>, donc pour <span
+class="math inline">\(x\)</span> assez grand. C’est la constante de
+l’export, dont l’énoncé est lui aussi un énoncé « pour <span
+class="math inline">\(x\ge x_0\)</span> »
+(<code>FamilyVandermondeCountExplicit</code>).</p>
+<p><em>On divise par <span class="math inline">\(fk\)</span>,
+majoration.</em> Les masses donnent au plus <span
+class="math inline">\(4mL\)</span> : <span
+class="math inline">\((m-1)\)</span> termes, chacun au plus <span
+class="math inline">\(r\log r+rL\)</span> par place, avec <span
+class="math inline">\(r\le2k\)</span> et <span
+class="math inline">\(\log(2k)\le L\)</span>. Les indices donnent au
+plus <span class="math inline">\(\frac32m\,g\le3C_YmL\)</span>. Le lemme
+B donne au plus <span class="math inline">\(11mL\)</span>. Total : <span
+class="math inline">\((15+3C_Y)\,mL\)</span>, la constante de l’export.
+<span class="math inline">\(\square\)</span></p>
 <p>Deux des trois compensations sont exactes (les factorielles) ou
 lisibles sur la formule (les puissances de <span
 class="math inline">\(v/\pi\)</span>, qui viennent des facteurs Γ de
-l’équation fonctionnelle). L’estimation que je cite sans la refaire :
-l’encadrement du rapport des produits de différences, ligne sur colonne
-([Ad] le fait par l’entrelacement ; dans l’export,
-<code>VandermondeCountExplicit</code>). La minoration des indices est
-faite ci-dessus, et la variation d’un mot à l’autre ci-dessous.</p>
+l’équation fonctionnelle) ; la troisième, le rapport des produits de
+différences, est le lemme A. Rien n’est plus cité sans démonstration
+dans cette proposition, hormis les trois entrées (M), (V), (S) et la
+formule des indices. La variation d’un mot à l’autre est traitée
+ci-dessous.</p>
 <p><strong>Le choix de <span
 class="math inline">\(T_u\)</span>.</strong> On prend pour <span
 class="math inline">\(T_u\)</span> un premier <span
@@ -6217,11 +6400,18 @@ class="math inline">\(\lvert\log X_u-\log
 X_{u&#39;}\rvert\le\frac1{fk}\cdot f\big(k(1+\log k)+2\big)=1+\log
 k+\frac2k\)</span>, borne de l’export à l’identique (carnet, E108).</p>
 <p><strong>Ce qui reste admis pour A6.</strong> La formule de masse
-(C29, certifiée). L’existence d’un premier dans l’intervalle court avec
-les congruences voulues : c’est l’énoncé (C9) du manuscrit de [Ad]. Dans
-l’export il est démontré sans hypothèse (version 0.37 ; carnet, E108) :
-<code>EX.LevelPrime</code> donne, pour <span class="math inline">\(\log
-T^*\ge c\,m\,L\)</span>, un premier <span
+(C29, certifiée), l’égalité (V) du volume et de la masse et
+l’encadrement (S) du degré de la cible, certifiés eux aussi : dans
+l’export, (M) vient d’un énoncé de représentation des formes
+hermitiennes non ramifiées (<code>HermRepUnram</code>, démontré sans
+hypothèse) ; (V) en vient aussi, sous deux conditions sur le record que
+je n’ai pas suivies ; (S) vient de la multiplicité un du plus petit type
+compact d’une série discrète (<code>LowKMultOneG</code>), dont je n’ai
+pas suivi la décharge. L’existence d’un premier dans l’intervalle court
+avec les congruences voulues : c’est l’énoncé (C9) du manuscrit de [Ad].
+Dans l’export il est démontré sans hypothèse (version 0.37 ; carnet,
+E108) : <code>EX.LevelPrime</code> donne, pour <span
+class="math inline">\(\log T^*\ge c\,m\,L\)</span>, un premier <span
 class="math inline">\(T\in[T^*,(1+\frac1{fk})T^*]\)</span> qui est la
 norme d’un entier de <span class="math inline">\(\mathbb
 Q(\sqrt{-d})\)</span> congru à 1 modulo <span
@@ -6349,17 +6539,224 @@ réseaux de coefficients (<code>Htup</code> et <code>HtupW</code>) ;
 Weyl (<code>deltaL</code>), et je n’ai pas vérifié lequel des deux sert
 au réseau de base. Si c’est le réseau de Weyl, l’étape précédente est
 une égalité.</p>
-<p>La majoration <span class="math inline">\(\mu_{\max}(M_u)\le
-C\,n_Ta_0L_a\)</span> est l’énoncé <code>Conclusion6</code> de l’export
-; [Ad] la cite comme sa borne (K7) sans la démontrer, et je ne l’ai pas
-rédigée.</p>
+<blockquote>
+<p><strong>Proposition (majoration de la pente maximale ; version
+0.39).</strong> Sous (M1), (M2), avec <span
+class="math inline">\(\nu_\rho=\lambda_\rho-\lambda_{\rho,k}(1,\dots,1)\)</span>
+et <span class="math inline">\(c_\nu\)</span> la norme de Fock du
+vecteur de plus haut poids de poids ν, divisée par <span
+class="math inline">\(\prod_l\nu_l!\)</span> : <span
+class="math display">\[\mu_{\max}(M_u)\ \le\
+\sum_\rho\Big(|\nu_\rho|\log(4k^4v^2)+\log
+c_{\nu_\rho}\Big)-\sum_\rho\lambda_{\rho,k}\,\log T_u.\]</span></p>
+</blockquote>
+<p>C’est l’énoncé <code>SlopeMaxC</code> de l’export, à l’identique. La
+démonstration suit la chaîne de l’export (carnet, E110) : un repère
+court du dual, puis un plongement du réseau des formes dans un réseau de
+monômes, dont la pente maximale se lit sur les coordonnées.</p>
+<blockquote>
+<p><strong>Lemme C (pente maximale et plongement).</strong> Soient <span
+class="math inline">\(N\)</span> un réseau hermitien sur <span
+class="math inline">\(O_K\)</span>, <span
+class="math inline">\(K\)</span> totalement complexe, et <span
+class="math inline">\(\varphi\)</span> une application <span
+class="math inline">\(K\)</span>-linéaire, injective sur <span
+class="math inline">\(N\)</span>, à valeurs dans <span
+class="math inline">\(K^S\)</span>, avec <span
+class="math inline">\(\varphi(N)\subseteq I^S\)</span> pour un idéal
+fractionnaire <span class="math inline">\(I\)</span>. On munit <span
+class="math inline">\(K^S\)</span> de la métrique diagonale <span
+class="math inline">\(\|z\|_v^2=\sum_{m\in S}\omega_m|z_m|_v^2\)</span>,
+avec <span class="math inline">\(\omega_m\ge c_0&gt;0\)</span>, et l’on
+suppose <span class="math inline">\(\|\varphi(x)\|_v^2\le
+B_v\|x\|_v^2\)</span> à chaque place. Alors, pentes doublées, <span
+class="math display">\[\mu_{\max}(N)\ \le\ -\log c_0-\frac{2\log
+N(I)}{[K:\mathbb Q]}+\operatorname{moy}_v\log B_v.\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Soit <span class="math inline">\(P\subseteq
+N\)</span> de rang <span class="math inline">\(s\)</span>. Comme <span
+class="math inline">\(\varphi\)</span> est injective, il existe <span
+class="math inline">\(m_1,\dots,m_s\)</span> tels que la projection de
+<span class="math inline">\(\varphi(P)\)</span> sur ces coordonnées soit
+encore de rang <span class="math inline">\(s\)</span>. La puissance
+extérieure donne une application non nulle entre modules de rang 1, de
+<span class="math inline">\(\bigwedge^sP\)</span> vers <span
+class="math inline">\(\bigotimes_iI\,e_{m_i}\)</span>, de norme au plus
+<span class="math inline">\(B_v^{s/2}\)</span> en <span
+class="math inline">\(v\)</span> (la projection diminue la norme
+diagonale ; inégalité de Hadamard). Une application non nulle entre
+modules hermitiens de rang 1 augmente le degré d’au plus la somme des
+logarithmes de ses normes : c’est la formule du produit. La pente de
+<span class="math inline">\(I\,e_m\)</span> est <span
+class="math inline">\(-\frac{2\log N(I)}{[K:\mathbb
+Q]}-\log\omega_m\le-\frac{2\log N(I)}{[K:\mathbb Q]}-\log c_0\)</span>.
+On divise par <span class="math inline">\(s\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Lemme D (repère court du dual).</strong> Soient <span
+class="math inline">\(E\)</span> un corps CM de degré <span
+class="math inline">\(n\)</span>, de discriminant-racine <span
+class="math inline">\(\mathrm{rd}_E\)</span>, et <span
+class="math inline">\(L\subseteq L^\#\)</span> un réseau hermitien
+défini positif de rang <span class="math inline">\(k\)</span> sur <span
+class="math inline">\(O_E\)</span>, où <span
+class="math inline">\(L^\#=\{y:\ h(x,y)\in O_E\ \forall x\in
+L\}\)</span>. Alors <span class="math inline">\(L^\#\)</span> contient
+<span class="math inline">\(k\)</span> vecteurs <span
+class="math inline">\(E\)</span>-indépendants <span
+class="math inline">\(y_a\)</span> avec <span
+class="math inline">\(\operatorname{Tr}_{E/\mathbb Q}h(y_a,y_a)\le
+n\,k^2\,\mathrm{rd}_E^2\)</span>.</p>
+</blockquote>
+<p><em>Démonstration.</em> On regarde <span
+class="math inline">\(Y=L^\#\)</span> comme réseau euclidien de rang
+<span class="math inline">\(nk\)</span> pour <span
+class="math inline">\(\operatorname{Tr}h\)</span>. Son dual euclidien
+est <span class="math inline">\(\mathfrak d_E^{-1}L\)</span>. Pour <span
+class="math inline">\(x\ne0\)</span> dans ce dual, <span
+class="math inline">\(h(x,x)\)</span> est un élément totalement positif
+de <span class="math inline">\((\mathfrak d_E\bar{\mathfrak
+d}_E)^{-1}\)</span>, puisque <span class="math inline">\(h(L,L)\subseteq
+O_E\)</span> ; sa norme est au moins <span
+class="math inline">\(|\mathrm{disc}_E|^{-2}\)</span>, et l’inégalité
+des moyennes donne <span
+class="math inline">\(\operatorname{Tr}h(x,x)\ge
+n/\mathrm{rd}_E^2\)</span>. Le théorème de transférence de Banaszczyk,
+<span class="math inline">\(\lambda_i(Y)\,\lambda_{N+1-i}(Y^*)\le
+N\)</span> en rang <span class="math inline">\(N\)</span>, pris en <span
+class="math inline">\(i=N=nk\)</span>, donne <span
+class="math inline">\(\lambda_{nk}(Y)^2\le(nk)^2\,\mathrm{rd}_E^2/n\)</span>.
+Les <span class="math inline">\(nk\)</span> vecteurs indépendants sur
+<span class="math inline">\(\mathbb Z\)</span> ainsi obtenus engendrent
+l’espace ; <span class="math inline">\(k\)</span> d’entre eux sont
+indépendants sur <span class="math inline">\(E\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Dans l’export : <code>exists_short_basis_dual</code>, à partir de
+<code>trace_form_lower_bound_dual</code> et du théorème de transférence,
+qui y est <strong>démontré sans hypothèse</strong>
+(<code>transference_successive_minima</code>). La condition <span
+class="math inline">\(L\subseteq L^\#\)</span> est la première moitié de
+(M2). Avec <span class="math inline">\(n=2f\)</span> et <span
+class="math inline">\(\mathrm{rd}_E\le2v\)</span>, on obtient <span
+class="math inline">\(\frac1{2f}\operatorname{Tr}h(y_a,y_a)\le
+k^2(2v)^2\)</span> : c’est <code>ShortAt</code>. Le premier <span
+class="math inline">\(T_u\)</span> n’y figure pas : seule l’intégralité
+de <span class="math inline">\(L\)</span> sert.</p>
+<p><em>Démonstration de la proposition.</em> On fixe une classe <span
+class="math inline">\(c&#39;\)</span>, son réseau <span
+class="math inline">\(L\)</span> et un repère <span
+class="math inline">\((y_a)\)</span> du lemme D.</p>
+<p><em>(a) Coordonnées.</em> L’application <span
+class="math inline">\(x\mapsto(h(x,y_a))_a\)</span> envoie <span
+class="math inline">\(L\)</span> dans <span
+class="math inline">\(O_E^k\)</span>. Donc <span
+class="math inline">\(L\subseteq L_y:=\bigoplus_aO_E\,y_a^*\)</span>, où
+<span class="math inline">\((y_a^*)\)</span> est la base duale de <span
+class="math inline">\((y_a)\)</span> ; sa matrice de Gram en une place
+<span class="math inline">\(w\)</span> est <span
+class="math inline">\(G_w^{-1}\)</span>, avec <span
+class="math inline">\(G_w=(h_w(y_a,y_b))\)</span>.</p>
+<p><em>(b) Monômes.</em> Dans les coordonnées de <span
+class="math inline">\((y_a^*)\)</span>, les formes de poids <span
+class="math inline">\(\nu_\rho\)</span> sont des polynômes en une
+matrice <span class="math inline">\(k\times k\)</span> de variables
+<span class="math inline">\(z_{as}\)</span>, homogènes de degré <span
+class="math inline">\(\nu_{\rho,s}\)</span> dans la colonne <span
+class="math inline">\(s\)</span> ; les produits de mineurs y ont des
+coefficients entiers. Donc <span
+class="math inline">\(W_{\nu_\rho}(Q_\rho)\subseteq
+W_{\nu_\rho}(L_y\otimes O_K)\)</span> est contenu dans le réseau <span
+class="math inline">\(O_K^S\)</span> des polynômes à coefficients
+entiers, <span class="math inline">\(S\)</span> étant l’ensemble des
+monômes de ces degrés (<code>MonI</code>, <code>MonOK</code>). C’est
+<span class="math inline">\(\varphi\)</span>, avec <span
+class="math inline">\(I=O_K\)</span>.</p>
+<p><em>(c) Poids des monômes.</em> La norme de Fock du monôme <span
+class="math inline">\(z^m\)</span> est <span
+class="math inline">\(m!=\prod_{a,s}m_{as}!\)</span> ; normalisée au
+vecteur de plus haut poids, elle vaut <span
+class="math inline">\(\omega_m=m!/(c_\nu\prod_s\nu_s!)\)</span>. Comme
+<span class="math inline">\(\sum_am_{as}=\nu_s\)</span>, le coefficient
+multinomial donne <span class="math inline">\(\prod_s\nu_s!/m!\le
+k^{|\nu|}\)</span>, donc <span class="math inline">\(\omega_m\ge
+c_0=(k^{|\nu|}c_\nu)^{-1}\)</span> (<code>monW_ge_cNu</code>).</p>
+<p><em>(d) Distorsion.</em> La norme de Fock en degré <span
+class="math inline">\(d\)</span> est la forme induite sur une puissance
+symétrique ; passer de la base <span
+class="math inline">\((y_a^*)\)</span> à une base orthonormée la
+multiplie au moins par <span
+class="math inline">\(\lambda_{\min}(G_w^{-1})^d=\|G_w\|^{-d}\)</span>.
+Donc <span
+class="math inline">\(B_v=\prod_\rho(\operatorname{tr}G_{v,\rho})^{|\nu_\rho|}\)</span>
+convient, puisque <span
+class="math inline">\(\|G\|\le\operatorname{tr}G=\sum_ah(y_a,y_a)\)</span>.</p>
+<p><em>(e) Moyenne.</em> Par concavité du logarithme, <span
+class="math inline">\(\operatorname{moy}_w\log\operatorname{tr}G_w\le\log\big(\frac1{2f}\sum_a\operatorname{Tr}h(y_a,y_a)\big)\le\log\big(k^3(2v)^2\big)\)</span>
+(<code>shortAt_mean_log</code>).</p>
+<p><em>(f) Torsion par le déterminant.</em> <span
+class="math inline">\(W_{\lambda}(Q)=W_\nu(Q)\otimes(\det
+Q)^{\otimes\lambda_k}\)</span>, et tordre par un module de rang 1 décale
+toutes les pentes de son degré. Par (M2), <span
+class="math inline">\(k\,\mu(Q)=-\log T_u\)</span> : le décalage est
+<span class="math inline">\(-\lambda_{\rho,k}\log T_u\)</span>. (Dans
+l’export, cette torsion est portée par l’idéal <span
+class="math inline">\(I\)</span> et un facteur <span
+class="math inline">\(D_v\)</span> ; <code>QFrameDeg</code> calcule le
+degré de <span class="math inline">\(Q\)</span> dans le repère.)</p>
+<p>Le lemme C, appliqué au produit tensoriel sur <span
+class="math inline">\(\rho\)</span>, donne pour le bloc de la classe
+<span class="math inline">\(c&#39;\)</span> la borne <span
+class="math inline">\(\sum_\rho\big(|\nu_\rho|\log k+\log
+c_{\nu_\rho}+|\nu_\rho|\log(k^3(2v)^2)\big)-\sum_\rho\lambda_{\rho,k}\log
+T_u\)</span>, et <span class="math inline">\(k\cdot
+k^3(2v)^2=4k^4v^2\)</span>. Enfin <span
+class="math inline">\(M_u\)</span> est la somme orthogonale des blocs,
+et la pente maximale d’une somme orthogonale est le maximum de celles
+des termes. <span class="math inline">\(\square\)</span></p>
+<p>On retrouve la borne de l’export avec ses constantes, ce qui confirme
+la lecture ; mais les étapes (a), (b), (d) et (f) sont démontrées ici
+dans le modèle (M1), (M2), et je n’ai pas lu la construction du
+plongement dans l’export (<code>classMapT_of</code>), seulement son
+énoncé (<code>ClassMapT</code>), qui a cette forme : injectivité,
+coefficients dans <span class="math inline">\(I\)</span>, distorsion
+<span
+class="math inline">\(\prod_\rho(\sum_ah(y_a,y_a))^{|\nu_\rho|}D_v\)</span>.</p>
+<blockquote>
+<p><strong>Corollaire (ligne A7, majoration).</strong> <span
+class="math inline">\(\mu_{\max}(M_u)\le
+C\,n_T\,x\,b\,\log(kv)+C\,f\,(b&#39;+S_c)\big(k\log(kv)+\log
+T_u\big)+C\,f\,k^2L\)</span>.</p>
+</blockquote>
+<p><em>Démonstration.</em> La borne des crochets, <span
+class="math inline">\(1\le c_\nu\le(\nu_1+k)^{k(k-1)/2}\)</span>, est
+démontrée dans l’export (<code>hookBound_holds</code>) ; je la cite.
+Comme <span class="math inline">\(v\ge2\)</span>, <span
+class="math inline">\(\log(4k^4v^2)\le4\log(kv)\)</span>. On somme sur
+les places avec la grille des poids (<code>Wts</code>). À un sommet :
+<span class="math inline">\(\nu_1\le2xb+2b&#39;\)</span>, <span
+class="math inline">\(|\nu|\le\nu_1+k(S_c+2b&#39;)\)</span> et <span
+class="math inline">\(-\lambda_k&lt;2b&#39;\)</span>. Ailleurs les
+entrées sont dans <span class="math inline">\([0,C_nS_c]\)</span> :
+<span class="math inline">\(|\nu|\le kC_nS_c\)</span> et <span
+class="math inline">\(-\lambda_k\le0\)</span>. Avec <span
+class="math inline">\(\log(\nu_1+k)\le CL\)</span>, on obtient les trois
+termes. <span class="math inline">\(\square\)</span></p>
+<p>C’est <code>Conclusion6</code>, que l’export déduit de même
+(<code>slopeMaxOpen_of_hook</code>,
+<code>classMap_estimate_of_partial</code>). Je n’ai pas vérifié que le
+nombre de places-sommets est bien <span
+class="math inline">\(n_T\)</span> à une constante près : l’export
+compte l’ensemble <code>TT</code> de l’hôte.</p>
 <p><strong>Ce qui reste admis pour A7.</strong> (M1) et (M2) ; la borne
-de <span class="math inline">\(\mu_{\rm std}\)</span> ; la majoration de
-<span class="math inline">\(\mu_{\max}\)</span>. Dans l’export,
+de <span class="math inline">\(\mu_{\rm std}\)</span> ; pour la
+majoration, le théorème de transférence et la borne des crochets,
+démontrés tous deux dans l’export. Dans l’export,
 <code>slopesMF_of_count</code> déduit A7 de A6, de deux conclusions de
 famille (<code>ConclusionF5</code>, <code>ConclusionF6</code>) et de
-données de taille ; je n’ai lu que leurs énoncés. Ils sont transcrits
-dans le carnet (E107) : la minoration a pour terme principal <span
+données de taille. Pour la minoration (<code>ConclusionF5</code>) je
+n’ai lu que l’énoncé ; la chaîne de la majoration est relevée dans le
+carnet (E110). Les deux énoncés sont transcrits dans le carnet (E107) :
+la minoration a pour terme principal <span
 class="math inline">\(-\sum_{t}\frac{a_t}k\log T_u\)</span>, comme la
 proposition ci-dessus ; la majoration est <span
 class="math inline">\(\mu_{\max}(M_u)\le
@@ -7468,15 +7865,14 @@ de hauteur n’est pas fait</td>
 </tr>
 <tr>
 <td>▢ 25</td>
-<td>B.13 : <em>faits (0.36, 0.37 ; E107, E108)</em> : le premier
-auxiliaire est produit sans hypothèse (<code>EX.LevelPrime</code>,
-<code>T3.shortNorm</code>) ; variation du produit de différences
-démontrée ; indices par une formule certifiée. Restent : l’encadrement
-du rapport des produits de différences ligne sur colonne ; la majoration
-de <span class="math inline">\(\mu_{\max}(M_u)\)</span></td>
-<td>déduction</td>
-<td><code>VandermondeCountExplicit</code>, <code>Conclusion5Sharp</code>
-; <code>Conclusion6</code>, <code>familySlopeMax_of_open</code></td>
+<td><em>comblé (0.39)</em> : premier auxiliaire produit sans hypothèse ;
+variation du produit de différences ; indices ; taille de <span
+class="math inline">\(X_u\)</span> ; majoration de <span
+class="math inline">\(\mu_{\max}(M_u)\)</span> par un repère court du
+dual et un plongement dans les monômes (E107 à E110). La construction du
+plongement dans l’export n’est pas lue</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td>▢ 26</td>
@@ -7637,6 +8033,16 @@ Hypothesis</em>, 27/11/2026.</li>
 </ul>
 <h2 id="journal">Journal</h2>
 <ul>
+<li><p><strong>0.39</strong> (22/12/2026) : B.13, majoration de <span
+class="math inline">\(\mu_{\max}(M_u)\)</span> rédigée (lemmes C et D,
+proposition, corollaire A7) ; D18 passe à ● ; trou 25 comblé
+(E110).</p></li>
+<li><p><strong>0.38</strong> (22/12/2026) : B.13, proposition sur la
+taille de <span class="math inline">\(X_u\)</span> corrigée (minoration
+fine, majoration grossière) et redémontrée par deux lemmes ; <span
+class="math inline">\(D^*\)</span> défini par le volume et le degré de
+la cible, reliés à la masse et à la dimension par trois énoncés
+certifiés ; D17 passe à ● ; trou 25 réduit (E109).</p></li>
 <li><p><strong>0.37</strong> (22/12/2026) : producteur du premier
 auxiliaire localisé (<code>EX.LevelPrime</code>,
 <code>T3.shortNorm</code>), correction sur « type Linnik » ; lemme de
