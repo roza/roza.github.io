@@ -1,5 +1,5 @@
 
-*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E112).*
+*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E117).*
 
 ## 0. Ce que ce document doit devenir
 
@@ -39,6 +39,8 @@ En deçà de la frontière 2 se trouve la fabrication, sans version lisible à c
 **Version 0.28.** Trous 3 et 17 comblés : huit sur vingt-sept. Deux des trois réserves de conformité de A.7 sont levées, la troisième est réduite ; la ligne A3 et son exposant sont corrigés d'après l'export.
 
 **Version 0.29.** Les trois réserves de A.7 sont levées. L'énoncé C2 est lu en entier ; la description des caractères gardés en A.1 est corrigée (ils ne sont pas triviaux sur $(\mathbb Z/2)^2$ quand le caractère est impair).
+
+**Version 0.42.** Trous 18 et 23 comblés, trous 19, 21 et 22 réduits : vingt-quatre sur vingt-sept (carnet, E113 à E117). La borne d'indice se démontre par une marche sur les orbites à partir de l'énoncé certifié `RestWalk` (B.1). Le décompte $3C+13$ est refait : onze termes, dont un seul n'est pas petit (B.4). La hauteur de colonne est le poids du relèvement (B.6). Les corrections $F$ et $E$ sont données par des formules explicites, et le terme $v_{D\Gamma}$ du service compense exactement l'accouplement final (B.8). L'hypothèse (M), le passage aux classes et l'intégralité des coefficients du transport sont rédigés d'après le manuscrit long d'Adriazola (B.10), ainsi que le calcul de la série β en hauteur 2 (B.9).
 
 **Version 0.41.** Trou 13 comblé : vingt-deux sur vingt-sept (carnet, E112). L'hypothèse 17.5 de [Ad] se sépare en deux : les clauses que demande aussi l'export (conditions G1 à G4), où elles sont des conséquences de l'existence des représentations galoisiennes avec compatibilité local-global ; et trois clauses propres à son analyse des chaînes de caractères, que l'export ne suit pas.
 
@@ -533,7 +535,41 @@ la dernière inégalité par convexité de l'exponentielle sur $[0,\frac12]$.
 
 *Remarques.* (1) Le produit $\prod_v(1+m\kappa_v)$ est la raison d'être des polynômes symétriques dans (I1) : le cran $k$ de la filtration coûte ce que coûtent les parties à $k+1$ orbites. (2) La borne obtenue est celle de [Ad, proposition 12.4], avec $d'\tau$ pour le sous-réseau ramifié ; la preuve formelle énonce la borne un peu plus faible $e\,d\,(\tau+2S\sigma)$ (deuxième clause de `admG1`), que celle-ci implique. La version fine est donc elle aussi une conséquence de l'énoncé certifié (I1)–(I2). (3) L'hypothèse $\sigma\le\frac12$ est assurée dans la preuve formelle par le choix des orbites retenues : elles ne le sont que si $\sigma\le x^{-\varepsilon}$.
 
-**Ce qui reste admis ici.** (I1) et (I2). Ce sont, terme pour terme, les clauses 1 et 2 de `SelectionLemmas.Conclusion1` (carnet, E24), démontrées dans l'export par `theta_kernel_expansion` : elles sont donc certifiées. La chaîne certifiée est `RestJ` ⟹ `RestWalk` ⟹ (I1), ce dernier pas par `walk_clause` (version 0.35 ; carnet, E104). Ce qui manque est une démonstration *lisible* de ces clauses à partir de l'étape élémentaire certifiée : pour tout ensemble $B$ d'orbites, $p^{D+1}M_B\subseteq\sum_vy_v(\cdot)+\operatorname{span}C$ avec $|C|\le\prod_{v\in B}\kappa_v\cdot d$ (`RestJ`). Ce passage, par itération sur les $m$ étages et sommation sur les parties de $\mathcal V$, n'est pas rédigé (▢ 18) ; dans l'export il pèse 243 déclarations.
+**D'où viennent (I1) et (I2) (version 0.42).** (I2) est immédiat : $P$ contient $p^{\sum_vS_v}M$, son générateur d'indice $\emptyset$, et $\sum_vS_v\le|\mathcal V|S$. (I1) se déduit de l'énoncé certifié `RestWalk` par une marche sur les orbites, que voici.
+
+*Ce que donne `RestWalk`.* Un système de réseaux $L(\sigma)$, indexé par les étiquetages $\sigma:\mathcal V\to\{\text{base},\text{boule},\text{dual}\}$, avec $L(\text{base partout})=M$, une uniformisante $\varpi$ avec $\varpi^2=p$, des entiers $t_v,D\ge0$, des opérateurs $y_v$ qui commutent, et pour toute orbite $v$ et tout contexte σ (on n'écrit que la case $v$) :
+
+- (R1) $L(v{:}\text{dual})\subseteq L(v{:}\text{base})\subseteq L(v{:}\text{boule})$ ;
+- (R2) $\varpi^{t_v}L(v{:}\text{boule})\subseteq L(v{:}\text{base})$ et $\varpi^{t_v}L(v{:}\text{base})\subseteq L(v{:}\text{dual})$ ;
+- (R3) $y_v\,L(v{:}\text{boule})\subseteq L(v{:}\text{dual})$ ;
+- (R4) *étape élémentaire* : pour toute partie non vide $B\subseteq\mathcal V$, en notant $L_B$ le réseau « dual sur $B$, base ailleurs », il existe $C_B\subseteq L_B$ fini, $|C_B|\le d\prod_{v\in B}\kappa_v$, avec
+$$p^{D+1}L_B\ \subseteq\ \sum_{v\in B}y_v\big(L_B^{\,v:\text{boule}}\big)+\operatorname{span}C_B .$$
+
+Conséquences immédiates : $L_B\subseteq M$ ; chaque $y_v$ préserve $M$, et préserve $L_B$ si $v\in B$ ; $\varpi^{2t_v}L_B^{\,v:\text{boule}}\subseteq L_B$ et $\varpi^{t_v}L_B^{\,v:\text{boule}}\subseteq L_{B\setminus v}$ ; $\varpi^{t_u}L_B\subseteq L_{B\cup u}$.
+
+> **Lemme (marche).** Soient $m\ge1$, $\beta\ge0$, $n=|\mathcal V|$, $a_v=y_v^m$, $a_F=\prod_{v\in F}a_v$ et $\tau=\sum_vm(t_v+D+1)$. Il existe $C_\beta\subseteq M$ fini, $|C_\beta|\le d\,m^{\beta+1}e_{\beta+1}(\kappa)$, tel que
+> $$p^{\tau}M\ \subseteq\ \sum_{A\subseteq\mathcal V,\ |A|\le\beta}a_{\mathcal V\setminus A}(M)\ +\ \operatorname{span}C_\beta .$$
+
+*Démonstration.* Si $n\le\beta$ le terme $A=\mathcal V$ donne $M$. Sinon on ordonne les orbites, $v_1<\dots<v_n$. Un *état* est un couple $s=(B,\alpha)$ : $B$ une partie à $\beta+1$ éléments (les orbites en cours) et $\alpha\in[0,m)^B$ (leur avancement). Les orbites avant $\max B$ et hors de $B$ sont *finies* (ensemble $F$), celles après $\max B$ sont *intactes*. On pose
+$$w(s)=\sum_{v\in B}\big(2(m-\alpha_v)-1\big)t_v+\sum_{u\ \text{intacte}}2m\,t_u,\qquad G(s)=\varpi^{w(s)}\,y^{\alpha}a_F\,(L_B),\qquad y^\alpha=\prod_{v\in B}y_v^{\alpha_v}.$$
+
+*Départ.* $s_0=(\{v_1,\dots,v_{\beta+1}\},0)$. Par (R2), $\varpi^{\sum_{B}t_v}M\subseteq L_B$, donc $\varpi^{2m\sum_vt_v}M\subseteq G(s_0)$.
+
+*Un pas.* Soit $g=\varpi^{w(s)}y^\alpha a_Fz$ avec $z\in L_B$. Par (R4), $p^{D+1}z=\sum_{v\in B}y_vb_v+c$, $b_v\in L_B^{\,v:\text{boule}}$, $c\in\operatorname{span}C_B$. Alors $p^{D+1}g$ est la somme de trois sortes de termes.
+
+- *L'exception* $\varpi^{w(s)}y^\alpha a_Fc$, dans l'espace engendré par $E_s=\{\varpi^{w(s)}y^\alpha a_Fc':c'\in C_B\}\subseteq M$, qui a au plus $d\prod_{B}\kappa_v$ éléments.
+- *Un pas intérieur*, si $\alpha_v+1<m$ : $\varpi^{2t_v}b_v\in L_B$, et le terme est dans $G(B,\alpha+e_v)$, dont le poids est $w(s)-2t_v$.
+- *Une orbite finie*, si $\alpha_v+1=m$ : $z'=\varpi^{t_v}b_v\in L_{B\setminus v}$. S'il reste une orbite intacte, soit $u$ la première : $\varpi^{t_u}z'\in L_{B'}$ avec $B'=(B\setminus v)\cup u$, et le terme est dans $G(B',\alpha')$, de poids $w(s)-t_v-t_u$. S'il n'en reste pas, les orbites non finies forment $A=B\setminus v$, de cardinal β, et le terme est dans $a_{\mathcal V\setminus A}(M)$.
+
+Chaque pas augmente de 1 l'avancement total $\sum_B\alpha_v+m|F|$, qui vaut au plus $nm-\beta-1$ dans un état. Après $nm-\beta$ multiplications par $p^{D+1}$, il ne reste que des termes finaux et des exceptions :
+$$p^{(D+1)(nm-\beta)}\,\varpi^{2m\sum_vt_v}M\ \subseteq\ \sum_{|A|\le\beta}a_{\mathcal V\setminus A}(M)+\operatorname{span}\bigcup_sE_s .$$
+L'exposant de $p$ est $(D+1)(nm-\beta)+m\sum_vt_v\le\tau$. Un état est déterminé par $B$ et $\alpha$ : il y en a $m^{\beta+1}$ par partie $B$, d'où $|C_\beta|\le\sum_{|B|=\beta+1}m^{\beta+1}d\prod_B\kappa_v=d\,m^{\beta+1}e_{\beta+1}(\kappa)$. $\square$
+
+*Le lemme donne (I1).* On multiplie par $p^{\beta S}$. Pour $|A|\le\beta$, $p^{\beta S}a_{\mathcal V\setminus A}(M)\subseteq a_{\mathcal V\setminus A}\big(p^{\sum_{v\in A}S_v}M\big)\subseteq P$, puisque $S_v\le S$ ; c'est le générateur de $P$ d'indice $\mathcal V\setminus A$. Donc $p^{\tau+\beta S}M\subseteq P+\operatorname{span}C_\beta$. $\square$
+
+*Lecture.* L'orbite $v$ paie $\varpi^{t_v}$ pour entrer (base vers dual), $\varpi^{2t_v}$ à chacun de ses $m-1$ pas intérieurs (boule vers dual) et $\varpi^{t_v}$ au dernier (boule vers base) : en tout $p^{mt_v}$. Chaque pas coûte aussi $p^{D+1}$. C'est la valeur de τ. Une exception ne se produit que si les $\beta+1$ orbites en cours échouent ensemble : d'où le produit $\prod_B\kappa_v$, puis le polynôme symétrique. Les orbites abandonnées sont payées plus tard par $p^{S}$.
+
+**Ce qui reste admis ici.** L'énoncé `RestWalk` : l'existence du système de réseaux avec (R1) à (R4). Il est certifié (`restWalk_of_concrete`, à partir de l'énoncé local `JLocal` ; carnet, E104). Le lemme de la marche ci-dessus redonne la conclusion de `walk_clause` avec ses constantes ; je n'ai pas comparé ma démonstration à celle de l'export (`walk_allBut_bound`).
 
 ## B.2 Le discriminant d'un réseau projeté (D22)
 
@@ -676,7 +712,48 @@ C'est la ligne A1 avec $e_L=0$ : l'exposant $e_L$ de la partie A est nul dans la
 - l'inégalité (S) par premier servi : elle est lue à sa source et réduite à une comparaison par orbite en B.5 ; contrairement à ce que je supposais, elle ne fait pas intervenir la chaîne, seulement la formule du gain ;
 - les quatre hypothèses de rareté du tableau, fournies par `loss_setting_family` à partir de `ChosenTT`, `ChosenBadp` et `LinkG` ;
 - la borne du premier genre ;
-- l'arithmétique finale qui, à partir de (4) et des fenêtres, donne la constante $3C+13$ : je n'ai pas lu la correspondance entre les paramètres abstraits ($S_k$, $Q_1$, $Q_2$, $l_x$, $f$, $N$, $K_0$) et ceux de l'hôte, donc je ne peux pas refaire ce décompte.
+- *(version 0.42)* l'arithmétique finale est refaite ci-dessous ; des hypothèses de rareté, il reste admis l'existence du vecteur de poids (calcul de moyenne) et le choix des colonnes.
+
+**Le décompte $3C+13$ (version 0.42).** Les tailles sont explicites dans l'export (`LErr`, `PrimeWindowSizeBounds.Par`) :
+$$b=e^{x^{\varepsilon}},\quad a=xb,\quad X'=e^{x^{\varepsilon/3}},\quad b'=\frac a{X'},\quad w''=\frac{b'}{xn},\quad X''=\frac a{w''}=xnX',\quad\delta_1=x^{-\varepsilon/8},\quad\theta=x^{-\varepsilon}.$$
+L'unité est $U=n_Tmb$, et l'on pose $\sigma=100K\,x^{4\varepsilon-1}$. Les paramètres abstraits sont $f=2n$, $S_k=S_c+k+\eta$, $l_x=\log x$, $Q_1=C\,r_G\,b'\log x$, $Q_2=C\big(\frac{b'}x+\eta+S_c+\frac{(w''+t)\log x}{\delta_1}\big)+b^{o(1)}$, $J_0=\lfloor x^{\varepsilon/4}\rfloor$, $I_0=\lfloor x^{\varepsilon/3}\rfloor$.
+
+*Fenêtres* (`Windows`, avec $0<\varepsilon\le1$, $e\ge0$, $K\ge1$) : $x^2\le2^{e_2}\le n\le x^e$ ; $x^2\le k\le x^e$ ; $N,t,r_G\le x^e$ ; $x^4+1\le p_0\le x^e$ ; $L_a\le x^{2\varepsilon}$ ; $S_c,\eta\le e^{x^{\varepsilon/4}}$ ; $\rho\le x^{-2}$ ; $\vartheta\le x^{-1}$ ; $K_0,d\ge x^2$ ; $C,C_{\rm ord}\le K$ ; $1\le Y\le2X'$ ; $b^{o(1)}\le\sqrt b$.
+
+*« $x$ assez grand »* (`LargeX`) : (L1) $100K\,x^{4\varepsilon}\le x$, soit $\sigma\le1$ ; (L2) $100K\,x^{4e+4}\le X'$ ; (L3) $100K\,x^{4e+4}X'e^{x^{\varepsilon/4}}\le\sqrt b$. De (L2) on tire $4(e+1)\log x+\log100\le x^{\varepsilon/3}$, donc $\log x\le\frac14x^{\varepsilon/3}$.
+
+La majoration (4), jointe aux quatre sommes de pertes, est une somme de onze termes (`tDetD`). Chacun est comparé à $\sigma U=100K\,x^{4\varepsilon-2}\cdot n_Tma$.
+
+| Terme | Origine dans (4) | Valeur, divisée par $n_Tma$ | Majoration |
+|----------|----------------------|------------------------------------------|----------------------------|
+| `tFloors` | $\mathrm{fl}_p$ | $2Cf\,\frac{nX'}b\,(N^2\log a+2\log^2a)$ (sans le facteur $n_T$) | $40K\,x^{4e+2}X'/b\le x^{-2}$, par (L3) et $\log a\le2x$ |
+| `tCp` | $\mathrm{lo}_p$, première | $2C\,S_k\log(2a)\,\frac{nX'}b$ | $18K\,x^{2e+1}X'e^{x^{\varepsilon/4}}/b\le x^{-2}$, par (L3) |
+| `tPrLow` | $\mathrm{lo}_p$, $p<p_0$ | $2\log4\cdot p_0\,C\,r_G\log x/X'$ | $2{,}8K\,x^{2e+1}/X'\le x^{-2}$, par (L2) |
+| `tPrHigh` | $\mathrm{lo}_p$, $p\ge p_0$ | $2\log4\cdot X'Q_2/a$ | terme principal et trois restes, voir plus bas |
+| `tOr` | $\mathrm{lo}_p$, troisième | $2C\log x\big[(\frac{L_a}k+\frac1{K_0})(\log X'+\log4)+\frac{2(\log(p_0-1)+1)}{p_0-1}\big]$ | $3K\,x^{8\varepsilon/3-2}$ |
+| `tOutD` | colonnes mauvaises | $4x^{\varepsilon-2}$ | — |
+| `tOrders` | premier genre, ordre petit | $4C_{\rm ord}J_0\log^2\!\big(2^{e_2}\max(Y,X'')\big)/2^{e_2}$ | $16K\,x^{11\varepsilon/12-2}$, car le logarithme est $\le2x^{\varepsilon/3}$ par (L2) |
+| `tBand` | premier genre, bande | $4I_0(4\rho+\frac1{p_0})\log(2X')$ | $40x^{2\varepsilon/3-2}$ |
+| `tHigh` | premiers hauts | $2\log(2X'')(\vartheta^2+\vartheta/X'')$ | $8x^{\varepsilon/3-2}$ |
+| `tD` | terme en $d$ | $2\log d/d$ | $x^{\varepsilon/3-2}$ |
+| `tSecondD` | second genre | $2x^{-9}$ | — |
+
+Pour `tPrHigh` : $X'\cdot C\frac{b'}x=Cb$, donc le terme vaut $2\log4\cdot C\cdot U$ plus trois restes, chacun $\le\sigma U$ :
+
+- $2\log4\cdot CX'(\eta+S_c)\le5{,}6K\,X'e^{x^{\varepsilon/4}}\le\sqrt b$, par (L3) ;
+- $2\log4\cdot CX'(w''+t)\log x/\delta_1$ : comme $X'w''=b/n\le b\,x^{-2}$, c'est au plus $K\,b\,x^{\varepsilon/2-2}+\sqrt b$ ;
+- $2\log4\cdot X'b^{o(1)}\le2{,}8X'\sqrt b\le b\,x^{-4}$, par (L3).
+
+Et $\sqrt b\le b/(100x^4)$, toujours par (L3). C'est **le seul terme qui ne soit pas petit** : la perte $\frac{b'}x$ par sommet, sommée sur les $\asymp X'$ premiers $p<X'$ avec le poids $2\log p$, redonne $b$. Les dix autres termes sont $\le\sigma U$. Donc
+$$S-\Gamma\ \le\ \big(2\log4\cdot C+13\,\sigma\big)\,n_Tmb\ \le\ (3C+13)\,n_Tmb,$$
+puisque $2\log4<3$ et $\sigma\le1$. Le nombre 13 est $10+3$ ; l'export procède de même (`size_core`, à partir de `SizeFloors`, …, `SizePrHigh`), et donne aussi la forme fine avec σ (`ExplicitLossAndPrimeLogSumBounds`).
+
+**Les quatre hypothèses de rareté, à leur source (version 0.42).**
+
+- *Second genre.* L'hypothèse est, mot pour mot, la condition `WReq` sur le vecteur de poids $(a,b)$ choisi : $\sum_{p\ \text{candidat}}\frac{\log p}p\big(2\cdot\mathbf 1_{\sigma_p>\theta}+4\sigma_p\big)\le x^{-9}$, avec $\sigma_p=m\sum_{t_0\ \text{bonne}}\kappa_v(a,b)$ (`G.Sig`). Elle fait partie de l'admissibilité des poids (`admW` : $a$ et $b$ dans leurs boîtes, et `WReq`). Un premier du second genre vérifie $\sigma_p>\theta$ par la définition des orbites retenues (B.5). L'existence d'un tel vecteur dans les boîtes est `WeightVectorExists`, obtenue par moyenne (`weight_condition_of_mean_excess`) : la moyenne sur la boîte de $\kappa_v$ est $\le N_v\,x^{-12}$ (`MeanKappaBound`), et $\mathbf 1_{\sigma>\theta}\le\sigma/\theta$. Je n'ai pas relu ce calcul de moyenne.
+- *Colonnes mauvaises.* L'hypothèse est `ChBadp_at`, mot pour mot : $\sum_p\frac{\log p}p\,\#\mathrm{badTops}(p)\le n_T\,x^{-2+\varepsilon}$, où un sommet est mauvais si son orbite n'est pas bonne. Comme $T_p$ est formé des colonnes des bonnes orbites, $t\notin T_p$ entraîne $\mathrm{BAD}(p,t)$. C'est une propriété du choix des colonnes (`ChosenBadp`), non relue à sa source.
+- *Premier genre.* C'est la clause `FirstHyp`, qui reprend la définition de « candidat » (B.5) : un premier inerte $p<X'$ non candidat est d'ordre $<x^{\varepsilon/4}$ ou dans la bande.
+- *Perte d'indice.* Elle se démontre : $\mathrm{io}_p=2\sigma_p\cdot\max_{t_0}S_v(t_0)$ (`G.ioP`), et $S_v\le2mN_va/p\le2mn_Ta/p$ (deuxième clause de `LinkG_at`).
 
 ## B.5 L'inégalité par premier servi, à sa source
 
@@ -744,7 +821,7 @@ Les paramètres abstraits de B.4 se lisent alors : $S_k=S_c+k+\eta_{\rm sz}$, $l
 - La comparaison β : réduite en B.6 à un lemme démontré (le coude) et à trois faits certifiés élémentaires. Elle n'utilise des théorèmes de rang de Hecke (C23) que les *formules* de $t_v$ et $D_p$, pas leur contenu.
 - Les quatre hypothèses de rareté de B.4. Deux d'entre elles sont des composantes de `Conclusion₂` : la borne moyenne des parts $\kappa_v\le N_v\,x^{-12}$ (`MeanKappaBound`) et la somme pondérée des pertes d'indice.
 - Les trois inégalités de taille de la proposition ($g_j\ge0$ est immédiat ; $\sum\mathrm{dl}+e_p\le\mathrm{fl}_p$ est `sum_dl_add_ep_le`, sous une borne certifiée de $e_p$).
-- Le décompte final $3C+13$.
+- *(version 0.42)* Le décompte final $3C+13$ est refait en B.4.
 
 ## B.6 La comparaison β
 
@@ -781,7 +858,7 @@ Ici $y$ parcourt les sommets impairs de l'orbite, $y^-$ est le dernier sommet pa
 
 Le membre de droite, avec $W=\phi_j$, est $\sum_{s\ \text{pair}}\mathrm{Mn}_j(s)$. L'export en tire (`kinkHH`), en tenant compte de l'écart entre $b_y$ et la hauteur $\phi_j(y)$ :
 $$\sum_{y\ \text{impair}}\big(\phi_j(y)-\kappa_j-b_y\big)+\sum_{y\ \text{impair}}\min\Big(b_y,\frac{a_{y^-}}{p^{d^-(y)}}\Big)\ \le\ \sum_{s\ \text{pair}}\mathrm{Mn}_j(s)+N_v\Big(\frac{b'}x+\eta_{\rm sz}\Big).$$
-*Démonstration.* Aux sommets, $\phi_j(y)=b_y+\mathrm{off}_j(y)$ avec $\frac{b'}x\le\mathrm{off}_j(y)\le\frac{b'}x+\eta_{\rm sz}$ (`fill_top` ; `Inst.off_top`, qui est une condition sur les données), et $\kappa_j\ge0$. Donc $\phi_j(y)-\kappa_j-b_y\le\frac{b'}x+\eta_{\rm sz}$, et $\min(b_y,u)\le\min(\phi_j(y),u)$ puisque le décalage est positif. On somme sur les sommets impairs et l'on applique le lemme 5 avec $W=\phi_j$. $\square$
+*Démonstration.* Aux sommets, $\phi_j(y)=b_y+\mathrm{off}_j(y)$ avec $\frac{b'}x\le\mathrm{off}_j(y)\le\frac{b'}x+\eta_{\rm sz}$ (`fill_top` ; `Inst.off_top`), et $\kappa_j\ge0$. *(Version 0.42.)* Dans l'instance de la preuve (`Refill.inst`), le décalage est $\mathrm{off}_j(z)=w_j(\tau_z)-b_z\mathbf 1_{z\ \text{sommet}}$ (`Refill.offC`) : **la hauteur $\phi_j(z)$ est le poids $w_j(\tau_z)$ du $j$-ième relèvement** au plongement attaché à la place $z$. La borne du décalage est donc la fenêtre des poids aux sommets, $b_s+\frac{b'}x\le w_j(\tau_1(s))\le b_s+\frac{b'}x+\eta_{\rm sz}$, qui est une clause des données de taille (`SizeData₂.win_top`) ; de même aux places minces et épaisses (`offC_thin`, `offC_thick`). Donc $\phi_j(y)-\kappa_j-b_y\le\frac{b'}x+\eta_{\rm sz}$, et $\min(b_y,u)\le\min(\phi_j(y),u)$ puisque le décalage est positif. On somme sur les sommets impairs et l'on applique le lemme 5 avec $W=\phi_j$. $\square$
 
 Les termes principaux étant payés, il reste des termes d'erreur. Deux faits certifiés les ramènent à $N_v$ :
 
@@ -897,6 +974,29 @@ $$\underbrace{\text{jets}}_{\text{C19, D9}}+\underbrace{\text{jets}\to\text{rés
 
 **Ce qui est démontré ici, et ce qui reste admis.** Démontrés : la composition (D11) sous (L) et (T) ; l'intégralité sur les vecteurs tests sous (V). Fait en version 0.35 (carnet, E104) : le passage de (V) à l'inclusion entière, par la factorisation $P_{u,t}(\varphi)(F)=\zeta_{u,t}\,B_u(\varphi)(\iota_tP_qF)$ avec $\zeta_{u,\mu_w}$ unité en $w$ (`PairingFactorsThroughPeriods`) et le recollement de la cible. Lus et situés, mais admis : le dictionnaire de l'étage 2 ; l'assemblage de `famU`, c'est-à-dire l'identification des corrections $F$ et $E$ ; le passage de la composition au service (comparaison des réseaux aux deux extrémités, `CmpLite`, hypothèse 10.6 de [Ad]). Non rédigés : (L) et (T).
 
+**Les corrections $F$ et $E$, et le passage au service (version 0.42).** Trois points de l'étage 3 et de l'étage 4 sont lus sur l'export (carnet, E115).
+
+*Les formules.* $F$ et $E$ ne sont pas des données libres : deux clauses (`FDef`, `EDef`) les fixent par des formules explicites (`Fval`, `Eval`), selon le premier $p$ sous $w$. On note $v_{D\Gamma}$ la valuation en $p$ du dénominateur $D_\Gamma$ des ordres de stabilisateurs du mot $u$.
+
+| Premier $p$ sous $w$ | $F_j(w)$ | $E_{u,j}(w)$ |
+|--------------------|------------------------|--------------------------------------------------|
+| premier auxiliaire $T$ | selon sa classe (lignes suivantes) | $2\sum_\tau W_\tau+fN_m+\frac14N_{\rm tops}(t+1)(m+1)$ si la place est vue, 0 sinon |
+| de type, $g_0$ ou $g_1$ | $F^{\rm type}_j$ | $v_{D\Gamma}+F^{\rm type}_j+v_{NN}+c_gf\,(N_m^2+m^2\eta_{\rm sz})$ |
+| ramifié $d$ | $F^{\rm ram}_j$ | $v_{D\Gamma}+F^{\rm ram}_j+\frac12\max_u\sum_tc_D(u,j,t)$ |
+| inerte ou signal, $p\le X''$, $h_p=0$ | $\sum_\tau\frac{(k-1)w_j(\tau)}{p^2-1}$ | $v_{D\Gamma}+c\,fN_m^2\log_pa+\sum_\tau\frac{w_j(\tau)}{p^2-1}$ |
+| inerte ou signal, $p\le X''$, $h_p\ne0$ | $\frac1{n'}\sum_z\mathrm{FOrb}_j(p,z)$ | $v_{D\Gamma}+\big(\frac1{n'}\sum_{z\ \text{de sorte A}}\mathrm{FOrb}_j(p,z)\big)_++\gamma_pN_{BC}\,(b+\eta_{\rm sz}+1+3S_c)+\frac{c_6}p\sum_{z\ \text{de sorte B, C}}w_j(z)+\text{pertes de chiffres}$ |
+| autre | $0$ | $v_{D\Gamma}$ |
+
+Aux premiers de type et au premier ramifié, $F$ figure dans $E$ et s'en va : on n'y réclame aucun gain, seulement une perte bornée. Aux premiers inertes, $F$ est le terme de flot de B.9 (`FOrb`), et $E$ en retire la part des places de sorte A et les deux pertes de B.9.
+
+*La compensation de l'accouplement final.* L'énoncé du service (`kernel_valuation_served`) dit : hors du premier auxiliaire et des premiers exceptionnels, si l'image locale de $x$ est dans le sous-réseau $P$ de B.1, les colonnes de $K^mx$ sont de valuation au moins
+$$\sum_jg_j(p_w)+\sum_j\big(F_j(w)-E_{u,j}(w)\big)+v_{D\Gamma}(u,w)=\sigma_w+v_{D\Gamma}(u,w).$$
+L'accouplement final (`TwistedPeriodAdmissible`) perd au plus $e_w\,v_{D\Gamma}(u,w)$. La période est donc nulle ou de valuation $\ge e_w\sigma_w$, donc $\ge\lfloor e_w\sigma_w\rfloor$ : c'est `adm2`. **Le terme $v_{D\Gamma}$ que le service ajoute est exactement ce que l'accouplement final retire.** L'identification des corrections, laissée ouverte à l'étage 3, se réduit à cette ligne, une fois les formules du tableau admises.
+
+*Du local au global.* La composition (étage 5) vit sur une chaîne locale de réseaux $I_j$ ; le service porte sur la chaîne tordue globale. Le lien est l'énoncé `CmpLite` : il existe des applications de comparaison $c_j$, des réseaux globaux d'étage $j$ vers les espaces locaux, telles que (i) $c_0$ prolonge la comparaison à la source ; (ii) si $y=K_jx$, alors $c_{j+1}(y)=K^{\rm loc}_j\,c_j(x)$ ; (iii) à l'étage $m$, une valuation $\ge s$ de $c_m(y)$ dans $I_m$ entraîne une valuation $\ge s$ de $y$ dans le réseau global. Alors, si $c_0(x)\in D_B$ : par (ii), $c_m(K^mx)=(K^{\rm loc})^m\,c_0(x)$ ; par le théorème de composition, ce vecteur est dans $p^{G_B}I_m$ ; par (iii), $K^mx$ est de valuation $\ge G_B$. Les clauses (i) et (iii) sont les deux extrémités de l'hypothèse 10.6 de [Ad].
+
+*Ce qui reste.* L'égalité, sur l'instance, entre l'exposant $G_B$ de la composition et $\sum_jg_j+\sum_j(F_j-E_{u,j})+v_{D\Gamma}$ (`TupleLatticeValuation`) : c'est la comptabilité de B.9, où $g^A$ donne $g^0$ et où le terme de flot donne $F$. Elle n'est pas refaite ici.
+
 ## B.9 Le gain tronqué (D9)
 
 C'est la borne sur les jets qui entre dans l'hypothèse (L) de B.8. On démontre ici les deux bornes du théorème 9.1 de [Ad], en détaillant sa preuve, que j'ai vérifiée pas à pas. Elles valent sous une hypothèse (H) sur le noyau. La comparaison avec l'export, faite à la fin en plusieurs étapes dont les premières étaient erronées, aboutit à ceci : (H) et les deux bornes sont certifiées sous ces formes mêmes, et l'export contient en plus un second théorème, de flot, qui donne la correction $\mathcal L$ du bilan.
@@ -966,7 +1066,18 @@ $$g_B=\gamma_p\sum_{s\in T\ \text{pair}}\alpha_s+\sum_{s\in T\ \text{impair}}\ \
 
 Avec $J=\emptyset$ : $v(c)\ge g_B-\sum_{s\ \text{pair}}\alpha_s$. Le terme $N_J$ est ce que rattrape l'exposant d'arête $E_v$ de l'hypothèse (L) (B.8) quand on transporte un opérateur de Hecke de type $J=[i_v]$.
 
-**D'où vient (H).** De l'intégralité du noyau thêta renormalisé (C17) : $\Theta=U\cdot\exp(-\sum\beta)$ avec $U$ entière, jointe au calcul de la série β en hauteur 2, qui donnerait $\exp(-\sum\beta)(\varpi X)\in\mathcal C(h_\upsilon)$ ([Ad], (9.5), qui renvoie à son manuscrit). Ce calcul n'est pas rédigé ici ; sa contrepartie certifiée est `LemmaS`, décrite plus bas.
+**D'où vient (H).** De l'intégralité du noyau thêta renormalisé (C17) : $\Theta=U\cdot\exp(-\sum\beta)$ avec $U$ entière, jointe au calcul de la série β en hauteur 2, qui donnerait $\exp(-\sum\beta)(\varpi X)\in\mathcal C(h_\upsilon)$ ([Ad], (9.5), qui renvoie à son manuscrit). Ce calcul est rédigé ci-dessous (version 0.42) ; sa contrepartie certifiée est `LemmaS`, décrite plus bas.
+
+**(9.5), rédigée (version 0.42 ; d'après [Ad1], § 9.1 et 9.2).** On note $\operatorname{lg}(X)=\sum_{j\ge0}X^{p^{2j}}/p^j$ le logarithme du groupe formel de hauteur 2, $\mathcal A(X,Y)=\sum_{0\le i\le j}X^{p^{2i}}Y^{p^{2j+1}}/p^{\,i+j+1}$, $Q_{c,c'}=c\,\mathcal A(X,Y)-c'\mathcal A(Y,X)$, et $f\simeq g$ si $\exp(f-g)$ est entière. Le calcul a quatre pas.
+
+1. *La forme de β* ([Ad1], théorème 9.3). Si tout monôme de β contient les deux variables, si β et sa transposée sont des cocycles à une série entière près pour la loi de groupe ($d_F\beta\simeq0$), et si $\beta(\zeta X,Y)\simeq\beta(X,\zeta^pY)$ pour $\zeta^{p^2-1}=1$, alors $\beta\simeq Q_{c,\sigma c}$ avec $|c|\le1$ et $\sigma^2c=c$. Ce sont les quatre propriétés `BHyp` de l'export. Les outils sont le lemme de Dwork ($\exp\Psi$ est entière si et seulement si $\Psi^\sigma(X^p)\equiv p\Psi$ modulo $p$) et la description des séries à cobord entier.
+2. *Le changement d'échelle.* Avec $\varpi^{p^2-1}=p$, le terme $(i,j)$ de $\mathcal A$ reçoit le coefficient $\varpi^{p^{2i}+p^{2j+1}}/p^{\,i+j+1}$, de valuation
+$$\frac{p^{2i}+p^{2j+1}}{p^2-1}-(i+j+1)\ =\ \frac1{p-1}-1\ \ (i=j=0),\qquad\ge\frac1{p-1}+p-2\ \ (j\ge1).$$
+L'exponentielle d'une série à coefficients de valuation $\ge\frac1{p-1}$ est entière. Il ne reste donc que le terme $XY^p/p$ : c'est l'énoncé `LemmaS` (valuations $\ge\frac1{p-1}-1$, et $\ge\frac1{p-1}$ hors des bipuissances).
+3. *Les deux sommes* ([Ad1], théorème 9.4). Les arguments sont les paramètres $\varpi\,\mu(\Lambda)$, où μ est l'inverse de $\lambda(T)=\varpi^{-1}\operatorname{lg}(\varpi T)$. Or $\lambda\equiv T+T^{p^2}$ modulo $p$, donc $\mu\equiv\sum_l(-1)^lT^{p^{2l}}$ : c'est de là que vient $\mathsf S_s=\sum_l(-1)^lX_{s-2l}^{\,p^{2l}}$. Avec des bases duales pour passer des formes linéaires Λ aux positions, $\sum\big(c\,\mu(\Lambda)\mu(\Lambda')^p-\sigma(c)\mu(\Lambda')\mu(\Lambda)^p\big)=h_\upsilon+pV$, avec $h_\upsilon=\sum_s\upsilon_s\sum_{a,b}\mathsf S_s^{\,p}\mathsf S_{s+1}$ et $V$ entière.
+4. *La classe.* $\exp\big(-\frac{\varpi^{p+1}}p h_\upsilon\big)=\sum_i\frac{h_\upsilon^i}{p^i}\cdot\frac{(-1)^i\varpi^{(p+1)i}}{i!}$, et $\operatorname{ord}\big(\varpi^{(p+1)i}/i!\big)=\frac i{p-1}-\operatorname{ord}(i!)\ge0$.
+
+Donc $\exp(-\sum\beta)(\varpi X)=\exp\big(-\frac{\varpi^{p+1}}p h_\upsilon\big)\cdot V$ avec $V$ entière : c'est `RestGc` mot pour mot, et (H) en résulte. J'ai vérifié les pas 2, 3, 4 et le lemme de Dwork ; j'ai lu en entier la démonstration du pas 1, sans en refaire chaque étape.
 
 **Comparaison avec les énoncés certifiés.** Il y en a deux, et c'est le second qui sert.
 
@@ -1081,7 +1192,7 @@ Et le théorème de B.9 lui-même est un lemme de l'export : `G7.kernel_a_one_ge
 
 Les deux conclusions intermédiaires de cette section (« (H) n'est certifiée nulle part », « l'énoncé à admettre est `Loc.Cor2` ») étaient fausses : elles venaient de ce que j'étais parti de `ThmAGauss`, qui est le théorème de la correction $\mathcal L$, non celui du gain.
 
-**Ce qui est démontré ici, et ce qui reste.** Démontré : $g_A$ et $g_B$ sous (H) ; la forme duale ; la dualité faible. Établi sur l'export : (H), les deux bornes, le lemme 10.2 et la composition sont certifiés sous les formes mêmes de [Ad], et donnent `G.g0` et `G.gU`. Restent (▢ 22) : une preuve lisible de (9.5) (`restGc`) et du théorème de flot ; le passage des jets aux réseaux (`FormB`, `adm7`), seul maillon de (L) qui ne soit ni démontré ici ni élémentaire.
+**Ce qui est démontré ici, et ce qui reste.** Démontré : $g_A$ et $g_B$ sous (H) ; la forme duale ; la dualité faible. Établi sur l'export : (H), les deux bornes, le lemme 10.2 et la composition sont certifiés sous les formes mêmes de [Ad], et donnent `G.g0` et `G.gU`. *(Version 0.42.)* (9.5) est rédigée plus haut. Restent (▢ 22) : une preuve lisible du théorème de flot ; le passage des jets aux réseaux (`FormB`, `adm7`), seul maillon de (L) qui ne soit ni démontré ici ni élémentaire.
 
 
 ## B.10 La relation de Hecke et le transport (D10)
@@ -1129,11 +1240,47 @@ L'opérateur de gauche est $Z_{vj}$ à une normalisation près, celui de droite 
 $$c_i=\big([X^{r-i}]R_j^{-1}\big)\,p^{\,n^{(j)}_r-n^{(j)}_i}\,q^{\,r(N_j-r)-i(N_j-i)},\qquad\rho_{vj}=U_j^{\,r}\,p^{\,n^{(j)}_r-A_v}\,q^{\,r(N_j-N_0)},$$
 donc $\delta_{vj}=v(\rho_{vj})=n^{(j)}_r-A_v+\nu_vr(N_j-N_0)$ puisque $U_j$ est une unité et $q=p^{\nu_v}$. C'est la perte $\mathrm{Pr}$ de la formule du gain (B.5, B.6).
 
+**(M), à sa source (version 0.42 ; d'après [Ad1], § 11).** Dans l'export, (M) est la condition `adm5` : pour toute orbite $v$ et tout $j<m$ il existe $u,u'$ de valuation nulle tels que, pour tous uplets de réseaux $L$, $L'$,
+$$\Theta_j(L,L')=u^{\ell_v(L)}\,u'^{\,\ell_v(L')}\;p^{-\frac{n'_v}2\,(N_j\ell_v(L')-N_{j+1}\ell_v(L))}\cdot\Xi_v\big(\mathbf 1_{L_v,L'_v}\big),$$
+où $\Xi_v$ est linéaire en l'indicatrice et ne dépend que des composantes hors de $v$. C'est, facteur pour facteur, la proposition 11.28 de [Ad1], avec $q=p^{n'_v/2}$. Elle a trois ingrédients.
+
+*Le caractère de pas.* Soit $E$ le corps CM et $U^1$ le groupe des idèles finis de norme 1. Un caractère de pas de niveau $j+1$ est un caractère continu $\mu_{j+1}$ de $U^1$, trivial sur les unités locales en $w$, $\bar w$, et de type à l'infini $z\mapsto\prod_{\tau\in\Phi}\tau(z)^{\varepsilon_\tau}$ sur $E^1$, avec $w_{j+1}(v,s)=\varepsilon_{\tau_{v,s}}-c_j$ : **ses exposants sont les poids du relèvement**. Le noyau est normalisé par le scalaire $p^{\sum_v\mu_v(j+1)(\ell(L'_v)-\ell(L_v))}\cdot\mu_{j+1}(d(L'))/\mu_{j+1}(d(L))$, où $d$ est l'idèle déterminant du réseau, et par des puissances du caractère χ du noyau.
+
+> **Lemme.** Soit $\pi_v$ l'idèle valant $p$ en $w$, $p^{-1}$ en $\bar w$ et 1 ailleurs. Alors $\operatorname{ord}_p\mu_{j+1}(\pi_v)=\mu_v(j+1):=\sum_{s\ \text{pair}}w_{j+1}(v,s)-\sum_{s\ \text{impair}}w_{j+1}(v,s)$.
+
+*Démonstration.* Soit $h$ le nombre de classes, β un générateur de $(\mathfrak P_w\mathfrak P_{\bar w}^{-1})^h$ et $z=\beta/\bar\beta\in E^1$. L'idèle $\pi_v^{2h}z^{-1}$ est une unité partout ; son image, dans un groupe fini, est une racine de l'unité. Donc $2h\operatorname{ord}_p\mu_{j+1}(\pi_v)=\sum_\tau\varepsilon_\tau\operatorname{ord}_p\tau(z)$. Or $\operatorname{ord}_p\tau(z)$ vaut $2h$ aux positions paires de $v$, $-2h$ aux positions impaires et 0 ailleurs ; les constantes $c_j$ s'en vont, car il y a autant de positions paires que d'impaires. $\square$
+
+Changer $L_v$ en $L_{2,v}$ multiplie $d(L)$ par $\pi_v^{\ell(L_{2,v})-\ell(L_v)}$, à une unité près ([Ad1], 11.26). Le scalaire de normalisation varie donc comme $a_v^{\ell(L_v)}a_v'^{\,\ell(L'_v)}$ avec $a_v=p^{-\mu_v(j+1)}\mu_{j+1}(\pi_v)\chi(\pi_v)^{a_j}$, qui est une unité par le lemme, et de même $a'_v$ ([Ad1], 11.27). La puissance de $p$ dans la normalisation est là pour cela. C'est aussi ce qui fixe la valuation $\mu_v(l)$ des racines du polynôme $P_l$ de la relation de Hecke.
+
+*Le volume.* Le facteur $q^{-(N_j\ell(L')-N_{j+1}\ell(L))}$ est la racine du volume du réseau $\operatorname{Hom}(L_v,L'_v)$ ([Ad1], 11.21).
+
+*La linéarité en l'indicatrice.* Une fois ces facteurs retirés, la série ne dépend de $(L_v,L'_v)$ que par la fonction $\mathbf 1_{xL_v\subseteq L'_v}$, et toute relation $\mathbb Z$-linéaire entre ces indicatrices vaut entre les séries ([Ad1], proposition 11.20, par le modèle de Schrödinger). **Ce point est cité, non vérifié ici.**
+
+**Le passage aux classes (`adm6`), démontré.**
+
+> **Lemme (les deux extrémités).** Soit Γ un groupe agissant sur un ensemble $\mathcal X$ avec des stabilisateurs finis et un nombre fini d'orbites, $\mathcal E\subseteq\mathcal X\times\mathcal X$ un ensemble d'arêtes stable par Γ, où chaque sommet n'a qu'un nombre fini d'arêtes, et φ une fonction sur $\mathcal E$ invariante par Γ. Alors
+> $$\sum_{[L]}\frac1{|\Gamma_L|}\sum_{L_1:\,(L,L_1)\in\mathcal E}\varphi(L,L_1)=\sum_{[L_1]}\frac1{|\Gamma_{L_1}|}\sum_{L_0:\,(L_0,L_1)\in\mathcal E}\varphi(L_0,L_1),$$
+> les sommes extérieures portant sur des représentants des orbites.
+
+*Démonstration.* Les deux membres valent $\sum_e\varphi(e)/|\Gamma_e|$, somme sur les orbites d'arêtes. En effet, à $L$ fixé, $\Gamma_L$ agit sur les arêtes issues de $L$ ; l'orbite de $e=(L,L_1)$ a $|\Gamma_L|/|\Gamma_e|$ éléments, avec $\Gamma_e=\Gamma_L\cap\Gamma_{L_1}$, donc $\frac1{|\Gamma_L|}\sum_{L_1}\varphi=\sum\varphi(e)/|\Gamma_e|$, somme sur ces orbites. Et les orbites sous Γ des arêtes dont la source est dans la classe de $L$ correspondent aux orbites sous $\Gamma_L$ des arêtes issues de $L$. On somme sur les classes ; de même par le but. $\square$
+
+C'est `adm6` mot pour mot : les représentants (`Rep`), les poids $1/|\Gamma_L|$ (`stab`), les arêtes de type $i$ en une orbite, et φ invariante.
+
+**L'estimation des coefficients, démontrée (d'après [Ad1], théorème 11.33).** On fixe l'orbite $v$. Aux positions $s$, le poids de départ est $\lambda_s=(\lambda_s(1)\ge\dots\ge\lambda_s(N_0))$, avec $N_0=k_1+1$, et les poids des relèvements vérifient (W2) : $w_1(s)\ge-\lambda_s(N_0)$ et $w_l(s)\le w_{l+1}(s)$. Les exposants de normalisation sont $n^{(j)}_i=\sum_{s\ \text{pair}}\sum_{a\le i}\lambda_s(a)+i\sum_{s\ \text{impair}}w_j(s)$, et $N_j=N_0+j(t+1)$.
+
+> **Proposition.** Si $1\le r$ et $2r\le k_1+1$, alors $v(c_i)\ge0$ pour $0\le i\le r$, et $v(c_0)\ge\alpha_v:=\sum_{s\ \text{pair, sommet}}\big(\lambda_s(1)-\lambda_s(2)\big)$.
+
+*Démonstration.* On pose $l=r-i$. Le coefficient $[X^l]R_j^{-1}$ est, au signe près, le polynôme symétrique complet de degré $l$ en les racines des $P_{l'}$, $l'\le j$. Une racine a pour valuation $\mu_v(l')+\frac{n'_v}2(t-2a)$, $0\le a\le t$. Par (W2), $\mu_v(l')\ge\sum_{\text{pair}}w_1-\sum_{\text{impair}}w_j$, donc toute racine est de valuation $\ge\mu^\flat:=\sum_{\text{pair}}w_1-\sum_{\text{impair}}w_j-\frac{n'_v}2t$. Ainsi
+$$v(c_i)\ \ge\ n^{(j)}_r-n^{(j)}_{r-l}+\frac{n'_v}2\,l\,(N_j-2r+l)+l\,\mu^\flat=\sum_{s\ \text{pair}}\Big(\sum_{r-l<a\le r}\lambda_s(a)+l\,w_1(s)\Big)+\frac{n'_v}2\,l\,(N_j-2r+l-t),$$
+les termes en $\sum_{\text{impair}}w_j$ se compensant. Chaque parenthèse est une somme de $l$ termes $\lambda_s(a)+w_1(s)\ge\lambda_s(N_0)+w_1(s)\ge0$. Et $N_j-2r+l-t=(k_1+1-2r)+(j-1)(t+1)+1+l\ge0$. Donc $v(c_i)\ge0$. Pour $i=0$, soit $l=r$, la parenthèse en une position paire contient le terme $a=1$, qui vaut $\lambda_s(1)+w_1(s)\ge\lambda_s(1)-\lambda_s(2)$, puisque $w_1(s)\ge-\lambda_s(N_0)\ge-\lambda_s(2)$ ; les autres termes sont positifs. $\square$
+
+L'hypothèse $2r\le k_1+1$ sert une seule fois, pour le signe du dernier terme. La compensation des poids impairs est exacte : elle vient de ce que la normalisation $n^{(j)}_i$ des opérateurs et la valuation du caractère de pas portent le même $\sum_{\text{impair}}w_j$.
+
 **Ce qui reste admis.**
 
-- *L'hypothèse (M)* : le noyau thêta scindé ne dépend des réseaux que par l'indicateur et par des poids multiplicatifs en les longueurs, avec $\epsilon$ une unité. C'est la condition `adm5` de l'admissibilité (E25) et les propositions 11.4 et 11.5 de [Ad] ; elle demande le choix d'un caractère de pas et renvoie à son manuscrit.
-- *Le passage aux sommes sur les classes.* Les relèvements sont des sommes sur des classes de réseaux, pondérées par les inverses des ordres des stabilisateurs ; il faut pouvoir sommer les arêtes « par l'une ou l'autre extrémité » (`adm6`).
-- *L'estimation des coefficients* : $v(c_i)\ge0$ et $v(c_0)\ge\alpha_v$. Elle utilise $2r\le k$, les bornes de poids, la croissance des nœuds et la valuation de $\eta_{vj}$ ; [Ad] renvoie à son manuscrit (théorème 11.33). C'est elle qui rend $Z_{vj}$ entier, donc utilisable dans (L), et qui explique le terme $\alpha_v$ du lemme 10.2. Non rédigée.
+- *L'hypothèse (M)* : c'est la condition `adm5` de l'admissibilité (E25) et les propositions 11.4 et 11.5 de [Ad]. *(Version 0.42.)* Elle est rédigée plus haut d'après [Ad1], 11.23 à 11.28 ; il n'en reste de cité que la linéarité du noyau en l'indicatrice ([Ad1], 11.20).
+- *Le passage aux sommes sur les classes* (`adm6`) : *démontré plus haut (version 0.42)*, lemme des deux extrémités.
+- *L'estimation des coefficients* : $v(c_i)\ge0$ et $v(c_0)\ge\alpha_v$. Elle utilise $2r\le k$, les bornes de poids, la croissance des nœuds et la valuation de $\eta_{vj}$ ; [Ad] renvoie à son manuscrit (théorème 11.33). C'est elle qui rend $Z_{vj}$ entier, donc utilisable dans (L), et qui explique le terme $\alpha_v$ du lemme 10.2. *Démontrée plus haut (version 0.42)*, sous (W2) et $2r\le k_1+1$.
 - La seconde moitié de `KernelCommutationUpToUnits` est exactement le corollaire avec sa valuation (`Zop … = p^(PrZ) • chainK … (yv …)`). La perte `FGS.Pr` de l'export est $\delta_{vj}$ terme pour terme (B.9, fin).
 
 ## B.11 Des jets aux réseaux
@@ -1581,12 +1728,12 @@ et, comme hypothèses de l'énoncé, les bornes sur $G$ et sur $\mathrm{disc}_y(
 | ▢ 15 | *comblé (0.3)* : D8a démontrée, constantes comprises | — | — |
 | ▢ 16 | *comblé (0.3)* : $S_t$ identifiée à `ASK` terme pour terme (D5a) | — | — |
 | ▢ 17 | *comblé (0.28)* : (B) conforme champ par champ après correction de A3 et A3′ ; le caractère réel distingué n'est jamais instancié (A.2, A.7, E90) | — | — |
-| ▢ 18 | B.1 : *chaîne exacte lue (0.35, E104)* : `JLocal` ⟹ `RestJ` ⟹ `RestWalk` ⟹ (I1) par `walk_clause`. Reste la démonstration lisible de l'itération | déduction | `walk_allBut_bound` ; [Ad] renvoie à son manuscrit |
-| ▢ 19 | B.4 à B.6 : refaire le décompte $3C+13$ ; redémontrer `kinkHH` (bornes du décalage $\phi_j-b$) ; rédiger les quatre hypothèses de rareté | déduction | `Inst.off`, `adm1`, `NumStar` ; `MeanKappaBound`, `PointsLemma` ; `joint_discriminant_eventually` |
+| ▢ 18 | B.1, *comblé (0.42)* : (I1) démontrée à partir des six propriétés de `RestWalk`, par une marche sur les orbites ; (I2) immédiate (E113). `RestWalk` est certifié (E104) | déduction | `walk_clause`, `RestWalk` ; [Ad1], § 12 |
+| ▢ 19 | B.4 à B.6 : *décompte $3C+13$ refait, décalage identifié ($\phi_j=w_j$), perte d'indice démontrée (0.42, E114)*. Restent, des hypothèses de rareté : l'existence du vecteur de poids par moyenne ; le choix des colonnes | déduction | `weight_condition_of_mean_excess`, `MeanKappaBound` ; `ChosenBadp` |
 | ▢ 20 | *comblé (0.34)* : les six hypothèses de `placesF_min'` sont lues ; valeurs explicites de B.7 confirmées (E101) | — | — |
-| ▢ 21 | B.8 : *passage de (V) à l'inclusion entière fait (0.35, E104)*. Restent : identification de $F$ et $E$ dans `famU` ; passage de la composition au service | énoncé, déduction | `Adm2InU.famU` ; `kernel_valuation_served`, `CmpLite` |
-| ▢ 22 | B.9, *comblé (0.15)* pour l'appariement : (H), $g_A$, $g_B$, lemme 10.2 certifiés sous les formes de [Ad]. Restent, comme déductions : preuve lisible de (9.5) et du théorème de flot ; pour le passage des jets aux réseaux (B.11), l'identité `XMid` et la dualité | déduction | `FGS.Pf.restGc` ; `lemmaS`, `ThmAAssembly` ; `FGS.Pf.FormB`, `adm7` |
-| ▢ 23 | B.10 : rédiger (M) (`adm5`, caractère de pas), le passage aux classes (`adm6`), l'estimation des coefficients $c_i$. *`FGS.Pr` $=\delta_{vj}$ vérifié (B.9)* | énoncé, déduction | `FGS.adm5`, `FGS.adm6`, `KernelCommutationUpToUnits` ; [Ad], propositions 11.4, 11.5 |
+| ▢ 21 | B.8 : *passage de (V) à l'inclusion entière fait (0.35, E104) ; formules de $F$ et $E$, compensation de $v_{D\Gamma}$ et comparaison local-global rédigées (0.42, E115)*. Reste : l'égalité, sur l'instance, entre l'exposant de la composition et $\sum_j(g_j+F_j-E_{u,j})+v_{D\Gamma}$ | déduction | `TupleLatticeValuation` ; `Fval`, `Eval` |
+| ▢ 22 | B.9, *comblé (0.15)* pour l'appariement : (H), $g_A$, $g_B$, lemme 10.2 certifiés sous les formes de [Ad]. *(9.5) rédigée (0.42, E117).* Restent, comme déductions : preuve lisible du théorème de flot ; pour le passage des jets aux réseaux (B.11), l'identité `XMid` et la dualité | déduction | `lemmaS`, `ThmAAssembly` ; `FGS.Pf.FormB`, `adm7` ; [Ad1], 11.34 à 11.40 |
+| ▢ 23 | B.10, *comblé (0.42)* : (M) appariée à `adm5` et à [Ad1] 11.28, caractère de pas rédigé ; passage aux classes et estimation des coefficients démontrés (E116). Cité sans vérification : la linéarité du noyau en l'indicatrice ([Ad1], 11.20) | énoncé, déduction | `FGS.adm5`, `FGS.adm6`, `KernelCommutationUpToUnits` ; [Ad1], 11.20 à 11.33 |
 | ▢ 24 | *comblé (0.36)* : `HtNums` lu (E101), (W1), (W2) rattachés (E103), décompte des erreurs de `divIneq` refait à la main (E106). Le rattachement de `HtNums` aux trois erreurs de hauteur n'est pas fait | — | — |
 | ▢ 25 | *comblé (0.39)* : premier auxiliaire produit sans hypothèse ; variation du produit de différences ; indices ; taille de $X_u$ ; majoration de $\mu_{\max}(M_u)$ par un repère court du dual et un plongement dans les monômes (E107 à E110). La construction du plongement dans l'export n'est pas lue | — | — |
 | ▢ 26 | *comblé (0.35)* : les deux degrés lus sur leurs définitions, formule du degré de ligne corrigée ; identité des degrés et ligne H certifiées (`DegreeCountBound`, `rbCompl3`) (E103) | — | — |
@@ -1628,6 +1775,8 @@ Les deux économies de [Ad] (un seul décalage, le maillage) sont des simplifica
 - Synthèse, version 4.7 ; article, version 1.6 ; carnet `raccords.md`, E1 à E33 ; `travail/fenetres/` (séances 1 à 3, `preuve-conditionnelle.md`).
 
 ## Journal
+
+- **0.42** (22/12/2026) : B.1, marche sur les orbites, trou 18 comblé (E113) ; B.4 à B.6, décompte, décalage, raretés (E114) ; B.8, corrections $F$ et $E$ (E115) ; B.10, (M), classes, coefficients, trou 23 comblé (E116) ; B.9, relation (9.5) (E117).
 
 - **0.41** (22/12/2026) : § 5, trou 13 comblé ; § 6, ligne sur les représentations galoisiennes (E112).
 

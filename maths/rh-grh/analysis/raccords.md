@@ -2710,3 +2710,67 @@ python3 -IB tools/show.py export/out_sol UpperTheory.GalS.Parts.HeckeGaloisFamil
 python3 -IB tools/show.py export/out_sol UpperTheory.GalS.Parts.heckeGaloisFamilyProperties_of_admissible UpperTheory.GalS.Parts.crys_unram_of_lgc
 python3 -IB tools/show.py export/out_sol Formalism.MainNotions.SumRepresentations.provisionFirst UpperTheory.GalC.Tie4 UpperTheory.GalC.CutGivesAlt GlobalTheory.CoefDuty.Large GlobalTheory.PtCore.TriplesGood --value | python3 -IB tools/squash.py
 ~~~
+
+## E113. La borne d'indice par une marche sur les orbites : (I1) démontrée à partir de `RestWalk` (démonstration à la main ; énoncés lus sur l'export)
+
+22 décembre 2026. Trou 18 de [PMC] ; suite de E104. Lus, avec leur valeur : `Formalism.MainNotions.G.LatticeSystems.RestWalk`, `RestJ`, `walk_clause`, `walk_allBut_bound` (énoncé seul) ; `SelectionLemmas.prodIdeal`, `monoN`, `tau`, `esymmOn` ; `G0.AllButLE`, `G0.vertexLabel`.
+
+**1. Les énoncés.** `RestWalk` donne un système de réseaux $L(\sigma)$, $\sigma:\mathcal V\to\{\text{base},\text{boule},\text{dual}\}$, avec six propriétés : $L(\text{base})=M$ ; dual ⊆ base ⊆ boule en chaque orbite ; $\varpi^{t_v}$ envoie boule dans base et base dans dual ; $y_v$ envoie boule dans dual ; et l'étape élémentaire, pour toute partie non vide $B$ : $p^{D+1}L_B\subseteq\sum_{v\in B}y_v(L_B^{\,v:\text{boule}})+\operatorname{span}C_B$, $|C_B|\le d\prod_B\kappa_v$. La conclusion de `walk_clause` est `AllButLE` : $p^{\tau+\beta S}M\subseteq P+\operatorname{span}C$ avec $|C|\le\lfloor d\,m^{\beta+1}e_{\beta+1}(\kappa)\rfloor$, $\tau=\sum_vm(t_v+D+1)$, et $P$ engendré par les $p^{\sum_{v\notin B}S_v}\prod_{v\in B}y_v^m(M)$.
+
+**2. Un point vérifié.** Dans l'étape élémentaire, la somme porte sur $v\in B$ et non sur toutes les orbites : l'affichage par défaut de `show.py` masque le type du second indice du supremum ; `--explicit --max 900000` le montre (`Membership.mem … B v`). La démonstration en dépend.
+
+**3. La démonstration.** Elle est dans [PMC], B.1 (lemme de la marche). Un état est une partie $B$ de $\beta+1$ orbites en cours avec un avancement $\alpha\in[0,m)^B$ ; on applique l'étape élémentaire à $L_B$ ; chaque terme $y_vb_v$ fait avancer l'orbite $v$ d'un cran, et une orbite arrivée à $m$ est remplacée par la suivante. Le poids en $\varpi$ est $2t_v$ par pas intérieur, $t_v$ à l'entrée et à la sortie ; il y a au plus $nm-\beta$ pas, chacun coûtant $p^{D+1}$ ; les exceptions sont indexées par les états, d'où $m^{\beta+1}e_{\beta+1}(\kappa)$.
+
+**4. Limite.** Je n'ai pas comparé cette démonstration à celle de l'export (`walk_allBut_bound`, 70 000 lignes dominées) ; elle redonne ses constantes.
+
+Commande : `python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.LatticeSystems.RestWalk --value | python3 -IB tools/squash.py`.
+
+## E114. Le décompte $3C+13$ refait ; la hauteur de colonne est le poids ; les hypothèses de rareté à leur source (calcul à la main ; énoncés lus sur l'export)
+
+22 décembre 2026. Trou 19 de [PMC]. Lus : `SmallOrderPrimeLosses.WindowsD`, `LossBoundsEventually`, `joint_discriminant_eventually`, `ExcessAndPrimeLogSumUnitBounds`, `ExplicitLossAndPrimeLogSumBounds`, `tDetD`, `tOutD`, `tSecondD`, `lhsW`, `badPrimeLogWeightedCount`, `size_core` ; `PrimeWindowSizeBounds.Par` (22 champs), `Windows`, `LargeX`, `sg`, `unitU`, `ParametersHyp`, `FirstHyp`, les neuf termes `tFloors` … `tPrLow` et leurs bornes `SizeFloors` … `SizePrLow` ; `LErr.aTx`, `bTx`, `bpTx`, `XpTx`, `XppTx`, `wppTx` ; `DeficitSplitLemmas.flF`, `loF` ; `G.fill`, `G.Inst` (9 champs), `Refill.inst`, `Refill.offC`, `offC_top` ; `ChW_at`, `ChBadp_at`, `ChBad_at`, `ChTT_at`, `G.Sig`, `G.ioP`, `G.Sv`, `G.Cand`, `G.MeanKappaBound`, `LinkG_at` ; `AuxBlock8.WReq`, `admW`, `WeightVectorExists`, `PointsLemma`, `adm1`.
+
+**1. D'où vient 13.** La conclusion fine est $S-\Gamma\le(2\log4\cdot C+13\sigma)\,n_Tmb$ avec $\sigma=100Kx^{4\varepsilon-1}$ (`sg`). Le membre de gauche est majoré par onze termes (`tDetD`) ; dix sont $\le\sigma U$, et `tPrHigh` est $\le(2\log4\cdot C+3\sigma)U$. Comme $2\log4<3$ et $\sigma\le1$, on obtient $3C+13$.
+
+**2. Le calcul.** Les tailles sont $b=e^{x^\varepsilon}$, $a=xb$, $X'=e^{x^{\varepsilon/3}}$, $b'=a/X'$, $w''=b'/(xn)$, $X''=xnX'$. Les onze majorations sont refaites à la main dans [PMC], B.4, avec les fenêtres (`Windows`) et les trois inégalités de `LargeX`. Le seul terme qui ne soit pas petit est $X'\cdot C\,b'/x=Cb$ : la perte $b'/x$ par sommet, sommée sur les premiers $p<X'$.
+
+**3. Le décalage.** `Inst.off_top` est un champ de la structure `G.Inst`. Dans l'instance de la preuve, `Refill.offC L j z = wPl D j z −` ($b$ si $z$ est un sommet), donc $\phi_j(z)=w_j(\tau_z)$, et la borne est la fenêtre `SizeData₂.win_top` (champ 47). `kinkHH` est alors démontré dans [PMC], B.6.
+
+**4. Les raretés.** Second genre : l'hypothèse est `WReq`, mot pour mot, sur le vecteur de poids choisi (`admW`) ; son existence est `WeightVectorExists`, par `weight_condition_of_mean_excess` (non relu). Colonnes mauvaises : `ChBadp_at`, mot pour mot. Premier genre : `FirstHyp`. Perte d'indice : `G.ioP` $=2\sigma_p\max S_v$ et $S_v\le2mN_va/p$ (clause de `LinkG_at`).
+
+**5. Limites.** Je n'ai lu ni le calcul de moyenne qui donne le vecteur de poids, ni la source de `ChosenBadp`. Les onze majorations sont les miennes ; l'export les certifie séparément (`size_floors_bound`, etc.), par des preuves que je n'ai pas lues.
+
+## E115. Les corrections $F$ et $E$ : formules explicites, compensation de l'accouplement final, comparaison local-global (énoncés lus ; une déduction d'une ligne)
+
+22 décembre 2026. Trou 21 de [PMC]. Lus : `L2.G.Adm2InU.famU` (énoncé), `TwistedPeriodAdmissible` ; `LocalQuadraticParts.adm2` ; `WeilJacquetShalikaLaw.Serv`, `ServF`, `kernel_valuation_served` (énoncé et début de preuve), `lowS`, `lowS_eq_lowFE` ; `GlobalTheory.TwU.CmpLite` ; `SizeData₂.FDef`, `EDef`, `gTypes` ; `Fval`, `FvalP`, `FInert`, `FOrb`, `Eval`, `EatT`, `EatG`, `EatD`, `EatC`, `EatI`.
+
+**1. Formules.** $F$ et $E$ sont des champs de `SizeData₂`, fixés par `FDef` et `EDef` : $F_j(w)=$ `FvalP L j p_w`, $E_{u,j}(w)=$ `Eval`. Tableau dans [PMC], B.8. Hors du premier auxiliaire, $E$ contient $v_p(D_\Gamma)$ ; aux premiers de type et au ramifié, $E$ contient $F$.
+
+**2. Compensation.** `kernel_valuation_served` conclut `ColGe … (totS …)` avec `totS` $=\sum_j\mathrm{gainS}_j+\mathrm{lowS}$ et `lowS` $=\sum_j(F_j-E_{u,j})+\mathrm{sp}\cdot v_{D\Gamma}$, où $\mathrm{sp}=1$ dans `Serv`. `TwistedPeriodAdmissible` donne une période de valuation $\ge-e_wv_{D\Gamma}$. La somme est $e_w\sigma_w$, qui est la borne de `adm2`.
+
+**3. `CmpLite`.** Quatre clauses : accord à l'étage 0, compatibilité aux relèvements, rationalité, transfert de valuation à l'étage $m$. La déduction « composition ⟹ service » tient en trois lignes ([PMC], B.8).
+
+**4. Limite.** Le corps de `famU` et `TupleLatticeValuation` ne sont pas lus : je n'ai pas vérifié que l'exposant de la composition est bien $\sum_jg_j+\mathrm{lowS}$ sur l'instance.
+
+## E116. Le transport de Hecke : (M) et le caractère de pas, le passage aux classes, l'intégralité des coefficients (appariement à [Ad1] ; deux démonstrations vérifiées)
+
+22 décembre 2026. Trou 23 de [PMC]. Lus : `FormalGroupSystem.adm5`, `adm6` ; [Ad1], `sec11_lifts.tex`, définitions 11.7, 11.9, 11.23, lemmes 11.24 à 11.26, propositions 11.27, 11.28, 11.31, 11.32, théorème 11.33, avec leurs démonstrations.
+
+**1. (M).** `adm5` : $\Theta_j(L,L')=u^{\mathrm{len}}u'^{\,\mathrm{len}'}p^{-(n'_v/2)\mathrm{volE}}\cdot\Xi_v(\mathrm{ind})$, $u,u'$ de valuation nulle. C'est la proposition 11.28 de [Ad1]. Sa démonstration passe par le caractère de pas (11.23), la valuation $\operatorname{ord}_p\mu_{j+1}(\pi_v)=\mu_v(j+1)$ (11.25, vérifiée), l'idèle déterminant (11.26), la proposition (N1) (11.27, vérifiée), le volume (11.21) et la linéarité en l'indicatrice (11.20, **non vérifiée**).
+
+**2. Classes.** `adm6` est l'identité « sommer les arêtes par l'une ou l'autre extrémité », pour toute φ invariante. Démontrée dans [PMC], B.10, par le décompte des orbites d'arêtes.
+
+**3. Coefficients.** Théorème 11.33 de [Ad1], dont la numérotation est celle que cite [Ad]. Démonstration vérifiée et transcrite dans les notations de [PMC] ; j'y remplace l'étape 4 par une minoration plus courte (le seul terme $a=1$ suffit, pour tout $r\ge1$).
+
+**4. Limites.** Je n'ai pas vérifié que les objets de [Ad1] (réseaux, longueurs, `Ξ_v`) sont ceux de l'export au-delà de la forme de `adm5` ; ni la proposition 11.20.
+
+## E117. La relation (9.5) : la série β en hauteur 2, d'après [Ad1] (démonstration relue ; trois pas sur quatre vérifiés)
+
+22 décembre 2026. Trou 22 de [PMC], en partie. Lus : [Ad1], `sec8_gain.tex`, lemmes 9.1 et 9.2, théorèmes 9.3 et 9.4, proposition 9.5, avec leurs démonstrations.
+
+**1. L'énoncé.** Proposition 9.5 : si β vérifie les trois propriétés du théorème 9.3 et si $U$ est entière, $\exp(-\sum\beta)\,U$, à l'échelle $\varpi$, est dans la classe $\mathcal C(h_\upsilon)$. L'étape intermédiaire, $\exp(-\sum\beta)(\varpi X)=\exp(-\frac{\varpi^{p+1}}ph_\upsilon)\cdot V$, est `RestGc` mot pour mot ([PMC], B.9).
+
+**2. Vérifié.** Le lemme de Dwork à plusieurs variables (9.1 (i)) ; les valuations du changement d'échelle ($\frac1{p-1}-1$ pour $i=j=0$, $\ge\frac1{p-1}+p-2$ sinon) ; $\lambda\equiv T+T^{p^2}$ et $\mu\equiv\sum(-1)^lT^{p^{2l}}$ modulo $p$ ; l'appartenance finale à la classe.
+
+**3. Lu sans tout refaire.** Le théorème 9.3 ($\beta\simeq Q_{c,\sigma c}$), en cinq étapes.
+
+**4. Restent** pour le trou 22 : le théorème de flot ; l'identité `XMid` et la dualité (passage des jets aux réseaux ; [Ad1], 11.34 à 11.40, où la position impaire est une hypothèse (N2)).

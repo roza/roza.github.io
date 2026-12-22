@@ -242,7 +242,7 @@ partir d'énoncés certifiés</title>
 lisible à partir d’énoncés certifiés</h1>
 <p class="subtitle">Document de travail</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
-<p class="date">Version 0.41, 22 décembre 2026</p>
+<p class="date">Version 0.42, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -348,7 +348,7 @@ dit ce qui est démontré, ce qui est lu sur l’export et ce qui reste
 admis. Textes liés : <a href="synthese.html">synthèse</a> (récit et
 modèles), <a href="article.html">article</a> (méthode), carnet
 <code>raccords.md</code> (lectures de l’export, entrées E1 à E33, E89 à
-E112).</em></p>
+E117).</em></p>
 <h2 id="ce-que-ce-document-doit-devenir">0. Ce que ce document doit
 devenir</h2>
 <p><strong>But.</strong> Une démonstration, lisible d’un bout à l’autre
@@ -444,6 +444,19 @@ L’énoncé C2 est lu en entier ; la description des caractères gardés en
 A.1 est corrigée (ils ne sont pas triviaux sur <span
 class="math inline">\((\mathbb Z/2)^2\)</span> quand le caractère est
 impair).</p>
+<p><strong>Version 0.42.</strong> Trous 18 et 23 comblés, trous 19, 21
+et 22 réduits : vingt-quatre sur vingt-sept (carnet, E113 à E117). La
+borne d’indice se démontre par une marche sur les orbites à partir de
+l’énoncé certifié <code>RestWalk</code> (B.1). Le décompte <span
+class="math inline">\(3C+13\)</span> est refait : onze termes, dont un
+seul n’est pas petit (B.4). La hauteur de colonne est le poids du
+relèvement (B.6). Les corrections <span class="math inline">\(F\)</span>
+et <span class="math inline">\(E\)</span> sont données par des formules
+explicites, et le terme <span class="math inline">\(v_{D\Gamma}\)</span>
+du service compense exactement l’accouplement final (B.8). L’hypothèse
+(M), le passage aux classes et l’intégralité des coefficients du
+transport sont rédigés d’après le manuscrit long d’Adriazola (B.10),
+ainsi que le calcul de la série β en hauteur 2 (B.9).</p>
 <p><strong>Version 0.41.</strong> Trou 13 comblé : vingt-deux sur
 vingt-sept (carnet, E112). L’hypothèse 17.5 de [Ad] se sépare en deux :
 les clauses que demande aussi l’export (conditions G1 à G4), où elles
@@ -2786,22 +2799,174 @@ L’hypothèse <span class="math inline">\(\sigma\le\frac12\)</span> est
 assurée dans la preuve formelle par le choix des orbites retenues :
 elles ne le sont que si <span class="math inline">\(\sigma\le
 x^{-\varepsilon}\)</span>.</p>
-<p><strong>Ce qui reste admis ici.</strong> (I1) et (I2). Ce sont, terme
-pour terme, les clauses 1 et 2 de
-<code>SelectionLemmas.Conclusion1</code> (carnet, E24), démontrées dans
-l’export par <code>theta_kernel_expansion</code> : elles sont donc
-certifiées. La chaîne certifiée est <code>RestJ</code> ⟹
-<code>RestWalk</code> ⟹ (I1), ce dernier pas par
-<code>walk_clause</code> (version 0.35 ; carnet, E104). Ce qui manque
-est une démonstration <em>lisible</em> de ces clauses à partir de
-l’étape élémentaire certifiée : pour tout ensemble <span
-class="math inline">\(B\)</span> d’orbites, <span
-class="math inline">\(p^{D+1}M_B\subseteq\sum_vy_v(\cdot)+\operatorname{span}C\)</span>
-avec <span class="math inline">\(|C|\le\prod_{v\in B}\kappa_v\cdot
-d\)</span> (<code>RestJ</code>). Ce passage, par itération sur les <span
-class="math inline">\(m\)</span> étages et sommation sur les parties de
-<span class="math inline">\(\mathcal V\)</span>, n’est pas rédigé (▢ 18)
-; dans l’export il pèse 243 déclarations.</p>
+<p><strong>D’où viennent (I1) et (I2) (version 0.42).</strong> (I2) est
+immédiat : <span class="math inline">\(P\)</span> contient <span
+class="math inline">\(p^{\sum_vS_v}M\)</span>, son générateur d’indice
+<span class="math inline">\(\emptyset\)</span>, et <span
+class="math inline">\(\sum_vS_v\le|\mathcal V|S\)</span>. (I1) se déduit
+de l’énoncé certifié <code>RestWalk</code> par une marche sur les
+orbites, que voici.</p>
+<p><em>Ce que donne <code>RestWalk</code>.</em> Un système de réseaux
+<span class="math inline">\(L(\sigma)\)</span>, indexé par les
+étiquetages <span class="math inline">\(\sigma:\mathcal
+V\to\{\text{base},\text{boule},\text{dual}\}\)</span>, avec <span
+class="math inline">\(L(\text{base partout})=M\)</span>, une
+uniformisante <span class="math inline">\(\varpi\)</span> avec <span
+class="math inline">\(\varpi^2=p\)</span>, des entiers <span
+class="math inline">\(t_v,D\ge0\)</span>, des opérateurs <span
+class="math inline">\(y_v\)</span> qui commutent, et pour toute orbite
+<span class="math inline">\(v\)</span> et tout contexte σ (on n’écrit
+que la case <span class="math inline">\(v\)</span>) :</p>
+<ul>
+<li>(R1) <span class="math inline">\(L(v{:}\text{dual})\subseteq
+L(v{:}\text{base})\subseteq L(v{:}\text{boule})\)</span> ;</li>
+<li>(R2) <span
+class="math inline">\(\varpi^{t_v}L(v{:}\text{boule})\subseteq
+L(v{:}\text{base})\)</span> et <span
+class="math inline">\(\varpi^{t_v}L(v{:}\text{base})\subseteq
+L(v{:}\text{dual})\)</span> ;</li>
+<li>(R3) <span class="math inline">\(y_v\,L(v{:}\text{boule})\subseteq
+L(v{:}\text{dual})\)</span> ;</li>
+<li>(R4) <em>étape élémentaire</em> : pour toute partie non vide <span
+class="math inline">\(B\subseteq\mathcal V\)</span>, en notant <span
+class="math inline">\(L_B\)</span> le réseau « dual sur <span
+class="math inline">\(B\)</span>, base ailleurs », il existe <span
+class="math inline">\(C_B\subseteq L_B\)</span> fini, <span
+class="math inline">\(|C_B|\le d\prod_{v\in B}\kappa_v\)</span>, avec
+<span class="math display">\[p^{D+1}L_B\ \subseteq\ \sum_{v\in
+B}y_v\big(L_B^{\,v:\text{boule}}\big)+\operatorname{span}C_B
+.\]</span></li>
+</ul>
+<p>Conséquences immédiates : <span class="math inline">\(L_B\subseteq
+M\)</span> ; chaque <span class="math inline">\(y_v\)</span> préserve
+<span class="math inline">\(M\)</span>, et préserve <span
+class="math inline">\(L_B\)</span> si <span class="math inline">\(v\in
+B\)</span> ; <span
+class="math inline">\(\varpi^{2t_v}L_B^{\,v:\text{boule}}\subseteq
+L_B\)</span> et <span
+class="math inline">\(\varpi^{t_v}L_B^{\,v:\text{boule}}\subseteq
+L_{B\setminus v}\)</span> ; <span
+class="math inline">\(\varpi^{t_u}L_B\subseteq L_{B\cup u}\)</span>.</p>
+<blockquote>
+<p><strong>Lemme (marche).</strong> Soient <span
+class="math inline">\(m\ge1\)</span>, <span
+class="math inline">\(\beta\ge0\)</span>, <span
+class="math inline">\(n=|\mathcal V|\)</span>, <span
+class="math inline">\(a_v=y_v^m\)</span>, <span
+class="math inline">\(a_F=\prod_{v\in F}a_v\)</span> et <span
+class="math inline">\(\tau=\sum_vm(t_v+D+1)\)</span>. Il existe <span
+class="math inline">\(C_\beta\subseteq M\)</span> fini, <span
+class="math inline">\(|C_\beta|\le
+d\,m^{\beta+1}e_{\beta+1}(\kappa)\)</span>, tel que <span
+class="math display">\[p^{\tau}M\ \subseteq\ \sum_{A\subseteq\mathcal
+V,\ |A|\le\beta}a_{\mathcal V\setminus A}(M)\ +\
+\operatorname{span}C_\beta .\]</span></p>
+</blockquote>
+<p><em>Démonstration.</em> Si <span
+class="math inline">\(n\le\beta\)</span> le terme <span
+class="math inline">\(A=\mathcal V\)</span> donne <span
+class="math inline">\(M\)</span>. Sinon on ordonne les orbites, <span
+class="math inline">\(v_1&lt;\dots&lt;v_n\)</span>. Un <em>état</em> est
+un couple <span class="math inline">\(s=(B,\alpha)\)</span> : <span
+class="math inline">\(B\)</span> une partie à <span
+class="math inline">\(\beta+1\)</span> éléments (les orbites en cours)
+et <span class="math inline">\(\alpha\in[0,m)^B\)</span> (leur
+avancement). Les orbites avant <span class="math inline">\(\max
+B\)</span> et hors de <span class="math inline">\(B\)</span> sont
+<em>finies</em> (ensemble <span class="math inline">\(F\)</span>),
+celles après <span class="math inline">\(\max B\)</span> sont
+<em>intactes</em>. On pose <span class="math display">\[w(s)=\sum_{v\in
+B}\big(2(m-\alpha_v)-1\big)t_v+\sum_{u\ \text{intacte}}2m\,t_u,\qquad
+G(s)=\varpi^{w(s)}\,y^{\alpha}a_F\,(L_B),\qquad y^\alpha=\prod_{v\in
+B}y_v^{\alpha_v}.\]</span></p>
+<p><em>Départ.</em> <span
+class="math inline">\(s_0=(\{v_1,\dots,v_{\beta+1}\},0)\)</span>. Par
+(R2), <span class="math inline">\(\varpi^{\sum_{B}t_v}M\subseteq
+L_B\)</span>, donc <span
+class="math inline">\(\varpi^{2m\sum_vt_v}M\subseteq
+G(s_0)\)</span>.</p>
+<p><em>Un pas.</em> Soit <span
+class="math inline">\(g=\varpi^{w(s)}y^\alpha a_Fz\)</span> avec <span
+class="math inline">\(z\in L_B\)</span>. Par (R4), <span
+class="math inline">\(p^{D+1}z=\sum_{v\in B}y_vb_v+c\)</span>, <span
+class="math inline">\(b_v\in L_B^{\,v:\text{boule}}\)</span>, <span
+class="math inline">\(c\in\operatorname{span}C_B\)</span>. Alors <span
+class="math inline">\(p^{D+1}g\)</span> est la somme de trois sortes de
+termes.</p>
+<ul>
+<li><em>L’exception</em> <span
+class="math inline">\(\varpi^{w(s)}y^\alpha a_Fc\)</span>, dans l’espace
+engendré par <span class="math inline">\(E_s=\{\varpi^{w(s)}y^\alpha
+a_Fc&#39;:c&#39;\in C_B\}\subseteq M\)</span>, qui a au plus <span
+class="math inline">\(d\prod_{B}\kappa_v\)</span> éléments.</li>
+<li><em>Un pas intérieur</em>, si <span
+class="math inline">\(\alpha_v+1&lt;m\)</span> : <span
+class="math inline">\(\varpi^{2t_v}b_v\in L_B\)</span>, et le terme est
+dans <span class="math inline">\(G(B,\alpha+e_v)\)</span>, dont le poids
+est <span class="math inline">\(w(s)-2t_v\)</span>.</li>
+<li><em>Une orbite finie</em>, si <span
+class="math inline">\(\alpha_v+1=m\)</span> : <span
+class="math inline">\(z&#39;=\varpi^{t_v}b_v\in L_{B\setminus
+v}\)</span>. S’il reste une orbite intacte, soit <span
+class="math inline">\(u\)</span> la première : <span
+class="math inline">\(\varpi^{t_u}z&#39;\in L_{B&#39;}\)</span> avec
+<span class="math inline">\(B&#39;=(B\setminus v)\cup u\)</span>, et le
+terme est dans <span
+class="math inline">\(G(B&#39;,\alpha&#39;)\)</span>, de poids <span
+class="math inline">\(w(s)-t_v-t_u\)</span>. S’il n’en reste pas, les
+orbites non finies forment <span class="math inline">\(A=B\setminus
+v\)</span>, de cardinal β, et le terme est dans <span
+class="math inline">\(a_{\mathcal V\setminus A}(M)\)</span>.</li>
+</ul>
+<p>Chaque pas augmente de 1 l’avancement total <span
+class="math inline">\(\sum_B\alpha_v+m|F|\)</span>, qui vaut au plus
+<span class="math inline">\(nm-\beta-1\)</span> dans un état. Après
+<span class="math inline">\(nm-\beta\)</span> multiplications par <span
+class="math inline">\(p^{D+1}\)</span>, il ne reste que des termes
+finaux et des exceptions : <span
+class="math display">\[p^{(D+1)(nm-\beta)}\,\varpi^{2m\sum_vt_v}M\
+\subseteq\ \sum_{|A|\le\beta}a_{\mathcal V\setminus
+A}(M)+\operatorname{span}\bigcup_sE_s .\]</span> L’exposant de <span
+class="math inline">\(p\)</span> est <span
+class="math inline">\((D+1)(nm-\beta)+m\sum_vt_v\le\tau\)</span>. Un
+état est déterminé par <span class="math inline">\(B\)</span> et <span
+class="math inline">\(\alpha\)</span> : il y en a <span
+class="math inline">\(m^{\beta+1}\)</span> par partie <span
+class="math inline">\(B\)</span>, d’où <span
+class="math inline">\(|C_\beta|\le\sum_{|B|=\beta+1}m^{\beta+1}d\prod_B\kappa_v=d\,m^{\beta+1}e_{\beta+1}(\kappa)\)</span>.
+<span class="math inline">\(\square\)</span></p>
+<p><em>Le lemme donne (I1).</em> On multiplie par <span
+class="math inline">\(p^{\beta S}\)</span>. Pour <span
+class="math inline">\(|A|\le\beta\)</span>, <span
+class="math inline">\(p^{\beta S}a_{\mathcal V\setminus A}(M)\subseteq
+a_{\mathcal V\setminus A}\big(p^{\sum_{v\in A}S_v}M\big)\subseteq
+P\)</span>, puisque <span class="math inline">\(S_v\le S\)</span> ;
+c’est le générateur de <span class="math inline">\(P\)</span> d’indice
+<span class="math inline">\(\mathcal V\setminus A\)</span>. Donc <span
+class="math inline">\(p^{\tau+\beta S}M\subseteq
+P+\operatorname{span}C_\beta\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p><em>Lecture.</em> L’orbite <span class="math inline">\(v\)</span>
+paie <span class="math inline">\(\varpi^{t_v}\)</span> pour entrer (base
+vers dual), <span class="math inline">\(\varpi^{2t_v}\)</span> à chacun
+de ses <span class="math inline">\(m-1\)</span> pas intérieurs (boule
+vers dual) et <span class="math inline">\(\varpi^{t_v}\)</span> au
+dernier (boule vers base) : en tout <span
+class="math inline">\(p^{mt_v}\)</span>. Chaque pas coûte aussi <span
+class="math inline">\(p^{D+1}\)</span>. C’est la valeur de τ. Une
+exception ne se produit que si les <span
+class="math inline">\(\beta+1\)</span> orbites en cours échouent
+ensemble : d’où le produit <span
+class="math inline">\(\prod_B\kappa_v\)</span>, puis le polynôme
+symétrique. Les orbites abandonnées sont payées plus tard par <span
+class="math inline">\(p^{S}\)</span>.</p>
+<p><strong>Ce qui reste admis ici.</strong> L’énoncé
+<code>RestWalk</code> : l’existence du système de réseaux avec (R1) à
+(R4). Il est certifié (<code>restWalk_of_concrete</code>, à partir de
+l’énoncé local <code>JLocal</code> ; carnet, E104). Le lemme de la
+marche ci-dessus redonne la conclusion de <code>walk_clause</code> avec
+ses constantes ; je n’ai pas comparé ma démonstration à celle de
+l’export (<code>walk_allBut_bound</code>).</p>
 <h2 id="b.2-le-discriminant-dun-réseau-projeté-d22">B.2 Le discriminant
 d’un réseau projeté (D22)</h2>
 <p>C’est le mécanisme par lequel une congruence entre formes relevées et
@@ -3468,17 +3633,235 @@ du gain ;</li>
 <code>loss_setting_family</code> à partir de <code>ChosenTT</code>,
 <code>ChosenBadp</code> et <code>LinkG</code> ;</li>
 <li>la borne du premier genre ;</li>
-<li>l’arithmétique finale qui, à partir de (4) et des fenêtres, donne la
-constante <span class="math inline">\(3C+13\)</span> : je n’ai pas lu la
-correspondance entre les paramètres abstraits (<span
-class="math inline">\(S_k\)</span>, <span
-class="math inline">\(Q_1\)</span>, <span
-class="math inline">\(Q_2\)</span>, <span
-class="math inline">\(l_x\)</span>, <span
-class="math inline">\(f\)</span>, <span
-class="math inline">\(N\)</span>, <span
-class="math inline">\(K_0\)</span>) et ceux de l’hôte, donc je ne peux
-pas refaire ce décompte.</li>
+<li><em>(version 0.42)</em> l’arithmétique finale est refaite ci-dessous
+; des hypothèses de rareté, il reste admis l’existence du vecteur de
+poids (calcul de moyenne) et le choix des colonnes.</li>
+</ul>
+<p><strong>Le décompte <span class="math inline">\(3C+13\)</span>
+(version 0.42).</strong> Les tailles sont explicites dans l’export
+(<code>LErr</code>, <code>PrimeWindowSizeBounds.Par</code>) : <span
+class="math display">\[b=e^{x^{\varepsilon}},\quad a=xb,\quad
+X&#39;=e^{x^{\varepsilon/3}},\quad b&#39;=\frac a{X&#39;},\quad
+w&#39;&#39;=\frac{b&#39;}{xn},\quad X&#39;&#39;=\frac
+a{w&#39;&#39;}=xnX&#39;,\quad\delta_1=x^{-\varepsilon/8},\quad\theta=x^{-\varepsilon}.\]</span>
+L’unité est <span class="math inline">\(U=n_Tmb\)</span>, et l’on pose
+<span class="math inline">\(\sigma=100K\,x^{4\varepsilon-1}\)</span>.
+Les paramètres abstraits sont <span class="math inline">\(f=2n\)</span>,
+<span class="math inline">\(S_k=S_c+k+\eta\)</span>, <span
+class="math inline">\(l_x=\log x\)</span>, <span
+class="math inline">\(Q_1=C\,r_G\,b&#39;\log x\)</span>, <span
+class="math inline">\(Q_2=C\big(\frac{b&#39;}x+\eta+S_c+\frac{(w&#39;&#39;+t)\log
+x}{\delta_1}\big)+b^{o(1)}\)</span>, <span
+class="math inline">\(J_0=\lfloor x^{\varepsilon/4}\rfloor\)</span>,
+<span class="math inline">\(I_0=\lfloor
+x^{\varepsilon/3}\rfloor\)</span>.</p>
+<p><em>Fenêtres</em> (<code>Windows</code>, avec <span
+class="math inline">\(0&lt;\varepsilon\le1\)</span>, <span
+class="math inline">\(e\ge0\)</span>, <span
+class="math inline">\(K\ge1\)</span>) : <span
+class="math inline">\(x^2\le2^{e_2}\le n\le x^e\)</span> ; <span
+class="math inline">\(x^2\le k\le x^e\)</span> ; <span
+class="math inline">\(N,t,r_G\le x^e\)</span> ; <span
+class="math inline">\(x^4+1\le p_0\le x^e\)</span> ; <span
+class="math inline">\(L_a\le x^{2\varepsilon}\)</span> ; <span
+class="math inline">\(S_c,\eta\le e^{x^{\varepsilon/4}}\)</span> ; <span
+class="math inline">\(\rho\le x^{-2}\)</span> ; <span
+class="math inline">\(\vartheta\le x^{-1}\)</span> ; <span
+class="math inline">\(K_0,d\ge x^2\)</span> ; <span
+class="math inline">\(C,C_{\rm ord}\le K\)</span> ; <span
+class="math inline">\(1\le Y\le2X&#39;\)</span> ; <span
+class="math inline">\(b^{o(1)}\le\sqrt b\)</span>.</p>
+<p><em>« <span class="math inline">\(x\)</span> assez grand »</em>
+(<code>LargeX</code>) : (L1) <span
+class="math inline">\(100K\,x^{4\varepsilon}\le x\)</span>, soit <span
+class="math inline">\(\sigma\le1\)</span> ; (L2) <span
+class="math inline">\(100K\,x^{4e+4}\le X&#39;\)</span> ; (L3) <span
+class="math inline">\(100K\,x^{4e+4}X&#39;e^{x^{\varepsilon/4}}\le\sqrt
+b\)</span>. De (L2) on tire <span class="math inline">\(4(e+1)\log
+x+\log100\le x^{\varepsilon/3}\)</span>, donc <span
+class="math inline">\(\log x\le\frac14x^{\varepsilon/3}\)</span>.</p>
+<p>La majoration (4), jointe aux quatre sommes de pertes, est une somme
+de onze termes (<code>tDetD</code>). Chacun est comparé à <span
+class="math inline">\(\sigma U=100K\,x^{4\varepsilon-2}\cdot
+n_Tma\)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 21%" />
+<col style="width: 41%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Origine dans (4)</th>
+<th>Valeur, divisée par <span class="math inline">\(n_Tma\)</span></th>
+<th>Majoration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tFloors</code></td>
+<td><span class="math inline">\(\mathrm{fl}_p\)</span></td>
+<td><span class="math inline">\(2Cf\,\frac{nX&#39;}b\,(N^2\log
+a+2\log^2a)\)</span> (sans le facteur <span
+class="math inline">\(n_T\)</span>)</td>
+<td><span class="math inline">\(40K\,x^{4e+2}X&#39;/b\le
+x^{-2}\)</span>, par (L3) et <span class="math inline">\(\log
+a\le2x\)</span></td>
+</tr>
+<tr>
+<td><code>tCp</code></td>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, première</td>
+<td><span
+class="math inline">\(2C\,S_k\log(2a)\,\frac{nX&#39;}b\)</span></td>
+<td><span
+class="math inline">\(18K\,x^{2e+1}X&#39;e^{x^{\varepsilon/4}}/b\le
+x^{-2}\)</span>, par (L3)</td>
+</tr>
+<tr>
+<td><code>tPrLow</code></td>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, <span
+class="math inline">\(p&lt;p_0\)</span></td>
+<td><span class="math inline">\(2\log4\cdot p_0\,C\,r_G\log
+x/X&#39;\)</span></td>
+<td><span class="math inline">\(2{,}8K\,x^{2e+1}/X&#39;\le
+x^{-2}\)</span>, par (L2)</td>
+</tr>
+<tr>
+<td><code>tPrHigh</code></td>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, <span
+class="math inline">\(p\ge p_0\)</span></td>
+<td><span class="math inline">\(2\log4\cdot X&#39;Q_2/a\)</span></td>
+<td>terme principal et trois restes, voir plus bas</td>
+</tr>
+<tr>
+<td><code>tOr</code></td>
+<td><span class="math inline">\(\mathrm{lo}_p\)</span>, troisième</td>
+<td><span class="math inline">\(2C\log
+x\big[(\frac{L_a}k+\frac1{K_0})(\log
+X&#39;+\log4)+\frac{2(\log(p_0-1)+1)}{p_0-1}\big]\)</span></td>
+<td><span class="math inline">\(3K\,x^{8\varepsilon/3-2}\)</span></td>
+</tr>
+<tr>
+<td><code>tOutD</code></td>
+<td>colonnes mauvaises</td>
+<td><span class="math inline">\(4x^{\varepsilon-2}\)</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>tOrders</code></td>
+<td>premier genre, ordre petit</td>
+<td><span class="math inline">\(4C_{\rm
+ord}J_0\log^2\!\big(2^{e_2}\max(Y,X&#39;&#39;)\big)/2^{e_2}\)</span></td>
+<td><span class="math inline">\(16K\,x^{11\varepsilon/12-2}\)</span>,
+car le logarithme est <span
+class="math inline">\(\le2x^{\varepsilon/3}\)</span> par (L2)</td>
+</tr>
+<tr>
+<td><code>tBand</code></td>
+<td>premier genre, bande</td>
+<td><span
+class="math inline">\(4I_0(4\rho+\frac1{p_0})\log(2X&#39;)\)</span></td>
+<td><span class="math inline">\(40x^{2\varepsilon/3-2}\)</span></td>
+</tr>
+<tr>
+<td><code>tHigh</code></td>
+<td>premiers hauts</td>
+<td><span
+class="math inline">\(2\log(2X&#39;&#39;)(\vartheta^2+\vartheta/X&#39;&#39;)\)</span></td>
+<td><span class="math inline">\(8x^{\varepsilon/3-2}\)</span></td>
+</tr>
+<tr>
+<td><code>tD</code></td>
+<td>terme en <span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(2\log d/d\)</span></td>
+<td><span class="math inline">\(x^{\varepsilon/3-2}\)</span></td>
+</tr>
+<tr>
+<td><code>tSecondD</code></td>
+<td>second genre</td>
+<td><span class="math inline">\(2x^{-9}\)</span></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Pour <code>tPrHigh</code> : <span class="math inline">\(X&#39;\cdot
+C\frac{b&#39;}x=Cb\)</span>, donc le terme vaut <span
+class="math inline">\(2\log4\cdot C\cdot U\)</span> plus trois restes,
+chacun <span class="math inline">\(\le\sigma U\)</span> :</p>
+<ul>
+<li><span class="math inline">\(2\log4\cdot
+CX&#39;(\eta+S_c)\le5{,}6K\,X&#39;e^{x^{\varepsilon/4}}\le\sqrt
+b\)</span>, par (L3) ;</li>
+<li><span class="math inline">\(2\log4\cdot CX&#39;(w&#39;&#39;+t)\log
+x/\delta_1\)</span> : comme <span
+class="math inline">\(X&#39;w&#39;&#39;=b/n\le b\,x^{-2}\)</span>, c’est
+au plus <span class="math inline">\(K\,b\,x^{\varepsilon/2-2}+\sqrt
+b\)</span> ;</li>
+<li><span class="math inline">\(2\log4\cdot
+X&#39;b^{o(1)}\le2{,}8X&#39;\sqrt b\le b\,x^{-4}\)</span>, par
+(L3).</li>
+</ul>
+<p>Et <span class="math inline">\(\sqrt b\le b/(100x^4)\)</span>,
+toujours par (L3). C’est <strong>le seul terme qui ne soit pas
+petit</strong> : la perte <span
+class="math inline">\(\frac{b&#39;}x\)</span> par sommet, sommée sur les
+<span class="math inline">\(\asymp X&#39;\)</span> premiers <span
+class="math inline">\(p&lt;X&#39;\)</span> avec le poids <span
+class="math inline">\(2\log p\)</span>, redonne <span
+class="math inline">\(b\)</span>. Les dix autres termes sont <span
+class="math inline">\(\le\sigma U\)</span>. Donc <span
+class="math display">\[S-\Gamma\ \le\ \big(2\log4\cdot
+C+13\,\sigma\big)\,n_Tmb\ \le\ (3C+13)\,n_Tmb,\]</span> puisque <span
+class="math inline">\(2\log4&lt;3\)</span> et <span
+class="math inline">\(\sigma\le1\)</span>. Le nombre 13 est <span
+class="math inline">\(10+3\)</span> ; l’export procède de même
+(<code>size_core</code>, à partir de <code>SizeFloors</code>, …,
+<code>SizePrHigh</code>), et donne aussi la forme fine avec σ
+(<code>ExplicitLossAndPrimeLogSumBounds</code>).</p>
+<p><strong>Les quatre hypothèses de rareté, à leur source (version
+0.42).</strong></p>
+<ul>
+<li><em>Second genre.</em> L’hypothèse est, mot pour mot, la condition
+<code>WReq</code> sur le vecteur de poids <span
+class="math inline">\((a,b)\)</span> choisi : <span
+class="math inline">\(\sum_{p\ \text{candidat}}\frac{\log
+p}p\big(2\cdot\mathbf 1_{\sigma_p&gt;\theta}+4\sigma_p\big)\le
+x^{-9}\)</span>, avec <span class="math inline">\(\sigma_p=m\sum_{t_0\
+\text{bonne}}\kappa_v(a,b)\)</span> (<code>G.Sig</code>). Elle fait
+partie de l’admissibilité des poids (<code>admW</code> : <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> dans leurs boîtes, et
+<code>WReq</code>). Un premier du second genre vérifie <span
+class="math inline">\(\sigma_p&gt;\theta\)</span> par la définition des
+orbites retenues (B.5). L’existence d’un tel vecteur dans les boîtes est
+<code>WeightVectorExists</code>, obtenue par moyenne
+(<code>weight_condition_of_mean_excess</code>) : la moyenne sur la boîte
+de <span class="math inline">\(\kappa_v\)</span> est <span
+class="math inline">\(\le N_v\,x^{-12}\)</span>
+(<code>MeanKappaBound</code>), et <span class="math inline">\(\mathbf
+1_{\sigma&gt;\theta}\le\sigma/\theta\)</span>. Je n’ai pas relu ce
+calcul de moyenne.</li>
+<li><em>Colonnes mauvaises.</em> L’hypothèse est <code>ChBadp_at</code>,
+mot pour mot : <span class="math inline">\(\sum_p\frac{\log
+p}p\,\#\mathrm{badTops}(p)\le n_T\,x^{-2+\varepsilon}\)</span>, où un
+sommet est mauvais si son orbite n’est pas bonne. Comme <span
+class="math inline">\(T_p\)</span> est formé des colonnes des bonnes
+orbites, <span class="math inline">\(t\notin T_p\)</span> entraîne <span
+class="math inline">\(\mathrm{BAD}(p,t)\)</span>. C’est une propriété du
+choix des colonnes (<code>ChosenBadp</code>), non relue à sa
+source.</li>
+<li><em>Premier genre.</em> C’est la clause <code>FirstHyp</code>, qui
+reprend la définition de « candidat » (B.5) : un premier inerte <span
+class="math inline">\(p&lt;X&#39;\)</span> non candidat est d’ordre
+<span class="math inline">\(&lt;x^{\varepsilon/4}\)</span> ou dans la
+bande.</li>
+<li><em>Perte d’indice.</em> Elle se démontre : <span
+class="math inline">\(\mathrm{io}_p=2\sigma_p\cdot\max_{t_0}S_v(t_0)\)</span>
+(<code>G.ioP</code>), et <span
+class="math inline">\(S_v\le2mN_va/p\le2mn_Ta/p\)</span> (deuxième
+clause de <code>LinkG_at</code>).</li>
 </ul>
 <h2 id="b.5-linégalité-par-premier-servi-à-sa-source">B.5 L’inégalité
 par premier servi, à sa source</h2>
@@ -3773,7 +4156,8 @@ class="math inline">\(g_j\ge0\)</span> est immédiat ; <span
 class="math inline">\(\sum\mathrm{dl}+e_p\le\mathrm{fl}_p\)</span> est
 <code>sum_dl_add_ep_le</code>, sous une borne certifiée de <span
 class="math inline">\(e_p\)</span>).</li>
-<li>Le décompte final <span class="math inline">\(3C+13\)</span>.</li>
+<li><em>(version 0.42)</em> Le décompte final <span
+class="math inline">\(3C+13\)</span> est refait en B.4.</li>
 </ul>
 <h2 id="b.6-la-comparaison-β">B.6 La comparaison β</h2>
 <p>C’est l’énoncé admis de B.5. Dans l’export il est démontré par
@@ -3928,9 +4312,22 @@ sz}\Big).\]</span> <em>Démonstration.</em> Aux sommets, <span
 class="math inline">\(\phi_j(y)=b_y+\mathrm{off}_j(y)\)</span> avec
 <span
 class="math inline">\(\frac{b&#39;}x\le\mathrm{off}_j(y)\le\frac{b&#39;}x+\eta_{\rm
-sz}\)</span> (<code>fill_top</code> ; <code>Inst.off_top</code>, qui est
-une condition sur les données), et <span
-class="math inline">\(\kappa_j\ge0\)</span>. Donc <span
+sz}\)</span> (<code>fill_top</code> ; <code>Inst.off_top</code>), et
+<span class="math inline">\(\kappa_j\ge0\)</span>. <em>(Version
+0.42.)</em> Dans l’instance de la preuve (<code>Refill.inst</code>), le
+décalage est <span
+class="math inline">\(\mathrm{off}_j(z)=w_j(\tau_z)-b_z\mathbf 1_{z\
+\text{sommet}}\)</span> (<code>Refill.offC</code>) : <strong>la hauteur
+<span class="math inline">\(\phi_j(z)\)</span> est le poids <span
+class="math inline">\(w_j(\tau_z)\)</span> du <span
+class="math inline">\(j\)</span>-ième relèvement</strong> au plongement
+attaché à la place <span class="math inline">\(z\)</span>. La borne du
+décalage est donc la fenêtre des poids aux sommets, <span
+class="math inline">\(b_s+\frac{b&#39;}x\le w_j(\tau_1(s))\le
+b_s+\frac{b&#39;}x+\eta_{\rm sz}\)</span>, qui est une clause des
+données de taille (<code>SizeData₂.win_top</code>) ; de même aux places
+minces et épaisses (<code>offC_thin</code>, <code>offC_thick</code>).
+Donc <span
 class="math inline">\(\phi_j(y)-\kappa_j-b_y\le\frac{b&#39;}x+\eta_{\rm
 sz}\)</span>, et <span
 class="math inline">\(\min(b_y,u)\le\min(\phi_j(y),u)\)</span> puisque
@@ -4463,6 +4860,132 @@ class="math inline">\(E\)</span> ; le passage de la composition au
 service (comparaison des réseaux aux deux extrémités,
 <code>CmpLite</code>, hypothèse 10.6 de [Ad]). Non rédigés : (L) et
 (T).</p>
+<p><strong>Les corrections <span class="math inline">\(F\)</span> et
+<span class="math inline">\(E\)</span>, et le passage au service
+(version 0.42).</strong> Trois points de l’étage 3 et de l’étage 4 sont
+lus sur l’export (carnet, E115).</p>
+<p><em>Les formules.</em> <span class="math inline">\(F\)</span> et
+<span class="math inline">\(E\)</span> ne sont pas des données libres :
+deux clauses (<code>FDef</code>, <code>EDef</code>) les fixent par des
+formules explicites (<code>Fval</code>, <code>Eval</code>), selon le
+premier <span class="math inline">\(p\)</span> sous <span
+class="math inline">\(w\)</span>. On note <span
+class="math inline">\(v_{D\Gamma}\)</span> la valuation en <span
+class="math inline">\(p\)</span> du dénominateur <span
+class="math inline">\(D_\Gamma\)</span> des ordres de stabilisateurs du
+mot <span class="math inline">\(u\)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr>
+<th>Premier <span class="math inline">\(p\)</span> sous <span
+class="math inline">\(w\)</span></th>
+<th><span class="math inline">\(F_j(w)\)</span></th>
+<th><span class="math inline">\(E_{u,j}(w)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>premier auxiliaire <span class="math inline">\(T\)</span></td>
+<td>selon sa classe (lignes suivantes)</td>
+<td><span class="math inline">\(2\sum_\tau W_\tau+fN_m+\frac14N_{\rm
+tops}(t+1)(m+1)\)</span> si la place est vue, 0 sinon</td>
+</tr>
+<tr>
+<td>de type, <span class="math inline">\(g_0\)</span> ou <span
+class="math inline">\(g_1\)</span></td>
+<td><span class="math inline">\(F^{\rm type}_j\)</span></td>
+<td><span class="math inline">\(v_{D\Gamma}+F^{\rm
+type}_j+v_{NN}+c_gf\,(N_m^2+m^2\eta_{\rm sz})\)</span></td>
+</tr>
+<tr>
+<td>ramifié <span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(F^{\rm ram}_j\)</span></td>
+<td><span class="math inline">\(v_{D\Gamma}+F^{\rm
+ram}_j+\frac12\max_u\sum_tc_D(u,j,t)\)</span></td>
+</tr>
+<tr>
+<td>inerte ou signal, <span class="math inline">\(p\le
+X&#39;&#39;\)</span>, <span class="math inline">\(h_p=0\)</span></td>
+<td><span
+class="math inline">\(\sum_\tau\frac{(k-1)w_j(\tau)}{p^2-1}\)</span></td>
+<td><span
+class="math inline">\(v_{D\Gamma}+c\,fN_m^2\log_pa+\sum_\tau\frac{w_j(\tau)}{p^2-1}\)</span></td>
+</tr>
+<tr>
+<td>inerte ou signal, <span class="math inline">\(p\le
+X&#39;&#39;\)</span>, <span class="math inline">\(h_p\ne0\)</span></td>
+<td><span
+class="math inline">\(\frac1{n&#39;}\sum_z\mathrm{FOrb}_j(p,z)\)</span></td>
+<td><span class="math inline">\(v_{D\Gamma}+\big(\frac1{n&#39;}\sum_{z\
+\text{de sorte
+A}}\mathrm{FOrb}_j(p,z)\big)_++\gamma_pN_{BC}\,(b+\eta_{\rm
+sz}+1+3S_c)+\frac{c_6}p\sum_{z\ \text{de sorte B, C}}w_j(z)+\text{pertes
+de chiffres}\)</span></td>
+</tr>
+<tr>
+<td>autre</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(v_{D\Gamma}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Aux premiers de type et au premier ramifié, <span
+class="math inline">\(F\)</span> figure dans <span
+class="math inline">\(E\)</span> et s’en va : on n’y réclame aucun gain,
+seulement une perte bornée. Aux premiers inertes, <span
+class="math inline">\(F\)</span> est le terme de flot de B.9
+(<code>FOrb</code>), et <span class="math inline">\(E\)</span> en retire
+la part des places de sorte A et les deux pertes de B.9.</p>
+<p><em>La compensation de l’accouplement final.</em> L’énoncé du service
+(<code>kernel_valuation_served</code>) dit : hors du premier auxiliaire
+et des premiers exceptionnels, si l’image locale de <span
+class="math inline">\(x\)</span> est dans le sous-réseau <span
+class="math inline">\(P\)</span> de B.1, les colonnes de <span
+class="math inline">\(K^mx\)</span> sont de valuation au moins <span
+class="math display">\[\sum_jg_j(p_w)+\sum_j\big(F_j(w)-E_{u,j}(w)\big)+v_{D\Gamma}(u,w)=\sigma_w+v_{D\Gamma}(u,w).\]</span>
+L’accouplement final (<code>TwistedPeriodAdmissible</code>) perd au plus
+<span class="math inline">\(e_w\,v_{D\Gamma}(u,w)\)</span>. La période
+est donc nulle ou de valuation <span class="math inline">\(\ge
+e_w\sigma_w\)</span>, donc <span class="math inline">\(\ge\lfloor
+e_w\sigma_w\rfloor\)</span> : c’est <code>adm2</code>. <strong>Le terme
+<span class="math inline">\(v_{D\Gamma}\)</span> que le service ajoute
+est exactement ce que l’accouplement final retire.</strong>
+L’identification des corrections, laissée ouverte à l’étage 3, se réduit
+à cette ligne, une fois les formules du tableau admises.</p>
+<p><em>Du local au global.</em> La composition (étage 5) vit sur une
+chaîne locale de réseaux <span class="math inline">\(I_j\)</span> ; le
+service porte sur la chaîne tordue globale. Le lien est l’énoncé
+<code>CmpLite</code> : il existe des applications de comparaison <span
+class="math inline">\(c_j\)</span>, des réseaux globaux d’étage <span
+class="math inline">\(j\)</span> vers les espaces locaux, telles que (i)
+<span class="math inline">\(c_0\)</span> prolonge la comparaison à la
+source ; (ii) si <span class="math inline">\(y=K_jx\)</span>, alors
+<span class="math inline">\(c_{j+1}(y)=K^{\rm loc}_j\,c_j(x)\)</span> ;
+(iii) à l’étage <span class="math inline">\(m\)</span>, une valuation
+<span class="math inline">\(\ge s\)</span> de <span
+class="math inline">\(c_m(y)\)</span> dans <span
+class="math inline">\(I_m\)</span> entraîne une valuation <span
+class="math inline">\(\ge s\)</span> de <span
+class="math inline">\(y\)</span> dans le réseau global. Alors, si <span
+class="math inline">\(c_0(x)\in D_B\)</span> : par (ii), <span
+class="math inline">\(c_m(K^mx)=(K^{\rm loc})^m\,c_0(x)\)</span> ; par
+le théorème de composition, ce vecteur est dans <span
+class="math inline">\(p^{G_B}I_m\)</span> ; par (iii), <span
+class="math inline">\(K^mx\)</span> est de valuation <span
+class="math inline">\(\ge G_B\)</span>. Les clauses (i) et (iii) sont
+les deux extrémités de l’hypothèse 10.6 de [Ad].</p>
+<p><em>Ce qui reste.</em> L’égalité, sur l’instance, entre l’exposant
+<span class="math inline">\(G_B\)</span> de la composition et <span
+class="math inline">\(\sum_jg_j+\sum_j(F_j-E_{u,j})+v_{D\Gamma}\)</span>
+(<code>TupleLatticeValuation</code>) : c’est la comptabilité de B.9, où
+<span class="math inline">\(g^A\)</span> donne <span
+class="math inline">\(g^0\)</span> et où le terme de flot donne <span
+class="math inline">\(F\)</span>. Elle n’est pas refaite ici.</p>
 <h2 id="b.9-le-gain-tronqué-d9">B.9 Le gain tronqué (D9)</h2>
 <p>C’est la borne sur les jets qui entre dans l’hypothèse (L) de B.8. On
 démontre ici les deux bornes du théorème 9.1 de [Ad], en détaillant sa
@@ -4801,8 +5324,77 @@ class="math inline">\(U\)</span> entière, jointe au calcul de la série β
 en hauteur 2, qui donnerait <span
 class="math inline">\(\exp(-\sum\beta)(\varpi X)\in\mathcal
 C(h_\upsilon)\)</span> ([Ad], (9.5), qui renvoie à son manuscrit). Ce
-calcul n’est pas rédigé ici ; sa contrepartie certifiée est
-<code>LemmaS</code>, décrite plus bas.</p>
+calcul est rédigé ci-dessous (version 0.42) ; sa contrepartie certifiée
+est <code>LemmaS</code>, décrite plus bas.</p>
+<p><strong>(9.5), rédigée (version 0.42 ; d’après [Ad1], § 9.1 et
+9.2).</strong> On note <span
+class="math inline">\(\operatorname{lg}(X)=\sum_{j\ge0}X^{p^{2j}}/p^j\)</span>
+le logarithme du groupe formel de hauteur 2, <span
+class="math inline">\(\mathcal A(X,Y)=\sum_{0\le i\le
+j}X^{p^{2i}}Y^{p^{2j+1}}/p^{\,i+j+1}\)</span>, <span
+class="math inline">\(Q_{c,c&#39;}=c\,\mathcal A(X,Y)-c&#39;\mathcal
+A(Y,X)\)</span>, et <span class="math inline">\(f\simeq g\)</span> si
+<span class="math inline">\(\exp(f-g)\)</span> est entière. Le calcul a
+quatre pas.</p>
+<ol type="1">
+<li><em>La forme de β</em> ([Ad1], théorème 9.3). Si tout monôme de β
+contient les deux variables, si β et sa transposée sont des cocycles à
+une série entière près pour la loi de groupe (<span
+class="math inline">\(d_F\beta\simeq0\)</span>), et si <span
+class="math inline">\(\beta(\zeta X,Y)\simeq\beta(X,\zeta^pY)\)</span>
+pour <span class="math inline">\(\zeta^{p^2-1}=1\)</span>, alors <span
+class="math inline">\(\beta\simeq Q_{c,\sigma c}\)</span> avec <span
+class="math inline">\(|c|\le1\)</span> et <span
+class="math inline">\(\sigma^2c=c\)</span>. Ce sont les quatre
+propriétés <code>BHyp</code> de l’export. Les outils sont le lemme de
+Dwork (<span class="math inline">\(\exp\Psi\)</span> est entière si et
+seulement si <span class="math inline">\(\Psi^\sigma(X^p)\equiv
+p\Psi\)</span> modulo <span class="math inline">\(p\)</span>) et la
+description des séries à cobord entier.</li>
+<li><em>Le changement d’échelle.</em> Avec <span
+class="math inline">\(\varpi^{p^2-1}=p\)</span>, le terme <span
+class="math inline">\((i,j)\)</span> de <span
+class="math inline">\(\mathcal A\)</span> reçoit le coefficient <span
+class="math inline">\(\varpi^{p^{2i}+p^{2j+1}}/p^{\,i+j+1}\)</span>, de
+valuation <span
+class="math display">\[\frac{p^{2i}+p^{2j+1}}{p^2-1}-(i+j+1)\ =\
+\frac1{p-1}-1\ \ (i=j=0),\qquad\ge\frac1{p-1}+p-2\ \ (j\ge1).\]</span>
+L’exponentielle d’une série à coefficients de valuation <span
+class="math inline">\(\ge\frac1{p-1}\)</span> est entière. Il ne reste
+donc que le terme <span class="math inline">\(XY^p/p\)</span> : c’est
+l’énoncé <code>LemmaS</code> (valuations <span
+class="math inline">\(\ge\frac1{p-1}-1\)</span>, et <span
+class="math inline">\(\ge\frac1{p-1}\)</span> hors des
+bipuissances).</li>
+<li><em>Les deux sommes</em> ([Ad1], théorème 9.4). Les arguments sont
+les paramètres <span
+class="math inline">\(\varpi\,\mu(\Lambda)\)</span>, où μ est l’inverse
+de <span
+class="math inline">\(\lambda(T)=\varpi^{-1}\operatorname{lg}(\varpi
+T)\)</span>. Or <span class="math inline">\(\lambda\equiv
+T+T^{p^2}\)</span> modulo <span class="math inline">\(p\)</span>, donc
+<span class="math inline">\(\mu\equiv\sum_l(-1)^lT^{p^{2l}}\)</span> :
+c’est de là que vient <span class="math inline">\(\mathsf
+S_s=\sum_l(-1)^lX_{s-2l}^{\,p^{2l}}\)</span>. Avec des bases duales pour
+passer des formes linéaires Λ aux positions, <span
+class="math inline">\(\sum\big(c\,\mu(\Lambda)\mu(\Lambda&#39;)^p-\sigma(c)\mu(\Lambda&#39;)\mu(\Lambda)^p\big)=h_\upsilon+pV\)</span>,
+avec <span
+class="math inline">\(h_\upsilon=\sum_s\upsilon_s\sum_{a,b}\mathsf
+S_s^{\,p}\mathsf S_{s+1}\)</span> et <span
+class="math inline">\(V\)</span> entière.</li>
+<li><em>La classe.</em> <span
+class="math inline">\(\exp\big(-\frac{\varpi^{p+1}}p
+h_\upsilon\big)=\sum_i\frac{h_\upsilon^i}{p^i}\cdot\frac{(-1)^i\varpi^{(p+1)i}}{i!}\)</span>,
+et <span
+class="math inline">\(\operatorname{ord}\big(\varpi^{(p+1)i}/i!\big)=\frac
+i{p-1}-\operatorname{ord}(i!)\ge0\)</span>.</li>
+</ol>
+<p>Donc <span class="math inline">\(\exp(-\sum\beta)(\varpi
+X)=\exp\big(-\frac{\varpi^{p+1}}p h_\upsilon\big)\cdot V\)</span> avec
+<span class="math inline">\(V\)</span> entière : c’est
+<code>RestGc</code> mot pour mot, et (H) en résulte. J’ai vérifié les
+pas 2, 3, 4 et le lemme de Dwork ; j’ai lu en entier la démonstration du
+pas 1, sans en refaire chaque étape.</p>
 <p><strong>Comparaison avec les énoncés certifiés.</strong> Il y en a
 deux, et c’est le second qui sert.</p>
 <p><em>Le théorème général</em> (<code>ThmAGauss</code>,
@@ -5387,10 +5979,11 @@ class="math inline">\(\mathcal L\)</span>, non celui du gain.</p>
 class="math inline">\(g_B\)</span> sous (H) ; la forme duale ; la
 dualité faible. Établi sur l’export : (H), les deux bornes, le lemme
 10.2 et la composition sont certifiés sous les formes mêmes de [Ad], et
-donnent <code>G.g0</code> et <code>G.gU</code>. Restent (▢ 22) : une
-preuve lisible de (9.5) (<code>restGc</code>) et du théorème de flot ;
-le passage des jets aux réseaux (<code>FormB</code>, <code>adm7</code>),
-seul maillon de (L) qui ne soit ni démontré ici ni élémentaire.</p>
+donnent <code>G.g0</code> et <code>G.gU</code>. <em>(Version 0.42.)</em>
+(9.5) est rédigée plus haut. Restent (▢ 22) : une preuve lisible du
+théorème de flot ; le passage des jets aux réseaux (<code>FormB</code>,
+<code>adm7</code>), seul maillon de (L) qui ne soit ni démontré ici ni
+élémentaire.</p>
 <h2 id="b.10-la-relation-de-hecke-et-le-transport-d10">B.10 La relation
 de Hecke et le transport (D10)</h2>
 <p>C’est l’hypothèse (T) de B.8 : un opérateur de Hecke à la source se
@@ -5571,18 +6164,199 @@ puisque <span class="math inline">\(U_j\)</span> est une unité et <span
 class="math inline">\(q=p^{\nu_v}\)</span>. C’est la perte <span
 class="math inline">\(\mathrm{Pr}\)</span> de la formule du gain (B.5,
 B.6).</p>
+<p><strong>(M), à sa source (version 0.42 ; d’après [Ad1], §
+11).</strong> Dans l’export, (M) est la condition <code>adm5</code> :
+pour toute orbite <span class="math inline">\(v\)</span> et tout <span
+class="math inline">\(j&lt;m\)</span> il existe <span
+class="math inline">\(u,u&#39;\)</span> de valuation nulle tels que,
+pour tous uplets de réseaux <span class="math inline">\(L\)</span>,
+<span class="math inline">\(L&#39;\)</span>, <span
+class="math display">\[\Theta_j(L,L&#39;)=u^{\ell_v(L)}\,u&#39;^{\,\ell_v(L&#39;)}\;p^{-\frac{n&#39;_v}2\,(N_j\ell_v(L&#39;)-N_{j+1}\ell_v(L))}\cdot\Xi_v\big(\mathbf
+1_{L_v,L&#39;_v}\big),\]</span> où <span
+class="math inline">\(\Xi_v\)</span> est linéaire en l’indicatrice et ne
+dépend que des composantes hors de <span
+class="math inline">\(v\)</span>. C’est, facteur pour facteur, la
+proposition 11.28 de [Ad1], avec <span
+class="math inline">\(q=p^{n&#39;_v/2}\)</span>. Elle a trois
+ingrédients.</p>
+<p><em>Le caractère de pas.</em> Soit <span
+class="math inline">\(E\)</span> le corps CM et <span
+class="math inline">\(U^1\)</span> le groupe des idèles finis de norme
+1. Un caractère de pas de niveau <span
+class="math inline">\(j+1\)</span> est un caractère continu <span
+class="math inline">\(\mu_{j+1}\)</span> de <span
+class="math inline">\(U^1\)</span>, trivial sur les unités locales en
+<span class="math inline">\(w\)</span>, <span class="math inline">\(\bar
+w\)</span>, et de type à l’infini <span
+class="math inline">\(z\mapsto\prod_{\tau\in\Phi}\tau(z)^{\varepsilon_\tau}\)</span>
+sur <span class="math inline">\(E^1\)</span>, avec <span
+class="math inline">\(w_{j+1}(v,s)=\varepsilon_{\tau_{v,s}}-c_j\)</span>
+: <strong>ses exposants sont les poids du relèvement</strong>. Le noyau
+est normalisé par le scalaire <span
+class="math inline">\(p^{\sum_v\mu_v(j+1)(\ell(L&#39;_v)-\ell(L_v))}\cdot\mu_{j+1}(d(L&#39;))/\mu_{j+1}(d(L))\)</span>,
+où <span class="math inline">\(d\)</span> est l’idèle déterminant du
+réseau, et par des puissances du caractère χ du noyau.</p>
+<blockquote>
+<p><strong>Lemme.</strong> Soit <span
+class="math inline">\(\pi_v\)</span> l’idèle valant <span
+class="math inline">\(p\)</span> en <span
+class="math inline">\(w\)</span>, <span
+class="math inline">\(p^{-1}\)</span> en <span
+class="math inline">\(\bar w\)</span> et 1 ailleurs. Alors <span
+class="math inline">\(\operatorname{ord}_p\mu_{j+1}(\pi_v)=\mu_v(j+1):=\sum_{s\
+\text{pair}}w_{j+1}(v,s)-\sum_{s\
+\text{impair}}w_{j+1}(v,s)\)</span>.</p>
+</blockquote>
+<p><em>Démonstration.</em> Soit <span class="math inline">\(h\)</span>
+le nombre de classes, β un générateur de <span
+class="math inline">\((\mathfrak P_w\mathfrak P_{\bar
+w}^{-1})^h\)</span> et <span class="math inline">\(z=\beta/\bar\beta\in
+E^1\)</span>. L’idèle <span
+class="math inline">\(\pi_v^{2h}z^{-1}\)</span> est une unité partout ;
+son image, dans un groupe fini, est une racine de l’unité. Donc <span
+class="math inline">\(2h\operatorname{ord}_p\mu_{j+1}(\pi_v)=\sum_\tau\varepsilon_\tau\operatorname{ord}_p\tau(z)\)</span>.
+Or <span class="math inline">\(\operatorname{ord}_p\tau(z)\)</span> vaut
+<span class="math inline">\(2h\)</span> aux positions paires de <span
+class="math inline">\(v\)</span>, <span
+class="math inline">\(-2h\)</span> aux positions impaires et 0 ailleurs
+; les constantes <span class="math inline">\(c_j\)</span> s’en vont, car
+il y a autant de positions paires que d’impaires. <span
+class="math inline">\(\square\)</span></p>
+<p>Changer <span class="math inline">\(L_v\)</span> en <span
+class="math inline">\(L_{2,v}\)</span> multiplie <span
+class="math inline">\(d(L)\)</span> par <span
+class="math inline">\(\pi_v^{\ell(L_{2,v})-\ell(L_v)}\)</span>, à une
+unité près ([Ad1], 11.26). Le scalaire de normalisation varie donc comme
+<span
+class="math inline">\(a_v^{\ell(L_v)}a_v&#39;^{\,\ell(L&#39;_v)}\)</span>
+avec <span
+class="math inline">\(a_v=p^{-\mu_v(j+1)}\mu_{j+1}(\pi_v)\chi(\pi_v)^{a_j}\)</span>,
+qui est une unité par le lemme, et de même <span
+class="math inline">\(a&#39;_v\)</span> ([Ad1], 11.27). La puissance de
+<span class="math inline">\(p\)</span> dans la normalisation est là pour
+cela. C’est aussi ce qui fixe la valuation <span
+class="math inline">\(\mu_v(l)\)</span> des racines du polynôme <span
+class="math inline">\(P_l\)</span> de la relation de Hecke.</p>
+<p><em>Le volume.</em> Le facteur <span
+class="math inline">\(q^{-(N_j\ell(L&#39;)-N_{j+1}\ell(L))}\)</span> est
+la racine du volume du réseau <span
+class="math inline">\(\operatorname{Hom}(L_v,L&#39;_v)\)</span> ([Ad1],
+11.21).</p>
+<p><em>La linéarité en l’indicatrice.</em> Une fois ces facteurs
+retirés, la série ne dépend de <span
+class="math inline">\((L_v,L&#39;_v)\)</span> que par la fonction <span
+class="math inline">\(\mathbf 1_{xL_v\subseteq L&#39;_v}\)</span>, et
+toute relation <span class="math inline">\(\mathbb Z\)</span>-linéaire
+entre ces indicatrices vaut entre les séries ([Ad1], proposition 11.20,
+par le modèle de Schrödinger). <strong>Ce point est cité, non vérifié
+ici.</strong></p>
+<p><strong>Le passage aux classes (<code>adm6</code>),
+démontré.</strong></p>
+<blockquote>
+<p><strong>Lemme (les deux extrémités).</strong> Soit Γ un groupe
+agissant sur un ensemble <span class="math inline">\(\mathcal X\)</span>
+avec des stabilisateurs finis et un nombre fini d’orbites, <span
+class="math inline">\(\mathcal E\subseteq\mathcal X\times\mathcal
+X\)</span> un ensemble d’arêtes stable par Γ, où chaque sommet n’a qu’un
+nombre fini d’arêtes, et φ une fonction sur <span
+class="math inline">\(\mathcal E\)</span> invariante par Γ. Alors <span
+class="math display">\[\sum_{[L]}\frac1{|\Gamma_L|}\sum_{L_1:\,(L,L_1)\in\mathcal
+E}\varphi(L,L_1)=\sum_{[L_1]}\frac1{|\Gamma_{L_1}|}\sum_{L_0:\,(L_0,L_1)\in\mathcal
+E}\varphi(L_0,L_1),\]</span> les sommes extérieures portant sur des
+représentants des orbites.</p>
+</blockquote>
+<p><em>Démonstration.</em> Les deux membres valent <span
+class="math inline">\(\sum_e\varphi(e)/|\Gamma_e|\)</span>, somme sur
+les orbites d’arêtes. En effet, à <span class="math inline">\(L\)</span>
+fixé, <span class="math inline">\(\Gamma_L\)</span> agit sur les arêtes
+issues de <span class="math inline">\(L\)</span> ; l’orbite de <span
+class="math inline">\(e=(L,L_1)\)</span> a <span
+class="math inline">\(|\Gamma_L|/|\Gamma_e|\)</span> éléments, avec
+<span class="math inline">\(\Gamma_e=\Gamma_L\cap\Gamma_{L_1}\)</span>,
+donc <span
+class="math inline">\(\frac1{|\Gamma_L|}\sum_{L_1}\varphi=\sum\varphi(e)/|\Gamma_e|\)</span>,
+somme sur ces orbites. Et les orbites sous Γ des arêtes dont la source
+est dans la classe de <span class="math inline">\(L\)</span>
+correspondent aux orbites sous <span
+class="math inline">\(\Gamma_L\)</span> des arêtes issues de <span
+class="math inline">\(L\)</span>. On somme sur les classes ; de même par
+le but. <span class="math inline">\(\square\)</span></p>
+<p>C’est <code>adm6</code> mot pour mot : les représentants
+(<code>Rep</code>), les poids <span
+class="math inline">\(1/|\Gamma_L|\)</span> (<code>stab</code>), les
+arêtes de type <span class="math inline">\(i\)</span> en une orbite, et
+φ invariante.</p>
+<p><strong>L’estimation des coefficients, démontrée (d’après [Ad1],
+théorème 11.33).</strong> On fixe l’orbite <span
+class="math inline">\(v\)</span>. Aux positions <span
+class="math inline">\(s\)</span>, le poids de départ est <span
+class="math inline">\(\lambda_s=(\lambda_s(1)\ge\dots\ge\lambda_s(N_0))\)</span>,
+avec <span class="math inline">\(N_0=k_1+1\)</span>, et les poids des
+relèvements vérifient (W2) : <span
+class="math inline">\(w_1(s)\ge-\lambda_s(N_0)\)</span> et <span
+class="math inline">\(w_l(s)\le w_{l+1}(s)\)</span>. Les exposants de
+normalisation sont <span class="math inline">\(n^{(j)}_i=\sum_{s\
+\text{pair}}\sum_{a\le i}\lambda_s(a)+i\sum_{s\
+\text{impair}}w_j(s)\)</span>, et <span
+class="math inline">\(N_j=N_0+j(t+1)\)</span>.</p>
+<blockquote>
+<p><strong>Proposition.</strong> Si <span class="math inline">\(1\le
+r\)</span> et <span class="math inline">\(2r\le k_1+1\)</span>, alors
+<span class="math inline">\(v(c_i)\ge0\)</span> pour <span
+class="math inline">\(0\le i\le r\)</span>, et <span
+class="math inline">\(v(c_0)\ge\alpha_v:=\sum_{s\ \text{pair,
+sommet}}\big(\lambda_s(1)-\lambda_s(2)\big)\)</span>.</p>
+</blockquote>
+<p><em>Démonstration.</em> On pose <span
+class="math inline">\(l=r-i\)</span>. Le coefficient <span
+class="math inline">\([X^l]R_j^{-1}\)</span> est, au signe près, le
+polynôme symétrique complet de degré <span
+class="math inline">\(l\)</span> en les racines des <span
+class="math inline">\(P_{l&#39;}\)</span>, <span
+class="math inline">\(l&#39;\le j\)</span>. Une racine a pour valuation
+<span
+class="math inline">\(\mu_v(l&#39;)+\frac{n&#39;_v}2(t-2a)\)</span>,
+<span class="math inline">\(0\le a\le t\)</span>. Par (W2), <span
+class="math inline">\(\mu_v(l&#39;)\ge\sum_{\text{pair}}w_1-\sum_{\text{impair}}w_j\)</span>,
+donc toute racine est de valuation <span
+class="math inline">\(\ge\mu^\flat:=\sum_{\text{pair}}w_1-\sum_{\text{impair}}w_j-\frac{n&#39;_v}2t\)</span>.
+Ainsi <span class="math display">\[v(c_i)\ \ge\
+n^{(j)}_r-n^{(j)}_{r-l}+\frac{n&#39;_v}2\,l\,(N_j-2r+l)+l\,\mu^\flat=\sum_{s\
+\text{pair}}\Big(\sum_{r-l&lt;a\le
+r}\lambda_s(a)+l\,w_1(s)\Big)+\frac{n&#39;_v}2\,l\,(N_j-2r+l-t),\]</span>
+les termes en <span
+class="math inline">\(\sum_{\text{impair}}w_j\)</span> se compensant.
+Chaque parenthèse est une somme de <span
+class="math inline">\(l\)</span> termes <span
+class="math inline">\(\lambda_s(a)+w_1(s)\ge\lambda_s(N_0)+w_1(s)\ge0\)</span>.
+Et <span
+class="math inline">\(N_j-2r+l-t=(k_1+1-2r)+(j-1)(t+1)+1+l\ge0\)</span>.
+Donc <span class="math inline">\(v(c_i)\ge0\)</span>. Pour <span
+class="math inline">\(i=0\)</span>, soit <span
+class="math inline">\(l=r\)</span>, la parenthèse en une position paire
+contient le terme <span class="math inline">\(a=1\)</span>, qui vaut
+<span
+class="math inline">\(\lambda_s(1)+w_1(s)\ge\lambda_s(1)-\lambda_s(2)\)</span>,
+puisque <span
+class="math inline">\(w_1(s)\ge-\lambda_s(N_0)\ge-\lambda_s(2)\)</span>
+; les autres termes sont positifs. <span
+class="math inline">\(\square\)</span></p>
+<p>L’hypothèse <span class="math inline">\(2r\le k_1+1\)</span> sert une
+seule fois, pour le signe du dernier terme. La compensation des poids
+impairs est exacte : elle vient de ce que la normalisation <span
+class="math inline">\(n^{(j)}_i\)</span> des opérateurs et la valuation
+du caractère de pas portent le même <span
+class="math inline">\(\sum_{\text{impair}}w_j\)</span>.</p>
 <p><strong>Ce qui reste admis.</strong></p>
 <ul>
-<li><em>L’hypothèse (M)</em> : le noyau thêta scindé ne dépend des
-réseaux que par l’indicateur et par des poids multiplicatifs en les
-longueurs, avec <span class="math inline">\(\epsilon\)</span> une unité.
-C’est la condition <code>adm5</code> de l’admissibilité (E25) et les
-propositions 11.4 et 11.5 de [Ad] ; elle demande le choix d’un caractère
-de pas et renvoie à son manuscrit.</li>
-<li><em>Le passage aux sommes sur les classes.</em> Les relèvements sont
-des sommes sur des classes de réseaux, pondérées par les inverses des
-ordres des stabilisateurs ; il faut pouvoir sommer les arêtes « par
-l’une ou l’autre extrémité » (<code>adm6</code>).</li>
+<li><em>L’hypothèse (M)</em> : c’est la condition <code>adm5</code> de
+l’admissibilité (E25) et les propositions 11.4 et 11.5 de [Ad].
+<em>(Version 0.42.)</em> Elle est rédigée plus haut d’après [Ad1], 11.23
+à 11.28 ; il n’en reste de cité que la linéarité du noyau en
+l’indicatrice ([Ad1], 11.20).</li>
+<li><em>Le passage aux sommes sur les classes</em> (<code>adm6</code>) :
+<em>démontré plus haut (version 0.42)</em>, lemme des deux
+extrémités.</li>
 <li><em>L’estimation des coefficients</em> : <span
 class="math inline">\(v(c_i)\ge0\)</span> et <span
 class="math inline">\(v(c_0)\ge\alpha_v\)</span>. Elle utilise <span
@@ -5592,7 +6366,8 @@ class="math inline">\(\eta_{vj}\)</span> ; [Ad] renvoie à son manuscrit
 (théorème 11.33). C’est elle qui rend <span
 class="math inline">\(Z_{vj}\)</span> entier, donc utilisable dans (L),
 et qui explique le terme <span class="math inline">\(\alpha_v\)</span>
-du lemme 10.2. Non rédigée.</li>
+du lemme 10.2. <em>Démontrée plus haut (version 0.42)</em>, sous (W2) et
+<span class="math inline">\(2r\le k_1+1\)</span>.</li>
 <li>La seconde moitié de <code>KernelCommutationUpToUnits</code> est
 exactement le corollaire avec sa valuation
 (<code>Zop … = p^(PrZ) • chainK … (yv …)</code>). La perte
@@ -7820,23 +8595,22 @@ instancié (A.2, A.7, E90)</td>
 </tr>
 <tr>
 <td>▢ 18</td>
-<td>B.1 : <em>chaîne exacte lue (0.35, E104)</em> : <code>JLocal</code>
-⟹ <code>RestJ</code> ⟹ <code>RestWalk</code> ⟹ (I1) par
-<code>walk_clause</code>. Reste la démonstration lisible de
-l’itération</td>
+<td>B.1, <em>comblé (0.42)</em> : (I1) démontrée à partir des six
+propriétés de <code>RestWalk</code>, par une marche sur les orbites ;
+(I2) immédiate (E113). <code>RestWalk</code> est certifié (E104)</td>
 <td>déduction</td>
-<td><code>walk_allBut_bound</code> ; [Ad] renvoie à son manuscrit</td>
+<td><code>walk_clause</code>, <code>RestWalk</code> ; [Ad1], § 12</td>
 </tr>
 <tr>
 <td>▢ 19</td>
-<td>B.4 à B.6 : refaire le décompte <span
-class="math inline">\(3C+13\)</span> ; redémontrer <code>kinkHH</code>
-(bornes du décalage <span class="math inline">\(\phi_j-b\)</span>) ;
-rédiger les quatre hypothèses de rareté</td>
+<td>B.4 à B.6 : <em>décompte <span class="math inline">\(3C+13\)</span>
+refait, décalage identifié (<span
+class="math inline">\(\phi_j=w_j\)</span>), perte d’indice démontrée
+(0.42, E114)</em>. Restent, des hypothèses de rareté : l’existence du
+vecteur de poids par moyenne ; le choix des colonnes</td>
 <td>déduction</td>
-<td><code>Inst.off</code>, <code>adm1</code>, <code>NumStar</code> ;
-<code>MeanKappaBound</code>, <code>PointsLemma</code> ;
-<code>joint_discriminant_eventually</code></td>
+<td><code>weight_condition_of_mean_excess</code>,
+<code>MeanKappaBound</code> ; <code>ChosenBadp</code></td>
 </tr>
 <tr>
 <td>▢ 20</td>
@@ -7848,38 +8622,38 @@ confirmées (E101)</td>
 </tr>
 <tr>
 <td>▢ 21</td>
-<td>B.8 : <em>passage de (V) à l’inclusion entière fait (0.35,
-E104)</em>. Restent : identification de <span
-class="math inline">\(F\)</span> et <span
-class="math inline">\(E\)</span> dans <code>famU</code> ; passage de la
-composition au service</td>
-<td>énoncé, déduction</td>
-<td><code>Adm2InU.famU</code> ; <code>kernel_valuation_served</code>,
-<code>CmpLite</code></td>
+<td>B.8 : <em>passage de (V) à l’inclusion entière fait (0.35, E104) ;
+formules de <span class="math inline">\(F\)</span> et <span
+class="math inline">\(E\)</span>, compensation de <span
+class="math inline">\(v_{D\Gamma}\)</span> et comparaison local-global
+rédigées (0.42, E115)</em>. Reste : l’égalité, sur l’instance, entre
+l’exposant de la composition et <span
+class="math inline">\(\sum_j(g_j+F_j-E_{u,j})+v_{D\Gamma}\)</span></td>
+<td>déduction</td>
+<td><code>TupleLatticeValuation</code> ; <code>Fval</code>,
+<code>Eval</code></td>
 </tr>
 <tr>
 <td>▢ 22</td>
 <td>B.9, <em>comblé (0.15)</em> pour l’appariement : (H), <span
 class="math inline">\(g_A\)</span>, <span
 class="math inline">\(g_B\)</span>, lemme 10.2 certifiés sous les formes
-de [Ad]. Restent, comme déductions : preuve lisible de (9.5) et du
-théorème de flot ; pour le passage des jets aux réseaux (B.11),
-l’identité <code>XMid</code> et la dualité</td>
+de [Ad]. <em>(9.5) rédigée (0.42, E117).</em> Restent, comme déductions
+: preuve lisible du théorème de flot ; pour le passage des jets aux
+réseaux (B.11), l’identité <code>XMid</code> et la dualité</td>
 <td>déduction</td>
-<td><code>FGS.Pf.restGc</code> ; <code>lemmaS</code>,
-<code>ThmAAssembly</code> ; <code>FGS.Pf.FormB</code>,
-<code>adm7</code></td>
+<td><code>lemmaS</code>, <code>ThmAAssembly</code> ;
+<code>FGS.Pf.FormB</code>, <code>adm7</code> ; [Ad1], 11.34 à 11.40</td>
 </tr>
 <tr>
 <td>▢ 23</td>
-<td>B.10 : rédiger (M) (<code>adm5</code>, caractère de pas), le passage
-aux classes (<code>adm6</code>), l’estimation des coefficients <span
-class="math inline">\(c_i\)</span>. <em><code>FGS.Pr</code> <span
-class="math inline">\(=\delta_{vj}\)</span> vérifié (B.9)</em></td>
+<td>B.10, <em>comblé (0.42)</em> : (M) appariée à <code>adm5</code> et à
+[Ad1] 11.28, caractère de pas rédigé ; passage aux classes et estimation
+des coefficients démontrés (E116). Cité sans vérification : la linéarité
+du noyau en l’indicatrice ([Ad1], 11.20)</td>
 <td>énoncé, déduction</td>
 <td><code>FGS.adm5</code>, <code>FGS.adm6</code>,
-<code>KernelCommutationUpToUnits</code> ; [Ad], propositions 11.4,
-11.5</td>
+<code>KernelCommutationUpToUnits</code> ; [Ad1], 11.20 à 11.33</td>
 </tr>
 <tr>
 <td>▢ 24</td>
@@ -8072,6 +8846,12 @@ dépôt de [Ad], état du 20/12/2026. C’est le « [1] » des renvois de
 </ul>
 <h2 id="journal">Journal</h2>
 <ul>
+<li><p><strong>0.42</strong> (22/12/2026) : B.1, marche sur les orbites,
+trou 18 comblé (E113) ; B.4 à B.6, décompte, décalage, raretés (E114) ;
+B.8, corrections <span class="math inline">\(F\)</span> et <span
+class="math inline">\(E\)</span> (E115) ; B.10, (M), classes,
+coefficients, trou 23 comblé (E116) ; B.9, relation (9.5)
+(E117).</p></li>
 <li><p><strong>0.41</strong> (22/12/2026) : § 5, trou 13 comblé ; § 6,
 ligne sur les représentations galoisiennes (E112).</p></li>
 <li><p><strong>0.40</strong> (22/12/2026) : § 5, trou 12 comblé et trou

@@ -233,7 +233,7 @@ Riemann généralisée — une exposition en cinq questions</title>
   <meta name="twitter:description" content="Synthèse de la preuve Lean de RH et GRH d&#x27;Alpöge : critère de Landau, divisibilité p-adique de relèvements thêta, pentes de Bost, carte du code établie sur l&#x27;export.">
   <meta name="citation_title" content="Comprendre la preuve formelle d&#x27;Alpöge de l&#x27;hypothèse de Riemann généralisée — une exposition en cinq questions">
   <meta name="citation_author" content="Rozsavolgyi, Gérard">
-  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_publication_date" content="2026/12/22">
   <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/synthese.pdf">
   <meta name="citation_language" content="fr">
   <script defer=""
@@ -247,7 +247,7 @@ Riemann généralisée — une exposition en cinq questions</title>
 de Riemann généralisée — une exposition en cinq questions</h1>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
 <p class="author">Refonte narrative et relecture : ChatGPT (OpenAI)</p>
-<p class="date">Version 5.23, 21 décembre 2026</p>
+<p class="date">Version 5.24, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -6822,7 +6822,7 @@ L’estimation du 21 novembre, « une preuve humaine d’une centaine de
 pages », valait pour cet objectif intermédiaire, non pour la preuve
 complète.</p>
 <p><strong>Où en est cet objectif.</strong> Le document compagnon [PMC]
-(version 0.41) en est une première réalisation. Sa partie A démontre le
+(version 0.42) en est une première réalisation. Sa partie A démontre le
 théorème, pour un caractère général, à partir de seize énoncés
 certifiés. Sa partie B reprend ces énoncés un par un, avec une section
 par ligne du bilan : la somme de premiers contre le gain, avec le cas
@@ -8112,16 +8112,19 @@ Hecke avec l’entrée du discriminant dans la pente de la cible (17.16,
 17.18). Deux le sont en partie : les extrémités de la chaîne (10.6) et
 l’entrée de Ш dans le budget (17.9). Deux ne le sont que par leur
 conséquence : les normes des noyaux (15.1) et le réseau de base (15.5).
-Deux ont des candidates non comparées (17.2, 17.5). Restent quatre
-énoncés de budget et d’existence (6.1, 12.6, 13.5, 18.3). Pour chacune
-des seize hypothèses comparées, un énoncé ou une construction
-correspondante est donc identifié dans l’export, de façon partielle ou
-structurelle pour neuf d’entre elles ; pour 17.2 et 17.5, les candidates
-restent à comparer. Onze de ses théorèmes y ont un analogue démontré
-(3.1, 9.1, 10.4, 10.5, 12.4, 13.4, 15.4, 15.6, 16.5, 17.10, 17.17). En
-deux endroits, il affirme plus que ce que Lean démontre (le reste de
-13.4, la borne d’indice de 12.4) : l’appariement ne certifie pas ces
-raffinements.</p>
+Deux, dont les candidates n’étaient pas comparées, le sont désormais
+([PMC], § 5 et § 6 ; carnet, E111 et E112) : 17.2 est appariée ; 17.5
+l’est pour les clauses communes aux deux arguments, et trois clauses
+propres à son analyse des chaînes de caractères n’ont pas de
+correspondant trouvé. Restent quatre énoncés de budget et d’existence
+(6.1, 12.6, 13.5, 18.3). Pour chacune des dix-huit hypothèses comparées,
+un énoncé ou une construction correspondante est donc identifié dans
+l’export, de façon partielle ou structurelle pour dix d’entre elles (les
+neuf qui précèdent et 17.5). Onze de ses théorèmes y ont un analogue
+démontré (3.1, 9.1, 10.4, 10.5, 12.4, 13.4, 15.4, 15.6, 16.5, 17.10,
+17.17). En deux endroits, il affirme plus que ce que Lean démontre (le
+reste de 13.4, la borne d’indice de 12.4) : l’appariement ne certifie
+pas ces raffinements.</p>
 <h2 id="références">Références</h2>
 <p><strong>La preuve et sa vérification</strong></p>
 <ul>
@@ -8228,7 +8231,7 @@ class="uri">https://mlerma54.github.io/papers/ai_assisted/RH_Proof_for_Dummies.p
 <p><strong>Documents compagnons</strong> (même dépôt)</p>
 <ul>
 <li>[PMC] <a href="preuve-modulo-certifies.html"><em>Preuve modulo des
-énoncés certifiés</em></a>, version 0.41.</li>
+énoncés certifiés</em></a>, version 0.42.</li>
 <li>[N1] <a href="note-A1-orbites-servies.html"><em>La somme de premiers
 contre le gain, sur les orbites servies</em></a>, version 0.5 (<a
 href="note-A1-served-orbits.html">version anglaise</a>).</li>
@@ -8269,6 +8272,11 @@ representations</em>, Cambridge Journal of Mathematics 11 (2023),
 </ul>
 <h2 id="historique-des-versions">Historique des versions</h2>
 <ul>
+<li><strong>5.24</strong> (22/12/2026, révision de travail) :
+<em>correction</em> à l’annexe F, détail de la confrontation aux
+hypothèses d’Adriazola : 17.2 est appariée et 17.5 l’est pour ses
+clauses communes, d’après la lecture de son manuscrit long (carnet, E111
+et E112). La citation de [PMC] passe à la version 0.42.</li>
 <li><strong>5.23</strong> (21/12/2026, révision de travail) : lecture
 des dernières pièces de la relation de norme et vérification des points
 en suspens (carnet, E85 à E87). <em>Ajout</em> au § 4.5 : bilan de la
