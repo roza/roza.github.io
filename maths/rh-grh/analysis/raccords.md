@@ -1121,3 +1121,1422 @@ Question laissée ouverte en E34 et E36, tranchée sur les deux exports.
 
 Conclusion : même caractère aux $m$ relèvements dans l'archive, puissance $j$-ième dans `grh-lean`. Non examiné : si un changement de variables relie les deux, et la forme du facteur croisé (`ρt` chez nous, $\varrho_{i,j}$ chez V. Liu). Détail : `correspondance-deux-preuves.md`, § 9.
 
+
+## E38. L'article de W. Banks confronté à l'archive (niveau « formule » pour deux lignes, « forme » pour deux autres)
+
+19 décembre 2026. Question : que dit de l'archive l'exposition de Banks (arXiv:2612.09198v1), qui décrit la réécriture ? Lecture seule sur `export/out_sol` et `export_short/out_read` (commit `72fead1`), outils `show.py` et `revindex.py refs`. Détail, tables et commandes : `travail/banks/archive-et-banks.md`.
+
+- **Constantes du terme principal : identiques.** `characterSumData.MAIN` $=a\big((\log a-1)-\gamma+\texttt{ell}(\texttt{chC})-\frac1{\lvert\Phi\rvert}\sum\log w\big)$ ; `New.re_logDerivMean_one_eq_add_re_logDeriv` : $\operatorname{Re}\texttt{logDerivMean}\,d\,1\,1=-1-\gamma+\operatorname{Re}\frac{L'}L(1,\chi_d)$. D'où $x\,R_1(x)=G(x)-g(x,\chi_d)$ entre le reste `primeRemainder` et nos sommes centrées. Réserve : l'instanciation de `ell` n'est pas retracée.
+- **Le lemme 6.1 de Banks (`Data.totalRemainder_eq`) est le cas à deux poids de `ch_balance`.** Niveau formule pour D5a, rôle pour D5b et D5c.
+- **Pertes par relèvement : même expression.** `LinkN_at` : $\texttt{etaSum}(j)\le d_{Z0}(j)\big(C(f\,m\,b\,L^2+\log^2x\,N_c)+\sum\texttt{vvTerm}\big)$ ; `BNBounds` : $B_0\le2\lvert H\rvert m\,b\,x^\varepsilon$ ; `New.Selmer.sum_localDefectBound_mul_log_le` : $\le4\cdot10^6e^{180}f\frac mk\,b\,L$. L'archive les porte en erreur ($m\,B_0$ dans A4, A5, A2⁺, H) et obtient $x/m+m$ ; la réécriture les absorbe dans `denominatorBudget` $=$ `errorUnit`$/(mk)$, d'où $m\le2\sqrt x$. La remarque 9.1 de Banks, donnée comme heuristique, décrit la forme de [PMC] D8b. Non vérifié : si la borne supérieure de (P1) sur $m$ sert ailleurs dans l'archive.
+- **`NoRel` est la forme additive de `Parameters.IsSparse`** (logarithme discret sur un groupe cyclique, positions bornées par $n/(4L)$). Consommateurs du même côté : `Selmer.notMem_bPlaces_of_short_arc` et `Data.notMem_bPlaces_of_two_partners` dans la réécriture, `LongWindow.main` → `LinkN` dans l'archive (E13).
+- **Forme normale.** `New.HasNormalForm` ($F(\varpi z)=W\cdot\exp(\frac{\varpi^{p+1}}p\,\texttt{couplingSum})$, `coupling` $=\sum X_x^{p^e}X_{\mathrm{pr}_e x}$) a la forme de `Loc.B0` (E23). L'accouplement β n'est pas identifié à `couplingSum`.
+- **Écart d'instantané.** Banks cite `eventually_primeRemainder_le_mul_rpow` avec la constante $128\varphi(q_0)+32$ ; notre export a `eventually_primeRemainder_le_rpow`, sans constante.
+
+Contrôle négatif : aucun. Limites : aucune convertibilité vérifiée ; les rapprochements de la réduction analytique (torsions de mauvais signe, $d$ fixé avant $x$ contre paire $(q,d)$ par échelle) s'appuient, côté archive, sur la synthèse § 3.4 et [PMC] A.2, non relus sur l'export dans cette séance. Prochain test : X1 de la note (ce qui force $(q,d)$ à dépendre de l'échelle).
+
+## E39. Ce qui lie la paire $(q,d)$ à l'échelle : les fenêtres viennent de la route de Ш (niveau « énoncé lu » ; usages par projection seulement)
+
+19 décembre 2026. Question (X1 de E38) : dans l'archive, qu'est-ce qui force $(q,d)$ à dépendre de l'échelle, et d'où viennent les fenêtres ? Trois candidats : borne des parasites, petits premiers décomposés, borne de type Ш. Lecture seule sur `export/out_sol` : `show.py`, `fiche.py`, `revindex.py refs`. Détail et commandes : `travail/banks/archive-et-banks.md`, § 10.
+
+- **Trois conditions distinctes.** `Top.WinPair eps Y q d` : tailles ($\log q\asymp Y^{\varepsilon/5}$, $\log d\asymp Y^{\varepsilon/5}\log^2Y$), $q\mid d+1$, $p\mid d+1$ pour $p$ impair $\le Y^{\varepsilon/5}$ ; aucune condition analytique. `Top.PairGood` y ajoute `bounds` ($\lvert g_\chi(y)\rvert\le y^{1/2+\varepsilon/2}$ pour les torsions, sur tout $[Y,X]$) et `boxes` (`ZeroBox` pour les torsions des caractères réels). `V.JointWin 401` suppose $q,d>2X^{401}+1$ et $\log(qd)\le X^{\varepsilon/(4J)}$, et fournit une fenêtre $[Y,Y^2]\subseteq[X^{1/J},X]$.
+- **Parasites.** Sur le chemin (`PairGood` : 22 référents, dont `hostOfFieldOf`, `supplyOfAdmOf`, `QH.pairEx`), mais `bounds` vaut sur toute la plage : ils ne créent pas de fenêtre.
+- **Petits premiers.** `Host.split_small` : 19 référents directs. Dix consomment un seuil constant (3, 4, 5, 10, 13) ; `InertPrimeLarge.lt_prime` n'a qu'un référent, qui en tire $l\ge11$. Une seule chaîne dépend de l'échelle : `inert_primes_lower_bound` → `EstimatedPrimesExceedScale` → `window_length_le_ceil_at_scale` ($L_2\le2\lceil620/\varepsilon\rceil$, avec $L_1(p)=\lceil\log_p((kx^A)^4)\rceil$, $L_2=2\sup L_1$) → `window_length_lt_tile_length` ($L_2<\lceil x^{\varepsilon/8}\rceil$). Les seuils 11 et 13 sont ceux de la réécriture ($18480=2^4\cdot3\cdot5\cdot7\cdot11$).
+- **Ш.** `Host.qd_big` ($q,d>4tr+1$) : 77 référents directs. `V.Win.window` : la fenêtre est un argument de tiroirs, pour éviter un ensemble `Exc` d'au plus $R$ entiers dans $]x^\eta,x^{C_t}]$, avec $J=2^{R+2}(C_t/\eta)^R$.
+
+Résultat : les fenêtres viennent de la route de Ш, non de la réduction analytique. Corrige la lecture de E38 sur ce point.
+
+Contrôle : `Host.rec` a 6 042 référents ; les usages par éliminateur échappent aux décomptes ci-dessus, qui sont des minorants. Limites : aucune preuve lue ; origine de `Exc` non lue ; `G.L2` a 48 référents non examinés, donc on ne peut pas dire qu'un seuil constant sur les premiers inertes suffirait. Prochains tests : X1a à X1d de la note.
+
+## E40. Ce que les consommateurs de `Host.qd_big` en tirent : 13 usages réels sur 77 (niveau « preuve lue » pour le classement, partiel)
+
+19 décembre 2026. Question (X1a de E39) : pourquoi $q,d>4tr+1$ ? Protocole : liste complète des 77 référents directs de `Host.qd_big`, impression des 77 preuves en une passe (`show.py --value --max 1500000`, 8 s), lecture de l'inégalité déduite à chaque occurrence. Détail : `travail/banks/archive-et-banks.md`, § 10.8.
+
+- **Classement.** 7 transports de champ ; 57 n'en tirent que la positivité, la non-nullité ou une constante ($\ge2$, 3, 4, 16, $>21$, $\ge100$) ; 13 utilisent la taille relativement aux rangs. **Corrige E39**, qui présentait les 77 comme autant de consommateurs de la minoration.
+- **Les 13, tous sur le chemin de `riemannHypothesis`.** (a) Tour cyclotomique : `Mu.half_not_dvd` ($\frac{l-1}2\nmid tr$) → `Mu.nu_eq_zero_of_qd` → `Mu.sum_nu_le` ; `CycDegRam.tr_lt_finrank_cyclotomic` ($tr<[E(\zeta_l):E]$). (b) Profondeurs aux premiers ramifiés : `localDelta_le_cuspTwistDepth` ($t<l$), `leafDepthRam_run` ($k\le l-1$), `SpecialSmall.at_one` ($2r\le l$), `szRow_primes_conductor` ($t\le q$). (c) Tailles : `hostSize_sqrt_gt`, `Ram.two_fm_le_rdE`, `NumSizes.numAt`. (d) Premier auxiliaire $g_k\equiv1\ (Q_Sqd)$ minoré par $q$ : `NeatUni.exists_trivial_stabiliser` ($2n_V\le g_k$), `DzType.big_of_le_nV`, `typePrime_large_and_ok`, `first_type_prime_large_of_record`.
+- **Calcul.** L'hypothèse $q,d>2X^{C_t}+1$ de `JointWin` est la condition (a) à l'échelle de la fenêtre, puisque `admitted` donne $t(x)\le x^{C_t}$.
+
+Lecture ⟦I⟧ : (a) et (b) sont le noyau, (d) est contournable (un $g_k$ choisi grand), (c) est de la comptabilité.
+
+Limites : lecture des premières déductions seulement ; les preuves qui nomment la conjonction entière peuvent la réutiliser plus loin ; trois lignes de (d) lues sur l'énoncé ; usages par `Host.rec` non couverts. Prochain test (X1e) : l'analogue de `half_not_dvd` et de `tr_lt_finrank_cyclotomic` dans la réécriture.
+
+## E41. Le même invariant cyclotomique dans les deux preuves : l'archive l'annule, la réécriture le paie (niveau « formule » pour l'invariant, « énoncé lu » pour le reste)
+
+19 décembre 2026. Question (X1e de E40) : que suppose la réécriture sur les premiers ramifiés relativement aux rangs, et quel y est l'analogue de `Mu.half_not_dvd` ? Lecture seule sur les deux exports. Détail : `travail/banks/archive-et-banks.md`, § 10.9.
+
+- **Hôtes.** Archive : $E\subset\mathbb Q(\zeta_{Q_Sqd})$, $2^{e+2}\mid Q_S$, indice de ramification 2 en $q$ et $d$ (`Conclusion1`). Réécriture : $E=\mathbb Q(\sqrt{-d})(\zeta_{q_1})$, $q_1=q_0\cdot3^{\lfloor\log_3s\rfloor+5}2^s$, $s=22\log_2m$ ; $m\asymp\sqrt x$, $r\asymp x^5$, $t=5r$, $k=r+1-m$ ; `constantBound_le` : $10^{12}(2d+6+q_0+\dots)\le\log\log B$. Même tour 2-cyclotomique ; régimes opposés pour les premiers ramifiés hors tour.
+- **Invariant.** `KStar.Tree.nuOf l (cyc l E Ω) n` $=\min_{g\in G_E}v_l(\chi_l(g)^n-1)$, en $n=tr$. Réécriture : `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`, $\exists\gamma\in G_E$, $\chi_\ell(\gamma)^a-1\mid\ell^h$ pour tout $0<a<t$, avec $h\le v_\ell(\texttt{chosenGroupOrder})$, et $h=0$ si $\ell>r^{16}$.
+- **Comptabilité.** Archive : $\nu_l(tr)=0$ pour $l\nmid Q_S$, budget `nuBudget` $=\log Q_S+\log(tr)$. Réécriture : `clearingBound`, `twistError`, `crystallineLoss`, sommés sous `denominatorBudget` $=f\,a\log^3B/(mk)$.
+- **Calcul.** $\nu_l(n)=0$ équivaut à $(l-1)\nmid n$ si $l$ est non ramifié, à $\frac{l-1}2\nmid n$ si $l\in\{q,d\}$. $tr$ impair règle le premier cas ; $q\equiv3\ (8)$, $d\equiv7\ (16)$ rendent $\frac{l-1}2$ impair, d'où le recours à la taille. `nu_eq_zero_of_not_dvd` appelle bien `nuLe` avec `tr_odd` et `nu_eq_zero_of_qd` (lu par `occ.py`).
+- **Premiers auxiliaires.** `levelPrime` $\in[B^{10},B^{11}]$ : la famille (d) de E40 est contournable, comme conjecturé.
+
+Résultat : la dépendance d'échelle de $(q,d)$ dans l'archive vient du choix d'annuler ce que la réécriture budgète. Limites : aucune preuve lue ; origine de $h\le v_\ell(\texttt{chosenGroupOrder})$ conjecturée ; usage de `nuL_eq_zero_of_qd` dans `TheoremBQD.main_of_alt` non lu, donc on ne sait pas si l'archive pourrait payer $\nu_q,\nu_d>0$ ; premiers de la tour non comparés. Prochains tests : X1f à X1h de la note.
+
+## E42. Théorème B en $q,d$ : l'annulation de $\nu$ n'est pas lue ; la contrainte de taille est $r\,b/l\le m\,b$ (niveau « preuve lue », suivi textuel des lieurs)
+
+19 décembre 2026. Question (X1f de E41) : $\nu_l=0$ en $l\in\{q,d\}$ est-il nécessaire au théorème B ? Protocole : termes de preuve imprimés en entier (`show.py --value --max 4000000`), recherche des lieurs et de leurs occurrences. Détail : `travail/banks/archive-et-banks.md`, § 10.10.
+
+- **Clause non lue.** `KillingTwistedPlaces ρ` a deux clauses : $s_\Pi\le l^{-2}$ et $t\sum_{v\in Q}\mathrm{len}(O/(\zeta_v-1))\le l^{-2}$. `nuL_eq_zero_of_qd` (un seul référent, `TheoremBQD.main_of_alt`) ne sert qu'à la première. Dans `TheoremB.theoremB_of_admitted`, `hKill` n'apparaît qu'une fois hors lieur, sous `And.right`. La précondition cyclotomique ($tr<[E(\zeta_l):E]$, par `cycDegree_gt`) a 0 occurrence dans le corps de `hKill`.
+- **$s_\Pi$ est porté additivement** dans `Conclusion2` ($\dots+s_\Pi+l^{-2}$) et borné en aval par $\nu_l+l^{-2}$ (`starG_of_thmB`).
+- **Hypothèse non lue.** $x^{2C_t+5}<l$ dans `Conclusion2` : un lieur, 0 usage dans `theoremB_of_admitted` ; fournie par `ParameterChoice'.qd_pow`. `TheoremB.closingIneq` ne demande que $l\ge3$.
+- **Contrainte réelle.** `bndB(l)` $=Cf(r(b/l+S_c+t+\eta+\log b)+mb)+P\log b$. `NLink.Small` exige `midG(l)` $\le2Cfmb$ ; `SpecialSmall.midG_alg` l'obtient de $2r\le l$, tiré de `qd_big` par `SpecialSmall.at_one`.
+- **Calcul.** Il suffit de $rb/l\lesssim mb$, soit $l\gtrsim r/m$. Reste d'usage réel de $\nu=0$ : `Mu.nuSum` → `etaSum_le`, où ne pas annuler coûterait au plus $\log(qd)+2\log(tr)$.
+
+Résultat : corrige E40, qui faisait de la famille (a) le noyau. La dépendance d'échelle de $(q,d)$ sur ce chemin tient à la perte $f\,r\,b/l$. Dans la réécriture, `localDefectBound` a la forme $f\frac mk B/\ell$ (définition lue ; raccord conjecturé).
+
+Limites : suivi textuel, aveugle aux conversions ; six autres référents de `qd_pow` non lus ; origine du facteur $r$ non lue ; marge du budget en aval de `nuSum` non vérifiée. Prochain test (X1h) : remonter `Rw` de `closingIneq` à son producteur, et lire le producteur de `New.Selmer.defectBound`.
+
+## E43. Le facteur $r$ de la perte en $q,d$ est dans l'énoncé du théorème local A (niveau « énoncés lus » ; un appel lu dans un terme)
+
+19 décembre 2026. Question (X1h de E42) : $f\,r\,b/l$ est-il une majoration de comptabilité ? Protocole : remonter `hRw` de `TheoremB.closingIneq` à son producteur ; lire en face les producteurs de `New.Selmer.defectBound`. Détail et tables : `travail/banks/archive-et-banks.md`, § 10.11.
+
+- **Chaîne archive.** `theoremB_of_admitted` appelle `TheoremB.rowBound` (une occurrence), alias de `RowBoundB.row_bound`, qui applique `ElementDenominator.thmA` en $e=2$, $h=\lfloor2b\rfloor$ (`rowAt_of_thmA`, `boundA_le`). `boundA` $=C(ne+1)\,r\,(eh/l+eS+e\log_lh+1+\eta)+n\,e(e+1)\,m\,C(h+1)$. `thmA_of_claim` et `claimA_of_steps` sont sur le chemin de `riemannHypothesis`.
+- **Origine.** `claimA` : structure `TwoStep`, $\le2(ne+1)r$ générateurs tués par $l^{Y_A}$ ($Y_A\ni\lceil2eh'/(l-1)\rceil$) modulo $\le n\,e(e+1)\,m$ générateurs tués par $l^{\texttt{expLift}}$ ($\asymp h$).
+- **Table de l'archive** (`TwistedPlaces.AdmT`) : décomposé $m\,e_P(l)$, sans terme de rang ; inerte $r\,h_B/l^2+m\,e_P(l)$ ; $q,d$ : $r\,b/l+m\,b$ ; petits premiers $m\,b\log x$ ; $l>l^\ast$ : $0$. Seuil $l_A=k\,x^\varepsilon/(m\cdot\texttt{de2})$. Budget `point_bound` : $2000(C+1)^3f\,m\,b\,L^2$. `log_qd_le` : $\log q,\log d\le L$.
+- **Réécriture.** `dualDefect_le_of_few_low_weights` : $11f(m(a+1)+\operatorname{rg}(W+1))$, $a\approx b/p$, sous `NoMultipleNear`. `normLength_dualDefect_le_of_crystallineSizes` : $10^5(\operatorname{rg}\cdot\frac{2c_L}Q m+\mu\,c_L)$ ; branche ramifiée de `LettersReadThick` : $\ell\le Q$. `summand_defect_le_at_place` : $\operatorname{rg}\cdot$`defectBound` à tout premier. Sommes : `sum_localDefectBound_mul_log_le`, `sum_clearingBound_add_padicValNat_le` ($\le f\,a\log^3B/(mk)$).
+- **Correction de E42.** `localDefectBound` est par unité de rang (`liftValuationBound` le multiplie par $\lvert r\rvert$). À normalisation égale, le coefficient de $B/\ell$ est $1$ (archive, ramifié) contre $m/k$ (réécriture), et non « $r$ contre $m/k$ ».
+
+Résultat : le terme de rang plein de l'archive est dans son théorème local, et seulement aux places non décomposées. La réécriture a un théorème local plus fin sous des hypothèses du même type, et n'a aucun premier ramifié grand. ⟦I⟧ La minoration de $q,d$ tient à ce que l'archive les veut ramifiés et hors de sa classe « petits premiers ».
+
+Limites : énoncés comparés, preuves locales non lues ; `IsUnramified` non relié à la ramification dans $E$ ; sort des inertes $l<l_A$ dans le budget non lu. Prochain test (X1i) : producteurs de `SmallPrimeLengthBound` et de `TwistedPlaces.admA`.
+
+## E44. Deux mécanismes locaux dans l'archive : colonnes aux premiers décomposés, lignes en $q,d$ (niveau « énoncés lus »)
+
+19 décembre 2026. Question (X1i de E43) : pourquoi $q,d$ ne passent-ils pas par la borne des petits premiers ? Protocole : producteurs de `SmallPrimeLengthBound`, lemmes appelés dans le terme de `UT.N.n_at_bounds_of_setup`. Détail : `travail/banks/archive-et-banks.md`, § 10.12.
+
+- `HostRaw.small` = premiers divisant $Q_S$ ; `condN` $=Q_S\,q\,d$ ; `Host.small_le` : $4l\le$ `splitBound`.
+- Borne des petits premiers : `costC` $=A\,f\,m\,h_B\,s_l+B\,f^2t^2n_V(s_l+\log_l(2h_B)+1)$, $s_l=\max(1,v_l(\texttt{condN}))$. Aucun terme de rang.
+- Voie : `decl_split` (exige $(\frac{-d}l)=1$), `conclusion_split_alt` (bornes sur les colonnes), `bound_smallPrime_of_splitBound_cyclotomic`.
+- En $q,d$ : `TheoremB.declNoColumns`, déclaration sans colonne ; borne par lignes = théorème A (E43).
+- `Conclusion1` : le groupe de décomposition en $q$ préserve le type CM ; l'inertie en $d$ l'échange avec son complémentaire.
+- Calcul : $(\frac{-d}q)=1$ car $q\mid d+1$.
+
+Résultat : ⟦I⟧ le terme de rang en $d$ est structurel dans l'archive ($d$ ramifié dans le corps CM, pas de colonnes). En $q$, l'hypothèse de décomposition est satisfaite et l'absence de colonnes n'est pas expliquée.
+
+Bilan de X1 : deux sources indépendantes de la dépendance d'échelle de $(q,d)$, la route de Ш (E39) et le théorème A appliqué aux lignes en $q,d$ (E42 à E44).
+
+Limites : `declNoColumns` lu comme énoncé seulement ; producteur de `TwistedPlaces.admA` non lu ; champ de `Hypotheses₂` consommé non identifié. Prochain test (X1j) : lire `declNoColumns` et l'usage de `Conclusion1` en $l=q$.
+
+## E45. Rien de lu n'interdit les colonnes en $q$ (niveau « preuve lue », suivi textuel des lieurs ; conclusion ⟦I⟧)
+
+19 décembre 2026. Question (X1j de E44) : $q$ est-il traité par lignes par nécessité ? Protocole : terme de `declNoColumns` ; suivi du lieur de `hypL` dans les cinq termes de la voie par colonnes ; énoncés des entrées de cette voie. Détail : `travail/banks/archive-et-banks.md`, § 10.13.
+
+- `Decl` est une partition nue ; `declNoColumns` met tout en lignes (un référent, `theoremB_of_admitted`).
+- `hypL` : (1) $2\le l$ ; (2) `splitK` ou petit ; (3) non petit ⟹ non ramifié ; (4) $l\ne g_0,g_1$. $q$ viole (3).
+- Dans `conclusion_split_alt`, `splitCase_bound_at_point_of_admitted_items`, `jump_and_length_of_admitted`, `jump_bound_of_admitted`, `length_bound_of_admitted`, seule la clause (4) est lue.
+- Entrées disponibles en $q$ par leurs énoncés : `cycAt_of` (tout $i$), `locAll` (tout $l$), `decl_split` ($(\frac{-d}l)=1$, vrai en $q$ par calcul ; `HostAx.splitK_of_dvd` : deux places de $K$ au-dessus de tout $l\mid Q_Sq$), $s_0=s_l$ (`restNLevelExponent_of_odd`, calcul : $1=1$).
+
+Résultat : ⟦I⟧ le traitement de $q$ par lignes est un choix. La minoration $q\ge2r$ issue du théorème A serait évitable ; celle de $d$ non ($(\frac{-d}d)=0$). $q$ garde ses autres usages de taille (E40, familles (b) à (d)) et la contrainte de la route de Ш (E39).
+
+Limites : suivi textuel ; inductif `UT.N.Cyc` non déplié ; composantes de `ET.admitted` non examinées une à une ; insertion de `costC` dans `RamifiedPrimeLengthBound` non vérifiée ; `l ∉ gset` en $q$ non vérifié.
+
+## E46. Réécriture : origine de $h\le v_\ell(\texttt{chosenGroupOrder})$ (niveau « preuve lue » pour le cas $\ell\le r^{16}$ ; lemmes appelés et énoncés pour le cas $\ell>r^{16}$)
+
+19 décembre 2026. Question (X1g de E41) : la conjecture « $\gamma$ est un Frobenius en un premier de niveau » est-elle exacte ? Protocole : termes de `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd` et de ses deux lemmes. Détail : `travail/banks/archive-et-banks.md`, § 10.14.
+
+- $g_0$ : générateur de $G_E$ modulo $\ker\chi_\ell$ (`exists_isGeneratorModKer`, par $\chi_\ell\equiv1\pmod4$). `IsGeneratorModKer.pow_sub_one_dvd` : $\chi_\ell(g_0)^a-1\mid\chi_\ell(\gamma)^a-1$ pour tout $\gamma$. C'est le minimum sur $G_E$, pour tout $0<a<t$.
+- $\ell>r^{16}$ : témoin dans l'inertie en $\ell$ (`OddPart.exists_inertia_cyclotomicChar_eq`, $E\subset\mathbb Q(\zeta_{q_1d})$) ; $h=0$.
+- $\ell\le r^{16}$ : témoin = Frobenius en une place choisie au-dessus d'un premier de niveau $p_i\ne\ell$ ; $\chi_\ell(\varphi)=p_i$ ; `levelPrime_pow_sub_one_dvd_chosenGroupOrder` : $p_i^a-1\mid\lvert\prod\mathrm{GL}_{rt}(k_v)\rvert$ pour $1\le a\le rt$.
+- Un seul consommateur : `exists_ellVal_le_and_diagOp_mem_ellIntegralForms` (non lu).
+
+Résultat : conjecture confirmée, avec la précision que $\gamma$ est le générateur et le Frobenius le témoin. Calcul : l'archive n'a qu'un exposant, $tr$, impair, donc $l-1\nmid tr$ pour tout $l$ impair non ramifié ; en $q,d$ l'image est d'ordre $\frac{l-1}2$ impair, d'où le recours à la taille. La réécriture a $t-1$ exposants, donc un invariant inévitablement positif pour $\ell\le t$, qu'elle paie.
+
+Limites : usage des exposants $a<t$ non lu. Prochain test : `occ.py` sur le consommateur, pour voir où $h$ et $\gamma$ entrent.
+
+## E47. La voie par colonnes en $q$, entrée par entrée (niveau « énoncés et définitions lus » ; conclusion ⟦I⟧)
+
+19 décembre 2026. Question : lever les limites de E45. Protocole : déplier `UT.N.Cyc` ; lire les trois énoncés locaux ; balayer les énoncés des lemmes appelés par `conclusion_split_alt`. Détail : `travail/banks/archive-et-banks.md`, § 10.15.
+
+- `Cyc N K LL` : $K\subset\mathbb Q_l(\mu_{\operatorname{ppcm}(l,N)})$, $LL\supset\mu_{\operatorname{ppcm}(l,N)}$, $N>0$, et $4\mid N$ si $l=2$. Aucune condition de ramification.
+- `LiftK`, `InvariantsKilledOverCyclotomic`, `TBK` : pour tout $K$ vérifiant `Cyc`. Exposant de relèvement $e_L=32(2h\,s_N+1)+\lambda_N$, sans division par $l$.
+- `hypL` : les cinq termes de E45 sont tous ceux qui le reçoivent ; clauses (1) à (3) jamais projetées.
+- $q\notin$ `gset` par calcul sur `NTypes.g_cond` ($g_k\equiv1\pmod{Q_Sqd}$).
+- $q$ a deux places dans $K=\mathbb Q(\sqrt{-d})$ (`HostAx.splitK_of_dvd`) ; la forme Jacobi exigée par `decl_split` n'est un fait de l'hôte que pour $l\mid Q_S$ (`QS_split`).
+- Calcul : `costC`$(q)\le C'f\,m\,b$ sous l'hypothèse $(frt)^CL\le b/4$ de `midG_alg`.
+
+Résultat : le constat de E45 tient. ⟦I⟧ Le traitement de $q$ par le théorème A est un choix de présentation ; non vérifiable sans réélaboration.
+
+Limites : suivi textuel ; balayage par mots-clés ; champs de `Hypotheses₂` et `SetupAlt` non examinés.
+
+## E48. Réécriture : les exposants $a<t$ séparent les torsions de Tate (niveau « preuve lue » pour l'usage ; énoncés pour le reste)
+
+19 décembre 2026. Question (suite de E46) : à quoi servent $h$, $\gamma$ et tous les exposants $0<a<t$ ? Protocole : terme de `exists_ellVal_le_and_diagOp_mem_ellIntegralForms` (11 798 nœuds en propre) imprimé en entier, lieurs suivis ; champs de `IsPrimeTriangle`. Détail : `travail/banks/archive-et-banks.md`, § 10.16.
+
+- Le générateur et sa divisibilité vont à un seul lemme, `exists_taylorWilesPlaces_hasRootChain`, qui fournit `IsPrimeTriangle ν w τ φ (g₁⁻¹) (rankDiff O) exponent (halfGap·h) (halfGap²²·h)` pour des places de Taylor–Wiles.
+- `rankDiff O` $=\lvert n\rvert-\lvert r\rvert\le t$, impair.
+- Champs : `prod_dvd` ($\prod_{k\ne e}(\chi^e-\chi^k)\mid\ell^h$ pour tout $e<\texttt{rankDiff}$), `four_mul_sq_dvd` ($4(\chi^{-e}-1)^2\mid\ell^h$), `pow_smul_eq_zero`, `exists_test_points` (Selmer des `tateTwist`).
+
+Résultat : les exposants sont les différences $e-k$ entre torsions de Tate. ⟦I⟧ Dénominateur de type Vandermonde pour séparer les torsions par un seul élément ; l'archive ne manipule que $\chi^{tr}$, ce qui lui permet la parité.
+
+Limites : preuve de `exists_taylorWilesPlaces_hasRootChain` non lue ; origine de l'exposant $tr$ dans l'archive non lue.
+
+## E49. Levée des limites de E47 et E48 (niveau « énoncés lus en entier » pour A ; « preuve lue » aux sites d'appel pour B)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 10.17.
+
+**A (archive, voie par colonnes en $q$).** Les 21 énoncés appelés par `conclusion_split_alt` sont lus en entier : hypothèses dépendant de la place limitées à $l\notin$ `gset`, $l\ne g_0,g_1$, `CycAt` avec un des trois énoncés locaux, $\pi\in$ `Zgood`. `Hypotheses₂` : sept énoncés publiés globaux. `SetupAlt` : huit champs, aucun indexé par une place ; de `Canon`, seuls `fam` et `cB` sont lus (pas `Canon.dc`, conditionné par « non inerte »). `DeRhamFamilyAwayAlt` = `G2a` : cristallin en toute place au-dessus de $l\ne g_0,g_1$. Pas de lemme $(\frac{-d}q)=1$ (`split_prime_jacobi_neg_d` porte sur un premier auxiliaire `q0 D`). Conclusion ⟦I⟧ de E47 inchangée.
+
+**B (réécriture, exposants $a<t$).** Chaîne lue : `exists_taylorWilesPlaces_hasRootChain` → `exists_isPrimeTriangle` → `mul_prod_pow_sub_pow_dvd` ($n\prod_{k\ne a}(u^a-u^k)\mid\ell^{yh}$ si $t+2\le y$, $n\mid\ell^{3h}$) → champ `prod_dvd` → `ribet_columns`, qui pose $\chi_e=\chi_{\rm cyc}^{-e}$ et en tire `h_sep` → `exists_isCommonRibetElement_addVal_le`, avec la forme par blocs `fromBlocks T 0 0 (diagonal χ)`. L'interprétation de E48 (séparation des caractères diagonaux par un seul élément) devient un constat.
+
+Limites : A, suivi textuel, pas de réélaboration, $\log b\lesssim L$ non lu ; B, preuve de `exists_isCommonRibetElement_addVal_le` non lue ; origine de l'exposant $tr$ dans l'archive non lue.
+
+## E50. Trois lectures avant intégration (énoncés lus ; preuve lue par étapes nommées pour (b))
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 10.18.
+
+**(a) Réécriture.** `exists_isCommonRibetElement_addVal_le` : représentation par blocs $\rho\oplus\mathrm{diag}(\xi_e)$, hypothèse $\prod_{k\ne e}(\xi_e(a)-\xi_k(a))\mid C$, conclusion : élément de Ribet commun de valuation $\le b_0+\sum b_e+t(\dots+2\lvert s\rvert v(C))+(\lvert J\rvert+1)v(C)$. La constante de séparation entre linéairement dans le dénominateur.
+
+**(b) Archive.** L'exposant $tr$ : dans `NewPrime.FormVanish.two_mul_values_eq_zero` (seul référent de `exists_eps_eq_pow_nu`), l'autodualité conjuguée a pour multiplicateur $\chi=\varepsilon^t$ (`sd`, `hχ`), et $(\chi(g_0)^r-1)$ tue les valeurs de la forme bilinéaire des cocycles. $tr$ = multiplicateur fois rang. ⟦I⟧ puissance $r$ = déterminant ; étape `key` non lue. Le lien avec les $t$ caractères de la réécriture reste non établi.
+
+**(c) Archive.** `lenA` : aux premiers décomposés, seules les places de `Decl.col` coûtent, $(2\deg\lambda\cdot m+1)\,e_A$ ; conjecture de E44 confirmée. `primeClass` : six classes, `ramQ` testée avant le symbole de Jacobi ; `SplitRowPrime` écarte nommément $l=q$, $l=d$, $l=g_k$ ; `dcOf` = `allRows` hors `SplitRowPrime`. L'exclusion de $q$ des colonnes est définitionnelle. Que la voie par colonnes fonctionnerait en $q$ reste ⟦I⟧ (E45, E47, E49).
+
+Limites : (b) étape `key` non lue ; (c) aucune réélaboration.
+
+## E51. Le trou sur Ш par la route courte (réécriture ; énoncés et définitions lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 11.
+
+Chaîne à référent unique du théorème C (`integral_forms_long`) à `exists_ellVal_le_and_diagOp_mem_ellIntegralForms`. Deux branches :
+
+- **Ribet** (`ribet_columns`) : la représentation d'un relèvement est réductible ($\operatorname{tr}u=\psi\operatorname{tr}R+\sum_{e<n-r}\chi_{\rm cyc}^{-e}$) ; conclusion : élément de Ribet commun $d$ avec $v_\ell(d)+2v_\ell(G)\le\texttt{sel}+2(n-r)\texttt{ram}+r\cdot\texttt{localDefectBound}+\texttt{denominatorError}$. Trois lots : Selmer cristallin du bloc, `shaOdd` des torsions de Tate, perte locale (`Lift.dualDefect`).
+- **Torsion** (`exists_mFoldTwist_hasDivisibleSelmerLengthLe`) : $\texttt{sel}\le\texttt{twistError}=(4f+3)\,r\,v_\ell(G)+2^{-\ell}$. Quatre étages : `SelmerDatum` et son invariant β (congruences vers la duale conjuguée, termes locaux) ; premiers liés ; polynômes de torsion (`TwistPolynomials.length_le`) ; racines de l'unité valables pour les $m$ premières puissances (`exists_rootsOfUnity_ellVal_eval_le`).
+
+**Borne de type Ш** : `exists_length_shaOdd_le`, $X\le2^{4(N+t+3)^{27}}h(E)$, par Stickelberger (`OddPart.*`) et le nombre de classes ; partie impaire seulement ; uniforme en $e$ et ℓ.
+
+Limites : aucune preuve longue lue (premiers liés, défauts duaux, attachement des représentations, systèmes de Stickelberger pour les valeurs $L$). Le rapprochement avec `TwSys.ThmC` de l'archive est ⟦I⟧.
+
+## E52. Origine de l'ensemble exceptionnel et des fenêtres (archive ; énoncés lus, terme de `Win.exc` lu)
+
+19 décembre 2026. Détail : même note, § 12. Lève la limite de E39.
+
+`shaInv(L₁,l,e)` $=\operatorname{len}\operatorname{coker}((u^e\gamma)^{l^m}-1)$ sur le module d'Iwasawa (`Descends.eq_twLen`), engendré par $R$ éléments sous `Published.FerreroWashington` (démontré dans l'archive : `V.FW.ferreroWashington`) ; $R$ uniforme en $(q,d)$ pour $l=2$ (`baseRk`). `exists_centres_norm` : $R$ centres $s_i$ ; loin d'eux, $\texttt{twLen}\le R(\max(m,j_0)+c+B)$. `Win.exc` : `Exc` = entiers $e\le Z$ à distance $<l^{-\lfloor\log_lZ\rfloor}$ d'un centre, au plus un par centre. `Win.Good` : aucun exceptionnel dans $]x^\eta,x^{C_t}]$.
+
+⟦I⟧ : centres = zéros de la série caractéristique ; la fenêtre exclut les exposants que ni la borne d'Iwasawa ni la borne de `LemmaK` (exponentielle en une puissance de $e$) ne couvrent. `HasMu` signifie « contient $\mu_l$ », non « μ = 0 ».
+
+Limites : preuves de `exists_centres_norm`, `partA`, `partB`, `thmBab_of` non lues.
+
+## E53. L'existence des objets par la route courte (réécriture ; énoncés et structures lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 13. Guide : manuscrit `mjtb49/GRH` (commit `7fcfd68898`, produit par un agent d'IA, non relu) ; chaque point est relu sur `export_short/out_read`.
+
+- `Data P` : 42 champs, tous arithmétiques (échelles, $m$, $r$, un ensemble de places, deux premiers de niveau, un premier $N$, deux entiers algébriques de norme prescrite). Espaces, formes et relèvements sont des fonctions de `D`.
+- `eventually_exists_data` : existence pour tout $x$ assez grand, sans fenêtre ; seule hypothèse arithmétique : des premiers $\equiv1\pmod{M^k}$ dans des intervalles logarithmiques courts (`exists_prime_modEq_one_log_mem`).
+- Théorème B (`enough_forms`) : $D>0$ et $O(\log b)$ translatés remplissent $(1-4/b^2)D$. Squelette : presque-isométrie de $e\circ P$ (défaut $5b^{-4}$) ; second moment $D\sum_g\lVert P^*\rho(g)P\rVert^2\le|\Gamma|(1+9b^{-4})(\dim S)^2$ ; $D\le|\Gamma|\cdot$ degré de Bessel $\cdot$ masse, par égalité des traces de Hecke entre signatures (`trace_heckeOnGood_eq`) ; algorithme glouton (`IsSpread`).
+- Simultanéité : A engendre la source par des formes courtes et entières pour tous les translatés et conjugués à la fois ; B choisit ; C vaut pour toute famille presque pleine.
+- Poids dominés : `star_inequality` 58,1 M ; C 36,3 M (62 %) ; B 0,89 M (1,5 %) ; données 0,17 M ; A 0,11 M (contenu partagé non compté).
+
+⟦I⟧ : le second moment de B tient le rôle du théorème S de l'archive. Limites : aucune preuve longue lue (crible orbital, périodes de Bessel, comparaison de traces, engendrement par formes courtes).
+
+## E54. La réalité des gains par la route courte (réécriture ; énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 14. Guide : manuscrit `mjtb49/GRH`, § 4.1 ; relu sur `export_short/out_read`.
+
+- `gain` est une définition, et $2\sum_p\texttt{gain}(p)\log p$ **égale** la somme de premiers pondérée (`two_mul_sum_gain_mul_log`).
+- `exists_colengthDvd_gaugeLe_compositeLift` : en chaque $p$, sur un sous-module de colongueur $\le\texttt{allowedLoss}(p)\cdot\dim$, tout relèvement composé (toute torsion première à $p$) a une valuation $\ge\texttt{gain}(p)-\texttt{allowedLoss}(p)$. Quatre cas : gain nul ; collisions $\le$ `loss` ; premier exceptionnel (marque pleine, opérateurs de Hecke mis à l'échelle) ; $p=N$.
+- Encaissement : `invGainFactor` $=\prod l^{-\lfloor\texttt{gain}-\texttt{err}\rfloor}\in\mathbb Q$, de norme $l$-adique exacte et de logarithme $\le-\sum\texttt{gain}\log p+\texttt{errorUnit}+b$ ; rationnel, donc commun à tous les conjugués.
+- Poids dominé de l'énoncé central : 1,69 M (2,9 % de `star_inequality`).
+
+⟦I⟧ : schéma de Tchebychev littéral ; la surjectivité à colongueur près des opérateurs de Hecke marqués tient le rôle du rang le long des arêtes de Hecke de l'archive. Limites : le trou correspondant de l'archive n'est pas fermé ; divisibilité des dérivées thêta, opérateurs d'arêtes, bascule et estimation complexe non lus.
+
+## E55. Quatre recoupements de l'esquisse de Rubinstein 1.5.15 (réécriture ; énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `analysis/biblio-grh.md`, § 10.10. Texte : `analysis/sources_externes/rubinstein_outline_v1.5.15/rh-outline.pdf` (61 p., 11/12/2026).
+
+- `New.Data.log_classNumber_le` : $\log h(E)\le x^{30}$, identique à son § 14.
+- `New.CMLattice.chowla_selberg` : $\exists u$ de norme 1 en tout $p$, et pour tout $\sigma$, aire du réseau conjugué $\cdot\lvert\sigma u\rvert^2=\pi e^{\texttt{chowlaSelbergConst}\,d}\cdot2\pi/\sqrt d$ ; conforme à son § 7.
+- `New.Data.IsExceptional` : $\chi_K(p)=-1$, non `IsPlusMinusOneModLifts`, `o₀` impair et $\le$ `ceilLogLifts` ; compatible avec sa définition du § 12, identité des deux formulations non établie.
+- `Behrend.exists_large_sphere` a pour seul référent `New.exists_three_term_free` (poids dominé 13 272) : conforme à « a set of Behrend's type ». Chaîne à référent unique jusqu'au théorème final : `exists_large_isSparse` ← `exists_isSparse` ← `exists_isSparse_of_ranks` ← `IsLargeScale.exists_isAdmissibleData` ← `eventually_exists_data` ← … ← `New.grh` ← `riemannHypothesis`. L'ensemble clairsemé est donc une des données dont E53 lit l'existence.
+
+Concordances avec E51, E53, E54 relevées dans la note. Limites : le reste de l'esquisse n'est pas recoupé (tour de Rallis, domaine de Siegel–Weil, représentations « graines », origine du couplage (12.12) à (12.14)) ; la recompilation avec $Q=1680$ est son affirmation.
+
+## E56. Indice, covolume et inégalité abstraite du théorème C (réécriture ; énoncés et définitions lus)
+
+19 décembre 2026. Détail : `analysis/biblio-grh.md`, § 10.11. Occasion : note de Pratt (`analysis/sources_externes/pratt_grh_from_abc/grh_from_abc.pdf`, 5 p., 4/12/2026) et remarque de Sawin rapportée par Rubinstein.
+
+- `TwistedLattice` : 13 champs. Par torsion $\xi$ : un espace hermitien, une application `lift ξ` ; par $(\xi,\iota)$ : un réseau local sur les $\iota$-entiers, $\iota$ = (premier $\ell$, isomorphisme $\mathbb C\simeq$ `PadicAlgCl ℓ`). Aucun réseau global. `norm_inner_le_one` : le réseau en $\bar\iota$ s'accouple entièrement avec le réseau en $\iota$.
+- `integralVectors L ι` $=\bigcap_\xi$ (torsions permises en $\ell$) des images réciproques de `lattice ξ ι` par `lift ξ`.
+- `IndexLe L y δ` : $\exists e\ge0$, $\sum_{\ell\in U}e_\ell\log\ell\le\delta$ pour tout ensemble fini $U$ de premiers, et pour tout $\iota$ une matrice $u$ avec `Carries` : $\ell^{-e_\ell}\le\lvert\det u\rvert_\iota$ et $u\cdot y\subset$ `integralVectors`.
+- `indexLe_of_colengthDvd` : `ColengthDvd M (integralVectors L ι) ℓ^j` avec $y\subset M$ et $j\le e_\ell$ entraîne `IndexLe`. Un seul sens.
+- `CovolumeLe L y c` : pour tout $\sigma$, $\lvert\det$ `formGram` $\rvert\le e^c$ sur les coordonnées conjuguées de `lift 1 ∘ y`.
+- `covolume_add_index_nonneg` : $0\le c+2\delta+n'(b_{\rm short}+b_{\rm denom})+b_{\rm volume}$, avec `HeightLe b_volume (ι ↦ volume L 1 / volume L (θ ι))` et `volume L ξ` $=$ `normDet (lift ξ)`$^2$. Seul référent : `integral_forms_long`. Poids dominés : 36 658 contre 36 279 722.
+- En-tête de la preuve de `integral_forms_long` : `exists_hasSmallRatios_heightLe_liftDeterminant_div` donne, pour $1\le j\le m$, une hauteur $\le D(fa\log^4b/m-k\cdot$`directionAmount`$)$ pour `liftDeterminant 1 j / liftDeterminant (θ ι) j` ; `mainAmount` $=mk\cdot$`directionAmount` ; `directionAmount` $=\sum_\sigma($`jetSize` $-$ `primeSum`$)$.
+- `star_inequality` : $m\cdot$`totalRemainder` $\le fa\log^5b$.
+
+⟦I⟧ : le contenu de réseau du théorème C se réduit à la formule du produit (0,1 % du poids) ; le terme $Dh$ est la hauteur du rapport des déterminants non tordu et tordus. Limites : réciproque indice-colongueur non cherchée ; suite de la preuve de C non lue ; commentaires de Sawin non lus de première main.
+
+## E57. Le théorème C : assemblage, poids et origine du terme principal (réécriture ; énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 15. Guide : esquisse de Rubinstein 1.5.15, § 14.
+
+- Assemblage de `integral_forms_long` : torsions et rapports à un pas (`exists_hasSmallRatios_heightLe_liftDeterminant_div`) ; formes auxiliaires engendrant la cible, entières après multiplication par $\gamma(\vartheta)$ et de norme $\le\exp(2x_1^2b^2)$ ; hauteur de $1/\gamma$ au plus $m^2tx_1$ ; rapport de la chaîne (`heightLe_chainDeterminant_one_div`) ; formule du produit (E56).
+- Poids dominés sous C (36 279 722) : torsions et rapports 31 444 346 (86,7 %), dont `exists_isRegularFamily` 28 066 124, `Selmer.exists_mFoldTwist_hasDenominatorsLe` 25 436 840, `GaloisRep.sphericalCompat_of_odd` 16 023 511 (44,2 %) ; `heightLe_liftDeterminant_ratio` 2 706 844 ; `Exchange.exchange_identity` 2 171 545 ; formes auxiliaires 1 047 429.
+- `exists_chainDeterminant_one_div_eq` : égalité entre le rapport de la chaîne et le produit des $m$ rapports à un pas, à $\binom m2$ facteurs `quotientRatio` près.
+- `IsComparisonOperator.exists_normDet_sq_mul_det_eq` : $\texttt{normDet}^2\cdot\det(\texttt{liftCompression})=C\,(\texttt{heckeValueProd}(j,\vartheta)/\texttt{heckeValueProd}(j,1))^D$.
+- `exists_heckeValueProd_eq_mul_prod_ratio` (lu dans le terme de `heightLe_inv_heckeValueProd_div`) : $k/2$ paires principales et $5m$ paires ramifiées, au carré. `heightLe_inv_ratio` : hauteur $\le6\cdot$`denominatorBudget` $-$ `directionAmount` par paire principale.
+- Origine de `directionAmount` : taille exacte (`exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`, $\lvert r\rvert\le4f$) moins divisibilité plafonnée (`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`, `sum_localPrimeSumTotal_mul_log_le`).
+
+⟦I⟧ : C exige une borne **supérieure** de divisibilité pour un relèvement explicite depuis $U(1)$, là où A exige une borne inférieure ; $h$ est la différence de deux quantités connues exactement, d'où son annulation. Limites : aucune preuve lue sous ces énoncés ; `SphericalCompat`, `IsMainPair`, `ClearsProjection`, `liftCompression` non lus ; pendant dans l'archive non cherché.
+
+**Commentaires de Sawin** : non retrouvés. Essais : cinq recherches web, une page de forum (rstation.ai, post 103, lue en partie par un sous-agent), les sources LaTeX de l'esquisse (versions 1.5.13 et 1.5.15), qui citent « comments in an online discussion » sans adresse. La remarque reste de seconde main.
+
+## E58. Le bloc galoisien du théorème C et la théorie de Hodge $p$-adique (réécriture ; énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 16.
+
+- `GaloisRep.SphericalCompat` : existence d'une représentation attachée à toute forme propre, et compatibilité aux places sphériques (bonne, sauts `jumps κ N`, polynôme de Hecke annulant le Frobenius). `Attached` : attachement approché, à $\eta$ près pour tout $\eta>0$, sur presque tous les Frobenius.
+- Chaîne : `sphericalCompat_of_odd` 16 023 511 (44,2 % de C ; 27,6 % de `star_inequality`) ← `sphericalCompat_of_split` ← `exists_rep_of_cuspidal_type` ← `exists_padicRep_of_cuspidal_type_at_embedding` ← `exists_padicRep_of_pel` 14 837 590 ← `Variety.Model.exists_galois_rep` 6 980 000, `ThetaNull.nonempty_universalFamily` 1 245 776, `Variety.exists_model` 490 802.
+- Tous rangs : `exists_attached_mul_prod_X_sub_C` ($n+t$ impair, facteurs $X-c_l$).
+- Hodge $p$-adique construite dans le projet (`Period.Ainf`, `BPlus`, `Bmax`, `IsCrystalline := IsAdmissible ρ ⊤`). Entrées : `Variety.ellAdicCohom.isCrystalline_and_linearFrob_rel` (519 385) ; `Variety.Model.jumpsRelAt_of_isEigenQuotient` (1 710 165) sur `ellAdicCohom.woods_hole` (1 105 097) ; `Period.isCrystalline_of_trace_limit`.
+- Usage pour Ш : `Lift.uniform_period_bound` (élément $a$ indépendant du réseau) et `Selmer.IsConjSelfDualOfLevel.inClass_localLattice` ; `IsCrystalline` a 35 référents.
+
+⟦I⟧ : la perte locale en $\ell$ est bornée parce que la condition locale est cristalline à sauts bornés, avec des périodes à dénominateur uniforme. Limites : aucune preuve lue ; lien `uniform_period_bound` ↔ `localDefectBound` non suivi ; rien de comparé à l'archive.
+
+## E59. L'existence dans la preuve d'origine : trois étages, un faisceau (archive ; énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 17. Outil : `domsub.py` du scratchpad, étendu à `analysis/decl_domtree.tsv.gz`.
+
+- Sommet : `allChi` 1 057 828 107 ; `everyCharacter_of_row` 816 218 138 ; `every_character_of_theta_integrals_local_matching` 441 562 352 ; `nonempty_hyps_definite_side_of_closed_bound` 381 136 356 (36,0 %) ; mécanisme `every_character_of_green_v_win` 16 637 584 (1,6 %) ; `vwin_of_row` 87 475 880 ; ligne `galoisLocalGlobalStrong_recParameter` 67 231 355.
+- Hypothèses du théorème : `UnitaryGroupThirdPlaceHypotheses` (60 champs, fournie par `published_results_eigen` à partir d'`OpenLiteratureStatements`), trois énoncés thêta, `CovolumeBoundOfX`, `RecTExists`, lien `BoundAtTwoThreeFamilyFonAlt`.
+- 48 093 enfants directs ; 22 de poids ≥ 1 M portent 268 004 275 (70 %).
+- Étages : `open0_of_unitary_group_hypotheses` 24 387 810 (`OpenParameterStatements`, 12 champs) ; `ontoX_and_lamLow_of_unitaryGroupHypotheses'` 30 848 972 ; `hypotheses_nonempty_of_unramified_exponents_alt` 160 181 750, dont `large_unramified_exponent_bundles_exist_alt` 72 839 993, `allRows_of_open0_alt` 37 459 903 (`AllRowsAlt`, 26 champs homonymes de `HypsAlt`), `UT.GalC.final_alt_alt` 26 454 770 (`NLink.Final.mainTheorem`).
+- `BundleCondition` : 7 champs (`R`, `S`, `P`, `pin`, `DH`, `C`, `B`).
+- Galois : `Geo.geoOne_holds` 58 558 127, rang impair, type en $w_0$, modèle PEL, Lefschetz, comparaison cristalline ; pendant de `exists_padicRep_of_pel` (14 837 590) dans la réécriture.
+
+⟦I⟧ : l'existence simultanée est une seule construction (un faisceau), les certificats en sont des propriétés. Appariement par rôle avec `Data`, A, B, C : § 17.5. `LinkIRR` non apparié.
+
+## E60. Le couplage et la rampe sur l'export (réécriture ; définitions et énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 18. Guide : esquisse de Rubinstein 1.5.15, (12.12)–(12.14).
+
+- (12.12) ↔ `IsResolution`, `IsResolution.sum_smul_linearSeries`, `Parameters.IsResolutionProduct`.
+- (12.13) ↔ `coupling`, `couplingSum`, `Parameters.partner` $=(-p^e)\cdot\tau$, `piPrimeInt_dvd_sum_linearSeries_sub_coupling` ; forme normale `HasNormalForm`.
+- (12.14) ↔ `Data.localPrimeSum` (rampe), `Data.partnerMinTerm` (minimum), identité `Data.mul_sum_weight_sub_localPrimeSumTotal` ; `primeSum_eq_sum_localPrimeSum`.
+- Coût : `CongruenceChoice.cost`, `exists_congruenceChoice_cost_eq_and_covers`, `exists_newDirection_dvd`.
+- Plancher (A) : `Data.le_divisibilityBound` ← `IsWeakChainDatum.gaugeLe_restrictedChain_*`. Plafond (C) : `CMLattice.LeastValLE`, `leastValLE_partnerDegree_of_isCouplingFamily`, `IsCouplingFamily.isLowestTerm_pderiv_couplingSum` (coefficient unité) → `leastValLE_six_of_isCouplingFamily` → `Data.leastValLE_twelve_of_lt`.
+
+⟦I⟧ : plancher et plafond sont deux lectures de la même forme normale. Limites : `HasNormalForm` pour les thêta du projet non suivi ; aucun pendant trouvé par noms dans l'archive (non conclusif).
+
+## E61. `IsTiedPrimes` contre `TaylorWilesPlaces` ; plafond dans l'archive (énoncés lus)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 19.
+
+- `Selmer.IsTiedPrimes` (8 champs) sert `exists_twistPolynomials` → `exists_anticyclotomic_twist` → `exists_mFoldTwist_hasDivisibleSelmerLengthLe`.
+- `Patching.TaylorWilesPlaces` (3 champs, $m\mid q-1$) sert `exists_ellVal_le_and_diagOp_mem_ellIntegralForms` (3 226 288) → `exists_linearMap_eq_smul_mem_integralForms` → `exists_operator_ellVal_le_liftValuationBound` → `exists_operator_det_clearingBound` → `denominatorLe_clearingBound`.
+- Réponse à la question laissée ouverte après E51 : les relations de type Taylor–Wiles de l'esquisse sont les secondes, non les premières. Aucune entrée antérieure n'affirmait le contraire.
+- Archive : `Formalism.ExponentWindows.E.LevelData.Partner` est une autre notion (chemin `theorem_E_final_form` → `crystalline_lifting_second_form` → `Ln03.local_theorem_of_inputs`). Plafond de divisibilité : non trouvé ; par rôle, la cible y est minorée par Arakelov (E21).
+
+## E62. La comparaison cristalline de la réécriture (définitions et énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 20. Guide : manuscrit `mjtb49/GRH`, ch. 17.
+
+- Cohomologie : `Variety.H N F n := Ext^n(N, F)` de foncteurs abéliens sur des anneaux test ; `ellAdicCohom` en dérive. Pas la cohomologie étale des schémas.
+- Périodes : `Ainf = W(OFlat)`, `mu = [ε]−1`, `xi`, `Amax` (complété de $A_{\inf}[X]/(pX-\xi)$), `Bmax` ; `CrysPeriodAlgebra` ($p^3\mid\mu$ ; $\mu$ inversible dans $B_{\max}$) ; `IsAdmissible`, `IsCrystalline := IsAdmissible ρ ⊤`, `IsCrystallineUpTo`.
+- Étapes et poids : `proper_base_change` 324 414 ; `isAcyclicOnPerfect_almostCoeff` 252 818 ; `finite_and_primitive_comparison` 51 213 ; `compatibleRootsAreLines_crysTest` 120 930 et `_padicTest` 65 520 ; `hasCrysComparison_chart` 314 352 (par `hasCrysComparison_of_etale`, `_of_witt`, `exists_etale_lift`) ; `mem_of_isClosedClass_of_isCharting` 266 396 ; `span_range_crysComparison_pull_eq_top` 384 303 ; `isCrystalline_and_linearFrob_rel` 519 385.
+- Énoncé final : `CongruenceRelation` (identité entre points de la fibre spéciale) + `IsWeilPair` ⟹ cristallinité et relation $\sum m_i(u_i^*\otimes B_{\max})\circ$`linearFrob`$=0$.
+
+⟦I⟧ : tours perfectoïdes sur cartes toriques, menées sur une cohomologie définie pour l'occasion. Total des nœuds cités ≈ 1,4 M (2,4 % de la réécriture). Limites : preuves non lues ; côté archive non lu.
+
+## E63. Forme logique de l'existence d'origine : `LargeBaseCondition` et les deux passes (définitions et énoncés lus)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 21. Corrige le § 17.7 de la note.
+
+- `LargeBaseCondition KP Q R` : implication « à grande échelle, tout cœur $Q$ est $R$ » ; non une existence. `ExBL := ∃R, LargeBaseCondition ∧ ExB (Q' ∧ R) Lk` ; `ExB` : un faisceau par point bon ; `BundleWitness` 16 champs.
+- Contenu existentiel : `HostExW` (hôtes sur un ensemble d'échelles) ; `BaseCond.ex` (base de corps de coefficients contenant tout ensemble fini prescrit) ; `FirstG` (cœur construit, non tordu) ; `ExportF` ; `SecondG` (base agrandie, torsion évitant $A$, cœur construit, tordu partout, bon) ; `classSel` ; `DesignChoices`. `MemberE` = les quatre conditions de retordage. `TwDat` 10 champs.
+- Poids sous `large_unramified_exponent_bundles_exist_alt` (72 839 993) : `exists_baseLattice_of_prime_alt` 48 786 377, dont `sFino_and_secondNo_of_rat_cusp_finl` 28 701 610, `exists_baseLattice_of_pair_alt` 11 066 126, `all_stages_of_specializations_alt` 4 249 693 ; `datExt0_of_hypotheses` 11 014 428 ; `exBL_isLinked_prmR_alt` 4 697 483. Assemblage : `memberE_of_steps2` 2 390 043, `baseCond_KPx` 152 260.
+
+⟦I⟧ : les deux passes de retordage tiennent le rôle des torsions du théorème C de la réécriture, placées avant et non dedans. Limites : preuves non lues ; nœud de 28,7 M non lu ; `KPx` non interprété.
+
+## E64. Nœud de 28,7 M, base, Hodge $p$-adique d'origine ; correction de E58 (énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 22.
+
+- `HeightCounting.Up.sFino_and_secondNo_of_rat_cusp_finl` (28 701 610 ; 1 735 déclarations) conclut `SpectralFiniteness ∧ SecondNonvanishing` ; `SecondNonvanishing` = la `Pass` de la seconde passe. Poids propres : `lam_copy` 5 288 919, `sigSpan_copy` 4 099 232, `heckeTie_of_same` 2 176 473, `goodTw_transfer` 2 039 565, `fullRk_basisOf_transfer` 1 869 439, `same_basic` 1 699 268, `move_xd` 1 660 156, `listPin_copy` 1 398 644 ; quatorze déclarations = 85,7 %. Énoncés de transport sous `HEq`.
+- `Mem.Base` : corps de coefficients `LL` galoisien, sous-corps `Ks ≤ LL0`, racines de l'unité, capitulation (`capit`). `Enl`, `KsExact`, `PrePin` lus. `baseCond_KPx` 152 260.
+- Archive, géométrique : `UT.Ru.crystallineComparison.phiStep` 1 283 373 démontre `Geo.PhiStep` (`CongAt`, `HasRoots` ⟹ `PhiK` : cristalline, polynôme caractéristique de Frobenius divisant une puissance du polynôme des racines de Hecke). Pendant de `isCrystalline_and_linearFrob_rel`.
+- Archive, entier : `BSP.bhattScholzeIntegral` 972 130, théorème sans hypothèse (réseaux cristallins ↔ $F$-cristaux prismatiques, existence et unicité des morphismes) ; sert Wach, Breuil–Kisin, théorème T, borne d'exposants.
+- Décomptes de noms : archive `Prism` 1 669, `BreuilKisin`/`BK` 2 316, `Wach` 1 991 ; réécriture 0, 0, 0, `Kisin` 166, `KummerChart` 1 359.
+- **Correction de E58.** `Lift.uniform_period_bound` a pour référents `isCrystalline_of_trace_limit`, `exists_uniform_trace_sum_eq_jump`, `IsTraceLimit.isKilledBy` : il sert la limite de traces, non le défaut de Selmer. Les bornes de défaut dual viennent de `Lift.KummerChart` (`Selmer.normLength_dualDefect_le_of_isSummandClass` 1 537 010, `…_of_crystallineSizes` 574 900).
+
+⟦I⟧ : le nœud de 28,7 M est un coût de formalisation ; la réécriture supprime l'étage « corps de coefficients » et remplace prismes et Wach par des cartes de Kummer. Limites : décomptes de noms non conclusifs ; `Lift.KummerChart` non lu.
+
+## E65. Cartes de Kummer ; `Prism.Realises`, `Cover.Cong`, `SpectralFiniteness` (énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 23.
+
+- Réécriture. `Lift.Chart` : $W(\mathbb F_{p^f})[[X]]\to A_{\inf}$, $X\mapsto[\varpi^\flat]$, $E=X^e u+p\sim\xi$ (cadre de Breuil–Kisin). `Lift.exists_kummerChart` (70 187) : existence sans hypothèse ; six référents, dont `isCrystalline_and_linearFrob_rel` et `uniform_period_bound`. `JumpLattice.frame_theorem` (55 026) : repère de Kisin (`FrameProperties`, 9 champs).
+- Bornes : `hasCupExponent_sparse_thick` (jamais trois lettres épaisses sur une fenêtre $J$), `hasCupExponent_any_pattern`, `dualDefect_eq_zero_and_dualDefect_le`. Chaîne : → `Selmer.normLength_dualDefect_le_of_crystallineSizes` → `summand_defect_le_at_place` (1 539 347) → `ribet_columns` (2 517 226) → `exists_ellVal_le_and_diagOp_mem_ellIntegralForms`. Perte : `crystallineLoss h b ℓ`.
+- Archive. `bhattScholzeIntegral` → `HWL.exists_hw_fon_cmp_of_integral` → `NLink.exists_setup_large_alt`, `NLinkE.main_alt_alt`. `Ln17.thmB_at` prend `HW`, `F`, `Cm` en paramètres : `path thmB_at → bhattScholzeIntegral` = non.
+- `Prism.Obj` 9 champs (prisme borné), `Prism.FCrys` ($F$-cristal), `Prism.Realises` 4 conditions (réalisation étale sur $A_{\inf}$) : `BhattScholzeIntegral` est l'énoncé publié.
+- `Geo.Cover` 17 champs ; `Cover.Cong` = congruence d'Eichler–Shimura point par point (`PtId`, `AltId`, `Lies`).
+- `SpectralFiniteness` : `ListSt ∧ SatU` ⟹ objet de niveau 3 de mêmes poids, `Kept`.
+
+⟦I⟧ : les cartes de Kummer tiennent le rôle de la chaîne prismes → Wach → théorème B (même combinatoire de lettres épaisses rares, E14). Corrections à E64 : la carte sert aussi l'usage géométrique ; la réécriture ne redémontre pas Bhatt–Scholze ; pendant du théorème T non identifié.
+
+## E66. Relever ou annuler ; le théorème T est le cas modéré (énoncés lus, preuves non lues)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 24.
+
+- Cocycles finis : même définition des deux côtés (`finiteCocycles` ; `crysCocycles`) : $c\otimes1=gx-x$ dans $V\otimes B$.
+- Archive : `LatHom.col F` $=\lg(Z^1_f(T_2)/(F Z^1_f(T_1)+B^1))$ ; `ColLeR` (théorème B), `LiftF F e` (théorème T). Dualité exacte séparée : `Published.BlochKato.IntegralDuality`. Fermetures sous `BlochKatoLocal`, `LocalTateDualityK`, `LocalEulerCharK`.
+- Réécriture : `Lift.Pairing`, `IsCupCoboundary`, `cupOrthogonal`, `dualDefect`, `HasCupExponent`. Raccord : `Selmer.crystallineColength_le_sum_dualDefect` (319 418) : colongueur cristalline des cocycles de Ribet $\le\sum_{v\mid\ell}$ `dualDefect` du dual de Tate. Aucun nom `TateDuality`, `Poitou`, `EulerChar`, `BlochKato` (non conclusif).
+- Théorème T : `ElementDenominator.thmT` (surjection de réseaux potentiellement cristallins, inertie par $\le N$ caractères, $C(HN^2+N^3)<l$ ⟹ `LiftF F (C(Nr'+η(N+r')))`). Pendant : `Lift.hasCupExponent_of_isTameType` (119 027 ; `IsTameType p r N` ; exposant $3r^2(N+1)^2+150(\eta+W+1)$), appliqué aux premiers de niveau par `Selmer.normLength_dualDefect_le_defectBound_of_isTameType` (142 207).
+- Partage commun : non ramifié à lettres épaisses (théorème B ↔ § 23) ; modérément ramifié (théorème T ↔ type modéré).
+
+⟦I⟧ : deux faces d'une même perte, échangées par la dualité locale de Tate. Correspondance terme à terme de $F$ et de la classe $\mathcal Q$ non établie.
+
+## E67. Bloch–Kato local, Tate, Euler : démontrés sans hypothèse ; théorème T aux seuls premiers de niveau (énoncés lus ; trois termes lus, un terme suivi textuellement)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 25.
+
+- `Published.BlochKatoLocal` : théorème `GT.CompanionTheory.Hypotheses₂.BK.blochKatoLocal` (597 605), sans hypothèse ; `Hypotheses₂.BK` est un espace de noms, non la structure conditionnelle.
+- `LocalTateDualityK`, `LocalEulerCharK` : `CompanionTheory.LocalTateOrthogonality.Gcoh.top_tate`, `top_euler`, sans hypothèse, par `GroundTheory.ProfCoh.localDualityHypotheses` et `finite_cohomology_localField`. `GroundTheory.ProfCoh` : 10 089 déclarations, 5 232 133 lignes propres ; `bijective_localDualityPairing` (dualité locale, $r+s=2$), `eulerChar_galois` 232 855.
+- Termes lus en entier : `local_tate_duality_k_of_literature := fun O => Gcoh.top_tate` ; idem `local_euler_char_k_of_open`, `bloch_kato_local_of_literature`. L'hypothèse `OpenLiteratureStatements` est ignorée.
+- Théorème T : référents de `thmT`, `CorollaryALocal`, `Conclusion2`, `admT`, `StepLift`, `NoCutStatement` listés. Seul consommateur de `StepLift` : `Pass.cutBound_of_steps_alt` (85 323), de conclusion `CongruenceAtTypePrimes'`, quantifiée sur $l_i=$ `Host.g H k`, $k\in$ `Fin 2`. Dans le terme (653 490 caractères) : `hLift` lié une fois, appliqué deux fois (`rTwO`, `rDuO`), à l'indice $i$ et à une place de degré 1.
+
+Résultat : les trois entrées locales des fermetures sont démontrées dans le projet ; le théorème T ne sert qu'aux deux premiers de niveau $g_0,g_1$, comme son pendant de la réécriture. Limite : suivi textuel, aveugle au masquage de variables.
+
+## E68. Le couplage dans la preuve d'origine : même forme normale, même plancher, pas de plafond (énoncés lus, preuves non lues ; correction de E60)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 26. Suite de E23, E25, E33.
+
+- Origine : `FGS.Pf.RestSExpA` : à l'échelle $v_p$ ($v_p^{p^2-1}=p$), noyau $=\prod_v\exp(-\tfrac{v_p^{p+1}}p\,\texttt{hhA})\cdot V$, $V$ entière ; `Sys.hhA` $=\sum_su_s\sum_{a,b}S_s^{\,p}S_{s+1}$. Démontré par `Pf.restSExpA_of`, `path` depuis `riemannHypothesis` : oui, 26 étapes. Variantes : `ea_RestSU` (classe A), `ExpansionsMultiply` (par étage).
+- Réécriture : `HasNormalForm` : $F(\varpi\cdot)=W\exp(\tfrac{\varpi^{p+1}}p\,\texttt{couplingSum})$ ; `varpiValuation` $=$ `piPrimeValuation`/(`primeNorm` − 1), soit $1/(p^2-1)$ pour $p$ inerte. Producteur : `Parameters.exists_hasNormalForm` (150 109), par `CMLattice.exists_exponent_tsum` (120 102 ; congruence $\pi\mid Y-Y^q-X$ du paramètre formel, équation fonctionnelle de la série exposante).
+- Plancher : `KerStd.gainA` et `Data.localPrimeSum` ont la même rampe, $\sum_{e\ \text{impair}}(\text{poids}/p^e-\text{capacité au partenaire})_+$.
+- Plafond : `IsUnit`/`Units` absents des six énoncés `RestGcA`, `RestSExpA`, `ea_RestSU`, `ea_BrClass`, `ea_RestSExpV`, `ea_RestGcV` ; dans la réécriture, $l(e,0)$ unité pour $e$ impair. Cohérent avec E21 (Arakelov).
+- `TwV.admissible_at_each_site` (1 892 755) : `AdmAtEnt2 →` en tout site, `FGS.admitted` ; au-dessus `site_cmpLite_siteAdm` 2 903 894.
+
+**Correction de E60.** E60 concluait « aucun pendant trouvé par recherche de noms » : les noms cherchés étaient ceux de la réécriture. Le pendant existe (`hhA`, `RestSExpA`).
+
+⟦I⟧ : même objet, même source (équation fonctionnelle du logarithme de thêta, lemme de Dwork). Limites : positions consécutives seulement dans l'origine ; le cas ramifié n'y est pas cherché.
+
+## E69. Gains d'origine : exposants impairs, admissibilité déchargée, recherche bornée d'un plafond (énoncés lus ; un calcul à la main)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 27. Suite de E68.
+
+- **Exposants impairs.** `Sys.sSA` : $S_s=\sum_l(-1)^lX_{s-2l}^{p^{2l}}$ (coordonnée de Lubin–Tate de hauteur 2 ; `G7.lgF`). Calcul modulo $p$ : $S_s^pS_{s+1}$ se développe en monômes $(X_{t-e}^{p^e}X_t)^{p^i}$, $e$ impair : le monôme de `couplingSum`. `Pf.RestBeta` : $\beta\simeq c\,A-\sigma(c)A'$, `G7.Aser` $=\sum_{i\le j}x^{p^{2i}}y^{p^{2j+1}}/p^{i+j+1}$.
+- **Admissibilité.** `AdmAtEnt2` (cinq hypothèses ⟹ `FGS.admitted`) ⇐ `CM2` ; `CurveEx` ⇐ `CM2`, `CM3`. `CM2` (bon modèle de la courbe CM en $l\ge5$, $l\nmid d$) ⇐ `Published.GlobalArtinReciprocity`, démontrée sans hypothèse (`CompanionTheory.FamInh.globalArtin`). `CM3` (isomorphisme avec Lubin–Tate aux inertes) : `HondaCM3.cm3`, sans hypothèse. `servH_row` : six hypothèses ; `servH_row_of_artin` : une seule.
+- **Plafond.** Balayage 1 : 530 déclarations (norme + coefficient de série + `PadicComplex`), 48 théorèmes retenus, aucun ne minore un coefficient du noyau en fonction du gain. Balayage 2 : 163 référents des prédicats d'intégralité de FGS, six clauses d'unité ou de non-nullité, toutes en hypothèse. Témoin sur la réécriture : 13 minorations trouvées, dont le plafond.
+- **Outil.** `revindex.py refs` tronque à 25 référents par nom. Les listes « (n) » des entrées antérieures sont exactes, les lignes affichées peuvent être partielles quand n > 25.
+
+Limites : énoncés mentionnant directement les constantes ; pas les valuations ; calcul des exposants non confronté à un lemme.
+
+## E70. Preuves de la forme normale et du plancher : squelettes lus des deux côtés (énoncés des lemmes et lemmes appelés)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 28. Suite de E68, E69.
+
+- **Réécriture, forme normale** (6 étapes) : $\theta(\pi z)=\theta(z)^qR(x)$ (`exists_rescale_theta_eq_pow_mul_aeval`) → $qL-L(\pi\cdot)=\pi H$ → composante de degré $\equiv p+1$ mod $q-1$, $\exp(L'-L)$ entière → équation pour $L'$ → mise à l'échelle, $\Xi\equiv l\sum(X^{p^e}X)^{p^i}$, $l$ unité (`norm_coeff_exponentSeries_eq_one`) → plusieurs variables (`IsResolution`, conjugaison∘Frobenius = partenaire). Pas de lemme de Dwork (noms : 0 ; lemmes appelés : aucun).
+- **Archive, forme normale** (5 étapes) : bi-extension (`Th1.D.b0`) → lemme de Dwork à plusieurs variables (`G7.dwork_multivariable`, démontré) → classification `G7.Top.betaIsG` (154 203 ; `LemmaOne` : logarithme et quasi-logarithme) : $\beta\simeq cA-\sigma(c)A'$, $|c|\le1$ → `TwoSumsCondition` → `restSExpA_of`.
+- **Plancher.** Réécriture : changement de direction qui tue le couplage, gain = déterminant (`exists_newDirection_dvd`, `norm_jet_columnDetProd_subst`). Archive : classe $F=\sum p^{-i}h^iU_i$ (`G7.ThmSUniform`), puis borne de jets (`kernel_a_one_generic`, non lu).
+- **Cause de l'absence de plafond** : la classification de l'archive vaut pour tout $\beta$, d'où $|c|\le1$ ; la réécriture calcule un coefficient de thêta, d'où une unité.
+- **§ 27.1 confronté** : `C_dvd_pow_sub_primePowerSeries_odd_mul_even` (réécriture) énonce le développement impair × pair.
+
+**Correction de E68.** « Même source (équation fonctionnelle, lemme de Dwork) des deux côtés » : faux pour la réécriture, qui part de l'identité de multiplication complexe et n'emploie pas le lemme de Dwork ; l'archive part d'une bi-extension et d'une classification.
+
+Limites : aucun raisonnement interne aux termes ; plafond et cas ramifié de la réécriture non lus à ce niveau.
+
+## E71. Plafond de la réécriture, comptage de l'archive, entrée de l'archive (squelettes lus)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 29. Suite de E70.
+
+- **Plafond (réécriture).** `IsCouplingFamily` : exposants impairs, non-collision des partenaires. `isLowestTerm_pderiv_couplingSum` : plus bas terme $\bar l(e_\tau,0)X_\tau^{p^{e_\tau}}$. `norm_coeff_pairExponent` : égalité $|\prod n!|\cdot|\text{coeff}|=|\kappa|^{\sum j}$, $\kappa=\varpi^{p+1}/p$. Le plafond est la norme exacte d'un coefficient.
+- **Comptage (archive).** `G7.KernelValuationBoundUltrametric` : classe `InClass p (hhS u)` ⟹ jets de cadre de norme $\le p^{-\texttt{excessGain}}$ ; `excessGain` $=\sum_s\sum_{e\ \text{impair}}(\alpha_s/p^e-\mathrm{cap}(s+e))_+-$ perte. Squelette : `charge_exists` (chaque facteur de $h$ porte une charge $(s,e)$, $e$ impair), `level_le` (budget à la source), `excessGainBound`.
+- **Entrée (archive).** `Th1.D.FAux.ffs` : $\beta_0=$ cobord de `phFF` $=-\log\sigma(\varepsilon\,\mathrm{lg}X)+\tfrac{s_2}2(\varepsilon\,\mathrm{lg}X)^2-\dots$ ; hypothèses `CurveExponentCoboundaryCocycle` et `NormRel` ($\varphi([\alpha]X)\simeq\alpha\sigma(\alpha)\varphi(X)$ pour les unités $\alpha$). `Th1.D.b0` n'est qu'un changement de coordonnées.
+
+**Correction de E70.** « Archive : bi-extension → … » : l'entrée géométrique est `ffs` (logarithme de sigma, relation de norme), non `b0`. Les deux preuves partent donc du même objet et d'une relation de norme sous la multiplication complexe ; elles diffèrent par l'élément ($\pi$ contre les unités) et par ce qu'elles en tirent.
+
+Limites : squelettes ; preuves de `NormRel` et du cocycle non lues.
+
+## E72. Fin des squelettes du trou 2 : relation de norme et bi-additivité (archive), six copies et cas ramifié (réécriture)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 30. Suite de E71.
+
+- **Relation de norme (archive), quatre marches.** `CurveNormEndomorphisms.curveNorm` : pour un endomorphisme $\alpha$ de la courbe, $|\alpha|=1$, noyau entier, $\alpha(\alpha-\bar\alpha)s_2=\sum x(P)$ ⟹ $\varphi([\alpha]X)\simeq\alpha\bar\alpha\varphi(X)$. `NRDense_of` (20 332) : pour $\alpha=m+n\omega_K$, $l\nmid N\alpha$ (hypothèses `CM4`, `SqrtKur`). `NormUnits` : passage à l'adhérence. `SecondLevelOfNorm` : `F2`, puis `NormRel` pour tout $\alpha$ entier.
+- **Bi-additivité (archive).** `first_level_curve_holds` (13 717) par `Th1.B.f1O : LogSigmaPullbackCocycle` (22 592, énoncé non lu) et `transport_first_level`.
+- **Six copies (réécriture).** `exists_prod_rescale_rescale_thetaProd_eq` : $\prod_{c<6}\Theta(\delta_c\varpi\cdot)=U$ entière, $\delta_0=1$ ; seule la copie 0 porte la seconde variable (`couplingSubst`).
+- **Cas ramifié (réécriture).** $\Xi\equiv l(Y^2-\tfrac12X^2)$ ; tous les exposants $e\ge0$ ; pas de clause d'unité ; le plafond suppose $p$ inerte.
+
+**Nuance sur E71.** « $\pi$ contre les unités » décrit le point de départ : `SecondLevelOfNorm` donne aussi à l'archive la relation pour les non-unités.
+
+Limites : squelettes ; `LogSigmaPullbackCocycle`, `IsEndoCurve`, origine des $\delta_c$ non lus.
+
+## E73. Trou 3 : squelettes des deux bornes de Ш ; les deux « théorèmes C » terme à terme
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 31. Suite de E51 et E52.
+
+- **Réécriture** (`exists_length_shaOdd_le`, 321 164). Composantes par caractères ; `IsStickelbergerBound N e X` (deux champs, lus) ; $4X^2$ tue chaque composante impaire (sommes de Gauss, réciprocité) ; la longueur vient de points détecteurs, $v_\ell(X)+1$ par composante pour $\ell>y^2$, par `exists_isKolyvaginSystem` (54 268). **Corrige E51** : pas « Stickelberger et nombre de classes » seulement.
+- **Archive, tour** (`FW.ferreroWashington`, 338 640). `stickH`, `nonvan` (appelle `sinnott`), `memZ`, `core`, `amb`, `reflOdd`. Centres : `lift`, `detBound` (déterminant $R\times R$).
+- **Archive, petits exposants** (`ZK.lemmaK`, 941 905). $\log\#H^2(\mathbb Z_\ell(e+1))\le(2D)^{(2en)^{C}}$ : **E52 l'écrivait avec un logarithme de moins.** 21 étapes ; `STors` porte sur la torsion de l'homologie de $\mathrm{GL}_{4E+6}(\mathcal O_L)$. Hypothèse `BOdd` (rang $\le r_2$ en degré impair) démontrée : `KB.bOdd_zk` (1 640 804), par opérateurs de Hecke.
+- **Théorèmes C.** Archive : un coefficient de degré borné de tout relevé de $\det\Phi$, de valuation $\le v(\ell^\nu)$. Réécriture : un point où $v(P_i)\le\beta_i+s_0r$. Budget mesuré des deux côtés par un élément $g_0$.
+- `path riemannHypothesis →` `ZK.lemmaK` OUI (20), `KB.bOdd_zk` OUI (20), `FW.sinnott` OUI (44), `FW.stickH` OUI (42).
+
+⟦I⟧ Sinnott, Soulé, Borel : identifications de méthode, non lues dans les énoncés (seul `sinnott` est un nom de l'export).
+
+Limites : squelettes ; quinze étapes du lemme K, `tc`, `exists_detecting_points_cocycles`, `Start`/`Grow`/`Step` non lus ; défaut local inchangé.
+
+## E74. Trou 1 : squelettes de l'existence, des deux côtés
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 32. Suite de E58, E59, E63.
+
+- **Réécriture, données** (`eventually_exists_data`, 168 837). Quatre lemmes : ensemble sans relation courte (`exists_three_term_free`, par une somme de carrés) ; tiroirs sur les classes d'idéaux (`exists_ne_isPrincipal_mul`) ; premier $\equiv1\pmod4$ comme norme ; premiers en progression à logarithme prescrit (58 484, dérivée logarithmique de fonctions $L$ près de 1).
+- **Réécriture, théorème B** (891 044). Le poids est le second moment sur un groupe résiduel (824 546) : éléments ouverts (crible, grosse cellule, 746 214) et non ouverts (positivité, 55 327).
+- **Archive, `DesignChoices`.** Les quatorze clauses sont arithmétiques : paire $(q,d)$ avec conditions de résidus jusqu'à $x^{\varepsilon/5}$, cardinal de `TT`, masse des mauvais sommets, taille du code, constante de Minkowski, caractères modérés distincts, sommes de caractères. Pendant de `Data`.
+- **Archive, hôtes.** `DesignChoices` est conditionnel à `HostExW` ; `Scales la` a un champ `windows` ($[Y,Y^{la}]$) ; `supplyChi : VWinAt ψ 401 → HostExW (3/2) …` (2 447 994) ; la conclusion de `supplyOfAdm` contient `VVle`.
+- **Archive, étages.** `Has3`, `Has4` : non-vacuité de `Lv3`, `Lv4`, couches d'une même construction.
+- **Archive, 2 et 3.** `BoundAtTwoThree` : la borne de `KillAt` plus `midF` $=C\,f\,m\,b\log x+C\,x^C\,\texttt{large₂}^2$ ; producteur `at23_family_alt` sous `Hypotheses₂`.
+
+Limites : squelettes ; `BoundsAtX`, `GoodAllFor`, `HostGood`, emplacements des étages, lemmes « prints » non lus ; absence d'un cas à part en 2 et 3 dans la réécriture non cherchée.
+
+## E75. Six points laissés ouverts par E73 et E74
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 33.
+
+- **Défaut local.** Réécriture : un énoncé par place pour tout ℓ (1 537 010), branches cristalline (574 900, cartes de Kummer) et modérée (142 207) ; `crystallineLoss` $=v_\ell((2b)!\cdot\prod a^{h^3})$. Archive : `theoremB_closing` (4 257 653), `TheoremTClosing.main` (4 303 690, modules de Breuil–Kisin d'après les noms).
+- **Théorème C d'origine.** `SelPoly` : la longueur de Selmer tordue **égale** la valuation de $F(u-1)$. `TwistChoice.exists_level` (71 553) passe d'un coefficient borné à une valeur bornée en $\zeta^{\ell^{e_q}}-1$. Confirme le ⟦I⟧ de E73.
+- **Caractères de l'hôte.** `GoodFor Q χ` : pas de zéro pour $\operatorname{Re}s>1-1/400$, $\lvert\operatorname{Im}s\rvert\le Q$ ; `Boxes_at` le demande pour six caractères réels, à hauteur $8X_1$ ou $8X_1X_2$, $X_1=\exp(x^{\varepsilon/5})$.
+- **2 et 3, archive.** `RowOnAt L ρ Q 6000 30000` ; lemmes de la voie des petits premiers.
+- **2 et 3, réécriture.** Pas de cas à part : énoncés pour tout ℓ ; balayage de 4 927 théorèmes (52 retenus, aucun n'isole 2 ou 3 dans la chaîne) ; les petits premiers paient par $v_\ell((2b)!)$ et $v_\ell(\#\prod\mathrm{GL}_{rt}(k_v))$.
+- **Kato.** Espace `UpperTheory.V.Z.Kato` (1 391 déclarations) ; `katoTwoW_of_printsH` (11 773 628) : annulation du Selmer de Bloch–Kato d'une représentation de rang 2 attachée à une forme de poids $2e+1$. Un seul référent par étage jusqu'à `allChi`, par `vwin_of_hypotheses_H_E_alt` (78 604 756) : Kato sert à l'énoncé de fenêtres, 15 % de son poids.
+
+Limites : squelettes ; balayage borné (cinq espaces de noms, constantes jusqu'à 13) ; existence de la paire non suivie.
+
+## E76. Trois preuves lues en entier (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 34. Première lecture de termes de preuve, et non de squelettes.
+
+- **Méthode.** Le bruit de normalisation arithmétique fait l'essentiel de la longueur ; filtré par `tools/squash.py`, `Win.window1` passe de 166 153 à 5 918 caractères.
+- **`Th1.D.norm_units_alt`.** La relation de norme est une condition fermée en $(a,\sigma a)$ ; σ est continue ; un fermé contenant $S$ contient son adhérence. Le contenu est dans `logNormClosed'` (non lu).
+- **`Win.window`, `window1`.** Passage aux logarithmes, puis récurrence sur $R$ : si un point exceptionnel est dans $]U/(2B),U]$, on l'ôte et on descend à $U/(2B)$ ; sinon $y=U/2$. Tiroirs par descente ; d'où $J=2^{R+2}(C_t/\eta)^R$.
+- **`PropA.lift`, `detBound`, `detFactor`, `ball`, `helly`.** $\operatorname{coker}(cg-1)$ est un quotient de $\operatorname{coker}(cS-1)$ pour une matrice $S$ relevant $g$ ; $\det(cS-1)=\prod(cz_i-1)$ ; pour chaque valeur propre $z_i$, un centre $s_i$ commun à des boules ultramétriques qui se rencontrent deux à deux, par compacité.
+
+**Lève le ⟦I⟧ de E52**, avec une nuance : les centres sont attachés aux valeurs propres d'un relèvement matriciel de γ, qui dépend d'un choix ; ce ne sont pas les zéros de la série caractéristique, et leur nombre est le nombre de générateurs.
+
+Limites : six lemmes appelés lus par leur énoncé ; blocs de normalisation non lus.
+
+## E77. Trois preuves lues en entier (réécriture)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 35. Sept déclarations lues en entier, filtrées par `tools/squash.py`.
+
+- **`OddPart.length_le_of_detecting_points`.** L'évaluation aux points $q_i$ plonge $Z$ dans le noyau de $\operatorname{diag}(n_i)$ sur $(O/p)^m$ ; longueur $\le v(\prod n_i)$. Pendant de `PropA.lift` (E76).
+- **`exists_three_term_free`, `eq_of_add_mul_eq_of_sum_sq_eq`.** Sphère de Behrend de Mathlib dans $[0,H[^n$, écrite en base $LH$ ; pas de retenue car $\alpha+\alpha'\le L$ ; puis $\alpha\alpha'\sum(u-w)^2=0$ sur une sphère. **Lève le ⟦I⟧ de E74** (« c'est Behrend »).
+- **`IsSpread.exists_few_le_finrank_iSup_range`** et ses trois lemmes. Formule du rang ; un pas multiplie la codimension par $1-\rho$, $\rho=2\dim V/(5\dim W)$, tant qu'elle dépasse $16\varepsilon\dim W$ ; itération avec $1-\rho\le e^{-\rho}$ ; $l=\lceil\log\frac1{16\varepsilon}/\rho\rceil$. $\rho\le1$ est tiré de l'hypothèse elle-même.
+
+Tailles : après filtrage, 4 à 8 milliers de caractères par preuve (tableau au § 35.4).
+
+Limites : trois lemmes appelés lus par leur énoncé ; une identité auxiliaire et les inégalités numériques refaites à la main, non lues dans les blocs ; aucune preuve arithmétique lue en entier.
+
+## E78. Deux preuves lues en entier : tiroirs sur les classes, transport de la relation de norme
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 36.
+
+- **`exists_ne_isPrincipal_mul`** (réécriture). $h+1$ couples $(I_i,J_i)$ de produit principal ; deux $I_i$ dans la même classe ; donc $I_iJ_j$ principal avec $i\ne j$.
+- **`Th1.D.transport_norm_relation`** (archive). Avec $N=\alpha\sigma(\alpha)$ et $\lambda=\varphi-\varphi_E\circ\theta\simeq0$ : $\lambda\circ[\alpha]\simeq0\simeq N\lambda$ ; $(\varphi_E\circ\theta)\circ[\alpha]=\varphi_E\circ e_E\circ\theta\simeq N\varphi_E\circ\theta$ ; somme.
+- **`Th1.D.simeq_fixed`** (archive). $f\simeq0$, $\lvert c\rvert\le1$, $\sigma c=c$ entraînent $cf\simeq0$, par le critère de Dwork : $(cf)^\sigma(X^l)-l\,cf=c\,(f^\sigma(X^l)-lf)$.
+
+⟦I⟧ La forme « norme » du multiplicateur vient de là : $\simeq$ n'est stable que par les scalaires fixés par σ, et $\alpha\sigma(\alpha)$ l'est dès que $\sigma^2\alpha=\alpha$.
+
+Limites : dix lemmes appelés lus par leur énoncé, dont le critère de Dwork ; trois blocs de normalisation non lus.
+
+## E79. Le critère de Dwork lu en entier (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 37. Douze déclarations lues en entier, filtrées par `tools/squash.py`.
+
+- **Énoncé** (`G7.dwork_multivariable`, poids dominé 20 367) : pour Ψ sans terme constant, $\exp\Psi$ entière $\iff$ $\Phi\Psi-p\Psi$ a tous ses coefficients de norme $\le1/p$, avec $\Phi f=f^\sigma(X^p)$. Seule hypothèse sur σ : $\lvert\sigma a-a^p\rvert\le1/p$ sur la boule unité.
+- **Squelette.** $\Phi F=F^p\exp D$ avec $F=\exp\Psi$, $D=\Phi\Psi-p\Psi$. Direct : $F^p-\Phi F$ petit, division par l'unité $F^p$, puis logarithme. Réciproque : exponentielle, puis le lemme de Dwork proprement dit (`int_of_frob`).
+- **`int_of_frob`.** Récurrence sur le degré : $pF-(Y+pT)$ commence en degré $d+1$, avec $T$ la partie de degré $<d$ et $Y$ petit ; donc $pF_m=Y_m$ et $\lvert F_m\rvert\le1$.
+- **Congruence de Frobenius** (`frob_congr`, 4 883) : seul endroit où sert l'hypothèse sur σ ; réduite aux sommes finies de monômes.
+
+C'est la preuve classique, degré par degré. Le plus long terme (`int_of_frob`) passe de 173 426 à 16 864 caractères.
+
+Limites : quatre lemmes lus par leur énoncé, une quinzaine appelés et non lus (rôle déduit du nom) ; seize blocs de normalisation non lus, trois identités refaites à la main. Une comparaison de poids avec les consommateurs du critère, d'abord écrite, a été retirée faute de vérification.
+
+## E80. Le lemme de fermeture `logNormClosed'` lu en entier (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 38. Six termes lus en entier, sans bloc de normalisation.
+
+- **Énoncé.** $K$ corps de caractéristique nulle avec topologie d'anneau, $R$ sous-anneau fermé : l'ensemble des $(a,b)$ où $\exp(\varphi([a]X)-ab\,\varphi)$ est à coefficients dans $R$ est fermé.
+- **Preuve.** Chaque coefficient de $\varphi([a]X)-ab\,\varphi$, puis de son exponentielle, est une somme finie de produits, donc continu en $(a,b)$ ; « coefficients dans $R$ » est une intersection d'images réciproques d'un fermé.
+
+**Corrige la portée de E76** : le « contenu » de `norm_units_alt`, renvoyé à ce lemme, est nul. La relation de norme passe à l'adhérence sans analyse ; ⟦I⟧ le contenu arithmétique est dans la relation sur l'ensemble dense et dans la densité.
+
+Limites : onze petits lemmes lus par leur énoncé ; deux définitions lues sur leur usage.
+
+## E81. `NRDense_of` et `curveNorm` : deux assemblages (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 39. `curveNorm` lu en entier ; `NRDense_of` lu par son squelette interne (trente étapes nommées), début et fin en entier.
+
+- **`NRDense` n'est pas un énoncé de densité** : c'est la relation de norme pour $\alpha=m+n\omega$ de norme première à $l$. Corrige le vocabulaire de E72 et E80.
+- **`NRDense_of`, sept pas** : donnée complexe (`cdata`) ; intégralité des points de torsion (`CM4`) ; points de la courbe ; transport le long de ι ; $\sigma\alpha=\bar\alpha$ (`SqrtKur`), d'où $\sigma^2\alpha=\alpha$ et $\lvert\alpha\rvert=1$ ; `curveNorm` ; `transportNorm`.
+- **`curveNorm`, quatre appels** : `curveFrame`, `curveEndoR`, `phOIsPh`, `phNormFromDatum`.
+- **`IsEndoZ` lu** : formule d'isogénie $\alpha^2\wp(\alpha z)=\wp(z)+\sum_P(\wp(z+P)-\wp(P))$ et une dérivée logarithmique seconde par point du noyau. Lève « `IsEndoCurve` non lu » de E72.
+
+Le contenu arithmétique n'est dans aucune des deux : il est dans `cdata` (5 759), `phi_norm_from_datum` (9 531) et quatre pièces de poids non relevé (alias).
+
+Méthode : sur un assemblage, le filtre de normalisation réduit peu (130 651 à 55 285) ; on lit le squelette des étapes nommées.
+
+Limites : `NRDense_of` non lu linéairement ; énoncé de densité proprement dit non localisé ; six preuves de fond non lues.
+
+## E82. De la donnée à la relation de norme (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 40. `phi_norm_from_datum` lu en entier ; `phNormUnit_of` lu par son squelette interne complet, début et fin en entier.
+
+- **Objets.** `sgStar` $=z\,e^{-\lambda}$ avec $\lambda=\iint e+\frac{s_2}2z^2$ ; φ défini par $t\,e^{-\varphi(t)}=\sigma^*(l(t))$ ; `IsogenyFormula` : $\sigma^*(\alpha z)^2=\alpha^2\sigma^*(z)^{2N}\prod_P(\wp(z)-\wp(P))$.
+- **`phi_norm_from_datum`** : intégralité de $[\alpha]$ (16 470) ; équivalence formule d'isogénie ⟺ relation de quasi-période (`isogenyIffBar`, 28 370) ; `phNormUnit` (8 886).
+- **`phNormUnit_of`** : la formule d'isogénie en coordonnée formelle s'écrit $e^{-2D}v^2=Q$ avec $D=\varphi\circ[\alpha]-N\varphi$, $v=[\alpha](t)/(\alpha t)$, $Q=\prod_P(A-x_Pt^2)$. $Q$ entière et $v^2$ unité entière donnent $e^{\pm2D}$ entière ; $\frac12\in R$ donne $e^D$ entière.
+
+La relation de norme est donc la formule d'isogénie de σ lue en coordonnée formelle. Trois intégralités : $[\alpha]$, les abscisses du noyau, $\frac12$.
+
+Limites : quatre preuves de fond non lues (environ 50 000 de poids, somme) ; `phNormUnit_of` non lu linéairement ; identification de `sgStar` à $\sigma e^{-s_2z^2/2}$ de moi.
+
+## E83. La quasi-période et l'intégralité de $[\alpha]$ (archive)
+
+19 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 41. `isogenyIffBar_of` et `integral_endomorphism_from_datum` lus en entier ; `isogenyIff_of` lu par son squelette complet.
+
+- **`isogenyIffBar`** (28 370). La formule d'isogénie équivaut à $e^\Phi=W$ avec $\Phi=2N\lambda(z)-2\lambda(\alpha z)$, $W=\prod_P(1+z^2(e-c_P))$. Les deux ont la même dérivée logarithmique seconde à la constante $2(\sum_Pc_P-(\alpha^2-N)s_2)$ près ; unicité par terme constant et dérivée en 0. La relation de quasi-période est l'annulation de cette constante. **Lève le ⟦I⟧ de E82** sur le rôle de $s_2$.
+- **`integral_endomorphism_from_datum`** (16 470). $[\alpha]=\alpha tg$ ; formule de Vélu pour l'abscisse, $A(\alpha tg)=g^2V$ avec $V$ unité entière ; $g$ entière coefficient par coefficient, avec $\frac12$.
+
+Les deux intégralités de la chaîne ont la même forme : carré d'une série fois unité entière égale série entière. La formule d'isogénie ne demande aucune intégralité ; $s_2$ n'entre que là.
+
+Limites : seize lemmes lus par leur énoncé ; calculs de $\Phi''$ refaits à la main ; identification avec la formule de Vélu classique de moi.
+
+## E84. La donnée complexe et la relation de quasi-période sur $\mathbb C$ (archive)
+
+Lecture du 19 décembre 2026, consignée le 21. Détail : `travail/banks/archive-et-banks.md`, § 42. Lus en entier : `quasiPeriodConstIsogeny_of`, `psi_const`, `integer_endomorphism_instance` ; par squelette : `cdata`, `eta_rel`, `isogeny_formula_instance`.
+
+- **`cdata`** (5 759) est un assemblage de `hasCMByIsogeny` et `endoZInstance`, plus l'arithmétique de $\bar\alpha$. La formule d'isogénie de $\sigma^*$ qu'il reçoit n'y est pas utilisée (une seule occurrence, le lieur).
+- **Relation de quasi-période** (5 696). $\psi(z)=\alpha\zeta(\alpha z)-\zeta(z)-\sum_P\zeta(z+P)-(\sum_P\wp(P))z$ est de dérivée nulle (isogénie de $\wp$), donc constante ; sa périodicité donne $\alpha\eta(\alpha\omega)-N\eta(\omega)=(\sum_P\wp(P))\omega$ ; avec $\eta(x)=s_2x+\frac\pi A\bar x$ et $N=|\alpha|^2$, les termes antiholomorphes s'annulent.
+- **$s_2$** est la partie $\mathbb C$-linéaire de $\eta$ ; **$\sigma^*=\sigma\,e^{-s_2z^2/2}$** est lu sur la définition complexe (**lève le ⟦I⟧ de E82**, sauf `wSigma` lu sur son nom).
+- La multiplication complexe n'entre ici que par $\alpha\Lambda\subset\Lambda$ et $\#\ker[\alpha]=|\alpha|^2$.
+- Deux routes vers la formule d'isogénie de $\sigma^*$ : directe sur $\mathbb C$ (`isogenySigma`, 16 133, quatre référents dont trois hors de cette chaîne) et formelle (E83). La relation de norme emprunte la seconde.
+
+Limites : preuves de fond non lues (isogénie de $\wp$, Legendre, cardinal du noyau, `isogenySigma`). La non-utilisation de `left` est vérifiée sur le terme brut : un lieur, aucune autre occurrence.
+
+## E85. Les quatre dernières pièces de la relation de norme (archive)
+
+21 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 43. Lus en entier : `curveEndoR_of`, `curveEndoZ_of`, `phi_comparison`, `integral_V`, `tor_x_mem` ; par squelette : `sqrt_in_unramified_completion`.
+
+- **Intégralité des translatés** : intégralité de la loi d'addition (`coeffMem`, 5 258) ; le poids est dans l'identité algébrique de la dérivée logarithmique seconde (`plusZCleared_of`, 25 203 propre), démontrée sans analyse complexe.
+- **Comparaison avec Lubin–Tate** (3 970) : $\varphi_{FF}-\varphi_E\circ\theta=-\log(\theta/\varepsilon X)$, logarithme d'une unité entière, donc $\simeq0$.
+- **Intégralité de la torsion** (`cm4`, 179 060, 224 déclarations) : la plus lourde. Relèvement $Q$ modulo le groupe formel, $n_k=l^{\varphi(N)k}\equiv1\pmod N$, $x(P)=\lim x(n_kQ)$, corps fermé. **N'utilise pas la multiplication complexe** (lieur de `HasCMBy` sans autre occurrence, terme brut).
+- **Conjugaison = Frobenius** (11 662) : l'hypothèse « $-d_K$ non carré » est dans `ZMod l` (**lève le ⟦I⟧ « inerte » de E81**) ; $\sqrt{-d_K}$ est dans le corps, et $\sigma$ le change de signe.
+- **Trouvaille** : l'énoncé de densité proprement dit est `DenseOK` (`dense_criterion`, 16 506), non localisé en E81. Preuve non lue.
+
+Bilan : la multiplication complexe n'entre dans la relation de norme que par $\alpha\Lambda\subset\Lambda$ avec $\#\ker[\alpha]=|\alpha|^2$, par l'inertie de $l$, et par l'isomorphisme de Honda.
+
+Limites : douze lemmes lus par leur énoncé ; `formal_group_points_hom` (115 647) non lu ; lecture « même objet dans deux coordonnées » de moi.
+
+## E86. La preuve de densité (archive)
+
+21 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 44. `dense_criterion` (16 506) et `fixed_is_limit` (5 083) lus par leur squelette complet.
+
+- **Décomposition.** Pour α de norme 1 fixé par $\sigma^2$ : $n_0=(\alpha-\sigma\alpha)/R$, $m_0=\alpha-n_0w$, avec $R=2w-1=\sqrt{-d_K}$ ; $m_0,n_0$ sont entiers et fixés par σ.
+- **`fixed_is_limit`.** Un entier fixé par σ est limite d'entiers naturels : $|x^l-x|\le1/l$, et $X^l-X\equiv\prod_{n<l}(X-n)\pmod l$, donc un $|x-n_0|<1$ ; récurrence sur $(x-n_0)/l$.
+- **Conclusion.** $\beta=m+nw$ est proche de α, donc de norme 1 ; $\beta\sigma\beta=N(m,n)$, donc $l\nmid N(m,n)$.
+
+La densité est élémentaire ; l'inertie y sert deux fois ($\sigma w=1-w$, $l\nmid d_K$). La chaîne de la relation de norme est lue de bout en bout au niveau des mécanismes.
+
+Limites : aucune lecture linéaire, 25 blocs de normalisation non lus ; pas 2 vérifié à la main ; `homothetic_lattice_integral_s2` non lu.
+
+## E87. Vérification des points en suspens de E82 à E86 ; correction de E85
+
+21 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 45.
+
+- **Correction de E85.** La multiplication complexe entre par **quatre** faits, non trois. Le quatrième : l'intégralité de $s_2$ (`homothetic_lattice_integral_of`, 5 605), obtenue en appliquant la relation de quasi-période à $\alpha=\sqrt{-d_K}$ : $-2d_Ks_2=\sum_P\wp(P)$, les $P$ étant de $d_K$-torsion, entiers par `CM4`.
+- **`NRCM_of`** lu en entier : intégralité de $s_2$, relation sur $S=\{m+n\omega_K,\ l\nmid N\}$, densité, adhérence par `norm_units_alt`. Un seul référent : `DIV.C.integralFree_holds`.
+- **`sigma_neg`** : critère d'Euler lu (`ZMod.euler_criterion`). Lève le ⟦I⟧ de E85.
+- **Les deux φ** : $\varphi=\lambda(l)-\log(l/X)$ lu sur `phO` ; l'écart $-\log(\theta/\varepsilon X)$ refait par le calcul. Lève le ⟦I⟧ de E85.
+- **σ** : `wSigma` est le produit de Weierstrass (facteur élémentaire non affiché).
+
+Restent ⟦I⟧ : $s_2$ comme série d'Eisenstein presque holomorphe ; raison du détour par la formule formelle.
+
+## E88. Où sert la relation de norme : `DIV.C.integralFree_holds` (archive)
+
+21 décembre 2026. Détail : `travail/banks/archive-et-banks.md`, § 46. `integralFree_holds` (67 756) lu sur ses points d'appel ; `GeneralIntOf_of` lu en entier ; `unitary_inverse_identity` par squelette.
+
+- **Énoncé** (`HostIntFree`) : pour un réseau hermitien autodual stable par la multiplication complexe, une fonction thêta θ et un point $t$ de torsion première à $l$, la série $e^{\sum_i\varphi(X_i)}\cdot\Theta_t$ est entière.
+- **Assemblage** : relation de norme (8 394), normalisation (5 419), forme de $\theta^{\otimes4}$ avec κ (44 854), repère unitaire (144 633, partagé), puis `kappa_integral` (9 027). La relation de norme n'est consommée que par ce dernier.
+- **Mécanisme.** La relation de norme, étendue des unités à tous les entiers fixes par $\sigma^2$ (`normAdjAll`), fait de φ une forme hermitienne modulo $\simeq$ ; d'où l'invariance unitaire $\sum_w\varphi(X_w)\simeq(\sum_w\varphi)\circ[\gamma^*]$, réduite à un lemme d'algèbre pure (504). Avec la forme $\Theta^{\otimes4}\circ[\gamma]=\sum r_k\prod e^{-\varphi}V_{k,w}$, on obtient $(e^{\sum\varphi}\Theta)^{\otimes4}$ entière, puis la racine quatrième.
+- **Explique** pourquoi la relation est demandée pour toutes les unités (les coefficients du repère ne sont pas dans $\mathcal O_K$), donc pourquoi il faut densité et adhérence.
+
+Un référent : `KerInert.scale_lattice_bound` (92 306).
+
+Limites : onze lemmes lus par énoncé ; définitions de l'hôte (`Th`, `kernel4`, `thetaU`…) non lues ; lecture « polarisation » de `normAdjAll` de moi.
+
+## E89. Les quantificateurs de (F) ; décharge de `VWin` et de `TopG` (original ; énoncés et termes lus)
+
+21 décembre 2026. Ferme le trou 3 de `preuve-modulo-certifies.md`. Lus en entier sur `export/out_sol` : les définitions `TopG`, `FamilyClassConnected`, `FReq.cls`, `FamCore.Windows`, `HostExW`, `Scales`, `GChi`, `VWin`, `VWinAt`, `HypV`, `EFamC`, `ChainTied`, `TiePts`, `ChebyshevInequalityOnWindows`, `ChebyshevInequalityAtWindowScale`, `ChebyshevInequalityOnFamilyWindows`, `Level.FormBAt` ; les termes de `zeroFreeAll_of_topG`, `zero_free_all_of_green_v_win`, `supplyChi`, `hypV_of_cls`, `eFamC_of_cls`, `zeroFreeOn_of_tiedWin(_cyc)`, et des six théorèmes au-dessus jusqu'à `allChi`. `level_of_tiedWin` lu jusqu'au choix de ε.
+
+**L'énoncé (F), mot pour mot.** C'est `ChebyshevInequalityAtWindowScale core ChainTied (3/2) (Level.cyc ψ)`, construit dans `zeroFreeAll_of_topG` :
+$$\exists e_D\,e_L\,\varepsilon_1>0\ \ \forall\,0<\varepsilon<\varepsilon_1\ \ \exists F:\texttt{FamP}\ \varepsilon\ \Big[\texttt{EFamC}\ \wedge\ \texttt{Windows}(F,\tfrac32)\ \wedge\ \exists K\,c_{HH}\,e_K\,C_L\,x_0\ \forall x\ge x_0,\ x\in F.\mathrm{Win}\Rightarrow\texttt{ChainTied}\ F\ e_D\ e_L\ K\ c_{HH}\ e_K\ C_L\ x\Big].$$
+
+- `Windows F λ` : $\forall y\ \exists Y\ge y$, $[Y,Y^\lambda]\subseteq F.\mathrm{Win}$. Le $\lambda=\frac32$ est fixé par `zero_free_all_of_green_v_win` ($1<3\cdot2^{-1}$ par `norm_num`).
+- `EFamC` : $\exists C\,x_E\ \forall x\ge x_E\ \forall i$, `EAtH (cyc ψ) hôte_i TT_i x ε C`. Le témoin est $C=4$, $x_E=F.x_1+1$ (`eFamC_of_cls`). L'échantillonnage vaut pour **tout** indice de la famille, pas seulement pour celui de la chaîne.
+- `ChainTied` à l'échelle $x$ : il existe un indice $i_0$, $m$, $f$, un choix `pt` d'un membre par décalage $u_0\in H$ (`TiePts` : même cadre, mêmes $m,f,q,d$, mêmes poids, $u_0$ de l'hôte $=u_0$), un record `Dd` et des constantes `C` avec $\texttt{eDiv}\le e_D$, $\texttt{eLoss}\le e_L$, $\texttt{cHH}\le c_{HH}$, puis `Ident`, `SizeData₂` (les onze prédicats, E17), `ErrWindows Dd C X'' e_K K`, `BNBounds`, `GrowthInequalityRemainingHyps … C_L`, `CostWindows`, `RestSize`.
+- Ordre des dépendances : $e_D,e_L,\varepsilon_1$ avant ε ; la famille après ε ; $K,c_{HH},e_K,C_L,x_0$ après la famille et avant $x$ ; le record `Dd`, les constantes `C` et tous les témoins de `ChainTied` après $x$. Les exposants de `C` dépendent donc de l'échelle ; seules leurs bornes sont uniformes.
+- $\varepsilon<\frac1{52}$ n'est pas dans l'énoncé : il vient du champ `eps_lt` de `Scale`, dès que la famille a un indice.
+
+La conclusion tirée par Lean est celle de D8 et D4 du document : `ChebyshevInequalityOnWindows` donne $G_\Lambda(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}$ sur $F.\mathrm{Win}$ au-delà d'un seuil (`level_gm_le_on_family_scales`), et `level_of_tiedWin` choisit ε avec $(e_D+e_L+7)\varepsilon\le\frac12\min(\operatorname{Re}s-\frac12,\frac12)$.
+
+**D'où vient (F).** `TopG` $:=\forall\lambda\ G,\ 1<\lambda\to\texttt{HostExW}\ \lambda\ G.\mathrm{req}\to(\forall F,\ G.\mathrm{cls}\ \lambda\ F\to\texttt{HypV}\ F)\to\texttt{FamilyClassConnected}(G.\mathrm{cls}\ \lambda)$, appliqué à $G=\texttt{GChi}\ \psi$ :
+
+- première prémisse : `supplyChi ψ (hV ψ)`, de type `VWinAt ψ 401 → HostExW (3/2) (GChi ψ).req` ;
+- seconde prémisse : `hypV_of_cls`, qui lit la seconde composante de la requête (`VVle … √b`) au-delà de $x_1+1$ ;
+- `G.cls λ F` $=$ `Windows F λ` ∧ (la requête vaut en tout indice au-delà de $x_1$) ; la requête `GChi ψ` $=$ `EAtH (cyc ψ) … 4` ∧ `VVle E t √b`.
+
+**Les fenêtres en amont.** `HostExW λ P` : pour tout $0<\varepsilon<\frac1{52}$, des constantes, un seuil et un `Scales λ` (un $J\ge1$ et un ensemble à fenêtres $[Y,Y^\lambda]$) tels que toute échelle du `Scales` au-delà du seuil porte des rangs et un hôte vérifiant `HostGood` et $P$. `VWinAt ψ 401` : pour tout ε et toute fonction de pages $e$, il existe $J\ge1$ et $X_0$ tels que, pour $X\ge X_0$ et toute paire $(q,d)$ avec `WinPair ε (X^{1/J}) q d`, il existe $Y$ avec $X^{1/J}\le Y$, $Y^2\le X$ et `VAt ψ ε 401 q d (e x) x` sur $[Y,Y^2]$. La borne de Ш vaut donc sur des fenêtres $[Y,Y^2]$ ; `supplyChi` en tire des fenêtres $[Y,Y^{3/2}]$.
+
+**Décharge.** Chaîne de référents uniques, termes lus : `allChi` $=$ `everyCharacter` $=$ `everyCharacter_of_row galoisLocalGlobalStrong_recParameter` → `every_character_of_literature_of_vWin` → `every_character_of_theta_integrals_local_matching` → `every_character_of_green_v_win` (`imprimitive`) → `zero_free_all_of_green_v_win` → `zeroFreeAll_of_topG`.
+
+- `VWin` $=$ `vwin_of_row h` $=$ `One.Join.automorphic_window_of_inputs (OpenImageCondition.mk h) baseChangeN h`, avec $h=$ `galoisLocalGlobalStrong_recParameter`.
+- `TopG` $=$ `forall_goal_of_shape_of_hyps True True N TopG (shape_closed_link_n_of_green hG) trivial trivial h₁`, avec $N=$ `Closed (LinkN)`. Deux prémisses : `Green`, fourni par `green_of_regular P.greenRegularCharacters` ; un témoin de `HypsAlt N DefiniteSideCondition`, fourni par `nonempty_hyps_definite_side_of_closed_bound P F hA hM hX hL (…)`. Les deux paramètres propositionnels `V` et `NR` de `TopShapeAlt` sont instanciés par `True`.
+- Les six arguments de ce dernier sortent de `OpenLiteratureStatements.mk h recTExists h` : `published_results_eigen`, `published_results_first`, les deux moitiés de `theta_integrals_agree_and_local_matching_of_literature`, `topCovolSlim2_use_alt_alt` (quinze arguments, dont deux `…_outright`), `local_langlands_gl_recT_exists_of_literature`.
+
+**Conformité de (F) dans le document.** L'énoncé (F) de la partie A est conforme, à trois précisions près, reportées dans la version 0.28 : une quatrième constante uniforme $C_L$ ; les exposants du record sont majorés par $e_D,e_L,c_{HH}$ et non égaux à eux (E90) ; un membre de la famille par décalage $u_0\in H$, à arithmétique d'hôte partagée (champs `R_eq`, `q_eq`, `d_eq`, `art_eq`, `TT_eq`… de `FamCore`), là où le document dit « un hôte ».
+
+Limites : `TopShapeAlt` lu sur ses premières hypothèses seulement ; `HostGood`, `RankVal`, `WinPair`, `PageN`, `VAt` non dépliés ; la preuve de `supplyChi` au-delà de son premier appel (`supplyOfAdm`) non lue.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol UpperTheory.Top.TopG UpperTheory.Top.VWin UpperTheory.Top.VWinAt UpperTheory.Top.GChi GlobalTheory.EX.HostExW UpperTheory.Top.FamilyClassConnected UpperTheory.Top.zeroFreeAll_of_topG UpperTheory.Top.zero_free_all_of_green_v_win UpperTheory.Top.supplyChi --value
+python3 -IB tools/show.py export/out_sol UpperTheory.Top.FReq.cls UpperTheory.Top.HypV UpperTheory.Top.hypV_of_cls UpperTheory.Top.eFamC_of_cls Formalism.HC.zeroFreeOn_of_tiedWin_cyc Formalism.HC.ChebyshevInequalityOnWindows Formalism.HC.ChebyshevInequalityAtWindowScale Formalism.HC.ChebyshevInequalityOnFamilyWindows Formalism.HC.EFamC Formalism.MainNotions.ChainTied Formalism.MainNotions.TiePts Formalism.HC.level_of_tiedWin --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.MainNotions.FamCore
+python3 -IB tools/revindex.py export/out_sol up UpperTheory.Top.zero_free_all_of_green_v_win
+python3 -IB tools/show.py export/out_sol UpperTheory.Top.every_character_of_green_v_win UpperTheory.Lit.every_character_of_theta_integrals_local_matching UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin UpperTheory.FinalTheorems.everyCharacter_of_row UpperTheory.One.vwin_of_row --value
+~~~
+
+## E90. Conformité de (B) aux onze prédicats, champ par champ ; le caractère réel distingué ; la ligne « R3 » (original ; définitions lues)
+
+21 décembre 2026. Ferme le trou 17 de `preuve-modulo-certifies.md` et la réserve de `RESEARCH.md` § 4.6. Lus en entier : `LChain.SizeData₂`, `PointwiseBoundVariant`, les onze prédicats, `Lo5`, `LoP`, `Main`, `ErrX5at`, `Data.s`, `Data.uF`, `Data.logOm`, `ErrWindows`, `ErrWindows0`, `ConstsBound`, `BNBounds`, `RestSize`, `CostWindows`, `GrowthInequalitySizes`, `NodeSizes`, `ThinScales`, `ValuesAtX`, `Ident`, `TieGlobal`, `TieLocal`, `TieArith`, les fiches de `Data` (39 champs) et de `Consts` (10 champs).
+
+**Le record.** `Data U0 W Top m f` est indexé par les décalages ($U_0=H$) et, pour chaque $u_0$, par les mots $W(u_0)$ : $\Gamma,\mathcal L,\mu_R,\mu_{\min},I,Z,\delta,\eta,e$ dépendent de $u_0$ ; $\mu(N),\mu_{\max}(N),h,\mu(M),\mu_{\max}(M),E,T,d$ de $(u_0,u)$ ; le reste est scalaire. `TieGlobal` identifie les scalaires à l'échelle : $a=x\,b$, $b=e^{x^\varepsilon}$, $b'=a/X'$ avec $X'=e^{x^{\varepsilon/3}}$, $L=x^\varepsilon$, $g=\log(g_0g_1)$. Donc $a_E=a_0$ exactement ; les clauses $xb\le a$ de `ErrWindows0` et $a\le2xb$ de `RestSize` en sont des affaiblissements.
+
+**Table.** Les lignes de (B) (partie A, A.2) contre l'export :
+
+| (B) | Export | Verdict |
+|---|---|---|
+| A1 | `LossBounds` : $\texttt{ASK}-\Gamma\le\texttt{LoP}$, $I\le\texttt{LoP}$ ; $\texttt{LoP}=c_{\rm Loss}n_Tmb\,x^{e_{\rm Loss}\varepsilon}$ | conforme |
+| A2, A2⁺ | `QuotientSlopeBoundsWith` ; $\texttt{Lo5}=c\,I+c\,n_Tm(a/k+b')\log T_u+c\,X''+1$, même constante `cSl1` partout | conforme |
+| A3 | `SlopeIneq` : l'inégalité vaut pour $Z=$ `HH` $u_0$, un champ du record, sous cinq prémisses | **écart** : le document quantifie sur tout $Z>0$ |
+| A3′ | `HHBound` : $s-\mu_{\min}\le Z_0$, $0<Z_0\le x^{c'}b$ ; `ErrWindows` : $(\bar\eta+4\sqrt{\bar e})x^{c'}b\le Kx^\varepsilon n_Ta$, avec $c'=$ `C.cHH` $\le c_{HH}$ | **écart** : exposant $c'$, non $c_{HH}$ |
+| A4 | `DIV`, avec $x^{e_{\rm Div}\varepsilon}$, $e_{\rm Div}\le e_D$ | conforme ($x\ge1$) |
+| A5 | `EComp5`, $E_u=\sum_j\texttt{EeJ}$ | conforme |
+| A6 | `Count5` (trois clauses) | conforme |
+| A7 | `Slopes` (deux clauses) | conforme |
+| H | `HComp` | conforme |
+| signes | `HidaSetting` (17 clauses) ; `FParams` ; `ConstsBound` : sept constantes dans $[0,K]$, trois exposants $\ge0$ | conforme ; $I\ge0$ n'y figure pas |
+| (T) | `ErrWindows0` (28 clauses) et `BNBounds` | conforme |
+| $\log\Omega$, MAIN | `Data.logOm` $=\gamma+\log(\pi/v)-\texttt{LpL}$ ; `Ident` : $\texttt{LpL}=\operatorname{Re}\ell(\chi_C)$, `ASK` $=\sum_{t,j}$ | conforme |
+
+**Trois corrections au document** (faites en 0.28) :
+
+1. A3 n'est fournie qu'en un point $Z_0$. La déduction D6 l'appliquait en $Z=x^{c_{HH}}b$ ; il faut d'abord la monotonie en $Z$ de $4u\log(1+Z/u)+(\eta+4\sqrt e)Z$. C'est ce que fait Lean (`phi_bound`, E19, pas 4).
+2. L'exposant de A3′ est celui du record, $c'\in[0,c_{HH}]$, qui dépend de l'échelle. La borne $(\eta+4\sqrt e)\,x^{c}b\le Kx^\varepsilon n_Ta$ n'est donnée qu'avec $c'$ ; avec $c_{HH}$ elle ne suit pas.
+3. $I\ge0$ n'est pas dans le record. La déduction ne s'en sert pas.
+
+Remarques. Les prémisses de `SlopeIneq` ($0\le\delta<1$, $0\le\eta$, $0\le e\le\frac14$, $s-\mu_{\min}\le Z_0$, $0<Z_0$) sont déchargées par `FParams`, `HidaSetting` ($\bar\delta<1$, $\bar e\le\frac14$) et `HHBound`. $\delta\le\frac12$ vient de `ErrWindows0`. Le seuil θ de `ThinScales` et `CostWindows` est un témoin de `ChainTied` ; la forme $e^{-cx^{\varepsilon/8}}$ de (E4) et (P5) est celle de C4, plus précise que ce que demande la déduction.
+
+**Le caractère réel distingué.** `Level` $=$ (`KSet`, $o$) ; `KSet` porte `psK : Option PChar`, avec `psK = some ψ` seulement si ψ est gardé, impair et réel. `Level.wt Λ ψ` vaut 1 si `psK = some ψ`, et $\frac1{3o+1}$ sinon ; `Level.Gm` $=G+\sum_{\psi\ne1}\texttt{wt}\cdot\operatorname{Re}g$. Dans `EAtH`, le champ `ps` attache ce caractère au caractère `psC` $=$ `chQ` du cadre ; si `psK = none`, il dit au contraire que `psC` n'est pas gardé. Côté sommes, `ThickSetMeanBounds.psC` vaut $-1$ sur la seconde coordonnée de $(\mathbb Z/2)^2$ et `chC` sur la première ; ce sont, avec leur produit, les trois caractères de `ValuesAtX`. L'identification des deux `psC` et la lecture « caractère quadratique en $q$ » reposent sur les noms ⟦I⟧.
+
+- `Level.cyc ψ` $=$ `Level.ofSub (zpowers ψ.χ)`, et `ofSub` pose `psK := none`. Tous les poids valent $\frac1{3o+1}$ : c'est $G_\psi$.
+- **Négatif établi sur l'export** : le constructeur `KSet.mk` a sept référents, `Level.ofSub`, `Level.mem_ofSub` et cinq déclarations structurelles (`Level`, `KSet.one_mem`, `KSet.KEPT`, `Level.toKSet`, `KSet.psK`). Aucun niveau avec `psK = some` n'est construit dans l'export. Le cas du caractère réel distingué est donc prévu par les définitions et jamais instancié.
+- (E1) : `Frame.Shares φ TT δ` avec $\delta=x^{-1+\varepsilon}$ est la forme physique, $\big|\#\{t\in T:t-\gamma\in A_0\}-\lambda(\gamma)n_T\big|\le\delta n_T$ pour tout γ, où $\lambda(\gamma)=\frac4{3o+1}$ si $\gamma\in A_0$ et $\frac3{3o+1}$ sinon. La forme de Fourier du document s'en déduit en sommant sur les $o$ classes, avec l'erreur $o\,\delta\,n_T\le4o\,\delta\,n_T$.
+
+**La ligne « R3 ».** `RESEARCH.md` § 4.6 demandait si le passage de `SlopeIneq`, `HComp`, `HHBound`, `FParams`, `u_function_le_mean` à `each_unit_bound_statement` et `ErrX5at` était vérifié. Réponse : oui, par E19, relu ici sur les énoncés. `Ga_bound5` a pour hypothèses exactement dix des onze prédicats (tous sauf `LossBounds`) et rien d'autre ; son terme applique une fois chacun `s_lower5`, la locale `hSI`, `u_function_le_mean`, `phi_bound`, `key_identity5` (5 715 applications, 5 retenues). `each_unit_bound_statement` y ajoute `LossBounds` et `weighted_mean_lower_bound_le`. Il n'y a pas de ligne R3 séparée dans Lean, et aucune hypothèse en dehors du record. Restent non lues ligne à ligne les preuves de `s_lower5` et de `u_function_le_mean`, ce qui ne touche pas la conformité des énoncés.
+
+Limites : la correspondance entre l'ensemble `Bounded` de l'hôte (`Xp` non gardés, `Xm`) et les $3o$ parasites de (E2) n'est pas reprise ici (énoncé C2, état ◐) ; `IsPrimOf`, `Frame.Char`, `chQ` non dépliés ; `revindex.py refs` tronque à 25 lignes, la liste des 47 référents de `Level.mk` n'est donc pas complète, celle de `KSet.mk` (7) l'est.
+
+~~~sh
+D=Formalism.RankGapBounds.WeightedMeanData ; W=Formalism.LFunctionChainParameters.WeightedSlopeBounds ; P=Formalism.LFunctionChainParameters
+python3 -IB tools/show.py export/out_sol $W.PointwiseBoundVariant $D.Data.HidaSetting $D.Data.DIV $W.EComp5 $D.Data.HComp $W.Count5 $D.Data.Slopes $W.QuotientSlopeBoundsWith $W.LossBounds $D.Data.SlopeIneq $D.Data.HHBound $D.Data.FParams --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $D.Data.s $D.Data.uF $D.Data.LoP $W.Lo5 $D.Data.Main $W.ErrX5at $D.Data.logOm $P.LErr.ErrWindows $P.LErr.ErrWindows0 $P.LErr.ConstsBound $P.LChain.BNBounds $P.LChain.RestSize $P.LChain.CostWindows $P.LChain.GrowthInequalitySizes $P.LChain.Ident --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.TieGlobal Formalism.MainNotions.TieLocal Formalism.MainNotions.TieArith Formalism.BasicNotions.Scale.a Formalism.BasicNotions.Scale.b Formalism.BasicNotions.Scale.b\' Formalism.BasicNotions.Scale.X\' --value
+python3 -IB tools/fiche.py export/out_sol $D.Data ; python3 -IB tools/fiche.py export/out_sol $D.Consts
+python3 -IB tools/show.py export/out_sol Formalism.HC.Level.wt Formalism.HC.Level.Gm Formalism.HC.Level.cyc Formalism.HC.Level.ofSub Formalism.HC.Frame.Shares Formalism.HC.Frame.lam Formalism.HC.HostRaw.ExceptionalCharacterKept --value
+python3 -IB tools/fiche.py export/out_sol Formalism.HC.KSet ; python3 -IB tools/fiche.py export/out_sol Formalism.HC.EAtH
+python3 -IB tools/revindex.py export/out_sol refs Formalism.HC.KSet.mk Formalism.HC.Level.ofSub Formalism.HC.Level.cyc
+python3 -IB tools/trace_app.py export/out_sol $W.Ga_bound5 --callee 's_lower5$|u_function_le_mean$|phi_bound$|key_identity5$|hSI' --width 110
+~~~
+
+## E91. Les parasites de (E2) et l'ensemble `Bounded` ; les gardés ne sont pas triviaux sur $(\mathbb Z/2)^2$ (original ; énoncés et définitions lus)
+
+21 décembre 2026. Règle la réserve laissée par E89 et E90 (énoncé C2). Lus en entier : `Frame` (7 champs), `Frame.GG`, `Char`, `Xp`, `Xm`, `TrivialOnFirstFactor`, `iod`, `cc`, `chQ`, `psC`, `A0`, `o` ; `HostRaw` (26 champs), `dir`, `condN`, `IsPrimOf`, `Kept`, `KeptInXp`, `Bounded`, `BoundedCharsPointwise` ; `Comparison₂.toE`, `chr`, `keptA`, `HostAddCharCompatible`, `koOf` ; `Deduction.CH.CharsA`, `PsiA`, `GmA`, `SigA`, `wtA` ; `Top.TwistForm`, `tw`, `KerChi`, `PairGood` ; les énoncés de `charsA`, `gmA_eq`, `sigA_le`, `core_gm`, `ch_core`, `boundedTw`, `fieldChi`.
+
+**Dictionnaire.** Le groupe du cadre est $\{\pm1\}^2\times A$, avec $A_0=\langle a_0\rangle$ d'indice $o$. `toE` l'envoie sur $(\mathbb Z/2)^2\times A$ en **échangeant** les deux signes : la première coordonnée additive est le signe sur $\sqrt{-d}$ (champ `gal_sqd`), la seconde est `chQ`. Ainsi `iod` $=(1,-1;1)\mapsto(1,0,0)$, la conjugaison complexe `cc` $=(-1,-1;1)\mapsto(1,1,0)$, et $\Phi=\{(0,\cdot,\cdot)\}$. `TrivialOnFirstFactor` θ signifie, malgré son nom, « θ trivial sur $A_0$ ».
+
+- $\widehat{\mathcal G}_{A_0}$ $=$ `PsiA A0` $\leftrightarrow$ `Xp` ∪ `Xm` : $4o$ caractères, partagés selon $\theta(1,0,0)=\pm1$.
+- gardés $=$ `keptA` $=\{\theta:\exists\psi'\in\texttt{KEPT},\ \chi_\theta=\psi'\}$, où $\chi_\theta$ est le primitif induisant $\theta\circ\texttt{art}$ ; `KeptInXp` les place dans `Xp`.
+- parasites $=$ `PsiA \ keptA` $=$ `Bounded` $=(\texttt{Xp}\setminus\text{gardés})\cup\texttt{Xm}$.
+
+**Ce que sont les $4o$ caractères.** `TwistForm ψ H` : pour tout θ trivial sur $A_0$, il existe $\xi\in\langle\psi\rangle$ et $i,j\in\{0,1\}$ avec $\theta(\texttt{iod})=(-1)^j$ et $\chi_\theta=\xi\cdot(\tfrac\cdot q)^i(\tfrac\cdot d)^j$ hors du conducteur. Les gardés sont les $(i,j)=(0,0)$ ; les $3o$ parasites sont les tordus par $\chi_{-q}$ ($o$ caractères, dans `Xp`), par $\chi_{-d}$ et par $\chi_{-q}\chi_{-d}$ ($2o$ caractères, dans `Xm`). `fieldChi` fournit `TwistForm`, `KerChi`, `KeptInXp` et `ExceptionalCharacterKept` pour le niveau `cyc ψ`, avec $o$ du cadre $=o$ du niveau.
+
+**D'où vient (E2).** `PairGood M ε Y X q d`, champ `bounds` : pour tout ξ modulo $M$, tout $(i,j)\ne(0,0)$ et tout $y\in[Y,X]$, $|g(y,\chi)|\le y^{1/2+\varepsilon/2}$ et $|\ell(\chi)|\le4\log y$, pour le primitif χ induisant le tordu. `boundedTw` en tire `BoundedCharsPointwise` (champ `bdG` de `EAtH`) et la borne `bdL`.
+
+**Le passage est un théorème Lean.** `charsA`, `gmA_eq` et `sigA_le` ont chacun un seul référent, `core_gm` :
+
+- `charsA` : `EAtH` ⟹ `CharsA ell A0 keptA TT c M Ko CE ε x` avec $c=\frac1{3o+1}$, $M=4o$, $K_o=\sum_{\psi'\in\texttt{KEPT}}|\ell(\psi')|$, $C_E=4$. `CharsA` dit : $0$ gardé ; tout gardé est dans `PsiA` et vaut 1 en $(1,0,0)$ ; $|\texttt{PsiA}|\le M$ ; pour un gardé non trivial sur $H$, $\big|\sum_{t\in T}\theta(0,0,t)-c\,n_T\big|\le M\,x^{-1+\varepsilon}n_T$ ; $|\ell|\le K_o$ sur les gardés non nuls ; $|\ell|\le C_E\log x$ sur les parasites. C'est (E1) et la moitié de (E2), mot pour mot. Son terme utilise les champs `o_eq`, `kept`, `shares`, `bdL` de `EAtH` (une application chacun).
+- `gmA_eq` : $\sum_{\theta\ \text{gardé}}\texttt{wtA}(\theta)\operatorname{Re}G_\theta(y)=$ `Level.Gm Λ y`, où `wtA` vaut 1 si θ est trivial sur $H$ et $c$ sinon.
+- `sigA_le` : $\sum_{\theta\ \text{parasite}}|G_\theta(x)|\le4o\,x^{1/2+\varepsilon}$.
+- `ch_core` (le D5–D8 de Lean) : sous `CharsA` et les tailles, si $\mathrm{gap}(u_0)\le x^{C\varepsilon}E_T$ pour tout $u_0\in A_0$, alors $\texttt{GmA}\le x^{1/2+(C+3)\varepsilon}+\texttt{SigA}$.
+
+Lean ne compte pas les parasites : il majore leur nombre par $|\texttt{PsiA}|\le4o$. Le « $3o$ » du document est exact mais ne sert pas.
+
+**Correction au document.** A.1 disait les gardés « triviaux sur $(\mathbb Z/2)^2$ ». C'est faux si $\chi_j$ est impair. Par le champ `art_neg_one`, $\chi_\theta(-1)=\theta(\texttt{cc})=\theta(1,1,0)$ ; un gardé vaut 1 en $(1,0,0)$, donc $\theta_j(0,1,0)=\chi_j(-1)$ ⟦déduit des champs, pas un lemme lu⟧. Sans conséquence : D5 n'évalue les caractères qu'aux points $(1,0,s+u_0-t)$ et n'utilise que $\theta_j(1,0,0)=1$, ce que `CharsA` fournit.
+
+**Retour sur E90.** Un gardé trivial sur $H$ est 1 ou le caractère de la seconde coordonnée, qui est `psC`. Avec `psK = none`, le champ `ps` exclut `psC` des gardés : tous les gardés non triviaux sont non triviaux sur $H$ et de poids $c$ ⟦déduit⟧. Par `TwistForm`, $\chi_{\texttt{psC}}=\xi\cdot\chi_{-q}$ avec $\xi\in\langle\psi\rangle$ ; l'égalité exacte avec $\chi_{-q}$ n'est pas lue ⟦I⟧.
+
+Limites : `PairEx` (existence des paires $(q,d)$ vérifiant `PairGood`) non suivi ici, voir E30 ; les termes de `gmA_eq`, `sigA_le`, `ch_core` non lus ; la surjectivité de `art` n'est pas un champ de `HostRaw`.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.HC.HostRaw.Bounded Formalism.HC.HostRaw.Kept Formalism.HC.HostRaw.KeptInXp Formalism.HC.HostRaw.BoundedCharsPointwise Formalism.HC.Frame.Xp Formalism.HC.Frame.Xm Formalism.HC.Frame.iod Formalism.HC.Frame.cc Formalism.HC.Frame.chQ Formalism.HC.Frame.psC UpperTheory.Comparison₂.toE UpperTheory.Comparison₂.chr UpperTheory.Comparison₂.keptA Deduction.CH.CharsA Deduction.CH.PsiA Deduction.CH.GmA Deduction.CH.SigA Deduction.CH.wtA UpperTheory.Top.TwistForm UpperTheory.Top.tw UpperTheory.Top.KerChi --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.Comparison₂.charsA UpperTheory.Comparison₂.gmA_eq UpperTheory.Comparison₂.sigA_le UpperTheory.Comparison₂.core_gm Deduction.ch_core UpperTheory.Top.boundedTw UpperTheory.Top.fieldChi
+python3 -IB tools/fiche.py export/out_sol Formalism.HC.Frame ; python3 -IB tools/fiche.py export/out_sol Formalism.HC.HostRaw ; python3 -IB tools/fiche.py export/out_sol UpperTheory.Top.PairGood
+python3 -IB tools/revindex.py export/out_sol refs UpperTheory.Comparison₂.charsA UpperTheory.Comparison₂.sigA_le UpperTheory.Comparison₂.gmA_eq Deduction.CH.CharsA
+python3 -IB tools/trace_app.py export/out_sol UpperTheory.Comparison₂.charsA --callee 'EAtH\.(kept|ps|shares|bdL|bdG|o_eq)$' --width 150
+~~~
+
+## E92. Définitions dépliées autour de (F) : paires, pages, rangs, borne de Ш, hôte, forme du sommet (original ; définitions lues)
+
+21 décembre 2026. Complète E89, dont les limites citaient `TopShapeAlt`, `HostGood`, `RankVal`, `WinPair`, `PageN`, `VAt` et la preuve de `supplyChi`.
+
+**La borne de type Ш.** `VAt ψ ε Ct q d e x` : pour tout corps $E$ vérifiant `IsChiField ψ e q d E`, `VVle E ⌊x^{Ct}⌋ √(exp x^ε)`. `VVle E t B` : pour toute clôture algébrique et toute donnée locale, (i) `shaLen` est fini en tout premier $p$ et tout degré $0<e<t$ ; (ii) pour tout ensemble fini $S$ de premiers, $\sum_{l\in S}\log l\sum_{1\le e<t}\texttt{shaLen}(l,e)\le B$. Ici $B=\sqrt b$ et $t=\lfloor x^{401}\rfloor$. `IsChiField` : $E$ est le sous-corps d'un corps cyclotomique fixé par les $a$ tels que $a\equiv\pm1\ (2^{e+2})$, $\psi(a)=1$, $(\frac aq)=(\frac ad)=1$ ; c'est le noyau de `KerChi` (E91).
+
+**Paires et pages.** `WinPair ε Y q d` (10 champs) : $q\equiv3\ (8)$ et $d\equiv7\ (16)$ premiers ; $\frac12Y^{\varepsilon/5}<\log q\le Y^{\varepsilon/5}$ ; $\frac12Y^{\varepsilon/5}\log^2Y<\log d\le Y^{\varepsilon/5}\log^2Y$ ; $q\mid d+1$ ; tout premier impair $p\le Y^{\varepsilon/5}$ divise $d+1$. `PageN ε x e` : $x^{2+8\varepsilon}\le2^e\le2x^{2+8\varepsilon}$. `PairGood` (4 champs) : `WinPair`, $\gcd(M,qd)=1$, les bornes `bounds` de E91, et des boîtes sans zéro `boxes` pour les tordus des caractères réels de conducteur divisant $8M$.
+
+**Rangs.** `RankVal s R` : $n\in[x^{2+8\varepsilon},2x^{2+8\varepsilon}]$ ; $m\in[\sqrt{x\delta_1},2\sqrt{x\delta_1}]$ ; $k\in[x^{9/2+10\varepsilon},2x^{9/2+10\varepsilon}]$ ; $r+t=8fr+4+\texttt{TOv}\cdot\texttt{nWv}$.
+
+**Hôte.** `HostGood s C8 C5 c6 Cb H q0` est une conjonction, lue en entier : `HostVal`, `HostArith`, minoration de l'ensemble épais, $4\,L_w|T_2|\le n_0$, `QDq`, `BoxW`, $|\texttt{dlogH}|\le x^\varepsilon$, `ThinOK`, `BadOK`, disjonction des deux boîtes `BB`, existence pour $i=0,1$ d'un entier π du corps $K$ avec $\pi\bar\pi=g_i$ et $\pi\equiv1$ modulo $Q_Sqd$, congruences de `pde` et `pde'` modulo $\operatorname{lcm}(15,Q_Sqd)$, et un premier auxiliaire $q_0\equiv1\ (Q_Sqd)$, $q_0\le(Q_Sqd)^{C_8}$, avec `levelPrimes` $=\{g_0,g_1,\texttt{pde},\texttt{pde'},q_0\}$.
+
+**La fourniture.** `supplyChi` $=$ `supplyOfAdm` $=$ `T3.supplyOfAdmOf` appliqué à trois arguments. Ce dernier prend : (a) un constructeur d'hôtes uniforme, qui d'un squelette `HostAx` admis, d'une paire `PairGood` et de `FieldRows` tire un `Host` avec `HostGood … 4 …` et `Frame.Shares` à $x^{-1+\varepsilon}$ ; (b) `VWinAt ψ 401` ; (c) `admissibleClassesTwistedChar`, qui donne les rangs `RankVal` et l'admissibilité pour tout squelette d'ordre $\in[x^{2+8\varepsilon},2x^{2+8\varepsilon}]$. Son terme applique `fieldChi` (le corps et son squelette, E91) et `winPairs`. `winPairs` : sous `VWinAt ψ 401` et `PairEx`, il existe $J\ge1$ tel que toute fenêtre $[Z,Z^{3/2}]$ assez loin porte, en chaque $x$, un `WinDatum` : $Y\in[x^{1/J},x]$, une paire `PairGood N_ψ ε Y x q d`, une page $e$, et la borne `VVle E ⌊x^{400}⌋ √b`. C'est là que les fenêtres $[Y,Y^2]$ de `VWinAt` deviennent $[Z,Z^{3/2}]$, et l'exposant 401 devient 400.
+
+**La forme du sommet.** `TopShapeAlt V NR N G` $:=\forall\,\mathcal A\ c_T,\ (\dots)\to G$ : une longue implication (19 595 caractères). Ses prémisses lues, soit le début, la fin et un extrait du milieu, reprennent les champs du record `HypsAlt N DR` (46 champs : cinq données $\mathcal A,\sigma,c_T,c_{30},c_{Ic}$ et 41 propositions), plus le paramètre $V$ ; la correspondance une à une n'est pas vérifiée. `forall_goal_of_shape_of_hyps` applique la forme à un témoin du record. Les champs propres à l'instance : `rRows : SelectionDefiniteRows DR 𝒜 σ` (champ 30), où `DR` $=$ `DefiniteSideCondition`, et `nRest : N (D3 3 𝒜)` (champ 46), où $N=$ `Closed … LinkN`. Les autres portent les énoncés du côté indéfini (`hRB`, `hTw`, `hPA`), les formules de masse (`hU`, `hG`, `hn4`), le comptage (`c30`, `h30`, `irrC`) et les entrées analytiques (`hLit`, `hWu`, `aPt0` à `aC2`). `Green` : pour tout premier $g$ et tout $d>0$, une bijection $P\mapsto\tau_P$ des polynômes « premiers » de degré $d$ sur les caractères cuspidaux de $\mathrm{GL}_d(\mathbb F_g)$, avec $\tau_P(1)=\prod_{i=1}^{d-1}(g^i-1)$.
+
+Limites : aucune des 41 propositions de `HypsAlt` n'est dépliée ; `HostVal`, `HostArith`, `QDq`, `BoxW`, `ThinOK`, `BadOK`, `FieldRows`, `PairEx`, `shaLen`, `LData` non dépliés ; le terme de `supplyOfAdmOf` n'est lu que par ses têtes d'application.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.TopShapeAlt GlobalTheory.Fc.DefiniteSideCondition GlobalTheory.GLq.Green GlobalTheory.EX.HostGood GlobalTheory.EX.RankVal UpperTheory.Top.PageN UpperTheory.Top.VAt UpperTheory.Top.VVle UpperTheory.Top.IsChiField UpperTheory.Top.admitted --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol UpperTheory.Top.WinPair ; python3 -IB tools/fiche.py export/out_sol UpperTheory.Top.WinDatum ; python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.HypsAlt
+python3 -IB tools/show.py export/out_sol UpperTheory.Top.supplyOfAdm UpperTheory.T3.supplyOfAdmOf UpperTheory.Top.admissibleClassesTwistedChar UpperTheory.Top.winPairs UpperTheory.One.Join.automorphic_window_of_inputs
+python3 -IB tools/trace_app.py export/out_sol UpperTheory.T3.supplyOfAdmOf --callee '(Top|T3)\.[A-Za-z_0-9₂]+$' --width 100
+~~~
+
+## E93. Inventaire de `HypsAlt` : qui fournit chacun des 46 champs (original ; termes lus)
+
+21 décembre 2026. Suite de E92. Le constructeur `HypsAlt.mk` a 55 référents, dont trois théorèmes qui le construisent ; ils s'emboîtent. Lus : les termes de `nonempty_hyps_definite_side_of_closed_bound`, `hypotheses_nonempty_of_unramified_exponents_alt`, `nonempty_hyps_of_allRows_alt` (application du constructeur) et `allRows_of_open0_alt` (application de `AllRowsAlt.mk`) ; les fiches de `AllRowsAlt` (26 champs) et de `OpenParameterStatements` (12 champs).
+
+**Étage 3 : `nonempty_hyps_of_allRows_alt`.** Il tire `HypsAlt N DR` de neuf énoncés et d'un record `AllRowsAlt` (26 lignes, chacune de la forme `Lg1 KP Q Q' (…)` : « vraie pour les fibrés construits »).
+
+| Champs de `HypsAlt` | Source |
+|---|---|
+| `hLit`, `hWu`, `hRF`, `sTy`, `sNG`, `sM`, `hU`, `hG` | huit arguments directs (ci-dessous) |
+| `hn4`, `jOn`, `aPt0`, `aPtTw`, `aPer0`, `aPerTw`, `aP10`, `aAtG`, `aC2`, `tie` | lignes de même nom de `AllRowsAlt`, restreintes par `Closed.sub` |
+| `hRB`, `hTw`, `hPA`, `hLamP`, `hDivG`, `hDcPtG`, `hInstR`, `selJ` | lignes de même nom, instanciées au fibré |
+| `sLp`, `sO`, `hTF`, `hServ`, `zL`, `h30`, `irrC`, `c30`, `hc30`, `cIc`, `hcI`, `rRows`, `nRest` | lignes de même nom (`c30` porte les constantes et `h30`, `irrC`) |
+| `hTu` | `hTu_cTmin_of_genusMass` (la ligne `R1.H_hTu` sert ensuite de garde à toutes les autres) |
+| `hEx` | `working_classes_frozen` |
+| `hduty`, `hMt` | `workingFamClass_copies_eq_frozen` et la donnée `hD` du fibré |
+| `𝒜`, `σ` | la classe et la sélection du fibré ; `cT` $=$ `HarishChandraReduction.cTmin` |
+
+**Étage 2 : `hypotheses_nonempty_of_unramified_exponents_alt`.** Les huit arguments directs sont : `litThin`, `wuDecayOfGap`, `rowsFinDim_link`, `rowsPos_typeP`, `genusMassAt_two` (cinq théorèmes sans hypothèse) et `rowNGP_of_siegelWeil`, `rowMainEqP_of_siegelWeil`, `volumeRatio`, tous trois appliqués à `P.siegelWeilUnitaryConvergent2`. L'existence des fibrés (`hP`, `hMem`, `hEx`) vient de `large_unramified_exponent_bundles_exist_alt P hRat hL cDep A hEv`. `AllRowsAlt` vient de `allRows_of_open0_alt`, qui prend sept énoncés publiés de $P$ (`globalArtinReciprocity`, `siegelWeilUnitaryConvergent2`, `discreteSeriesCover`, `harishChandraModules`, `cuspRapidDecay`, `casselmanWallach`, `discreteSeriesClassification`), la surjectivité et la minoration de λ (`ontoX_and_lamLow_of_unitaryGroupHypotheses' P`), `hL`, et quatre familles de lignes :
+
+| Entrée de `allRows_of_open0_alt` | Lignes de `AllRowsAlt` qu'elle fournit |
+|---|---|
+| `o : OpenParameterStatements` (12 champs) | `hPA`, `hLamP`, `hDivG`, `hDcPtG`, `selJ` directement ; `jOn` et `zL` par `hPA` ; `hTw` par `tie` ; `c30` par `lab` |
+| `hl3 : CovolumeBoundThirdPlaceSeries` | `rRows`, avec `hfun` et `o.hPA`, `o.hDivG`, `o.good`, `o.geo`, `o.mi`, `o.kap`, `o.df` |
+| `hfun : FunctionalCondition` | `rRows` |
+| `hN : SlotNormCondition … NL` | `nRest` |
+| sans entrée de fabrication | `hn4` (`classCountBound_paramsLambda_constructedPoints`), `hInstR` (`hU`), `aC2`, `aAtG`, `hRB` (quatre énoncés publiés), `hServ` (`hServ_of_linkR`, réciprocité d'Artin), `sLp`, `sO`, `hTF` (`lg1_sLp_sO_hTF`, Siegel–Weil), `aPt0`, `aPtTw`, `aPer0`, `aPerTw`, `tie`, `aP10` (`period_entries_tie_and_level_valuations_at_built`) |
+
+**Étage 1 : `nonempty_hyps_definite_side_of_closed_bound P F hA hM hX hL hN`.** Il fabrique les quatre familles :
+
+- `o` $=$ `open0_of_unitary_group_hypotheses P hL C_F`, transporté par `open_and_linked_of_stronger_extension_alt` ;
+- `hl3` $=$ `linked_bundles_l3_of_open_alt` appliqué à cinq énoncés de $P$, à **`hX : CovolumeBoundOfX`**, à `hL` et à `o` : c'est par là que la borne de covolume entre (E94) ;
+- `hfun` $=$ `rowFun_at_gridA_alt` appliqué à cinq énoncés de $P$ et à `hFit`, où `hFit` $=$ `fourier_coefficient_fit_of_join_alt F C.join C.fe hA hM hS …` : c'est par là qu'entrent les intégrales thêta (`hA`), l'appariement local (`hM`) et les entrées locales $F$ ;
+- `hN` : la relation de norme, passée telle quelle, puis transformée à l'étage 2 par `GalC.final_alt_alt` (`P.nLink`, les quatre énoncés galoisiens locaux de $P$, `hL`) en `nRest` ;
+- la grille `hEv` $=$ `evaluation_grid_of_join …`, et `hRat` $=$ `rowRatW_of_rowTest (test_vector_assembly_holds …)`.
+
+**Lecture.** Des 41 propositions de `HypsAlt`, trois seulement dépendent des entrées « lourdes » : `rRows` (covolume, intégrales thêta, appariement local), `nRest` (relation de norme, Galois) et, par `o`, le groupe `hPA`, `hLamP`, `hDivG`, `hDcPtG`, `selJ`, `jOn`, `zL`, `hTw`, `c30`. `RecTExists` (`hL`) entre partout comme paramètre des fibrés (`parametersOfExtension hL …`), et comme hypothèse de `GalC.final_alt_alt`. Les lignes archimédiennes et de masse (`hn4`, `hU`, `hG`, `sLp`…) ne dépendent que de Siegel–Weil et de théorèmes sans hypothèse.
+
+Limites : aucune des 26 conditions de ligne (`R1.Slot…`, `R0.…`) n'est dépliée ; les termes de `open0_of_unitary_group_hypotheses`, `rowFun_at_gridA_alt`, `linked_bundles_l3_of_open_alt`, `GalC.final_alt_alt` ne sont pas lus ; le record $P$ (`UnitaryGroupThirdPlaceHypotheses`) n'est connu que par les champs cités.
+
+~~~sh
+python3 -IB tools/revindex.py export/out_sol refs GlobalTheory.Fc.HypsAlt.mk
+python3 -IB tools/show.py export/out_sol UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt GlobalTheory.Fc.AllAtMemberStage0.allRows_of_open0_alt --value | python3 -IB tools/squash.py
+python3 -IB tools/trace_app.py export/out_sol GlobalTheory.Fc.nonempty_hyps_of_allRows_alt --callee 'HypsAlt\.mk$' --width 260
+python3 -IB tools/trace_app.py export/out_sol GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt --callee 'nonempty_hyps_of_allRows_alt$' --width 600
+python3 -IB tools/trace_app.py export/out_sol GlobalTheory.Fc.AllAtMemberStage0.allRows_of_open0_alt --callee 'AllRowsAlt\.mk$' --width 420
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.AllRowsAlt ; python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.S0.OpenParameterStatements
+~~~
+
+## E94. La borne de covolume par module (C33) : énoncé exact et chemin jusqu'au sommet (original ; définitions lues)
+
+21 décembre 2026. Ferme le trou 7 de `preuve-modulo-certifies.md`. Lus : `IndefData.L3`, `DivisionValues.lcv`, `HN.ht`, `IndefNum` (8 champs), `IndefScale` (11 champs), `IndefScale.num`, `Fc.zsc`, `DIV.ZscOfNum3`, `DIV.ZscOfNum`, `NumDatum.logOm`, `w`, `B0`, `unitE`, `logHook`, `Lp` ; `CovTop.CovolumeBoundOfX`, `EventuallyAtAllPoints`, `BigTop.FamHyp`, `Fc.S0.CovolumeBoundThirdPlaceSeries` ; l'énoncé et le terme de `topCovolSlim2_use_alt_alt`, l'énoncé de `linked_bundles_l3_of_open_alt`.
+
+**L'énoncé.** `L3 S N` $:=\forall j,\ \texttt{lcv}(X_{W_j},M_j)/D\le l_3(j)$, où
+
+- `lcv X L` $=\frac2{[K:\mathbb Q]}\log\texttt{ht}(L)$ et `ht` $=2^{n_\infty\operatorname{rg}}\,|d_K|^{-\operatorname{rg}/2}\operatorname{covol}(L)$ : le log-covolume normalisé de B.15 ;
+- $l_3(j)=l_{3m}(j)+C\,l_{3u}$ (`IndefScale.num`), et pour la chaîne (`ZscOfNum`), avec $j\in\{1,\dots,m\}$ :
+$$l_{3m}(j)=\sum_\rho\big(k+2j-1-m\big)\,w_j(\rho)\,\log\Omega,\qquad l_{3u}=B_0\log\log x,\qquad B_0=f\,m\,b\,x^\varepsilon,$$
+  où $\log\Omega=\gamma+\log(\pi/v)-\frac{L'}L(1)$ est la constante de `Data.logOm` (E90) et $w_j(\rho)$ le nœud rationnel `eQ`.
+
+`CovolumeBoundOfX` : pour toute famille de la classe `FamHyp` (quatorze conditions), fermée au sens de `Closed`, il existe $C_0\ge0$ tel que, pour $x$ assez grand, en tout point de la famille vérifiant `RowsTAlt`, et pour tout $C\ge C_0$, `L3` vaut pour les données du point. Donc :
+$$\frac{c(X_{W_j},M_j)}D\ \le\ (k+2j-1-m)\sum_\rho w_j(\rho)\log\Omega\ +\ C\,f\,m\,b\,x^\varepsilon\log\log x .$$
+C'est une **majoration** du log-covolume du module du $j$-ième relèvement, donc une minoration de sa pente : $-\mu(M_j)\le l_3(j)$.
+
+**Conséquence pour B.12.** L'énoncé (C2) de B.12, $\sum_jl_3(j)\le\sum_{j,\rho}\tilde p_jw_{j\rho}\log\Omega+E_{l3}$, est une égalité par définition, avec $\tilde p_j=k+2j-1-m$ et $E_{l3}=m\,C\,B_0\log\log x$. On a bien $|\tilde p_j-k|\le m-1$. Les autres champs de l'échelle : $E_1(j)=C\,x^\varepsilon(B_0+N_c)$ ; $l_6(j)=\sum_\rho\log\texttt{hookProd}-C\,f\,n_V^2L_p$ (une borne dans l'autre sens, non suivie) ; $h_h=x^{C_H}b$ ; $\lambda_a=\log|G|$ ; $\delta_e=8fr/\min(g_0,g_1)$.
+
+**Le chemin.** `topCovolSlim2_use_alt_alt` : quinze énoncés publiés ⟹ `CovolumeBoundOfX`. Son terme regroupe ces énoncés en `HypothesesX`, `HypothesesH`, `HSCore.Quoted` et `deep_slim_use`, et applique `topCovolG_alt_alt`. Puis (E93) `linked_bundles_l3_of_open_alt` ⟹ `CovolumeBoundThirdPlaceSeries` (la même propriété `L3`, en ligne sur les fibrés) ⟹ `rRows` ⟹ `HypsAlt.rRows`, de type `SelectionDefiniteRows DefiniteSideCondition`. Le terme de `topCovolSlim2_use_alt_alt` emploie `green_of_regular greenRegularCharacters_holds`, sans hypothèse.
+
+**Ce qu'est $M_j$.** Pour un point, les données sont `CxData.data (RealDat3.toCx3 R F) cr false` ; $M_j$ est le champ `M` de `CxData` (un sous-$\mathcal O$-module de $K^{d_W(j)}$), tiré du record de réalisation `RealDat` (57 champs : modèles de séries discrètes `MY`, `MX`, `MW`, représentations de Weil `ωY`, `ωX`, `ωP`, vecteurs du vide, formes arithmétiques `FW`…). Je n'ai pas déplié `toCx3` : l'identification de $M_j$ au réseau `FW` des formes arithmétiques du $j$-ième espace est probable, non lue ⟦I⟧.
+
+Limites : `RowsTAlt`, les quatorze conditions de `FamHyp`, `topCovolG_alt_alt` et la preuve (80 720 déclarations, E21) non lus ; le sens de la borne `l6` non suivi.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.L2.Indef.IndefData.L3 Formalism.DivisionValues.lcv Formalism.HN.ht Formalism.L2.Indef.IndefScale.num Formalism.L2.DIV.ZscOfNum GlobalTheory.Fc.zsc GlobalTheory.CovTop.CovolumeBoundOfX GlobalTheory.CovTop.EventuallyAtAllPoints GlobalTheory.BigTop.FamHyp GlobalTheory.Fc.S0.CovolumeBoundThirdPlaceSeries --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.NumDatum.logOm Formalism.L2.DIV.NumDatum.w Formalism.L2.DIV.NumDatum.B0 Formalism.L2.DIV.NumDatum.unitE Formalism.L2.DIV.NumDatum.logHook --value
+python3 -IB tools/show.py export/out_sol SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.Glob.CovolRow.linked_bundles_l3_of_open_alt
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.Indef.IndefScale ; python3 -IB tools/fiche.py export/out_sol Formalism.IndefR.Cx.CxData ; python3 -IB tools/fiche.py export/out_sol Formalism.IndefR.Links.RealDat
+~~~
+
+## E95. Les réseaux du défaut dépliés ; le point (Q) est une inégalité (original ; définitions et énoncés lus)
+
+21 décembre 2026. Ferme le trou 6 et règle le point (Q) du trou 9 de `preuve-modulo-certifies.md`. Lus : `BlockDat.Tl`, `cutZ`, `etaW`, `lPr`, `fE` ; `DivisionValues.matLat`, `cutLat`, `jw`, `hform`, `vw`, `lw`, `quotGram`, `gramR`, `IsQuotMetric`, `IsRatHerm`, `IsHermAt`, `IsConjAt`, `IsCMSub` ; `HermitianLatticesTheory.locLen`, `jIdx` ; `CSD` (18 champs), `nabLat`, `lvlNab` ; les énoncés `BoundsMu`, `StepBRW`, `LemmaRa`, `LemmaRb`, `DetCS`, `GramDeterminantQuotientMetric`, `RatHermLcv`, `LcvBasis`, `Rb.place_ineq`, `Rb.Qd_place_re`, `lemmaRb_of`.
+
+**Les réseaux (réserve (i) de E29).** Le cadre est un record `CSD` : un ensemble fini de classes `Cl`, un espace de coefficients $V$ muni d'un accouplement sesquilinéaire `pair`, des groupes finis `Gam c` agissant sur $V$, et deux réseaux `Nab c`, `Del c` de $V$ par classe. `Forms` est l'espace des fonctions $\texttt{Cl}\to V$ invariantes : des formes automorphes algébriques.
+
+- `nabLat` : les formes à valeurs dans `Nab` ; `lvlNab` : leur trace sous l'idempotent de niveau $(P,\psi)$.
+- `Tl B ℓ Z` $=$ `matLat (lPr) (lvlNab)` : l'**image** du réseau de niveau par la projection `lPr` $=P_q\cdot v_{Pr}\cdot e_{\rm lvl}$ sur les coordonnées de $Z$. C'est $\Pi$.
+- `cutZ B ℓ Z` $=$ `cutLat (fE) (nabLat)` : l'**image réciproque** du réseau des formes par le plongement `fE` de $Z$. C'est $\Pi^\circ=M\cap Z$.
+- `etaW` $=$ `locLen w Tl cutZ` $=\operatorname{long}_w\big(\texttt{Tl}_w/(\texttt{Tl}\cap\texttt{cutZ})_w\big)$.
+- `jw H w A` $=$ `jIdx (hform H) w A` $=\operatorname{lidx}_w(A,A^\#)$, l'indice local de $A$ dans son dual pour la forme de matrice $H$.
+
+L'identification de E29 est donc confirmée sur les définitions : le défaut est $\operatorname{long}_w(\Pi/\Pi^\circ)$ pour un réseau de formes automorphes algébriques projeté, et `jw` est le défaut d'autodualité. Le champ `HT` (la forme) reste une donnée du record `DefSide`.
+
+**Le point (Q).** B.15 admettait $c(X_Q,Q_{\mu_0})=\sum_y\ell_yv_y(G_{\mu_0}(y))$ et notait que l'export ne donne l'égalité des déterminants de Gram qu'en $v_0$. Lean ne démontre pas cette égalité. Il démontre l'**inégalité**
+
+`LemmaRb` : $\ \texttt{lcv}(X_Q,P(M))\ \le\ \sum_w\ell_w\,v_w\big(\texttt{gramR}(\texttt{quotGram}\ P\ H)(e_w)\big)$,
+
+sous les hypothèses mêmes de l'énoncé : $H$ à coefficients dans $K_0$, définie positive en toute place, $P$ surjective, $X_Q$ métrique quotient en toute place, $e_w$ base locale. `IsCMSub K0` dit seulement que l'involution agit comme la conjugaison **sur $K_0$**, dans tout plongement ; sur $K$ elle n'est la conjugaison qu'en $v_0$ (`IsConjAt`).
+
+Le mécanisme est `Rb.place_ineq` : pour chaque place archimédienne $v$, en notant $v^c$ la place $v\circ{*}$,
+$$\det\nolimits_v(X_Q)\cdot\det\nolimits_{v^c}(X_Q)\ \le\ \big|\sigma_v\det(PH^{-1}P^*)\big|^{-2},$$
+par l'inégalité de Cauchy–Schwarz pour les déterminants (`DetCS` : $|\det(AH_cB^*)|^2\le\det(AH_cA^*)\det(BH_cB^*)$). L'élément algébrique $\det(PH^{-1}P^*)$, où $P^*$ est pris pour l'involution de $K$, est un déterminant « croisé » entre les places $v$ et $v^c$ ; la formule du produit fait le reste. `lemmaRb_of` : `ProdFormula`, `DetCS`, `LcvBasis`, `IdxChange`, `ValBasic`, `GramChange`, `FinsumConj` ⟹ `LemmaRb`.
+
+**Conséquences pour B.15.** (a) L'« identité des diviseurs » n'est une égalité que si l'involution est la conjugaison dans tous les plongements ; sous les hypothèses de l'export c'est une inégalité $\le$, et c'est ce qu'énonce `StepBRW` : $c(X_E,R)\le D\,c+\sum_jc(X_{W_j},M_j)+\sum_w\ell_wB_w(\mu_w)$. Le sens est le bon pour majorer $\mu(R^\vee)$. (b) Il n'y a plus de point admis dans la démonstration de l'inégalité des diviseurs : (Q) devient (Q$_\le$), certifié. (c) `LemmaRa` borne le terme de Gram : si $l^g$ annule $M^\#/M$, alors $v_w(G)\le g\,D\,v_w(l)$ ; c'est l'origine de $L_G$.
+
+Limites : les termes de `lemmaRb_of`, `second_step_refined_weak`, `weak_form_b` non lus (seulement leurs têtes d'application) ; l'instanciation de `CSD` pour la chaîne (quels groupes, quels réseaux `Nab`, `Del`) non suivie ; `lPr`, `fE` lus à un niveau.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.BlockDat.Tl Formalism.L2.DIV.BlockDat.cutZ Formalism.L2.DIV.BlockDat.etaW Formalism.L2.DIV.BlockDat.lPr Formalism.L2.DIV.BlockDat.fE Formalism.DivisionValues.matLat Formalism.DivisionValues.cutLat Formalism.DivisionValues.jw Formalism.HermitianLatticesTheory.locLen Formalism.HermitianLatticesTheory.jIdx Formalism.L2.DIV.CSD.nabLat Formalism.L2.DIV.CSD.lvlNab --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.DIV.CSD
+python3 -IB tools/show.py export/out_sol Formalism.DivisionValues.LemmaRa Formalism.DivisionValues.LemmaRb Formalism.DivisionValues.DetCS Formalism.DivisionValues.IsCMSub Formalism.DivisionValues.IsQuotMetric Formalism.DivisionValues.GramDeterminantQuotientMetric Formalism.DivisionValues.StepBRW Formalism.DivisorInequality.BoundsMu --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.DivisionValues.lemmaRb_of Formalism.DivisionValues.Rb.place_ineq Formalism.DivisionValues.Rb.Qd_place_re
+python3 -IB tools/revindex.py export/out_sol refs Formalism.DivisionValues.IsQuotMetric Formalism.DivisionValues.quotGram
+~~~
+
+
+## E96. La borne de type Ш : ce qu'elle mesure et comment elle est produite (original ; définitions et énoncés lus)
+
+21 décembre 2026. Lève la limite de E92 sur `shaLen` et `LData`, et descend `VWin` jusqu'à ses lemmes de comptage. Lus : les définitions `GaloisCohomology.Sha`, `shaLen`, `qzTw`, `zlTw`, `LData` (6 champs), `Gal.Sha1`, `locFam`, `GS`, `H1`, `Above`, `cycZ` ; `VVle`, `VVat`, `VVminusLe`, `VVplusLe`, `ShaMinus`, `minusLen`, `minusBound`, `JointWin`, `ThmHV`, `HVAt`, `ThmBab`, `BShape`, `IsBWindow`, `BaAt`, `BbAt`, `ThmBc`, `ThmBcFree`, `LemmaK`, `kBound`, `admitted`, `PrimePair`, `IsCompField` ; `HV.Host` (6 champs), `Coef`, `Host.N`, `Big`, `X`, `IsChar`, `CaseI` à `CaseV`, `CaseZ`, `CountShape`, `CountI` à `CountV`, `CountZ`, `PropZ`, `Bchi`, `Vlen`, `Vn`, `VLe`, `Chr.VS` ; les termes de `automorphic_window_of_inputs`, `v_window_of_depth_zero_residual_bc_cm`, `vwin_of_hypotheses_H_E_alt`, `published_hypotheses_from_patching_alt`, `Core.of_four_alt`, `vwin_of_counts`, `jointWin_of_counts` ; les énoncés des producteurs des comptes.
+
+**Ce que mesure `shaLen`.** Pour un corps de nombres $F$, un premier $l$ et une donnée `LData` ($S$ $=$ les places de $F$ au-dessus de $l$, un anneau de valuation par place, le caractère cyclotomique $\chi$ factorisé par $G_S$) :
+$$\texttt{shaLen}(l,e)=\operatorname{long}_{\mathbb Z_l}\ \text{Ш}^1_S\big(G_{F,S},\ \mathbb Q_l/\mathbb Z_l(-e)\big),\qquad \text{Ш}^1_S=\bigcap_{v\in S}\ker\Big(H^1(G_{F,S},\cdot)\to H^1(D_v,\cdot)\Big),$$
+où $G_{F,S}$ est le quotient `GS` du groupe de Galois absolu par `NS` (non déplié ; d'après le nom, le groupe non ramifié hors de $S$ ⟦I⟧), $H^1=Z^1/B^1$, et le module est $\mathbb Q_l/\mathbb Z_l$ tordu par $\chi^{-e}$. C'est donc un groupe de Tate–Chafarevitch de la torsion cyclotomique, localement trivial en $l$. `VVle E t B` (E92) borne $\sum_l\log l\sum_{1\le e<t}\texttt{shaLen}(l,e)$ par $B=\sqrt b$ pour le corps abélien $E$ de la page.
+
+**L'assemblage.** `VWin` $\Leftarrow$ `vwin_of_joint (JointWin 401) (ThmBc 401)`. La borne est partagée en trois :
+
+| Part | Énoncé | Borne | Source |
+|---|---|---|---|
+| $l=2$ | `BaAt` : `VVat 2 E t` | $\exp(x^{4\varepsilon/5})$ | `ThmBab` |
+| $l$ impair, partie moins | `VVminusLe` (`ShaMinus` $=$ Ш $\cap$ espace propre $(-1)^{e+1}$ de la conjugaison) | `minusBound` : $3nt^2\log(tN)+C\sum_{l\mid o}l\,n^2t^2\log^2(tlN)$, polynomiale | `ThmBcFree` |
+| $l$ impair, partie plus | `HVAt` : `VVplusLe` | $(\operatorname{cond}(E)\,t)^C+C\exp(x^{4\varepsilon/5})$ | `ThmHV` |
+
+Les trois sont $\le\exp(x^\varepsilon/2)$ pour $x$ grand : d'où $\sqrt b$. `JointWin` porte les fenêtres : pour $X\ge X_0$ et toute paire $(q,d)$ avec $q,d>2X^{C_t}+1$ et $\log(qd)\le X^{\varepsilon/(4J)}$, il existe $Y$ avec $X^{1/J}\le Y$, $Y^2\le X$, tel que les bornes valent pour tout $x\in[Y,Y^2]$. C'est la forme de `VWinAt` (E89).
+
+**La partie plus : six comptes.** `Core.of_four_alt` : `LemmaK`, `CountI`, `CountII`, `CountIII`, `CountV` (et `CountZ`, `ThmBab`, `ThmBcFree`, fournis dans le terme) ⟹ `VWin`. La partie plus est décomposée selon les caractères de Dirichlet $\psi$ de conducteur divisant $N=\operatorname{ppcm}(2^{ex+2},N_\chi)\,q\,d$, à valeurs dans un anneau de valuation discrète $\mathcal O$ fini sur $\mathbb Z_l$, triviaux sur le sous-groupe de l'hôte et de parité $\psi(-1)=(-1)^e$ (`Host.X`). `Vlen` est la longueur sur $\mathcal O$ d'un groupe de Selmer `ShaU` sur $\mathbb Q$ du module $(\mathcal O\otimes\mathbb Q/\mathbb Z)(\psi^{-1}\chi_{\rm cyc}^{-e})$. `CountShape P` : sous le cas $P$, `Vlen` est finie et $\texttt{Vn}\cdot\log l\le(l\,N\,e)^C$, avec $C$ ne dépendant que de $\chi$. Soit `Bchi` l'ensemble fini $\{3\}\cup\{$premiers impairs divisant $\operatorname{ord}(\chi)\,N_\chi\,p_K\,h^*\,p_1\}$.
+
+| Cas | Condition sur $(l,e,\psi)$ | Producteur | Ingrédient |
+|---|---|---|---|
+| I | $l\notin$ `Bchi`, $(l-1)\nmid2e$ ; forme sommée sur $l$ et $\psi$, $\le(Nt)^C$ | `count_i_of_printed_bound_k_kato_automorphy` | `KatoTwoW` : annulation du Selmer de Bloch–Kato pour une forme nouvelle de poids $2e+1$ ; automorphie à coefficients non ramifiés |
+| II | $e\ge2$, ordre de `chiP l ψ` pair, et ($l\in$ `Bchi` ou $(l-1)\mid2e$) | `countII_and_countIII_of_printsH_of_sp4In` | `SymplecticFourImageDense` : automorphie en rang 4 (`IsAut4Alt`) |
+| III | $l\notin$ `Bchi`, $(l-1)\mid2e$, $\psi\ne1$ d'ordre impair | idem | idem |
+| V | $l\in$ `Bchi`, $e=1$ | `count_v_of_printed_bound_k_reduced_unitary_lift` | `ThmS6Core_s` : anneau de déformation fini et automorphie de ses points, pour $U(3)$ |
+| Z | $l\notin$ `Bchi`, $(l-1)\mid2e$, $\psi=1$ | `countZ propZ` | le groupe est nul (`zOne`, `zQuad`) ; $C=0$ |
+| IV | $l\in$ `Bchi`, $e\ge2$, ordre impair | n'entre pas dans `of_four_alt` | traité par les couches cyclotomiques (`BbAt`, `ThmBab`) |
+
+**Les autres ingrédients.**
+- `LemmaK CK` : pour $L$ totalement complexe contenant $\mu_l$ (ou $\mu_4$), et $e\ge1$, $H^2(G_S,\mathbb Z_l(e+1))$ est fini et $\log|H^2|\le(2D_L)^{(2en)^{C_K}}$. Producteur : `lemmaK_litN_alt`.
+- `ThmBab` $\Leftarrow$ `thmBab_of_lemmaK` : dualité de Poitou–Tate, finitude et dualité locales, `LemmaK`, et **Ferrero–Washington** (`ferreroWashington`, théorème sans hypothèse : pour $K$ abélien, le $l$-rang des groupes de classes est borné le long de la tour cyclotomique). `BbAt` borne `VVat l` sur une couche de degré $l^j$.
+- `ThmBcFree` $\Leftarrow$ `thmBcFree_of (ML.iv …)` avec `Odd.stickBound` (Stickelberger, d'après le nom ⟦I⟧) : `PsiBound` majore la longueur de la $\psi$-partie par la valuation d'un élément `alN (e+1) χ`.
+
+**Les entrées.** Tout vient de `LiteratureRankNHypothesis` (quatre records : 18 énoncés locaux, 15 automorphes, 12 de cohomologie galoisienne, 11 de multiplication complexe) et de `DescWeak` (descente aux groupes unitaires, rangs 2 à 4 ; théorème `descWeak`). Parmi les 15 automorphes : `bc` $=$ `BaseChangeIsobaricN` (théorème `baseChangeN`) et `gal` $=$ `RowT`, la ligne galoisienne. `OpenImageCondition` est un record à **un seul champ**, de type `RowT` : c'est par lui que `galoisLocalGlobalStrong_recParameter` entre. `vwin_of_row` n'a donc qu'un paramètre, la ligne galoisienne ; tout le reste y est déchargé par des théorèmes nommés.
+
+Limites : aucun terme de producteur de compte n'est lu ; `NS`, `Base.ShaU`, `shaFam`, `plusLen`, `chiP`, `alN`, `LayerLe`, `U3.Dat`, `Raw` non dépliés ; le passage de la décomposition par caractères à Ш du corps $E$ (`thmHV_of_counts`) non lu ; que les cas I à V et Z recouvrent tous les triplets n'est pas vérifié ; l'usage réel de l'argument `O` dans les théorèmes `…_of_open O` non contrôlé.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.GaloisCohomology.Sha Formalism.GaloisCohomology.shaLen Formalism.GaloisCohomology.qzTw ReciprocityTheory.Gal.Sha1 ReciprocityTheory.Gal.locFam ReciprocityTheory.Gal.GS --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.GaloisCohomology.LData ; python3 -IB tools/fiche.py export/out_sol UpperTheory.LiteratureTheorems.OpenImageCondition ; python3 -IB tools/fiche.py export/out_sol UpperTheory.V.HV.Host
+python3 -IB tools/show.py export/out_sol UpperTheory.One.Join.automorphic_window_of_inputs UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt UpperTheory.V.HV.DescentVanishingReductions.published_hypotheses_from_patching_alt UpperTheory.V.HV.Core.of_four_alt UpperTheory.V.HV.vwin_of_counts UpperTheory.V.HV.jointWin_of_counts --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.V.HV.CountShape UpperTheory.V.HV.CountI UpperTheory.V.HV.Host.CaseI UpperTheory.V.HV.Host.CaseII UpperTheory.V.HV.Host.CaseIII UpperTheory.V.HV.Host.CaseIV UpperTheory.V.HV.Host.CaseV UpperTheory.V.HV.Host.CaseZ UpperTheory.V.Bchi UpperTheory.V.HV.Vlen UpperTheory.V.Chr.VS --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.V.JointWin UpperTheory.V.ThmHV UpperTheory.V.HVAt UpperTheory.V.VVminusLe UpperTheory.V.minusBound UpperTheory.V.ShaMinus UpperTheory.V.BaAt UpperTheory.V.BbAt UpperTheory.V.LemmaK UpperTheory.V.kBound UpperTheory.V.ThmBcFree UpperTheory.V.Published.FerreroWashington --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.V.Z.Kato.WeilSphericalRecords.KatoTwoW UpperTheory.V.Aut.SymplecticFourImageDense UpperTheory.V.Aut.ThmS6Core_s UpperTheory.V.Pr.GdEndAlt UpperTheory.V.Z.Desc.DescWeak --value | python3 -IB tools/squash.py
+~~~
+
+## E97. Les douze « énoncés ouverts » sur les fibrés : contenu et producteurs (original ; définitions et terme lus)
+
+21 décembre 2026. Suite de E93, qui montrait que neuf champs de `HypsAlt` sortent de `OpenParameterStatements`. Lus : la fiche du record (12 champs) ; `LinkedAt`, `Lg1`, `Row`, `AtAll`, `Ind.EvW`, `Ind.EvWC`, `LkT` ; la fiche de `BundleCondition` (7 champs) ; les douze conditions de ligne et, un niveau plus bas, `PrimitivityBundleCondition`, `LambdaPrimeBundleCondition`, `DivisorBundleCondition`, `DecompositionPointBundle`, `SelectionJumpBundleCondition`, `HasCompatibility`, `GoodFTAll`, `goodRow`, `RowsHoldKap3`, `RowsHoldLam3`, `DcPtG`, `MIstar2`, `TypesSep3`, `DefiniteSideCondition` ; le terme de `open_orbit_of_unramified_exponents_alt` ; la fiche de `UnitaryGroupThirdPlaceHypotheses` (60 champs).
+
+**La forme commune.** Un « fibré » en un point de la famille est un `BundleCondition D O c` : le record de réciprocité `R`, les liens spectraux `S`, la famille côté lignes `P`, un couple d'entiers $(\Delta,h_0)$ avec $\eta_{\rm sz}=m\,h_0$, les colonnes de carré intégrable `C`, et la réalisation réelle `B`, à l'échelle `zsc` de E94. Chaque énoncé ouvert est `LinkedAt p r`, soit : il existe une condition de base $R$ assez large (`Lg1`) et un ensemble exceptionnel $E$ (`Row`) tels que, pour toute sélection de fibrés compatible, la propriété vaut
+
+- en **tout** point de toute famille de la classe (`AtAll`), ou
+- pour $x$ assez grand, au sens fermé de `Closed` (`EvW`), ou
+- pour $x$ assez grand et toute constante $C\ge C_0$ (`EvWC`).
+
+**Les douze.**
+
+| Champ | Portée | Propriété du fibré | Producteur | Dépend de |
+|---|---|---|---|---|
+| `hPA` | tout point | `PrimRows3` et séparation des types `TypesSep3` | `linkedAt_hPA_prmR` | `hL` seul |
+| `hDcPtG` | tout point | `DcPtG` : les points de la décomposition sont les colonnes de périodes `perCol` | `linkedAt_hDcPtG_prmR` | `hL` seul |
+| `tie` | tout point | une comparaison `Comparison₂` existe | `linkedAt_tie_of_nonempty_extensionWithLaw` | 7 énoncés publiés |
+| `selJ` | tout point | une jonction `IndefiniteRealisationJoin R S Q` existe | `entries_combined_real_alt` | 7 publiés ; `hPA`, `hDcPtG`, `tie` |
+| `mi` | $x$ grand | `MIstar2` : il existe $d$ avec `MIUnit2`, `MIid`, `AuNZ` | `main_theorem_published_inputs_third_alt_alt` | 14 publiés, dont Siegel–Weil, la méthode de doublement, l'approximation forte |
+| `hDivG` | tout point | `DivRows3G` | `bk_law_entries_alt` | 7 publiés ; `mi` ; la loi `BkLaw` du témoin |
+| `hLamP` | tout point | `RowsHoldLam3` : les composantes isotypiques engendrent l'image de `Wp`, et $\lambda'$ égale le `lam` des données en $v_0$ | `real_group_inputs_combined_alt_alt` | 12 publiés (Harish-Chandra, Dixmier–Malliavin, Flath, Zelevinsky…) |
+| `kap` | $x$ grand | `RowsHoldKap3` : $\kappa_R(e)=\kappa(\text{place de }e)$ pour tout plongement | `harish_chandra_inputs_combined_alt_alt` | 13 publiés ; `hLamP` |
+| `good` | $x$ grand | `GoodFTAll` : `IsGood` pour les étiquettes et les caractères aux deux premiers générateurs | `linked_bundles_good_of_local_langlands_alt_alt` | Green, Zelevinsky, `hL` |
+| `lab` | tout point | il existe un cadre de Hida avec `AutTie`, `RowDictTie`, `LabTie` | `good_ft_entries_alt_alt` | Green, Zelevinsky ; `good` |
+| `geo` | tout point | il existe $t$ avec `IotaPointSummands`, `ClassSumPin`, `CompatibilityConditions`, `BigOn.More` | `linkedAt_geometricWeakTies_of_tie` | `rayClassFieldSt` ; `hDivG`, `tie` |
+| `df` | $x$ grand, $C\ge C_0$ | `DefiniteSideCondition` | `weil_unitary_entries'` | 4 publiés |
+
+**Lecture.**
+- Les douze ne dépendent que du record $P$ (60 énoncés, presque tous `Published.…`) et de `hL : RecTExists`. Ni le covolume, ni les intégrales thêta, ni la relation de norme n'y entrent : ces trois entrées n'atteignent `HypsAlt` que par `rRows` et `nRest` (E93).
+- `DefiniteSideCondition` est une **implication** : sous `Ok3`, `TypesSep3`, les conditions de covolume `CovolumeOntoIsometryConditions`, `PassIn3`, les faits numériques `NumFacts` et un lien `DivTied3`, elle donne `RowsU` pour chaque mot $u$. La ligne `df` fournit donc la forme ; ses prémisses de covolume sont déchargées dans `rRows` par `hl3` et `hfun` (E93). C'est là que se fait l'« existence simultanée ».
+- Deux lignes n'ont besoin de rien d'autre que `hL` : la primitivité et les points de décomposition ; vraisemblablement vrais par construction des fibrés (`parametersOfExtension`) ⟦I⟧.
+
+Limites : `RowE`, `IsSel`, `LargeBaseCondition`, `Ind.Ev`, `W3`, `Closed` non dépliés ; `PrimRows3` et `DivRows3G` sont des inductifs non lus ; `RowsHoldLam3` lu aux deux tiers ; aucun terme de producteur n'est lu ; l'interprétation des noms (`Comparison₂`, cadre de Hida, jonction) est ⟦I⟧.
+
+~~~sh
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.S0.OpenParameterStatements ; python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.BundleCondition ; python3 -IB tools/fiche.py export/out_sol GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.RL.LinkedAt GlobalTheory.Fc.Lg1 GlobalTheory.Fc.Row GlobalTheory.Fc.AtAll GlobalTheory.Fc.Ind.EvW GlobalTheory.Fc.Ind.EvWC --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.R1.SlotPrimitivityCondition GlobalTheory.Fc.R1.SlotLambdaPrimeCondition GlobalTheory.Fc.R1.SlotDivisorCondition GlobalTheory.Fc.R1.SlotDecompositionPointCondition GlobalTheory.Fc.R1.SlotSelectionJumpCondition GlobalTheory.Fc.RL.Row_tie_alt GlobalTheory.Fc.RL.RowLabelCondition GlobalTheory.Fc.RL.RowGoodnessCondition "GlobalTheory.Fc.S0.GeometricWeakCompatibility'" GlobalTheory.Fc.RL.RowMultiplicityCondition GlobalTheory.Fc.RL.RowKappaCondition GlobalTheory.Fc.RL.RowDefectCondition --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.L2.Rows.RowsHoldLam3 GlobalTheory.Cp.DcPtG Formalism.L2.Rows.RowsHoldKap3 Formalism.BasicNotions.GoodFTAll Formalism.IndefR.Cx.CxData.MIstar2 GlobalTheory.Fc.DefiniteSideCondition --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.S0.Open0ProofU.open_orbit_of_unramified_exponents_alt --value | python3 -IB tools/squash.py
+~~~
+
+## E98. Trois trous de lecture : le raccord des défauts, les développements d'un étage au suivant, le dictionnaire (original ; définitions lues)
+
+21 décembre 2026. Ferme les trous 14, 5 et 1 de `preuve-modulo-certifies.md`. Lus : la fiche de `DIV.NumTie` (3 champs), `DefFam.etaJ`, `BlockDat.etaU`, `TieTwRec`, les énoncés de `sum_le_etaSum_num`, `inEta_num`, `numTie_of_read` ; `FormalGroupSystem.ArchimedeanSignatureMatching`, `ExpansionEquality`, `ExpansionDecomposition` ; les fiches de `DivData` (10 champs), `HLat` (11), `MemberForms` (59), `Member` (3), `G.Levels` (3), `G.Level`, `D7` (141 champs, noms et types) ; `sFrame`, `HLat.mu`, `HLat.muMax`.
+
+**1. Le raccord des défauts (trou 14 ; réserve (iii) de E29).** `NumTie D A S0 tup` est un record de trois égalités entre les nombres du registre `Rows.Data` et ceux des réseaux, pour tout étage $i$, tout type $t$ et toute place $w$ (transportée par `plEq`) :
+
+- `Ij (tup t) (i+1) w = IndefData.Iw S0 i t w` ;
+- `jw (tup t) (i+1) w = DivisionValues.jw (HT i t) w (Tl i t)` : l'indice local du registre est celui du réseau projeté de E95 ;
+- `etaJ (i+1) w = DefFam.etaJ … i (μ w) w` si $w$ est une place tordue, $0$ sinon, où `DefFam.etaJ` est `BlockDat.etaU`, la version rationnelle (`lenUW`) de la longueur `etaW` de E95.
+
+Conséquence certifiée, `sum_le_etaSum_num` : sous `NumTie` et `TieTwRec` (les places tordues sont dans le support et de type $\ne\mu_0$), $\sum_{y\in Tw}\ell_y\cdot\texttt{etaJW}(i,\mu_y,y)\le\texttt{etaSum}(i+1)$. C'est le pont entre la borne du défaut total (`etaSum_le`, E28) et l'hypothèse $E_2$ de l'inégalité des diviseurs ; `inEta_num` en tire `InEta` avec la borne `divSize L Ce`. Producteur : `Mem.ReadIndexNumerics.numTie_of_read`, à partir de la lecture `R3.Read` du registre sur la réalisation.
+
+**2. `ArchimedeanSignatureMatching` (trou 5).** Le nom est trompeur, comme `MinkowskiCounting` (E25). C'est la conjonction de deux conditions sur le système local `Sys p` et son pendant `Pend` :
+
+- pour $j+1<m$, `ExpansionEquality j` : il existe une unité $c_K$ de l'anneau `Oc` telle que, pour toute forme rationnelle $F\in$ `FQ j`, toute composante $c'$ du niveau $j+1$ et tout uplet de réseaux $L'$,
+$$(K_jF)(c',L')=c_K\sum_{\Lambda\in\mathrm{Rep}_j}\frac1{|\mathrm{stab}(\Lambda)|}\ \ker\nolimits_j\big(\Lambda;(c',L')\big)\,F(\Lambda).$$
+  Le relèvement est donc donné par son noyau, somme sur les représentants des classes pondérée par les inverses des stabilisateurs, à une unité près.
+- pour $j+1=m$, `ExpansionDecomposition j` : la même formule, les représentants étant indexés par un produit `Cl × Yb` avec des poids $wt$ tels que $v_p(wt)\le$ `dG j` ; et une compatibilité aux opérateurs de Hecke : sommer le noyau sur les arêtes de type $i$ issues du réseau source en la place $v$ revient à appliquer le noyau à `Tm v i j F`.
+
+Chez [Ad], je n'ai pas d'hypothèse numérotée à lui apparier dans nos notes : c'est la description du relèvement par un noyau, que [Ad] prend comme définition ⟦I⟧, et, au dernier étage, la relation de transport des opérateurs de Hecke.
+
+**3. Le dictionnaire (trou 1).**
+
+| Notation | Objet de l'export | Contenu |
+|---|---|---|
+| réseau hermitien | `HLat K` | espace $V$, base $b$, métrique $X_v$ en chaque place infinie, réseau $L\subseteq V$ ; pentes `mu`, `muMax` (`HN.muDef`) |
+| corps des coefficients | `Rows.Data.LL` | corps de nombres totalement complexe, galoisien sur $\mathbb Q$, muni d'une involution qui est la conjugaison dans `embLL` ; `embE` y plonge le corps hôte $E$ |
+| places | `Rows.Places.Pl`, `plEq` | en bijection avec les idéaux premiers de l'anneau des entiers de `LL` |
+| mots $u\in\mathcal W$ | `Rows.Data.Word` | type fini abstrait ; mot de base `u₀` ; à chaque mot des paramètres de Harish-Chandra `hcW u`, égaux à ceux de la base en $v$, $b$, $e$ et aux deux coordonnées extrêmes |
+| membre du mot $u$ | `D7.mem u : Member` | la chaîne de colonnes `C`, les colonnes en $T$ (`A`), l'application de périodes `P` ; `T_level` : $T_u$ est un premier de niveau |
+| cible $R$, sources $N_u$, $B_u$, $h_u$ | `D7.div : DivData` | `RR`, `Nu u` (des `HLat`), `Bk u : V(N_u)→V(R)^*`, `h u` ; `HH` avec $s_{\rm frame}+\mu_{\max}(R)\le HH$, où $s_{\rm frame}=\sum_ud_u(\mu(N_u)-h_u)/\sum_ud_u$ |
+| base $M_u$, étages | `D7.fm u : MemberForms` | `lat i` : réseau hermitien de l'étage $i$, plongé par `emb i` dans les fonctions sur les classes, d'image engendrant `Fi i` ; norme $=$ somme sur les classes pondérée par `wt` |
+| lien $N_u\leftrightarrow M_u$ | `nuIn u` | injection de $V(N_u)$ dans $V(\texttt{lat }0)$, d'image `ramSub` |
+| classes | `ColumnChain.cls C i`, `clsLat`, `stab` | classes de réseaux de l'étage $i$, leur réseau dans $E^N$, leur stabilisateur |
+| types | `Rows.Data.Tup`, `mu0`, `muAt w` | uplets locaux ; type de base et type en une place tordue |
+| étiquettes | `Rows.Data.FT` | indices σ des composantes isotypiques |
+| niveaux | `G.Levels`, `G.Level` | pour chaque étage, un ensemble fini de composantes ; pour chacune, un groupe Γ agissant en chaque place par $GL_{m+1}$ et un caractère $\chi:\Gamma\to\mathcal O^\times$ |
+
+Limites : le lien entre les **réseaux** de `Nu u` et de `lat 0` n'est pas dans ces champs (seuls les espaces sont comparés par `nuIn`) ; `Member`, `ColumnChain`, `ColumnsAtT`, `PeriodMap` ne sont pas dépliés ; `D7` lu en noms et types, sans les champs 85 à 141 en détail ; `lenUW` non déplié ; l'appariement de la condition 2 à [Ad] n'est pas fait sur son texte.
+
+~~~sh
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.DIV.NumTie
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.sum_le_etaSum_num Formalism.L2.DIV.inEta_num GlobalTheory.Mem.ReadIndexNumerics.numTie_of_read
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.DefFam.etaJ Formalism.L2.DIV.BlockDat.etaU Formalism.L2.DIV.TieTwRec Formalism.MainNotions.FormalGroupSystem.ArchimedeanSignatureMatching Formalism.MainNotions.FormalGroupSystem.ExpansionEquality Formalism.MainNotions.FormalGroupSystem.ExpansionDecomposition --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.DivData
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.HLat
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.MemberForms
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.D7
+python3 -IB tools/fiche.py export/out_sol Formalism.MainNotions.G.Levels
+~~~
+
+## E99. L'assemblage de `rRows` : neuf bornes par point et la condition du côté défini (original ; énoncés et définitions lus)
+
+21 décembre 2026. Suite de E93 et E97 ; règle le reste du trou 9 (producteur de `ON`). Lus : le passage du terme de `allRows_of_open0_alt` qui construit `rRows` ; l'énoncé et le début du terme de `row_rRows_stage0_alt` ; l'énoncé de `row_rRows_of_parts_alt` ; `SlotDefiniteRowsCondition`, `SelectionDefiniteRows`, `DefiniteSideType` ; la fiche de `Cp.IndefiniteRealisationConstantBounds` (9 champs) ; `IndefData.FUN`, `ON`, `L6`, `Untwisted`, `muMaxRR` ; `Ind.SmallPointSummands`, `summandL3Bound`, `summandNormBound`, `summandL6Bound`, `summandFunctionalBound`, `DivisorPointSummands` ; `CxData.W1`, `PassIn3` ; `BigOn.SurjectiveOntoX`, `BigTop.LambdaLowerBound₂` ; la fiche de `Cp.DivRows3G` (début).
+
+**Ce que dit `rRows`.** `SelectionDefiniteRows DR` : pour toute famille de la classe, il existe $C\ge0$ tel que, pour $x$ assez grand le long de la sélection, en chaque point,
+
+`IndefiniteRealisationConstantBounds Q C CH (DIVinN Fm) (LeafUniqueMap …)` $\wedge$ `DR … C CH`.
+
+Le premier facteur est un record de neuf champs sur la réalisation $Q$ du fibré, à l'échelle $(C,C_H)$ :
+
+| Champ | Contenu | Source dans `row_rRows_stage0_alt` |
+|---|---|---|
+| `covol` | `L3` : $c(X_{W_j},M_j)/D\le l_3(j)$ (E94) | `hL3`, donc `CovolumeBoundOfX` |
+| `fun0` | sous `DIVinN` : `FUN`, soit $\mu_{\max}(R)\le h_h-\operatorname{meanLog}\kappa$, avec $h_h=x^{C_H}b$ | `hFun`, donc les intégrales thêta et l'appariement local (E93) |
+| `onto` | sous `DIVinN` : `ON` (ci-dessous) | `SurjectiveOntoX` et `geo` (`BigOn.More`) |
+| `lamLow` | sous l'unicité des feuilles : `L6`, soit $l_6(j)\le\log\lambda_j(\mu_0,p,v)$ pour tout $j,p,v$ | `LambdaLowerBound₂` |
+| `w1` | toute place où un indice, un `jw` ou un $F_0$ est non nul est une place tordue | `geo`, `hPA`, `hDivG` (non suivi en détail) |
+| `seeIso`, `pass` | `SEEIso` ; `PassIn3` | idem |
+| `miStar` | `MIstar2` | `mi` (E97) |
+| `kap` | `RowsHoldKap3` | `kap` (E97) |
+
+Le second facteur, `DR` $=$ `DefiniteSideCondition`, vient de `df` (E97). `row_rRows_of_parts_alt` fait la conjonction : cinq bornes « par sommande » (`SmallPointSummands`, `L3`, `ON`, `L6`, `FUN`), puis `MIstar2`, `RowsHoldKap3` et `DR`.
+
+**Correction de E93 et E97.** J'y appelais `hfun` « la ligne fonctionnelle » sans en connaître le contenu. `FUN` est une **majoration de la pente maximale de la cible** : `muMaxRR S` est `HN.muMaxDef` du réseau `RR` pour la métrique `XE`. Les intégrales thêta et l'appariement local servent donc, dans `HypsAlt`, à borner $\mu_{\max}(R)$ : c'est l'ingrédient de la hauteur $HH$ (`DivData.HH_ge` : $s_{\rm frame}+\mu_{\max}(R)\le HH$, E98).
+
+**`ON` et son producteur (reste du trou 9).** `ON S N` est la conjonction de :
+
+- en chaque place tordue $w$ : $\sum_j\big(I_w(j)+I_{\bar w}(j)\big)\le D\cdot\big(\sum_j(2\,\mathrm{ram}_w F_0(w,j)+\mathrm{ram}_w\,\mathrm{err}_0(w,j))+\mathrm{ram}_w\cdot2/\ell_w^2\big)$ ;
+- $\mathrm{err}_0\ge0$ ;
+- pour chaque $j$ : $\sum_{w\in Tw}\ell_w\,\mathrm{ram}_w\big(\mathrm{err}_0(w,j)+J_0(\mu_w,w,j)\big)\le E_1(j)$.
+
+Ce sont les hypothèses « indices aux places tordues » et $E_1$ de l'inégalité des diviseurs (B.15). Producteur : `SurjectiveOntoX`, de la forme « pour toute famille de `FamHyp`, sous `DIVinN`, il existe $C_0$ tel que, pour $x$ grand, en tout point vérifiant `BigOn.More` et pour tout $C\ge C_0$, `ON` vaut ». Il est fourni à l'étage 2 par `ontoX_and_lamLow_of_unitaryGroupHypotheses' P`, à partir du seul record $P$ (E93), avec `LambdaLowerBound₂`. `Untwisted` complète : hors des places tordues, $A_w(j)=0$ et $F_0(w,j)=0$.
+
+**`DivRows3G`.** Ses premiers champs : `sharpRR`, `baseRR` (le réseau cible abstrait du côté lignes est celui des données, `HLatTie`), `divisionRows_rationalLift`, `thTheta`, `num : NumTieG` (le raccord de E98), `colsBk`. Le raccord des défauts entre donc dans `rRows` par l'énoncé ouvert `hDivG`.
+
+**Bilan.** L'« existence simultanée » se lit ainsi : en un même point de la famille et pour une même constante $C$, valent à la fois les bornes de covolume, de pente maximale de la cible, d'indices tordus, de minoration des λ, et les lignes du côté défini ; chacune vient d'une entrée distincte, et la conjonction est faite par `Row.and` sur un même ensemble exceptionnel.
+
+Limites : le terme de `row_rRows_stage0_alt` (25 559 caractères) n'est lu qu'au début, et la production de `w1`, `seeIso`, `pass` n'est pas suivie ; `row_rRows_of_parts_alt` lu en énoncé ; le terme de `ontoX_and_lamLow_of_unitaryGroupHypotheses'` non lu ; `LeafUniqueMap`, `CxPassIn3`, `SEEIso`, `BigOn.More`, `Cp.D3` non dépliés ; `DivRows3G` lu sur six champs.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.StageZeroRow.row_rRows_stage0_alt GlobalTheory.Fc.row_rRows_of_parts_alt GlobalTheory.Fc.R1.SlotDefiniteRowsCondition GlobalTheory.Fc.R1.SelectionDefiniteRows --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.Cp.IndefiniteRealisationConstantBounds
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.Cp.DivRows3G
+python3 -IB tools/show.py export/out_sol Formalism.L2.Indef.IndefData.FUN Formalism.L2.Indef.IndefData.ON Formalism.L2.Indef.IndefData.L6 Formalism.L2.Indef.IndefData.Untwisted Formalism.L2.Indef.IndefData.muMaxRR GlobalTheory.BigOn.SurjectiveOntoX GlobalTheory.BigTop.LambdaLowerBound₂ --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.Ind.SmallPointSummands GlobalTheory.Fc.Ind.summandNormBound GlobalTheory.Fc.Ind.summandFunctionalBound Formalism.IndefR.Cx.CxData.W1 --value | python3 -IB tools/squash.py
+~~~
+
+## E100. Borne de Ш, partie plus : le recouvrement des cas est certifié (original ; énoncés lus)
+
+21 décembre 2026. Lève deux limites de E96. Lus : le terme de `thmHV_of_counts` et de `pointHV_of_counts` ; les énoncés de `HV.cases`, `sumIn`, `sumOut`, `point`, `thmHV`, `countIV`, `countVs` ; les définitions `PointHV`, `SumIn`, `SumOut`, `CountVs`, `ShaPlus`, `Host.H`.
+
+**Le recouvrement.** `HV.cases` : pour un hôte $h$, $t$ avec `Big h t`, un caractère $\psi$ de l'hôte, $l$ premier impair et $0<e<t$ :
+
+- si $l\notin$ `Bchi` : $l\nmid\operatorname{ord}\psi$, quatre identités sur les parties de $\psi$ (`comp`, `th0`, `kap`, `chiP`), et **`CaseI` ou `CaseZ` ou `CaseII` ou `CaseIII`** ;
+- si $l\in$ `Bchi` : **`CaseII` ou `CaseIV` ou `CaseV`**.
+
+Les six cas de E96 recouvrent donc tous les triplets : c'est un théorème de l'export, non une lecture.
+
+**L'assemblage.** `pointHV_of_counts` $=$ `point (sumIn h2 h5 (countVs …) countIV) (sumOut h1 hZ h2 h3)`.
+
+- `SumOut` (premiers hors de `Bchi`) : pour le corps $E$ de la page et tout ensemble fini $S$ de premiers impairs hors de `Bchi`, la partie plus de Ш sommée sur $S$ est $\le(Nt)^C$. Vient des comptes I, Z, II, III.
+- `SumIn` (un premier $l\in$ `Bchi`) : sous la borne de couche `LayerLe χ l j t B`, la partie plus en $l$ est $\le(Nt)^C+C\,B$. Vient des comptes II, V, `CountVs` et `CountIV`.
+- `CountIV` est un **théorème sans hypothèse** (`countIV`) : sa prémisse `LayerLe` est dans son énoncé. `CountVs` est le complément de `CountV` dans le cas V ($2^{c_2(\psi)}<R_1$), tiré de `LemmaK` et de Poitou–Tate. Le cas V est donc couvert des deux côtés.
+- `PointHV` : la conjonction, avec deux premiers auxiliaires $r_1,r_2$ que $q$ et $d$ doivent dépasser ; `thmHV` en tire `ThmHV` sur les fenêtres.
+
+`SumOut` et `SumIn` portent sur Ш$^+$ du corps $E$ (`PlusLe ld S t`), les comptes sur les caractères : le passage de l'un à l'autre est dans les preuves de `sumOut` et `sumIn`. `ShaPlus` $=$ Ш $\cap$ espace propre $(-1)^e$ de la conjugaison, complémentaire de `ShaMinus` (E96). `Host.H` : le sous-groupe de $(\mathbb Z/N)^\times$ des $a\equiv\pm1\ (2^{ex+2})$, dans le noyau de χ, carrés modulo $q$ et modulo $d$ ; c'est le sous-groupe de `IsChiField` (E92).
+
+Limites : les preuves de `sumIn` (148 831 lignes dominées) et `sumOut` non lues ; `PlusLe`, `LayerLe` non dépliés.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol UpperTheory.V.HV.thmHV_of_counts UpperTheory.V.HV.pointHV_of_counts --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.V.HV.cases UpperTheory.V.HV.sumIn UpperTheory.V.HV.sumOut UpperTheory.V.HV.point UpperTheory.V.HV.countIV UpperTheory.V.HV.countVs
+python3 -IB tools/show.py export/out_sol UpperTheory.V.HV.PointHV UpperTheory.V.HV.SumIn UpperTheory.V.HV.SumOut UpperTheory.V.HV.CountVs UpperTheory.V.ShaPlus UpperTheory.V.HV.Host.H --value | python3 -IB tools/squash.py
+python3 -IB tools/revindex.py export/out_sol refs UpperTheory.V.HV.Host.CaseZ UpperTheory.V.HV.CountIV
+~~~
+
+## E101. Les six hypothèses de la pente de la source ; le record des bornes de hauteur (original ; définitions lues)
+
+21 décembre 2026. Ferme le trou 20 et réduit le trou 24 de `preuve-modulo-certifies.md`. Lus : l'énoncé de `Places.placesF_min'` ; `LevelTFamily`, `adm26`, `TuSize`, `TuGe`, `NuCommensF`, `NuCommens`, `J.MuRank`, `LinkMu`, `NprimeMuR`, `Lnk.PlacesF` ; la fiche de `DIV.HtNums` (50 champs).
+
+**1. D'où viennent (N1) à (N6) (trou 20).** `placesF_min' : LevelTFamily → NuCommensF → TuSize → MuRank → LinkG → LinkMu → PlacesF`, chacune « pour $x$ assez grand, en tout point de la famille ». Contenu, par mot $u$, avec $T=T_u$ :
+
+| Hypothèse | Contenu | Fournit |
+|---|---|---|
+| `LevelTFamily` (`adm26 L C`), 1 | $d_u=\big(1-\frac1{T-1}\big)^f\,d^S_u$ | $1-\delta$, donc $\delta\le\frac{2f}T$ dans (N5) |
+| `adm26`, 2 | $\mu(\texttt{MuH})=\mu(M_u)-\frac{f\log(T-1)}{T-2}$ | la pente $\mu'$ de (N5) |
+| `adm26`, 3 | $\mu_{\max}(\texttt{MuH})\le\mu_{\max}(M_u)$ | (N6), seconde moitié |
+| `adm26`, 4 | aux places au-dessus de $T$ : `LocLe w 0 NuLat MramL` | (N3), $\tau_w=0$ |
+| `adm26`, 5 | $\sum_{w\mid T}\texttt{sz}(\texttt{lenMN})/d_u\le C\,n_T\,m\big(\frac ak+b'\big)\log T$ | (N3), la borne $P_T$ |
+| `TuSize` | $T_u\ge b^{m/2}$ et $\log T_u\le C_{Tu}\,m\,L$ | (N5) : $\frac{4f}Tb^2$ petit |
+| `NuCommensF` | `NuLat` de type fini, et $c\cdot\texttt{MramL}\subseteq\texttt{NuLat}$ pour un $c\ne0$ | commensurabilité, pour l'identité (N1) |
+| `MuRank` | $\operatorname{rg}N_u>0$ | les quotients par $d_u$ |
+| `LinkMu` (`NprimeMuR L C`) | $\big\lvert\mu(N_u)-\mu(\texttt{NuH})-\sum_{w\in\rm supp}\texttt{sz}(w,\texttt{sg}_u(w))\big\rvert\le C\,X''$ | (N1) et (N4) : l'identité de la pente, arrondis $\le CX''$ |
+| `LinkG` | première clause | (N2) |
+
+Les valeurs explicites de B.7 sont donc celles de l'export : le facteur $(1-\frac1{T-1})^f$, le décalage $\frac{f\log(T-1)}{T-2}$, la borne en $(\frac ak+b')\log T$, l'erreur $CX''$.
+
+**2. Le record `HtNums` (trou 24, partie « bornes de hauteur »).** 26 données et **24 inégalités**, en trois groupes :
+
+- *Hauteurs archimédiennes* (`i1` à `i10`) : la moyenne sur les plongements de `logOmτ` est `logOm` ; `MAIN j s` $\le C_2fm^2N^2(\log g+\log T)+\dots$ ; moyenne de $\log\theta_0\le C_{th}L$ ; $\log h_j,\log h'_j\le C_4fN^2(L+\log T+\log g)$ ; $0\le g_0(j)\le N^2$ ; deux logarithmes $\le c_5\Lambda$, $c_6\Lambda$ ; $\log g\le C_8L$ ; constantes $\ge0$.
+- *Place $T$* (`t1` à `t11`) : $h_{Pn}\le-\sum_\tau n_\tau\log T+\sum_\tau(2\log c_\tau+\log\xi_\tau)+e_v$ ; $\log c_\tau\le(N-1)D_1(\tau)\log(2a)$ ; $\log\xi_\tau\le\frac{N(N-1)}2\log(2a)$ ; $n_\tau=\lambda_1(\tau)-D_0(\tau)$ ; $\lambda_1(\tau)=a_T(\tau)-\frac{N-k}2$ sur $TT$, et $\lambda_1(\tau)\ge S-\frac{N-1}2$ hors de $TT$ ; $D_0\le S+m\eta+b_T$ ; $D_1\le3D_0+S+\eta$ ; $b_T\le2b'$ ; $0\le\log T\le C_TmL$ ; $e_v\le C_{ev}fN^2\Lambda$.
+- *Constante* (`k1` à `k3`) : $C_h$ domine $2(16+C_T+C_{ev})$, $C_{th}+c_5+2c_6+1+2C_4+2C_eC_8$ et $2(C_2+C_4)(C_T+C_8)$.
+
+Limites : `NuH`, `MuH`, `MramL`, `NuLat`, `LocLe`, `sz`, `lenMN`, `sg` non dépliés ; la preuve de `placesF_min'` non lue, donc la correspondance de la colonne « Fournit » est faite sur la forme des énoncés ; pour le trou 24, le rattachement de (W1), (W2) aux diagrammes et le décompte des erreurs de `divIneq` ne sont pas faits ; `divClausesR_of`, `ColChain`, `CBData` non lus.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol "Formalism.L2.GlobalTheoryTheory.Places.placesF_min'"
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.J.MuRank Formalism.MainNotions.LinkMu Formalism.MainNotions.Lnk.NuCommensF Formalism.MainNotions.LocalQuadraticParts.LevelTFamily Formalism.MainNotions.TuSize Formalism.MainNotions.Lnk.PlacesF Formalism.MainNotions.NprimeMuR Formalism.MainNotions.Lnk.NuCommens Formalism.MainNotions.LocalQuadraticParts.adm26 --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.DIV.HtNums
+~~~
+
+## E102. Dictionnaire de la pente de la cible ; les instances de `servH_row` et de `MatReal_at` (original ; définitions et énoncés lus)
+
+22 décembre 2026. Ferme les trous 27 et 11 de `preuve-modulo-certifies.md`. Lus : `CxData.data`, la fiche de `DefSide` (12 champs) et de `DefSide.WF` ; `DefFam.side`, `DefSide.abelian₂`, `BlockDat.nV`, `HV`, `Mt`, `dZ`, `Pq`, `XQ`, `part`, `HZ`, `zE`, `partF`, `CSD.Mt`, `goodPartHermitianForm` ; le passage de `RealDat3.toCx3` qui pose `M` ; `FormsL` (11 champs), `Mcoord`, `Mj`, `Mall`, `MK`, `typeP`, `good`, `eOp` ; l'énoncé de `IndefRows.detId` ; le terme de `servH_row` et de `servH_row_of_artin` ; `MatReal_at`, les énoncés de `matRealF_of`, `matSF_of`, `frameRealF_of'`.
+
+**1. Les objets abstraits de B.15 (trou 27).** `DefSide` est fabriqué par `DefFam.side` à partir de deux familles de blocs (`BlockDat`), `R F t` pour la cible et `L F j t` pour chaque relèvement, au niveau $(P,\psi)$.
+
+| Objet de B.15 | Dans l'export | Définition |
+|---|---|---|
+| espace du type $t$, forme | `nV`, `HV` | la partie « bonne » de niveau des formes (`CSD.BaseDimension`), munie de $\lvert P\rvert^{-1}$ fois la forme coupée (`cutH`) |
+| réseau avant projection | `Mt` | `CSD.cutNab` : le réseau `Nab` coupé sur cette partie |
+| projection | `Pq` | projection orthogonale (pour `HV`) sur le sous-espace $Z$, `orthPr HV (zE Z)` |
+| $Q_t$ | `DefSide.abelian₂` | `matLat Pq Mt` : l'**image** de `Mt` par `Pq` ; métrique `XQ` $=$ `quotFrame Pq HV`, la métrique quotient |
+| $T_{j,t}$, $H_{j,t}$ | `Tl`, `HT` | le réseau de E95 pour le bloc `L F j t` ; $H=z_E^*\,H_V\,z_E$ (`HZ`), la **restriction** de la forme à $Z$ |
+| parts de $Q_{\mu_0}$, de $T_{j,\mu_0}$ | `Qp`, `Zp` | `BlockDat.part` : image réciproque dans $Z$ de la somme d'espaces propres des opérateurs du bloc (`partF` $=$ `Col.eigSum op (HasRes Sg)`), une part par famille de polynômes `Sg` |
+| $M_j$ | `CxData.M` $=$ `FormsL.Mcoord (FW j) …` | voir ci-dessous |
+
+Le champ `HT` n'est donc pas une donnée libre (limite de E95 levée) : c'est la restriction de la forme de la partie bonne. `WF` demande : `HV` à coefficients dans $K_0$ et définie positive en toute place, `Pq` surjective, `XQ` métrique quotient, les trois réseaux de rang plein, et les parts en somme directe égale au tout.
+
+**$M_j$.** `FormsL` est un espace $W_L$ sur $LL$ avec une $K_s$-structure `WK`, des normes ultramétriques `nrm lp y` indexées par les places finies `lp` de $K_s$ et des points `Pt lp`, une représentation ρ d'un groupe fini et un caractère `chi`. Alors
+
+- `MK` $=\{f\in\texttt{WK}:\ \texttt{nrm}\ lp\ y\ f\le1\ \text{pour tous }lp,\ y\}$ : les formes $K_s$-rationnelles **entières en tout point** ;
+- `Mall` $=\operatorname{span}_{\mathcal O_{LL}}(\texttt{MK})\cap\texttt{typeP}$, où `typeP` est la partie où le sous-groupe $J_0$ agit par $\chi\cdot\lambda_0$ ;
+- `Mj` $=$ `Mall` $\cap$ l'image du projecteur `eOp` $=\sum_g e_C(g)\chi(g)^{-1}\rho(g)$ ;
+- `Mcoord` : `Mj` lu dans les coordonnées de la base choisie de $W_j$.
+
+L'identification « probable » de E94 est confirmée : $M_j$ est le réseau des formes arithmétiques du $j$-ième espace, de type et de niveau prescrits.
+
+**`detId`.** Sous `SpecDet`, pour $t=\mu_0$ ou $v=v_0$ : $\texttt{detRatio}(X_Q,X_E,\iota_t)_v=\kappa_v^{D}\prod_j\texttt{detRatio}(X_{T_j},X_{W_j},\theta_{j,t})_v$. C'est l'hypothèse de factorisation (F) de B.15, tirée des parts par le lemme du déterminant spectral (`specDet_rect`, avec `Qpart_decomp`, `Zpart_decomp`, `part_dim`).
+
+**2. `servH_row` (trou 11).** Énoncé : six hypothèses sur la courbe CM (`AlgTAll`, `GenusOneModelExistsLattice`, `CurveDict`, `IntInert`, `AdmAtEnt2`, `CurveEx`), puis un noyau `ker`, la position de la case (`hQ`) et la ligne `StdTie`, donnent `Row Q Lk (ServH ker)`. Les six sont déchargées dans `servH_row_of_artin` à partir d'**un seul** énoncé publié, `Published.GlobalArtinReciprocity`, par `CM2` (`cmGoodModel_of_globalArtinReciprocity`) : les trois premières par `torsionTaylorAlgebraic_latticeExists_of_cm`, les autres par trois lemmes de même source. Le service ne dépend donc d'aucun énoncé de la liste hors la réciprocité d'Artin.
+
+**3. `MatReal_at` (trou 11).** `MatReal_at D sg de eB` : il existe des changements de base inversibles $Y_u$, $Y'$ tels que la matrice de $B_u$ en $v$ soit un bloc de `Ball u` ; `Ball u` $=B^f_u\,V_u$ avec $V_u^*V_u=1$ ; $(1-\delta')$ fois la dimension agrandie est au plus le rang de la cible ; trois tolérances $\eta_0,\eta_1,\sqrt{e_0}\le sg/2$ ; l'excès de dimension des sources est $\le de\cdot$`RsG` ; et `InputSG`. Producteur : `matRealF_of` $\Leftarrow$ `MatSF` $\Leftarrow$ `matSF_of` (`LinkS`, `ChosenProviso`, `LinkIRR`, `MatKF`, `RamShareF`). La partie `boundsMu` du trou est celle de B.15.
+
+Limites : `cutNab`, `cutH`, `goodAt`, `HasRes`, `inV0` non dépliés ; l'instanciation de `CSD` pour la chaîne reste non suivie (limite de E95) ; `InputSG`, `MatKF`, `RamShareF` non dépliés.
+
+~~~sh
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.Indef.DefSide
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.Indef.DefSide.WF
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.DefFam.side Formalism.L2.Indef.DefSide.abelian₂ Formalism.L2.DIV.BlockDat.Mt Formalism.L2.DIV.BlockDat.HV Formalism.L2.DIV.BlockDat.Pq Formalism.L2.DIV.BlockDat.XQ Formalism.L2.DIV.BlockDat.part Formalism.L2.DIV.BlockDat.HZ Formalism.L2.DIV.CSD.Mt Formalism.L2.DIV.CSD.goodPartHermitianForm --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.IndefR.Arith.FormsL
+python3 -IB tools/show.py export/out_sol Formalism.IndefR.Arith.FormsL.Mcoord Formalism.IndefR.Arith.FormsL.Mj Formalism.IndefR.Arith.FormsL.Mall Formalism.IndefR.Arith.FormsL.MK Formalism.IndefR.Arith.FormsL.typeP Formalism.IndefR.Arith.FormsL.eOp --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.Svd.servH_row GlobalTheory.Svd.servH_row_of_artin Formalism.MainNotions.Lnk.MatReal_at --value | python3 -IB tools/squash.py
+python3 -IB tools/revindex.py export/out_sol refs Formalism.MainNotions.Lnk.MatReal_at Formalism.MainNotions.Lnk.MatSF
+~~~
+
+## E103. Poids et degrés à leur source : (W1), (W2), les deux formules de degré, la ligne H (original ; définitions et énoncés lus)
+
+22 décembre 2026. Ferme le trou 26 et réduit le trou 24. Lus : `RecNums.ofNum` (terme) ; `NumDatum.nuPad`, `nu`, `srcPar`, `uW`, `eQ`, `w`, `logHook`, `apDiag`, `dN`, `eEN`, `LatticeIndexTer.ph`, `hookProd` ; les énoncés de `ofNum._proof_5`, `_proof_26`, `_proof_27` ; `fockDeg`, `nuAbs`, `vNN`, `DV.nuRow`, `Ranks.N`, `DV.KapDef`, `aPlusQ`, `aMinusQ`, `DegreeCountBound`, `errG`, `FockDegTie` ; `DV.hExpl6`, `Compl3` ; les énoncés de `exists_degreeCountBound_of_eps_lt_one_div_52`, `rbCompl3`, `fockDeg_eq`.
+
+**1. (W1), (W2) (trou 24).** Le registre de la chaîne est `RecNums.ofNum`. Il pose, avec $N_j=k+j(t+1)$ :
+
+- $\nu_{j\rho i}=\texttt{srcPar}_i(\rho)+w_j(\rho)-\frac12\big(N_{j-1}+N_j-1-2i\big)$ pour $i<N_{j-1}$, et $0$ au-delà (`nuPad`) ;
+- `srcPar` : pour $i<k$ les entrées du mot (`uW` : $u_0$, $u_{k-1}$ aux bords ; $v_{i-1}-\frac12$, moins `Del` si le code du mot le demande, entre les deux) ; pour $i\ge k$, dans le bloc $b=\lfloor(i-k)/(t+1)\rfloor$ à la position $p$ : $-e_b(\rho)+\frac12(t-2p)$ ;
+- $w_j(\rho)=e_{j-1}(\rho)$, la coordonnée `e` du paramètre de Harish-Chandra de la place (`eQ`) ;
+- $\log H_{j\rho}=\log$ du **produit des équerres** (`hookProd`) du diagramme de Young `apDiag` ;
+- $\varphi(y)=y\log y-y$ ;
+- $\delta_{j\rho}$ (`dN`) et $e^E_{j\rho}$ (`eEN`) sont **définis** comme les différences des deux membres.
+
+(W1) et (W2) sont donc vrais par définition, avec égalité. Le contenu est dans les deux bornes `sδ` et `sE` : $\lvert\delta_{j\rho}\rvert\le C_0\big(w_j+k(N+S)+m(t+1)\eta+\mathbf 1_T\,k\,b'\big)$ et $e^E_{j\rho}\le C_0\big(w_j+S+N^2+m(t+1)\eta\big)\Lambda$, démontrées dans `ofNum` sous `NumFacts`.
+
+**2. Le degré de ligne (trou 26).** `nuAbs D u j τ` $=\sum_{i<N_{j-1}}$`nuRow`, de même forme que `nu`. En sommant (calcul fait sur ces définitions, non certifié) :
+$$n_{uj}(\rho)=\sum_{i<k}\texttt{uW}_i(\rho)+k\,w_j(\rho)+(t+1)\sum_{i<j}\big(w_j-w_i\big)(\rho)-\tfrac12N_{j-1}N_j.$$
+La formule de B.14 omettait le troisième terme : $P_j$ ne dépend pas que des rangs, il contient les différences de nœuds, d'où le terme $m(t+1)\eta$ de `sδ`.
+
+**3. Le degré de Fock.** `fockDeg D j` $=\sum_\tau\big(\sum_a\lvert\texttt{kaBig}\rvert+\sum_c\lvert\texttt{kaSmall}\rvert\big)$, deux champs de `Rows.Data`. `KapDef` les fixe : `kaBig` $=a^+$, `kaSmall` $=-a^-$, avec $a^+_{j\tau i}=\texttt{sigPar}_i+e_j-\frac12(n_V-1-2i)-\frac12\big((k+j-1)-(m-j)\big)$ et $a^-_{j\tau c}=b_{j+c}-e_j-\frac12(t+1+2c)$. `fockDeg_eq` : sous `KapDef`, il ne dépend pas du niveau choisi.
+
+**4. L'identité des degrés est certifiée.** `DegreeCountBound L C` : pour tout mot et tout relèvement,
+$$\Big\lvert\sum_\tau n_{uj}(\tau)-\Delta_j-A\Big\rvert\le2\sum_\tau w_j(\tau)+C\Big(f\big(kS_c+m\,t\,\eta+k\,N_m\big)+\lvert T\rvert\,b'/x\Big),$$
+démontré le long de la famille pour $\varepsilon<\frac1{52}$ (`exists_degreeCountBound_of_eps_lt_one_div_52`). C'est l'identité de B.14, avec son reste d'un $w_j$ par place.
+
+**5. La ligne H.** `Compl3` : $\lvert(h_u+A\log T_u)-(h_{u'}+A\log T_{u'})\rvert\le C\big(\lvert T\rvert\,a\,\Lambda+m\,B_0\big)$, où $h_u=$ `hExpl6` $=$ `SZbP` $+\sum_j$`kernelPlaceMeanBound` $-\sum_j$`L6lo` $-$ moyenne de $\log\kappa$. `rbCompl3` le donne le long de la famille, **sans hypothèse**.
+
+Limites : `DV.srcPar`, `DV.wSz` supposés de même forme que leurs homologues de `NumDatum`, seuls lus ; `apN`, `sigPar`, les quatre termes de `hExpl6` non dépliés ; preuves de `rbCompl3` et du compte des degrés non lues ; pour le trou 24, le décompte des erreurs de `divIneq` reste à refaire.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.RecNums.ofNum --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.NumDatum.nuPad Formalism.L2.DIV.NumDatum.nu Formalism.L2.DIV.NumDatum.srcPar Formalism.L2.DIV.NumDatum.uW Formalism.L2.DIV.NumDatum.logHook Formalism.L2.DIV.NumDatum.w Formalism.L2.DIV.NumDatum.dN Formalism.L2.DIV.NumDatum.eEN --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.BasicNotions.fockDeg Formalism.BasicNotions.nuAbs Formalism.BasicNotions.DV.nuRow Formalism.BasicNotions.DV.KapDef Formalism.BasicNotions.DV.aPlusQ Formalism.BasicNotions.DV.aMinusQ Formalism.MainNotions.WeightDegreeSizes.DegreeCountBound Formalism.MainNotions.WeightDegreeSizes.errG Formalism.L2.DIV.Compl3 Formalism.BasicNotions.DV.hExpl6 --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.T.exists_degreeCountBound_of_eps_lt_one_div_52 Formalism.MainNotions.DIV.HookProducts.RBCompl3.rbCompl3
+~~~
+
+## E104. De l'étape élémentaire aux inclusions filtrées ; des vecteurs tests à l'inclusion entière (original ; énoncés lus)
+
+22 décembre 2026. Réduit les trous 18 et 21. Lus : `JLocal`, `RestJ`, `RestJAll`, `RestWalk`, `RestNat`, `RestLocChain`, `G0.AllButLE`, `SelectionLemmas.tau`, `prodIdeal` ; les énoncés de `jLocal`, `ja_restJ`, `restJAll_of`, `restWalk_of_concrete`, `restWalk_of_local_J`, `walk_clause`, `walk_allBut_bound` ; `ColData.PairingFactorsThroughPeriods`, `IndefData.BaseTypeSubspacesMapOnto` ; l'énoncé de `wordFacts_of_face`.
+
+**1. La chaîne de (I1) (trou 18).** Les trois noms cités par le trou (`jLocal`, `ja_restJ`, `restJAll_of`) sont **en amont** de l'étape élémentaire, non en aval. La chaîne exacte :
+
+`JLocal` (énoncé local, sur les uplets de réseaux) $\Rightarrow$ `RestJ` (`ja_restJ`) $\Rightarrow$ `RestWalk` (`restWalk_of_concrete`, avec `RestLocChain` et `RestNat`) $\Rightarrow$ **(I1)** (`walk_clause`).
+
+- `RestJ G VV t D κ` : pour toute partie non vide $B\subseteq VV$, il existe $C$ fini dans le réseau d'étiquette $B$, $\lvert C\rvert\le\prod_{v\in B}\kappa_v\cdot d$, tel que $p^{D+1}x\in\sum_vy_v(\text{réseau où }v\text{ passe en « boule »})+\operatorname{span}C$. C'est l'étape élémentaire de B.1.
+- `RestWalk` : il existe un système de réseaux $L(\sigma)$, indexé par les étiquetages $\sigma:V\to\{$base, boule, dual$\}$, avec $L(\text{base})=M$ ; base $\subseteq$ boule ; dual $\subseteq$ base ; $\varpi^{t_v}\cdot$boule $\subseteq$ base ; $\varpi^{t_v}\cdot$base $\subseteq$ dual ; $y_v($boule$)\subseteq$ dual ; et l'étape élémentaire.
+- `walk_clause` : si les $y_v$ commutent, $\varpi^2=p$, $m\ge1$, $S_v\le S$, alors `RestWalk` donne, pour tout $\beta$, `AllButLE p M P g E` avec $P=$ `prodIdeal` (engendré par les monômes en les $y_v$), $g=\lfloor d\,m^{\beta+1}e_{\beta+1}(\kappa)\rfloor$, $E=\tau+\beta S$, $\tau=\sum_vm(t_v+D+1)$. `AllButLE` : il existe $C\subseteq M$, $\lvert C\rvert\le g$, avec $\pi^EM\subseteq P+\operatorname{span}C$. C'est (I1) terme pour terme.
+
+Lecture de la forme des énoncés, non vérifiée sur la preuve : une marche de longueur $m$ consomme ces propriétés, chaque pas $y_v$ envoyant boule dans dual, et le coût par orbite est $m(t_v+D+1)$. La démonstration lisible de l'itération (`walk_allBut_bound`, 70 000 lignes dominées) n'est pas rédigée.
+
+**2. Des vecteurs tests à l'inclusion entière (trou 21, premier point).** `PairingFactorsThroughPeriods` : pour tout mot $u$, tout type $t$, $\varphi$ dans la source et $F$ dans l'espace du type,
+$$P_{u,t}(\varphi)(F)=\zeta_{u,t}\cdot B_u(\varphi)\big(\iota_t\,P_q\,F\big),\qquad\zeta_{u,\mu_0}=1,\quad\zeta_{u,t}\ne0,\quad v_w\big(\zeta_{u,\mu_w}\big)=0.$$
+La période de type $t$ se factorise donc par l'accouplement final, à un scalaire près qui est une unité à la place dont $t$ est le type. Avec le recollement de B.15 (`glueLat`), qui dit que la cible est en $w$ le réseau $\iota_{\mu_w}Q_{\mu_w}$, et $Q_t=P_q(M_t)$ (E102) : si les périodes de $N_u$ sur le réseau test $M_{\mu_w}$ sont entières en $w$, alors $B_u(N_u)$ est entier en $w$ sur $R$. C'est le passage de (V) à $B_u(N_u)\subseteq C$, fait place par place (déduction faite ici sur les énoncés ; la chaîne certifiée est `wordFacts_of_face`). `BaseTypeSubspacesMapOnto` : $\iota_{\mu_0}$ envoie les parts de $Q_{\mu_0}$ sur les parts `Ep` de $V_E$.
+
+Limites : pour le trou 21, l'identification de $F$ et $E$ dans `famU` et le passage de la composition au service (`kernel_valuation_served`, `CmpLite`) ne sont pas repris ; `JSmith`, `JStep1`, `JDelta`, `monoN` non dépliés.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.LatticeSystems.JLocal Formalism.MainNotions.G.LatticeSystems.RestJ Formalism.MainNotions.G.LatticeSystems.RestWalk Formalism.MainNotions.G.LatticeSystems.RestNat Formalism.G0.AllButLE Formalism.MainNotions.SelectionLemmas.tau Formalism.MainNotions.SelectionLemmas.prodIdeal --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.LatticeSystems.jLocal Formalism.MainNotions.G.LatticeSystems.ja_restJ Formalism.MainNotions.G.LatticeSystems.restJAll_of Formalism.MainNotions.G.LatticeSystems.restWalk_of_concrete Formalism.MainNotions.G.LatticeSystems.walk_clause
+python3 -IB tools/revindex.py export/out_sol refs Formalism.MainNotions.G.LatticeSystems.RestJ Formalism.MainNotions.G.LatticeSystems.RestWalk
+python3 -IB tools/show.py export/out_sol Formalism.L2.Indef.ColData.PairingFactorsThroughPeriods Formalism.L2.Indef.IndefData.BaseTypeSubspacesMapOnto --value | python3 -IB tools/squash.py
+~~~
+
+## E105. Le champ `nRest` : c'est le lien `LinkN`, non la relation de norme (original ; énoncés et termes lus)
+
+22 décembre 2026. Complète l'inventaire de `HypsAlt` (E93) et corrige une étiquette de E93 et E97. Lus : `SlotNormCondition`, `S0.NL`, `Closed`, `LinkN`, `LinkN_at`, `ShaFinOdd`, `NLink.Final.mainTheorem`, `BoundAtTwoThreeFamilyFonAlt`, `BoundAtTwoThree` ; le terme de `GalC.final_alt_alt` ; les énoncés de `final_of_alt`, `at23_family_alt`, `boundAtTwoThree_linked_of_recT`, `nonempty_hyps_definite_side_of_closed_bound` ; la fiche de `NLink.Hypotheses₂` ; les points d'appel dans `hypotheses_nonempty_of_unramified_exponents_alt` et `every_character_of_theta_integrals_local_matching`.
+
+**Correction.** E93 et E97 appelaient `hN` et `nRest` « la relation de norme ». C'est faux : la relation de norme de E72 à E88 est un objet de l'archive (logarithmes de groupes formels). Dans l'original, `nRest : SlotNormCondition Q Lk NL` avec `NL 𝒞` $=$ `Closed 𝒞 LinkN` : le **lien N**, c'est-à-dire la borne du défaut total par Ш (E7, E7 bis, C35).
+
+**L'énoncé.** `LinkN Fm` : il existe $C$, $x_0$ tels que, pour $x\ge x_0$, en tout point de la famille où toutes les longueurs de Ш sont finies (`ShaFinOdd` : `shaLen` $\ne\top$ pour tout $p$ et $0<e<t$), et pour tout relèvement $j$ : si $\sum_l$`vvTerm` converge,
+$$\texttt{etaSum}(j)\ \le\ d_{Z_0}(j)\Big(C\big(f\,m\,b\,L^2+\log^2x\cdot N_c\big)+\sum_l\texttt{vvTerm}(l)\Big).$$
+`Closed 𝒞 P` : pour ε assez petit, tout membre de la classe assez grand vérifie $P$.
+
+**La production.** Au point d'appel :
+
+`nRest` $=$ `final_alt_alt P.nLink prN P.toHypothesesX serN P.depthZeroSupport' P.localFiniteness P.localTateDuality P.localEulerChar hL cDep hN`.
+
+- `final_alt_alt` transforme la **borne aux premiers 2 et 3** (`BoundAtTwoThreeFamilyFonAlt`) en `LinkN`, par `final_of_alt` (faits de coupe `exists_good_cut_facts_tie4`, préconditions galoisiennes `galois_preconditions_at_mem`).
+- `BoundAtTwoThree L ρ C` : pour tout indice local tordu de caractéristique 2, ou 3 hors de l'ensemble `small` de l'hôte, et tout système propre de `Zgood` : `Bd ρ i π (midF L C)`. Les autres premiers sont traités dans `final_of_alt`.
+- La prémisse `hN` est fournie au cœur par `boundAtTwoThree_linked_of_recT P.nLink`, c'est-à-dire `at23_family_alt : Hypotheses₂ → ∀ Fm, BoundAtTwoThreeFamilyFonAlt Fm`.
+- `NLink.Hypotheses₂` est un record de **sept énoncés publiés** : `FontaineBcris`, `GlobalArtinReciprocity`, `BlochKatoLocal`, `LocalTateDualityK`, `LocalEulerCharK`, `LocalFinitenessK`, `BhattScholzeIntegral`. Il est **sur le chemin** : c'est le champ `nLink` du record $P$ des énoncés publiés.
+
+Le champ dépend donc de $P$ (par `nLink`, `toHypothesesX` et quatre énoncés galoisiens locaux), de `hL` et de deux locales `prN`, `serN`. Ni le covolume ni les intégrales thêta n'y entrent.
+
+Limites : origine de `prN` (`PublishedInputsThirdLayerAlt`) et de `serN` non suivie ; `Bd`, `midF`, `SetupAlt` non dépliés ; preuve de `final_of_alt` non lue (E7 bis en décrit le mécanisme).
+
+~~~sh
+python3 -IB tools/show.py export/out_sol GlobalTheory.Fc.R1.SlotNormCondition GlobalTheory.Fc.S0.NL Formalism.MainNotions.Closed Formalism.MainNotions.LinkN Formalism.MainNotions.LinkN_at Formalism.MainNotions.ShaFinOdd GlobalTheory.NLink.Final.mainTheorem GlobalTheory.NLink.BoundAtTwoThree --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.GalC.final_alt_alt --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.GalC.final_of_alt UpperTheory.N.at23_family_alt UpperTheory.N.boundAtTwoThree_linked_of_recT UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.NLink.Hypotheses₂
+python3 -IB tools/trace_app.py export/out_sol GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt --callee '^UpperTheory\.GalC\.final_alt_alt$' --width 400
+~~~
+
+## E106. Le décompte des erreurs de `divIneq`, refait (original ; définitions lues, calcul à la main)
+
+22 décembre 2026. Ferme le trou 24. Lus : la fiche de `RecNums` (82 champs) ; `hA`, `hB`, `hX`, `hu`, `rhs`, `errB` ; l'énoncé de `divIneq`.
+
+**Énoncé.** Si $\mu_C\le\mu_0+L_{\rm pass}$, $\mu_0\le\sum_{j,\rho}\tilde p_jw_{j\rho}\omega+2F_o+E_b$, $L_{\rm pass}\le1+C_0m\lambda_0$ et $E_b\le c_e\,m\,x^\varepsilon(B_0+N_c)$, alors $\mu_C+h_u-2F_o\le$ `rhs`, avec $\omega=\log\Omega$ et
+$$\texttt{rhs}=\sum_{t\in T}\Big(m\big(\varphi(a_t)-a_t\omega\big)-a_t\log T\Big)+(50C_0+10)\,U+60\,c_e\,V,\qquad U=n_T\,a\,\Lambda,\quad V=m\,x^\varepsilon(B_0+N_c).$$
+
+**Les trois hauteurs.** $h_u=h^A+\sum_j(h^B_j-h^X_j)$, avec les erreurs explicites
+$$h^A=-\sum_{t\in T}a_t\log T+C_h\big(n_Tb'N+f(m\eta+S)N+fN^2\big)\Lambda,$$
+$$h^B_j=\sum_\rho\Big(\sum_i\varphi(\nu_{j\rho i})-\big(\textstyle\sum_i\nu_{j\rho i}\big)\omega\Big)+C_hfN^2(\Lambda+m^3L),\qquad h^X_j=\sum_\rho\log H_{j\rho}-C_hf\,n_V^2L_p.$$
+
+**Le décompte.** Par (W2), (W1) et la sommation sur $j$ (B.12), le reste est
+$$\mathrm{Err}=\sum_{j,\rho}(\tilde p_j-k)w_{j\rho}\omega+\sum_{j,\rho}\big(e^E_{j\rho}-\delta_{j\rho}\omega\big)+E_A+m(E_B+E_X)+E_b+L_{\rm pass}.$$
+Tailles utiles : $L=x^\varepsilon>1$, $b=e^L$, $\Lambda=\log(a\cdot rd)\le3L$, $\lvert\omega\rvert\le\Lambda$, $B_0=f\,m\,b\,L$, donc $V\ge f\,m^2bL^2$ ; $N\ge k+m\ge2$, d'où $w''\le b/2$ et $S\le w''$ (`p29`, `p31`).
+
+| Terme | Borne | Champs utilisés |
+|---|---|---|
+| $\sum(\tilde p_j-k)w\,\omega$ | $2m^2fb\Lambda\le6V$ | `p21`, `p22`, `p23` |
+| $\sum e^E$ | $C_0mf\cdot4b\cdot\Lambda\le12C_0V$ | `sE`, `p25`, `p29`–`p31` |
+| $-\sum\delta\,\omega$ | $12C_0V+C_0U$ | `sδ`, `p28`, `p33` |
+| $E_A$ | $C_h(U+9V)\le C_0U+9C_0V$ | `p27`, `p25`, `p32`, `c4` |
+| $mE_B$ | $4C_0V$ | `p25`, `p26` |
+| $mE_X$ | $3C_0V$ | `p37`, `c5` |
+| $E_b$ | $c_eV$ | hypothèse |
+| $L_{\rm pass}$ | $1+C_0b\le(1+C_0)V$ | `p24` |
+
+Total : $\mathrm{Err}\le2C_0\,U+(41C_0+c_e+7)\,V\le(50C_0+10)\,U+60\,c_e\,V$, puisque $1\le C_0\le c_e$. La borne de l'export passe avec marge ; les termes en $U$ ne viennent que des sommets (les $k\,b'$ de `sδ` et le $n_Tb'N$ de $h^A$).
+
+Limites : calcul fait à la main sur les définitions, non comparé à la preuve de `divIneq` ; le rattachement des 24 inégalités de `HtNums` aux trois erreurs $E_A$, $E_B$, $E_X$ (dans `divClausesR_of`) n'est pas fait.
+
+~~~sh
+python3 -IB tools/fiche.py export/out_sol Formalism.L2.DIV.RecNums
+python3 -IB tools/show.py export/out_sol Formalism.L2.DIV.RecNums.divIneq Formalism.L2.DIV.RecNums.hA Formalism.L2.DIV.RecNums.hB Formalism.L2.DIV.RecNums.hX Formalism.L2.DIV.RecNums.hu Formalism.L2.DIV.RecNums.rhs Formalism.L2.DIV.RecNums.errB --value | python3 -IB tools/squash.py
+~~~
+
+## E107. Le premier auxiliaire et le réseau de base à leur source (original ; énoncés lus)
+
+22 décembre 2026. Réduit le trou 25. Lus : les énoncés de `count_at_of`, `countF_of`, `tuSize_of`, `slopesMF_of_count`, `part_five_all_of_explicit`, `variation_bound_of_explicit` ; `Lnk.Count_at`, `TorusPairsWithVariant`, `VandermondeVariationBound`, `DataB`, `PartFiveFamilyBounds`, `FactDstar`, `FactDuStar` ; la fiche de `ColumnsAtT` (22 champs), `Tstar` ; les champs `T_win`, `T_norm`, `T_modEq`, `T_level` de `D7` ; `flipTwoThree.Conclusion5`, `Conclusion6`.
+
+**1. La ligne A6.** `Count_at L C` est l'énoncé de B.13 : $\sum_j\frac1f\sum_\tau\log\frac{w_j(\tau)v}\pi+m\,g-C\big(\Lambda+\frac{m^2\Lambda}k\big)\le\log T_u\le C\,m\,L$ et $\lvert\log T_u-\log T_{u'}\rvert\le C\log k$. `count_at_of` le tire de deux énoncés, sous la grille `DataB` :
+
+- `TorusPairsWithVariant` : pour $\Gamma\ge1$, si $X_u\Gamma^{-2/(fk)}\le T_u\le(1+\frac1{fk})X_u\Gamma^{-2/(fk)}$, alors $\big\lvert\log\frac{d^*_u(T_u^k-1)^f}{D^*\Gamma^{-2}}\big\rvert\le C$, $\log T_u\le C\,m\,L$ et `lowB` $-\frac{2\log\Gamma}{fk}\le\log T_u$ ;
+- `VandermondeVariationBound` : $\lvert\log\texttt{vand}(u,\rho)-\log\texttt{vand}(u',\rho)\rvert\le C\,k\log k$ et $\lvert\log X_u-\log X_{u'}\rvert\le C\log k$.
+
+Les deux estimations que B.13 cite sont donc des énoncés de l'export, démontrés (`vandermonde_variation_holds`, `part_five_explicit_of_propositions`, `part_five_all_of_explicit` avec $C\ge11$ et $C\ge16+3C_Y$).
+
+`DataB` fixe la grille : $v\ge\pi$, $\log v\le L$, $m^2L\le k$, $g_i\ge(kb)^8$, les paramètres $v_i$ espacés de $4\Delta$, les entrées du mot égales à $v_{l-1}-\frac12$ ou à cette valeur moins Δ, les nœuds $w_j$ à $b_j/x$ près de $b_j$ et entrelacés.
+
+**2. Le premier dans l'intervalle court.** Il n'est pas une hypothèse de A6 : c'est une **donnée du record** `D7`, avec quatre champs.
+
+- `T_win` : $T^*\le T_u\le(1+\frac1{fk})T^*$, où $T^*=X_u\cdot\Gamma_P^{-2/(fk)}$ (`Tstar`) et $\Gamma_P>1$ est un champ de `ColumnsAtT` ;
+- `T_norm` : $T_u=\pi\bar\pi$ avec $\pi\equiv1$ modulo $Q_S\,q\,d\,(g_0g_1)^2$ ;
+- `T_modEq`, `T_level` : $T_u\equiv1$ modulo `modT`, et $T_u$ est un premier de niveau de l'hôte.
+
+`count_at_of` demande seulement $\log\Gamma_P/(fk)\le1$. L'existence d'un tel premier est donc à la charge de qui construit `D7`, c'est-à-dire de la fabrication. Je n'ai pas localisé ce producteur : une recherche par noms n'a rien donné, ce qui ne prouve rien.
+
+**3. La ligne A7.** Sous `Nums`, `Wts` et la description `ColVal u` :
+
+- `Conclusion5` : $\mu(M_u)\ge-\sum_{t\in{\rm tops}}\frac{a_t}k\log T_u-C\,n_T\,x\,b\log k-C\,f\,k(b'+S_c)\log k-C\,f\,S_c\log T_u-C\,f\,k^2L$ ;
+- `Conclusion6` : $\mu_{\max}(M_u)\le C\,n_T\,x\,b\log(kv)+C\,f(b'+S_c)\big(k\log(kv)+\log T_u\big)+C\,f\,k^2L$.
+
+Le terme principal de la minoration est celui de la proposition de B.13, $-\frac{\log T_u}k\sum\lvert\lambda_\rho\rvert$ réduit aux sommets ; la majoration est transcrite. `slopesMF_of_count` en tire A7 avec A6.
+
+Limites : preuves non lues ; les trois démonstrations lisibles que demande le trou (encadrement du produit de différences, minoration des indices, majoration de $\mu_{\max}$) ne sont pas rédigées ; `lowB`, `vand`, `uColR`, `Nums`, `Wts`, `ColVal` non dépliés ; producteur de `T_win` non localisé.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.GlobalTheoryTheory.count_at_of Formalism.MainNotions.GlobalTheoryTheory.countF_of Formalism.MainNotions.GlobalTheoryTheory.slopesMF_of_count Formalism.MainNotions.StandardLattice.part_five_all_of_explicit Formalism.MainNotions.StandardLattice.variation_bound_of_explicit
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.Lnk.Count_at Formalism.MainNotions.StandardLattice.TorusPairsWithVariant Formalism.MainNotions.StandardLattice.VandermondeVariationBound Formalism.MainNotions.StandardLattice.DataB Formalism.BasicNotions.ColumnsAtT.Tstar Formalism.MainNotions.flipTwoThree.Conclusion5 Formalism.MainNotions.flipTwoThree.Conclusion6 --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.BasicNotions.D7.T_win Formalism.BasicNotions.D7.T_norm Formalism.BasicNotions.D7.T_modEq Formalism.BasicNotions.D7.T_level
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.ColumnsAtT
+~~~
+
+## E108. Le premier auxiliaire est produit sans hypothèse ; variation du produit de différences et indices, démontrés (original ; énoncés lus, deux démonstrations à la main)
+
+22 décembre 2026. Réduit encore le trou 25 (trois points sur cinq) ; donne un candidat pour le renvoi (C9) du trou 12. Lus : `Mem.assemble` (terme), `assemble._proof_16`, `_18`, `_24` ; la fiche de `Mem.LevCh` (15 champs) ; les énoncés de `LevelChoice.exists_levCh`, `EX.OB.exists_levCh_of_levelPrime` ; `EX.LevelPrime`, le début du terme de `levelPrime_unconditional` ; `T3.levelPrimeN`, `T3.ShortNorm`, `T3.ModAt`, `Mem.An.NormOne` ; les énoncés de `exists_lFam_normOne_of_mod_four_eq_three`, `Hk.sqrt_le_short_main`, `Hk.sum_lam_zero_le_card_normPrimes` ; `vand`, `dimV`, `uColR`, `uN`, `vN`, `duStarP`, `DstarP`, `logXu`, `RowsA`, `VandermondeVariationExplicitBound` ; les fiches de `HCParam` (13 champs) et les champs `hcW_*` de `D7` ; `idxLoc`, `idxColLoc`, `idxRowLoc`, `IsUnitri`, `IndexProductFormulasAndRatio`, `LocalIndexFormulasAndBounds`.
+
+**1. D'où vient le premier (limite de E107 levée).** Chaîne de production :
+
+`D7.T_win`, `T_norm`, `T_level` $\Leftarrow$ `Mem.Pre` (`Mem.assemble`) $\Leftarrow$ `Mem.LevCh` $\Leftarrow$ `exists_levCh_of_levelPrime` $\Leftarrow$ **`EX.LevelPrime`** $\Leftarrow$ `levelPrime_unconditional` $=$ `T3.levelPrimeN T3.shortNorm`.
+
+- `EX.LevelPrime` : pour $0<\varepsilon<\frac1{52}$ et $c>0$, il existe $x_0$ tel que, pour $x\ge x_0$, des rangs et un module admissibles, $g_0,g_1\le b^9$ et tout $T^*>0$ avec $\log T^*\ge c\,m\,L$ : il existe un premier $T$ avec $T^*\le T\le(1+\frac1{fk})T^*$ et `NormOne d (N(g₀g₁)²) T`.
+- `NormOne d M p` : il existe des entiers $A,B$ avec $A^2+dB^2=4p$, $M\mid B$ et $2M\mid A-2-B$. Autrement dit $p$ est la norme d'un entier de $\mathbb Q(\sqrt{-d})$ congru à 1 modulo $M$.
+- `T3.ShortNorm`, **théorème sans hypothèse** (`shortNorm`) : il existe $A,c,c'>0$ tels que, pour $d\ge100$ premier, $d\equiv3\ (4)$, $M\ge3$, $X\ge1$, si $\log(4dM^2)\le c\sqrt{\log X}$ et $e^{-c\sqrt{\log X}}\le h\le1$, alors le nombre de premiers `NormOne` dans $(X,X(1+h)]$ est $\ge c'hX/\big((4dM^2)^A\log X\big)$.
+
+Ce n'est pas un énoncé de type Linnik. Lecture du régime, sur la forme des énoncés : `levelPrimeN` demande $m\ge x^{1/3}$, donc $\log T^*\ge c\,x^{1/3+\varepsilon}$, alors que le logarithme du module est $O(x^\varepsilon)$ et que la longueur relative de l'intervalle est $\ge x^{-12}$. On est dans le domaine de la région sans zéro classique pour les caractères de Hecke de $\mathbb Q(\sqrt{-d})$ (famille `Hk.LFam`, de conducteur $4dM^2$), la perte $(4dM^2)^{-A}$ absorbant un éventuel zéro exceptionnel. Le renvoi (C9) de [Ad] a donc un candidat : `EX.LevelPrime`.
+
+**2. Variation du produit de différences (démonstration).** En une place, les paramètres d'un mot vérifient (`HCParam`, `DataB`, `RowsA`, `D7.hcW_*`) :
+
+- entrelacement $u_0>v_0>u_1>\dots>v_{k-2}>u_{k-1}$, avec $v_i-v_{i+1}=4\Delta$, $\Delta\ge1$ ;
+- $u_l=v_{l-1}-\frac12-\epsilon_l\Delta$ pour $1\le l\le k-2$, $\epsilon_l\in\{0,1\}$ ; ce sont les seules entrées qui dépendent du mot ($u_0$, $u_{k-1}$ et les $v_i$ n'en dépendent pas) ;
+- $u_0-v_0\ge4k\Delta$ ; hors des sommets $u_{k-1}=v_{k-2}-\frac12$, aux sommets $u_{k-1}\le-4k\Delta$ ; $v_i\ge0$.
+
+Soient $u,u'$ deux mots. On compare les facteurs de $\texttt{vand}=\prod_{i<i'}(u_i-u_{i'})$ :
+
+- *paires intérieures* $1\le l<l'\le k-2$, $n=l'-l$ : $u_l-u_{l'}=(4n+\epsilon_{l'}-\epsilon_l)\Delta\in[(4n-1)\Delta,(4n+1)\Delta]$, donc $\lvert\log\text{rapport}\rvert\le\log\frac{4n+1}{4n-1}\le\frac2{3n}$ ; au plus $k$ paires par valeur de $n$ : total $\le\frac23k(1+\log k)$ ;
+- *paires $(0,l)$* : $u_0-u_l\ge4k\Delta$ et varie d'au plus Δ : total $\le(k-2)\log(1+\frac1{4k})\le\frac14$ ;
+- *paires $(l,k-1)$* : hors des sommets $u_l-u_{k-1}=(4n-\epsilon_l)\Delta$, $n=k-1-l$, d'où un total $\le\frac13(1+\log k)$ ; aux sommets $u_l-u_{k-1}\ge(4k-2)\Delta$, total $\le\frac12$ ;
+- *paire $(0,k-1)$* : inchangée.
+
+Donc $\lvert\log\texttt{vand}(u)-\log\texttt{vand}(u')\rvert\le k(1+\log k)+2$ : c'est la borne explicite de l'export (`VandermondeVariationExplicitBound`). Comme $d^*_u=\mathrm{mass}(k)\,I_\Pi\prod_\rho\texttt{vand}(u,\rho)/\texttt{facProd}(k)$ et que $D^*$ ne dépend pas du mot, $\lvert\log X_u-\log X_{u'}\rvert\le\frac1{fk}\cdot f\big(k(1+\log k)+2\big)=1+\log k+\frac2k$ : la seconde borne de l'export, à l'identique.
+
+**3. Les indices (formule certifiée, minoration démontrée).** `idxLoc F n P` $=\lvert GL_n(F)\rvert/\lvert\{A:P(A)\}\rvert$ ; $I_\Pi$ est l'indice du groupe unitriangulaire dans $GL_k(\mathbb Z/g_i)$, puissance $f$, pour $i=0,1$, et $I_\Sigma$ celui d'un sous-groupe par blocs (`IsRowLev`) dans $GL_r$. `index_product_formulas_and_ratio` :
+$$\frac{I_\Sigma}{I_\Pi}=(g_0g_1)^{f\,m(2k+m-1)/2}\prod_{i}\prod_{j=k+1}^{r}\big(1-g_i^{-j}\big)^f.$$
+Pour $I_\Pi$ c'est le calcul usuel : $\lvert GL_k(\mathbb F_g)\rvert=g^{k(k-1)/2}\prod_{j\le k}(g^j-1)$ et le groupe unitriangulaire a $g^{k(k-1)/2}$ éléments. Le produit est $\le1$, et $\ge1-\sum_{j>k}g_i^{-j}\ge1-2g_i^{-(k+1)}$ : la majoration et la minoration « du même ordre » de B.13, la majoration étant sans le facteur $2^{2f}$.
+
+**Ce qui reste du trou 25.** L'encadrement du rapport des produits de différences ligne sur colonne (`VandermondeCountExplicit`, `Conclusion5Sharp`), et la majoration de $\mu_{\max}(M_u)$ (`Conclusion6`) : énoncés lus, démonstrations non rédigées. La seconde demande la théorie du réseau des mineurs, hors de portée d'une lecture d'énoncés.
+
+Limites : la formule de l'indice par blocs n'est pas redémontrée ; la preuve de `shortNorm` n'est lue que par ses têtes d'application ; l'identification de (C9) est faite sur le contenu de l'énoncé, le manuscrit de [Ad] n'étant pas sous les yeux ; `ModRow`, `RankVal`, `ChOK` non dépliés.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol GlobalTheory.Mem.assemble --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol GlobalTheory.Mem.LevCh
+python3 -IB tools/show.py export/out_sol GlobalTheory.Mem.LevelChoice.exists_levCh GlobalTheory.EX.OB.exists_levCh_of_levelPrime UpperTheory.T3.levelPrimeN UpperTheory.T3.shortNorm
+python3 -IB tools/show.py export/out_sol GlobalTheory.EX.LevelPrime UpperTheory.T3.ShortNorm GlobalTheory.Mem.An.NormOne UpperTheory.T3.ModAt --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.StandardLattice.vand Formalism.MainNotions.StandardLattice.dimV Formalism.MainNotions.StandardLattice.duStarP Formalism.MainNotions.StandardLattice.DstarP Formalism.MainNotions.StandardLattice.RowsA Formalism.MainNotions.StandardLattice.VandermondeVariationExplicitBound Formalism.MainNotions.StandardLattice.IndexProductFormulasAndRatio Formalism.MainNotions.StandardLattice.LocalIndexFormulasAndBounds Formalism.MainNotions.StandardLattice.idxLoc --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol Formalism.BasicNotions.HCParam
+~~~

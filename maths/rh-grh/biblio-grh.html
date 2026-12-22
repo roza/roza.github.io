@@ -275,7 +275,7 @@ documents</a></li>
 <h1
 id="bibliographie-commentée-autour-de-la-preuve-dalpöge-de-rh-et-grh">Bibliographie
 commentée autour de la preuve d’Alpöge de RH et GRH</h1>
-<p><strong>État de la veille : 3 décembre 2026</strong><br />
+<p><strong>État de la veille : 19 décembre 2026</strong><br />
 <strong>Objet :</strong> reconstructions mathématiques, analyses
 conceptuelles, audits formels et compression de la preuve.</p>
 <h2 id="périmètre-et-précautions">0. Périmètre et précautions</h2>
@@ -337,6 +337,11 @@ introduction, § 3, § 5 en entier, débuts des §§ 7, 21 et 28, liste des
 références ; soit une faible part des 604 pages. Question restante,
 décisive pour sa prétention d’autonomie : les références publiées
 couvrent-elles les énoncés dans la généralité requise ? Voir § 10.9.</p>
+<p><em>Mise à jour (19/12/2026).</em> Une version GRH est déposée sur
+arXiv : <a href="https://arxiv.org/abs/2611.38136">arXiv:2611.38136</a>,
+v2 du 1er décembre. D’après sa page de présentation, elle suit
+l’arrangement de Sernau, sans le code Lean. Non lue ; la notice
+ci-dessus décrit toujours la version RH de Hexagon.</p>
 <h3 id="vincent-liu-the-rhythm-of-primes">1.2. Vincent Liu — <em>The
 Rhythm of Primes</em></h3>
 <ul>
@@ -413,6 +418,15 @@ Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon, at the behest of
 Michael O. Rubinstein ». L’esquisse (v1.5.6, 29/11, 48 p.) suit la
 preuve raccourcie de Sernau. Lus par nous : du premier, les §§ III.5 et
 III.6 en entier ; de la seconde, les §§ 0 à 4 et 9 à 14.</p>
+<p><em>Mise à jour (19/12/2026).</em> D’après <a
+href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">la
+page de l’auteur</a> : le texte sur ζ (v2, 265 p.) a été révisé le 9
+décembre ; l’esquisse est passée à la version 1.5.15 (11 décembre, 61
+p.). L’esquisse 1.5.15 est lue (§§ 0 à 15 et références en entier,
+appendice survolé) : compte rendu au § 10.10 ; copie locale en lecture
+seule dans
+<code>analysis/sources_externes/rubinstein_outline_v1.5.15/</code>. La
+révision du texte sur ζ n’est pas relue.</p>
 <h3
 id="jeremy-rodgers-the-ordinary-riemann-hypothesis-argument-in-the-supplied-lean-source">1.5.
 Jeremy Rodgers — <em>The ordinary Riemann Hypothesis argument in the
@@ -448,6 +462,73 @@ refaits par nous : formule (4) et signe du résidu, exposants des lemmes
 2.1 et 3.1, algèbre du lemme 4.1 ; énoncés cités non vérifiés.
 <strong>Intérêt pour le projet :</strong> faible, pas d’entrée
 dédiée.</p>
+<h3
+id="william-d.-banks-the-alpögeclaude-proof-of-the-riemann-hypothesis">1.6.
+William D. Banks — <em>The Alpöge–Claude proof of the Riemann
+hypothesis</em></h3>
+<ul>
+<li><strong>Date :</strong> 5 décembre 2026 (v1).</li>
+<li><strong>Volume :</strong> 39 pages.</li>
+<li><strong>Périmètre :</strong> GRH pour les fonctions <span
+class="math inline">\(L\)</span> de Dirichlet, tous les caractères à la
+fois.</li>
+<li><a href="https://arxiv.org/abs/2612.09198">arXiv:2612.09198</a></li>
+</ul>
+<p>Exposition de l’organisation de la preuve, d’après la branche
+<code>main</code> du dépôt communautaire (instantané du 27 novembre),
+donc d’après la réécriture de Sernau. L’archive d’origine n’y est pas
+décrite. Sont démontrés en entier : le critère unilatéral et la
+structure polaire (§ 3, la proposition 3.2 étant esquissée), le
+formalisme des hauteurs et des réseaux tordus (§ 4), l’identité du reste
+(lemme 6.1) et l’inégalité principale (§ 8). Les théorèmes A, B, C sont
+énoncés avec une esquisse de preuve donnée comme heuristique. Le § 9
+localise les inégalités qui imposent <span
+class="math inline">\(m\asymp\sqrt x\)</span> et montre que l’exposant
+ne peut être abaissé. L’auteur précise que Claude a lu la source et
+rédigé l’essentiel du texte, et qu’il n’a étudié ligne à ligne que les
+déductions complètes.</p>
+<p><strong>Intérêt pour le projet :</strong> texte court de référence
+pour la route raccourcie ; il explicite le signe des torsions par <span
+class="math inline">\(\chi_d\)</span> dans la réduction analytique et
+l’origine de la contrainte sur <span class="math inline">\(m\)</span>,
+deux points où la réécriture diffère de l’archive.</p>
+<p><em>Lecture (19/12/2026).</em> Lu en entier. Les déclarations citées
+que nous avons relues sur <code>export_short/out_read</code> concordent,
+à deux écarts d’instantané près (constante du théorème 1.2, constante
+<span class="math inline">\(A\)</span> de la proposition 3.2).
+Confrontation à l’archive :
+<code>travail/banks/archive-et-banks.md</code>,
+<code>correspondance-deux-preuves.md</code> § 11, carnet E38 et E39.
+Cette entrée a été ajoutée avant la veille d’ensemble du 19
+décembre.</p>
+<h3
+id="dépôt-mjtb49grh-the-alpögeclaude-argument-for-dirichlet-grh.-from-theta-derivatives-to-a-zero-free-half-plane">1.7.
+Dépôt <code>mjtb49/GRH</code> — <em>The Alpöge–Claude argument for
+Dirichlet GRH. From theta derivatives to a zero-free
+half-plane</em></h3>
+<ul>
+<li><strong>Version consultée :</strong> commit <code>7fcfd68898</code>,
+consulté le 19 décembre 2026 ; date de première mise en ligne non
+relevée.</li>
+<li><strong>Volume :</strong> 436 pages (PDF), source LaTeX de 1,9
+Mo.</li>
+<li><strong>Périmètre :</strong> GRH pour les fonctions <span
+class="math inline">\(L\)</span> de Dirichlet, par la réécriture de
+Sernau (<code>grh-lean</code>, commit <code>72fead1</code>).</li>
+<li><a href="https://github.com/mjtb49/GRH">Dépôt GitHub</a></li>
+</ul>
+<p>Exposition linéaire de la réécriture, avec des notes « Comparison
+with Lean ». D’après sa propre notice, le texte est rédigé avec un agent
+d’IA et n’est pas relu. Il ne décrit pas l’archive d’origine.</p>
+<p><strong>Intérêt pour le projet :</strong> guide de lecture de
+l’export <code>export_short/out_read</code>, non une source. Il donne
+les noms des énoncés à relire et l’ordre des dépendances.</p>
+<p><em>Lecture (19/12/2026).</em> Lus : les passages sur l’existence des
+données et le théorème B, et le § 4.1 sur les gains. Chaque point retenu
+est relu sur l’export (<code>travail/banks/archive-et-banks.md</code>,
+§§ 13 et 14 ; carnet E53 et E54). Le reste des 436 pages n’est pas lu.
+Copie locale en lecture seule dans
+<code>analysis/sources_externes/mjtb49_GRH_7fcfd68898/</code>.</p>
 <h2 id="synthèses-et-reconstructions-conceptuelles">2. Synthèses et
 reconstructions conceptuelles</h2>
 <table>
@@ -516,6 +597,43 @@ cette dernière restant conditionnelle.</td>
 </tr>
 </tbody>
 </table>
+<p><em>Mise à jour (19/12/2026).</em> Six textes repérés depuis le 3
+décembre ; seule la note de Pratt est lue :</p>
+<ul>
+<li>Askianakis, <em>Recombining earlier mathematics in an AI-assisted
+proof: the Alpöge–Claude Lean…</em> (titre relevé incomplet), <a
+href="https://arxiv.org/abs/2612.00887">arXiv:2612.00887</a>, 1er
+décembre. D’après son résumé : relevé des dépendances de la preuve
+envers la littérature antérieure.</li>
+<li>K. Pratt, <em>GRH from A, B, C</em>, note du 4 décembre, 5 pages :
+<a
+href="https://mathdept.byu.edu/~kpratt/grh_from_abc_high_level_overview.pdf"
+class="uri">https://mathdept.byu.edu/~kpratt/grh_from_abc_high_level_overview.pdf</a>.
+Reformulation des théorèmes A, B, C en algèbre linéaire, et déduction de
+l’inégalité principale. <strong>Lue en entier</strong> le 19 décembre (§
+10.11) ; copie locale en lecture seule dans
+<code>analysis/sources_externes/pratt_grh_from_abc/</code>.</li>
+<li>W. Sawin, commentaires de décembre sur la note de Pratt, sans
+référence stable ; une recherche web ne les a pas retrouvés. Connus
+seulement par Rubinstein (esquisse 1.5.15, § 9) : le théorème C lu comme
+une borne inférieure sur les covolumes de sous-réseaux saturés. Voir §§
+10.10 et 10.11.</li>
+<li>Deux textes sans auteur indiqué, sur le site ulam.ai, datés du 26
+novembre d’après les métadonnées des PDF : <a
+href="https://www.ulam.ai/research/rh_compact.pdf"><em>A covolume
+criterion for GRH</em></a> (19 p.) et <a
+href="https://www.ulam.ai/research/grh_complete.pdf"><em>Covolumes and
+Dirichlet zeros</em></a> (289 p.). Trouvés en cherchant les commentaires
+de Sawin ; ils ne citent ni Sawin ni Pratt. Du premier, seule la
+première page est lue : un critère conditionnel, où A, B, C sont des
+hypothèses, d’après les deux éditions de <code>grh-lean</code>. Copies
+locales dans <code>analysis/sources_externes/ulam_covolume/</code>.</li>
+<li>Axiom Math, <em>The extended Riemann hypothesis for Dedekind zeta
+functions of totally real fields</em>, <a
+href="https://hexagonmath.org/2611.01389v1">Hexagon 2611.01389v1</a>.
+Rubinstein le cite comme « unrefereed report » qui propose une extension
+aux corps totalement réels.</li>
+</ul>
 <h3 id="yan-ru-pei-la-méthode-de-stepanov-comme-fil-directeur">2.1. Yan
 Ru Pei : la méthode de Stepanov comme fil directeur</h3>
 <p>Pei cherche à dégager une transposition de la méthode de Stepanov des
@@ -814,6 +932,12 @@ les suppressions préservent les dépendances nécessaires.</p>
 <code>bessel-transfer</code>, <code>bessel-estimates</code>,
 <code>height-norms</code>, <code>height-base</code>) ; le § 17 est
 supprimé ; aucune n’est appariée à Lean.</p>
+<p><em>Mise à jour (19/12/2026).</em> Adriazola, <em>An Arithmetic
+Criterion for the Riemann Hypothesis</em>, <a
+href="https://arxiv.org/abs/2612.19682">arXiv:2612.19682</a>, 12
+décembre. D’après sa page de présentation : un critère pour ζ seulement.
+Non lu ; son rapport avec les neuf hypothèses ci-dessus n’est pas
+examiné.</p>
 <h2 id="ordre-de-lecture-recommandé">5. Ordre de lecture recommandé</h2>
 <p>Ce classement mesure l’intérêt pour notre recherche, et non le degré
 de validité mathématique établi des travaux.</p>
@@ -967,6 +1091,14 @@ reconstructions de Hexagon ; elle ne porte aucun jugement sur la
 validité. Plus généralement : plusieurs de ces reconstructions sont
 assistées par IA et partent du même corpus ; leur convergence n’est pas
 une suite de validations indépendantes.</p>
+<p><em>Mise à jour (19/12/2026).</em> Veille refaite par recherche web
+le 19 décembre. La page de Lozano-Robledo s’arrête au 6 décembre ; sa
+seule nouveauté est la réaction de l’institut Clay (4 décembre), non
+consultée par nous. Textes nouveaux ou révisés : §§ 1.1, 1.4, 1.7, 2 et
+4.2. Lus : l’esquisse de Rubinstein 1.5.15 (§ 10.10) et, en partie, le
+manuscrit <code>mjtb49/GRH</code> (§ 1.7). Rien de trouvé sur une
+comparaison des deux preuves au-delà de Banks (§ 1.6) et de la remarque
+de Sawin.</p>
 <h2 id="conclusion">9. Conclusion</h2>
 <p>Baiying Liu constitue la première nouvelle ressource à examiner en
 profondeur pour la question de l’autonomie mathématique. Vincent Liu et
@@ -1701,5 +1833,357 @@ littérature, non une relecture linéaire : une liste des énoncés importés
 avec, pour chacun, la référence invoquée et la généralité requise. V.
 Liu fournit le point de comparaison (son appendice B).</li>
 </ul>
+<h3 id="relecture-de-lesquisse-de-rubinstein-version-1.5.15">10.10.
+Relecture de l’esquisse de Rubinstein, version 1.5.15</h3>
+<p><strong>Ce qui a été lu</strong> (19/12/2026). Version 1.5.15 du 11
+décembre, 61 pages : §§ 0 à 15, « What is classical and what is new » et
+références en entier ; appendice A (exemples numériques) survolé, A.7
+lu. Comme au § 10.6, ce qu’il marque « [from the Lean] » est rapporté
+comme son affirmation. Quatre points sont recoupés sur
+<code>export_short/out_read</code> (carnet E55) ; ils sont signalés plus
+bas.</p>
+<p><strong>Ce que le texte dit de lui-même.</strong> Il diffère de la
+1.5.14 par l’étape 14 (théorème C) et les paragraphes du § 8 qui
+décrivent ses outils. L’argument n’est pas raccourci ; la liste des
+outils est allégée :</p>
+<ul>
+<li>identités d’échange : l’argument de tour de Rallis (le terme
+constant d’une intégrale thêta est une intégrale de Tate fois une
+intégrale thêta plus petite), avec approximation forte en rang égal ;
+pas de formule de Siegel–Weil régularisée ;</li>
+<li>Siegel–Weil : seulement dans le domaine de convergence absolue de
+Weil (<span class="math inline">\(m&gt;2n\)</span>), démontrée par
+théorie de la réduction et un principe du maximum de Hecke ;
+classiquement, le théorème de Siegel sur les nombres de représentations
+;</li>
+<li>produit scalaire de Rallis : dans ce même domaine, par la méthode de
+doublement, et employé comme identité d’opérateurs (« No L-function of
+an eigenform is evaluated ») ;</li>
+<li>valeurs <span class="math inline">\(L\)</span> : elles viennent des
+relèvements auxiliaires de la constante 1 depuis <span
+class="math inline">\(U(1)\)</span>, aux entiers <span
+class="math inline">\(1\le z\le t\)</span> ; le cas <span
+class="math inline">\(z=1\)</span> passe par une identité d’échange en
+rang deux ;</li>
+<li>choix des torsions : torsions d’ordre une puissance de <span
+class="math inline">\(\ell\)</span> en des premiers de Chebotarev,
+relation de norme de Stickelberger et lemme sur les normes de Gauss ;
+borne <strong>relative</strong>, et « the conductor of the twist is
+never charged » ;</li>
+<li>dénominateurs : inchangés. La seule entrée non classique est la
+construction des représentations galoisiennes, à partir de
+représentations « graines » prises dans la cohomologie de variétés de
+Shimura de signature <span class="math inline">\((1,n-1)\)</span>, puis
+étendues par limites <span class="math inline">\(\ell\)</span>-adiques
+de pseudo-caractères, changement de base quadratique et deux relèvements
+thêta qui remplacent le transfert endoscopique.</li>
+</ul>
+<p>Trois outils attendus ne servent pas : Siegel–Weil régularisée,
+formules de périodes toriques, non-annulation modulo <span
+class="math inline">\(\ell\)</span> (<span
+class="math inline">\(\mu=0\)</span>).</p>
+<p><strong>Ce qui est nouveau pour nous depuis le § 10.6.</strong></p>
+<ol type="1">
+<li><em>Le théorème C en six étapes</em> (§ 14). La formule du produit
+est appliquée à <strong>un seul</strong> déterminant, celui des
+relèvements non tordus d’une base complétée de la cible. Les
+déterminants tordus ne servent que de comparaison locale, une torsion
+par plongement <span class="math inline">\(\ell\)</span>-adique. Le
+terme <span class="math inline">\(Dh\)</span> vient des valeurs <span
+class="math inline">\(L\)</span> de Hecke des relèvements à un pas.</li>
+<li><em>Dénominateurs</em> (§ 14, point 5). Ce sont des nombres de
+congruence entre relèvements et « faux relèvements ». Classes impaires :
+système d’Euler à niveau fini (Stickelberger, méthode de Kolyvagin),
+sans la conjecture principale. Classes paires en torsion positive : pas
+de borne uniforme, mais des relations linéaires de type Taylor–Wiles en
+des premiers auxiliaires, à perte bornée. Cas non tordu : le nombre de
+classes de <span class="math inline">\(E\)</span>, avec <span
+class="math inline">\(\log h_E\le x^{30}\)</span>.</li>
+<li><em>La remarque de Sawin</em> (§ 9 ; faite en commentaire de la note
+de Pratt, absente de la note elle-même ; « not used in the Lean »). Dans
+un modèle de réseau, l’indice <span
+class="math inline">\(\delta\)</span> est une colongueur, et une borne
+inférieure sur les covolumes des sous-réseaux saturés de rang <span
+class="math inline">\(\ge(1-4/b^2)D\)</span> donnerait le théorème C.
+Les covolumes minimaux de sous-réseaux définissent les pentes (Stuhler,
+Grayson, Bost), « which, as Sawin remarks, occurred in the earlier proof
+». L’équivalence ne vaut que sur <span class="math inline">\(\mathbb
+Q\)</span> : sur un corps de nombres, le covolume global est une moyenne
+sur les plongements, alors que le théorème C borne chaque
+plongement.</li>
+<li><em>L’analogie avec la formule du nombre de classes</em> (§ 9,
+d’après le rapport Axiom Math). Il la déclare non utilisée : aucun
+entier jouant le rôle du nombre de classes n’est identifié, et l’indice
+<span class="math inline">\(\delta\)</span> n’est pas l’indice du réseau
+engendré.</li>
+<li><em>Les contraintes sur <span class="math inline">\(Q\)</span></em>
+(§ 6). Il faut <span class="math inline">\(1680\mid Q\)</span> ; le
+facteur 11 de 18480 est inutile. Il dit avoir recompilé les deux
+éditions de la réécriture avec 1680, sans erreur et avec les trois mêmes
+axiomes ; le nombre 5040 vient de <span
+class="math inline">\(\mathrm{lcm}(80,63)\)</span>, par un comptage de
+places. Nous n’avons rien recompilé.</li>
+<li><em>L’origine du couplage et de la rampe</em> (§ 12, (12.12) à
+(12.14)). Une résolution de l’identité par des vecteurs <span
+class="math inline">\(p\)</span>-entiers donne <span
+class="math inline">\(\sum_jw_j(u_j^*z)^{p^h}(u_j^*z)\equiv\sum_{\tau,i}z_{\tau,i}^{p^h}z_{-p^h\tau,i}\pmod
+p\)</span> : les termes de degré <span
+class="math inline">\(p^h+1\)</span> de l’exposant couplent <span
+class="math inline">\(\tau\)</span> à son partenaire. Le couplage se
+supprime de deux façons, au prix <span
+class="math inline">\(\kappa(\tau&#39;)\)</span> ou <span
+class="math inline">\(a/p^h\)</span> ; le moins cher laisse la rampe
+<span class="math inline">\((a/p^h-\kappa(-p^h\tau))_+\)</span>. Trois
+sortes de premiers demandent plus : exceptionnels, le ramifié <span
+class="math inline">\(d\)</span>, et <span
+class="math inline">\(N\)</span>.</li>
+<li><em>Volumes</em> : environ 300 000 lignes pour la réécriture, 76 000
+pour son édition compacte.</li>
+</ol>
+<p><strong>Recoupements sur l’export de la réécriture</strong> (carnet
+E55 ; énoncés lus, preuves non lues).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Affirmation de l’esquisse</th>
+<th>Déclaration lue</th>
+<th>Constat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\log h_E\le x^{30}\)</span> (§ 14)</td>
+<td><code>New.Data.log_classNumber_le</code></td>
+<td>identique</td>
+</tr>
+<tr>
+<td>aire de chaque réseau CM conjugué fixée, à une unité près en tout
+premier (§ 7)</td>
+<td><code>New.CMLattice.chowla_selberg</code></td>
+<td>conforme : <span class="math inline">\(\exists u\)</span> de norme 1
+en tout <span class="math inline">\(p\)</span>, et pour tout <span
+class="math inline">\(\sigma\)</span>, aire <span
+class="math inline">\(\cdot\lvert\sigma u\rvert^2=\pi
+e^{c_d}\cdot2\pi/\sqrt d\)</span></td>
+</tr>
+<tr>
+<td>premiers exceptionnels : inertes, <span
+class="math inline">\(p\not\equiv\pm1\pmod m\)</span>, une puissance
+impaire <span class="math inline">\(p^h\)</span> avec <span
+class="math inline">\(p^{h-1}&lt;m\)</span> (§ 12)</td>
+<td><code>New.Data.IsExceptional</code></td>
+<td>compatible : <span class="math inline">\(\chi_K(p)=-1\)</span>, non
+<span class="math inline">\(\pm1\)</span> modulo le nombre de
+relèvements, ordre <code>o₀</code> impair et borné ; l’identité des deux
+formulations n’est pas établie</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\Phi_b\)</span> de type Behrend (§
+11)</td>
+<td><code>New.exists_three_term_free</code>, seul référent de
+<code>Behrend.exists_large_sphere</code></td>
+<td>la construction de Behrend est sur le chemin</td>
+</tr>
+</tbody>
+</table>
+<p>Les lectures antérieures concordent aussi : constantes <span
+class="math inline">\(9/b^4\)</span> et <span
+class="math inline">\(5b^{-4}\)</span> et algorithme glouton du théorème
+B (E53) ; <span class="math inline">\(c_B\)</span> et (12.6) sont
+<code>invGainFactor</code> et <code>log_invGainFactor_le</code>, la
+perte <span class="math inline">\(2mfb\)</span> en <span
+class="math inline">\(N\)</span> est <code>allowedLoss</code> (E54) ;
+Stickelberger et nombre de classes pour les classes impaires (E51). Tout
+le reste de l’esquisse n’est pas recoupé, en particulier l’argument de
+tour de Rallis, le domaine de Siegel–Weil et la construction des
+représentations galoisiennes.</p>
+<p><strong>Portée pour les trois trous du récit.</strong></p>
+<ul>
+<li><em>Ш et le défaut.</em> L’esquisse confirme la lecture E51 et la
+complète : la partie paire n’a pas de borne uniforme, elle est traitée
+par des relations de type Taylor–Wiles. Que ces relations soient les «
+premiers liés » (<code>IsTiedPrimes</code>) de E51 est une conjecture de
+notre part, non vérifiée.</li>
+<li><em>Existence des objets.</em> Rien de plus que E53 : « that they
+exist is part of the Lean development ».</li>
+<li><em>Gains.</em> Le point 6 donne l’explication que E54 laissait au
+guide. Elle reste à relire sur l’export.</li>
+<li><em>Pont entre les deux preuves.</em> La remarque de Sawin est le
+premier texte recensé qui relie le théorème C aux pentes de l’archive
+d’origine. Elle est à confronter à
+<code>correspondance-deux-preuves.md</code> (ligne « (C) » contre «
+pente de la cible »), avec sa limite : équivalence dans le modèle
+rationnel seulement.</li>
+</ul>
+<p><strong>Suites possibles.</strong> Lire la note de Pratt ; confronter
+la remarque de Sawin à notre table de correspondance ; relire sur
+l’export le point 6. Le § 10.6 reste valable pour la structure
+d’ensemble.</p>
+<h3 id="la-note-de-pratt-et-la-remarque-de-sawin-contre-lexport">10.11.
+La note de Pratt et la remarque de Sawin, contre l’export</h3>
+<p><strong>Ce qui a été lu</strong> (19/12/2026). La note de Pratt en
+entier (5 pages, datée du 4 décembre). Les commentaires de Sawin ne sont
+pas retrouvés ; ils ne sont connus que par le § 9 de l’esquisse de
+Rubinstein. Les définitions en jeu sont relues sur
+<code>export_short/out_read</code> (carnet E56).</p>
+<p><strong>Ce que dit la note.</strong> Elle se déclare écrite à la
+main, d’après l’esquisse de Rubinstein. Elle met la construction en
+boîte noire : deux espaces <span class="math inline">\(S\)</span> et
+<span class="math inline">\(T\)</span>, un groupe fini <span
+class="math inline">\(G\)</span>, des applications <span
+class="math inline">\(P_g:S\to T\)</span>, une norme <span
+class="math inline">\(c(y)^*A\,c(y)\)</span> à matrice <span
+class="math inline">\(A\)</span> rationnelle définie positive. Deux
+mesures seulement : le covolume carré en chaque automorphisme <span
+class="math inline">\(\sigma\)</span> de <span
+class="math inline">\(\mathbb C\)</span>, et l’« indice logarithmique »,
+dont elle ne donne pas la définition (« need not concern us at this
+point »). Son théorème 4.1 réunit A, B et C en un seul énoncé ; ses
+propositions 5.1 et 5.2 en tirent <span class="math inline">\(mR\le
+faL^5\)</span> puis <span class="math inline">\(R_{Q,d}(x)\le
+x^{-1/2+O(\varepsilon)}\)</span>.</p>
+<p>Sur C, elle dit : « the part where I have the hardest time
+understanding how I should intuitively think about the conclusion ».
+Elle en propose deux lectures : on ne peut avoir à la fois un petit
+covolume en chaque plongement et un petit coût de dénominateurs ; et C
+dit plus que « <span class="math inline">\(n\ne0\)</span> implique <span
+class="math inline">\(\lvert n\rvert\ge1\)</span> ». Elle compare
+l’ensemble aux preuves récentes d’absence de zéros de Siegel (A : taille
+par Hadamard ; B : non-singularité ; C : intégralité).</p>
+<p><strong>Elle ne contient ni pentes ni sous-réseaux.</strong> La
+lecture en réseaux est de Sawin, rapportée par Rubinstein. Pour nous, la
+note n’ajoute rien au § 9 de l’esquisse, sinon un énoncé unique et
+propre de A, B, C.</p>
+<p><strong>Confrontation à l’export</strong> (énoncés et définitions lus
+; preuves non lues, sauf l’en-tête de celle du théorème C).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chez Pratt ou Sawin</th>
+<th>Déclaration</th>
+<th>Constat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>covolume carré en chaque <span
+class="math inline">\(\sigma\)</span></td>
+<td><code>New.TwistedLattice.CovolumeLe</code></td>
+<td>identique : pour tout <span
+class="math inline">\(\sigma\in\mathrm{Aut}(\mathbb C)\)</span>, <span
+class="math inline">\(\lvert\det\rvert\)</span> de la matrice de Gram
+des coordonnées conjuguées, à matrice rationnelle, <span
+class="math inline">\(\le e^c\)</span></td>
+</tr>
+<tr>
+<td>indice logarithmique</td>
+<td><code>New.TwistedLattice.IndexLe</code>,
+<code>New.PrimePadicIso.Carries</code></td>
+<td>des exposants <span class="math inline">\(e_\ell\ge0\)</span> avec
+<span class="math inline">\(\sum e_\ell\log\ell\le\delta\)</span> et,
+pour tout <span class="math inline">\(\iota\)</span>, une matrice <span
+class="math inline">\(u\)</span> à coefficients <span
+class="math inline">\(\iota\)</span>-entiers, <span
+class="math inline">\(\lvert\det
+u\rvert_\iota\ge\ell^{-e_\ell}\)</span>, qui envoie la famille dans les
+vecteurs entiers ; c’est la définition de Rubinstein</td>
+</tr>
+<tr>
+<td>« one local lattice » (hypothèse de Sawin)</td>
+<td><code>New.TwistedLattice.integralVectors</code></td>
+<td>vraie par définition : intersection, sur les torsions permises en
+<span class="math inline">\(\ell\)</span>, des images réciproques des
+réseaux locaux</td>
+</tr>
+<tr>
+<td>l’indice est une colongueur</td>
+<td><code>New.TwistedLattice.indexLe_of_colengthDvd</code>,
+<code>New.ColengthDvd</code></td>
+<td>un sens seulement dans Lean : colongueur divisant <span
+class="math inline">\(\ell^j\)</span> entraîne indice <span
+class="math inline">\(\le\)</span> ; la réciproque (forme de Smith) est
+de Sawin et Rubinstein</td>
+</tr>
+<tr>
+<td>un réseau global <span class="math inline">\(\bar T\)</span> sur
+<span class="math inline">\(\mathcal O_F\)</span></td>
+<td><code>New.TwistedLattice</code> (13 champs)</td>
+<td><strong>absent</strong> : des réseaux locaux par torsion et par
+<span class="math inline">\(\iota\)</span>, où <span
+class="math inline">\(\iota\)</span> est un isomorphisme de corps de
+<span class="math inline">\(\mathbb C\)</span> sur une clôture
+algébrique de <span class="math inline">\(\mathbb Q_\ell\)</span> ;
+aucun champ ne les fait venir d’un réseau global ; seule compatibilité,
+<code>norm_inner_le_one</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(mR\le faL^5\)</span></td>
+<td><code>New.star_inequality</code></td>
+<td>identique</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Où est le contenu du théorème C.</strong> L’inégalité
+abstraite <code>covolume_add_index_nonneg</code> dit, pour une famille
+<span class="math inline">\(y\)</span> complétée par <span
+class="math inline">\(n&#39;\)</span> vecteurs auxiliaires <span
+class="math inline">\(z\)</span> et un choix de torsions <span
+class="math inline">\(\theta(\iota)\)</span> permises :</p>
+<p><span class="math display">\[0\le c+2\delta+n&#39;(b_{\rm
+court}+b_{\rm dén})+b_{\rm vol},\]</span></p>
+<p>où <span class="math inline">\(b_{\rm vol}\)</span> borne la hauteur
+du rapport des déterminants <span
+class="math inline">\(\det(\Theta_1^*\Theta_1)/\det(\Theta_{\theta(\iota)}^*\Theta_{\theta(\iota)})\)</span>.
+C’est la formule du produit, et rien de plus. Son seul référent est le
+théorème C ; son poids dominé est 36 658, contre 36 279 722 pour C, soit
+0,1 %. Tout le reste de C sert à borner <span
+class="math inline">\(b_{\rm vol}\)</span> : l’en-tête de la preuve de
+<code>integral_forms_long</code> obtient, pour chaque pas <span
+class="math inline">\(j\le m\)</span>, une hauteur <span
+class="math inline">\(\le
+D\,(fa\log^4b/m-k\cdot\texttt{directionAmount})\)</span> pour le rapport
+des déterminants à un pas, et <code>mainAmount</code> <span
+class="math inline">\(=m\,k\cdot\)</span><code>directionAmount</code>.
+Le terme <span class="math inline">\(Dh\)</span> est donc, au signe
+près, la hauteur du rapport entre déterminant non tordu et déterminants
+tordus.</p>
+<p><strong>Ce que cela dit du pont avec l’archive</strong>
+(interprétation de notre part).</p>
+<ul>
+<li>La remarque de Sawin est juste comme <em>forme</em> de l’énoncé : C
+borne par en dessous le covolume de familles presque pleines, à
+dénominateurs payés en colongueur. Le premier de ses présupposés est une
+définition de Lean.</li>
+<li>Elle ne décrit pas la <em>preuve</em>. La réécriture n’utilise
+aucune géométrie de réseau au-delà de la formule du produit : la borne
+vient de la comparaison d’une même chaîne de relèvements sous des
+torsions différentes, une par place. Il n’y a ni réseau global, ni
+filtration, ni pente.</li>
+<li>Dans l’archive, la pente de la cible est bornée directement, par le
+défaut de congruence et Ш ([PMC] B.2, B.15). Les deux preuves partagent
+le contrôle des dénominateurs par des groupes de Selmer ; elles
+diffèrent par l’origine du terme principal : pentes de deux réseaux
+reliés par une application de hauteur bornée d’un côté, rapport de
+déterminants tordus de l’autre.</li>
+</ul>
+<p><strong>Limites.</strong> Les commentaires de Sawin ne sont pas lus
+de première main : recherchés le 19 décembre sans succès (cinq
+recherches web, une page de forum, les sources LaTeX de l’esquisse, qui
+les citent sans adresse). La réciproque « indice = colongueur » n’est
+pas cherchée dans l’export. La preuve de
+<code>integral_forms_long</code> est lue ensuite au niveau des énoncés :
+<code>travail/banks/archive-et-banks.md</code>, § 15 (carnet E57). La
+ligne « théorème 7.14 » de <code>correspondance-deux-preuves.md</code>
+(§ 9), qui dit l’énoncé non relu en détail, n’est pas mise à jour.</p>
 </body>
 </html>

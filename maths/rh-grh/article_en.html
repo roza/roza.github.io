@@ -244,7 +244,7 @@ Million Lines</title>
   <meta name="twitter:description" content="Method article: four graphs (dependencies, dominators, interfaces, instantiated applications), reading frontiers, argument provenance and inert clauses, applied to Alpöge&#x27;s Lean proof of GRH, with a comparison to Sernau&#x27;s short rewrite.">
   <meta name="citation_title" content="Descending the Graph: How to Read a Formal Proof of Seventeen Million Lines">
   <meta name="citation_author" content="Rozsavolgyi, Gérard">
-  <meta name="citation_publication_date" content="2026/11/30">
+  <meta name="citation_publication_date" content="2026/12/19">
   <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/article_en.pdf">
   <meta name="citation_language" content="en">
   <script defer=""
@@ -260,7 +260,7 @@ Seventeen Million Lines</h1>
 Riemann Hypothesis</p>
 <p class="author">Gérard Rozsavolgyi, with Claude (Anthropic)</p>
 <p class="author">Review: ChatGPT (OpenAI)</p>
-<p class="date">Method article, version 1.6.1, 30 November 2026</p>
+<p class="date">Method article, version 1.6.2, 19 December 2026</p>
 <div class="abstract">
 <div class="abstract-title">Abstract</div>
 <p>In November 2026, L. Alpöge published a formal proof, in Lean, of the
@@ -2069,6 +2069,24 @@ clusters of at most two thick letters, the Galois-side link
 <code>LinkN</code>, not <code>LinkG</code> (notebook, E12 → E13). This
 correction motivated the systematic analysis of inert clauses (§
 8).</li>
+<li><strong>a hypothesis carried but not read, then a
+normalization</strong>, when comparing the archive with Banks’s article
+[Bk]. Question: why does the pair <span
+class="math inline">\((q,d)\)</span> depend on the scale? First reading:
+Theorem B at <span class="math inline">\(q\)</span> and <span
+class="math inline">\(d\)</span> receives a hypothesis whose first
+clause rests on the vanishing of a cyclotomic invariant, which only the
+size of <span class="math inline">\(q\)</span> and <span
+class="math inline">\(d\)</span> ensures; we had made it the core of the
+answer (notebook, E40). Test: in the term of
+<code>theoremB_of_admitted</code>, this hypothesis has a single
+occurrence, which extracts its second clause; the first is not read. The
+constraint lies elsewhere, in the statement of the local Theorem A: a
+term <span class="math inline">\(r\,b/l\)</span> that must fit under
+<span class="math inline">\(m\,b\)</span> (E42, E43). The correction
+itself contained an error: it compared a loss per unit of rank with a
+total loss, and concluded that there was a gap in the coefficient, which
+disappears once both are normalized the same way (E43).</li>
 </ul>
 <p>None of these errors would have been detected by the coherence of the
 narrative alone. All were detected by a return to the exact
@@ -2349,7 +2367,10 @@ measure and locate; they do not translate the interfaces.</p>
 Nelson [Ne] presents the proof in sheets; it follows Sernau’s rewrite,
 and a frozen snapshot follows the original route, citing its
 declarations [Ne0]. The manuscript of [M] is another exposition of the
-rewrite.</li>
+rewrite. Banks’s article [Bk] presents its organization and proves in
+full the analytic reduction, the remainder identity and the main
+inequality; we have compared it with the archive (notebook, E38 to
+E50).</li>
 <li><strong>An objection and its counter-assessment.</strong> Nielsen
 objected that the geometry of the proof is empty; Zeng [Z] showed, by
 the dependency graph, that the central inequalities do not depend on it
@@ -2942,6 +2963,10 @@ criteria “explain the constraints” and “transform in a verified way” in
 host, the role of the density of the thick places and the localization
 of Landau (§§ 5.2–5.3). The comparison of the covolumes appears in §
 8.</p>
+<p>1.6.2 (19/12/2026, working revision): comparison with Banks’s article
+[Bk] (notebook, E38 to E50): § 7.4, a hypothesis carried but not read
+and a normalization error; § 9.3, mention of [Bk]; Appendix T.2, the six
+classes of primes and the size of the pair.</p>
 <p>1.6 (29/11/2026): § 9.5, matching of the archimedean sizes and of Ш
 (notebook, E27 to E29): the mass formula certified without condition at
 2; the division link as carrier of 13.1, 14.2, 15.2, 16.5; the bound on
@@ -3209,6 +3234,34 @@ by <code>InPhi</code>). Version 3.2 wrote “outside <span
 class="math inline">\(\{2,q\}\)</span> and <span
 class="math inline">\(d\)</span>, everything is unramified”: this was an
 erroneous transcription.</li>
+<li><strong>Six classes of primes</strong> (<code>primeClass</code>),
+tested in this order: <code>ram2</code> (primes dividing <span
+class="math inline">\(Q_S\)</span>), <code>ramQ</code> (<span
+class="math inline">\(l=q\)</span>), <code>ramD</code> (<span
+class="math inline">\(l=d\)</span>), <code>splitK</code> (<span
+class="math inline">\(\left(\frac{-d}l\right)=1\)</span>),
+<code>signal</code>, <code>inertClass</code>. The prime <span
+class="math inline">\(q\)</span> receives its own class before the
+Jacobi symbol is tested, although <span
+class="math inline">\(\left(\frac{-d}q\right)=1\)</span>. This class
+decides the local treatment: at the primes of class <code>splitK</code>,
+the length carried by the table is nonzero only at certain places (the
+columns of <code>Decl</code>); <code>SplitRowPrime</code> excludes <span
+class="math inline">\(q\)</span>, <span class="math inline">\(d\)</span>
+and the two level primes by name, and there the canonical distribution
+has no column (notebook, E44, E50).</li>
+<li><strong>The size of the pair.</strong> <code>Host.qd_big</code>:
+<span class="math inline">\(q,d&gt;4tr+1\)</span>. Thirteen of its 77
+direct referents use the size; on the path of Theorem B, it is
+<code>SpecialSmall.at_one</code>, which draws from it the inequality
+<span class="math inline">\(2r\le l\)</span> of
+<code>SpecialSmall.midG_alg</code> and makes the term <span
+class="math inline">\(r\,b/l\)</span> of the local Theorem A
+(<code>boundA</code>) fit under the budget <span
+class="math inline">\(2C\,f\,m\,b\)</span>. <code>V.JointWin</code>
+requires in addition <span
+class="math inline">\(q,d&gt;2X^{401}+1\)</span> for the bound on Ш
+(notebook, E39 to E43).</li>
 <li><strong>The truncated sums</strong> (<code>askExp</code>).
 <code>ASK</code> expands by orthogonality into sums <span
 class="math inline">\(\sum_n\Lambda(n)\psi(n)\,(a/n-w)_+\)</span>: the
@@ -4270,6 +4323,10 @@ href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
 class="uri">https://github.com/jimjamzola/RH-Alpoge-Reconstruction</a>.
 Case of ζ; conditional theorem under twenty-two hypotheses not yet
 matched to the Lean declarations.</li>
+<li>[Bk] W. D. Banks, <em>The Alpöge–Claude proof of the Riemann
+hypothesis</em>, 39 pp., 5/12/2026, arXiv:2612.09198: <a
+href="https://arxiv.org/abs/2612.09198"
+class="uri">https://arxiv.org/abs/2612.09198</a></li>
 <li>[Ne] P. D. Nelson (ed.), <em>GRH via exercises</em>, 26/11/2026: <a
 href="https://ultronozm.github.io/grh-workbook/"
 class="uri">https://ultronozm.github.io/grh-workbook/</a></li>

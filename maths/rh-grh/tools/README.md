@@ -19,6 +19,7 @@
 | `instantane.py ÉTIQUETTE` | Instantané figé et reproductible (archive déterministe et manifeste SHA-256) dans `analysis/instantanes/`. |
 | `fig_frontieres.py RÉSULTATS DOSSIER` | Figure SVG des frontières de lecture (FR et EN), à partir de `analysis/frontieres_resultats.txt`. |
 | `fig_schemas.py DOSSIER` | Quatre schémas réels en Graphviz (FR et EN) : sommet du graphe de la preuve, haut de l'arbre des dominateurs, dépendances autour de `ch_balance`, voisinage de `linkCore` dans le graphe des interfaces. Noms et chiffres lus sur l'export. |
+| `squash.py [--stats]` | Filtre de lecture pour `show.py … --value` : remplace par ⟨n⟩ chaque bloc équilibré de normalisation arithmétique (tête `Mathlib.Tactic.…` ou `Mathlib.Meta.…`). Lit l'entrée standard ; ne lit pas l'export (E76). |
 | `fiche.py OUT STRUCT` | Fiche d'une structure : paramètres, champs nommés et types (télescope du constructeur). |
 | `inertes.py OUT [--only NOM] [--budget N]` | Clauses inertes : pour chaque théorème dont la conclusion est une conjonction, suit les projections dans tous ses référents (éliminateurs, β-rédex, transmission interprocédurale sur 8 niveaux) ; analyse conservatrice. Lit `OUT/domtree.tsv` s'il existe, sinon `analysis/decl_domtree.tsv.gz`, et `decl2mod.tsv` à côté de `OUT`. Sortie : `analysis/inertes.tsv` (E15). |
 | `occ.py OUT DECL CIBLE…` | Pour une preuve, où apparaissent les constantes cherchées, avec l'application qui les englobe (parcours complet du DAG, sans troncature). |

@@ -233,7 +233,7 @@ Riemann généralisée — une exposition en cinq questions</title>
   <meta name="twitter:description" content="Synthèse de la preuve Lean de RH et GRH d&#x27;Alpöge : critère de Landau, divisibilité p-adique de relèvements thêta, pentes de Bost, carte du code établie sur l&#x27;export.">
   <meta name="citation_title" content="Comprendre la preuve formelle d&#x27;Alpöge de l&#x27;hypothèse de Riemann généralisée — une exposition en cinq questions">
   <meta name="citation_author" content="Rozsavolgyi, Gérard">
-  <meta name="citation_publication_date" content="2026/11/30">
+  <meta name="citation_publication_date" content="2026/12/21">
   <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/synthese.pdf">
   <meta name="citation_language" content="fr">
   <script defer=""
@@ -247,7 +247,7 @@ Riemann généralisée — une exposition en cinq questions</title>
 de Riemann généralisée — une exposition en cinq questions</h1>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
 <p class="author">Refonte narrative et relecture : ChatGPT (OpenAI)</p>
-<p class="date">Version 5.7, 30 novembre 2026</p>
+<p class="date">Version 5.23, 21 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -1584,6 +1584,47 @@ zéros de la famille et leurs conjugués. Dans la preuve arithmétique,
 souligne la forme en fenêtres de ce résultat [S]. Une autre voie,
 proposée dans [H], passerait par le théorème d’oscillation de
 Kaczorowski–Pintz.</p>
+<p><strong>D’où viennent les fenêtres.</strong> Elles ne viennent pas de
+cette réduction analytique, mais de la borne de Tate–Shafarevich du § 7
+(a). Dans une tour cyclotomique, la longueur de Ш à la torsion <span
+class="math inline">\(e\)</span> est celle d’un conoyau sur le module
+d’Iwasawa, que le théorème de Ferrero–Washington, démontré dans la
+preuve formelle, dit engendré par un nombre fini <span
+class="math inline">\(R\)</span> d’éléments. Cette longueur est bornée
+tant que <span class="math inline">\(e\)</span> reste loin, pour la
+distance <span class="math inline">\(\ell\)</span>-adique, de <span
+class="math inline">\(R\)</span> points ; à chaque échelle, les entiers
+trop proches forment un ensemble exceptionnel d’au plus <span
+class="math inline">\(R\)</span> éléments, et une échelle <span
+class="math inline">\(x\)</span> n’est admise que si aucun d’eux ne
+tombe dans <span class="math inline">\(]x^\eta,x^{C}]\)</span>, pour
+deux exposants fixés <span class="math inline">\(\eta&lt;C\)</span>. Un
+argument de tiroirs fournit alors des fenêtres <span
+class="math inline">\([Y,Y^2]\)</span> d’échelles admises (énoncés lus
+sur l’export ; carnet, E52). Ces deux preuves sont lues en entier
+(carnet, E76). Les <span class="math inline">\(R\)</span> points sont
+attachés aux valeurs propres d’une matrice de taille <span
+class="math inline">\(R\)</span> qui relève l’action du générateur de la
+tour ; cette matrice dépend d’un choix, et ce ne sont donc pas les zéros
+de la série caractéristique du module. Chacun est obtenu par compacité,
+comme point commun de boules <span
+class="math inline">\(\ell\)</span>-adiques qui se rencontrent deux à
+deux. L’argument de tiroirs est une descente sur <span
+class="math inline">\(R+1\)</span> bandes d’échelles, dont chaque
+exposant exceptionnel rencontré coûte un facteur constant.</p>
+<p><strong>Comment elles se transmettent.</strong> Par le corps hôte.
+Les données arithmétiques de la construction (la paire <span
+class="math inline">\((q,d)\)</span>, les ensembles de places, le code)
+ne sont pas automorphes, mais leur existence est conditionnelle à celle
+d’un corps hôte. Or l’énoncé qui fournit les hôtes suppose l’énoncé de
+fenêtres ci-dessus, et il livre l’hôte avec sa borne de Ш : il ne donne
+donc des hôtes que pour les échelles d’une fenêtre <span
+class="math inline">\([Y,Y^{3/2}]\)</span>. Toute la construction hérite
+de cette restriction. Dans la réécriture de Sernau, les données
+correspondantes existent pour toute échelle assez grande, par quatre
+arguments arithmétiques élémentaires, et la borne de Ш n’intervient que
+plus tard, dans le théorème C (énoncés lus sur l’export ; carnet,
+E74).</p>
 <h3 id="bilan">1.6 Bilan</h3>
 <p>Fixons <span class="math inline">\(s\)</span> de partie réelle <span
 class="math inline">\(\beta&gt;1/2\)</span>. On choisit <span
@@ -4034,6 +4075,131 @@ l’additivité des valuations ne veut rien dire ;</li>
 dénominateurs <span class="math inline">\(\mathrm{dG}_j\)</span>
 renvoient aux masses de Siegel, dont le calcul archimédien est l’objet
 de la question 4.</p>
+<p><strong>Les gains sont-ils réellement là ?</strong> Pour la preuve
+d’origine, la réponse reste conditionnelle (partie II). Dans la
+réécriture de Sernau, elle se lit sur les énoncés, avec [Mj] pour
+guide.</p>
+<ol type="1">
+<li><em>Le gain est une définition.</em> En chaque premier <span
+class="math inline">\(p\)</span>, le gain attendu est une somme de
+parties positives <span class="math inline">\((y/p^e-\kappa)_+\)</span>,
+et deux fois la somme des gains pondérés par <span
+class="math inline">\(\log p\)</span> <strong>égale</strong> la somme de
+premiers. Il n’y a là aucune inégalité.</li>
+<li><em>La valuation l’atteint, à un indice près.</em> En chaque <span
+class="math inline">\(p\)</span>, il existe un sous-réseau des formes
+sources entières sur lequel tout relèvement composé, quelle que soit la
+torsion de conducteur premier à <span class="math inline">\(p\)</span>,
+a une valuation au moins égale au gain moins une perte permise <span
+class="math inline">\(\epsilon_p\)</span>. La colongueur de ce
+sous-réseau est au plus <span class="math inline">\(\epsilon_p\)</span>
+fois la dimension de la source. Le gain n’est pas obtenu sur tout le
+réseau : la perte est payée en indice.</li>
+<li><em>Quatre cas.</em> Le gain est nul si <span
+class="math inline">\(p\)</span> est décomposé ou trop grand. Aux petits
+premiers non décomposés, des « collisions » (une couche <span
+class="math inline">\(p^e\)</span> qui joint deux places portant chacune
+une longue ligne) peuvent absorber le gain ; elles sont bornées par la
+perte, sauf en des premiers exceptionnels, traités par des opérateurs de
+Hecke mis à l’échelle. Le premier de niveau <span
+class="math inline">\(N\)</span> a son propre calcul.</li>
+<li><em>Un seul rationnel encaisse tout.</em> L’application de Poincaré
+est multipliée par <span
+class="math inline">\(\prod_pp^{-\lfloor\text{gain}_p-\epsilon_p\rfloor}\)</span>.
+Sa valuation en chaque <span class="math inline">\(p\)</span> est
+exacte, et son logarithme vaut au plus <span
+class="math inline">\(-\sum_p\text{gain}_p\log p\)</span>, à une erreur
+près. C’est un rationnel : il a la même valeur sous tout automorphisme
+de <span class="math inline">\(\mathbb C\)</span>, et la borne de norme
+vaut donc pour tous les conjugués à la fois.</li>
+</ol>
+<p>C’est le schéma de Tchebychev du § 2, à la lettre ⟦I⟧ : un rationnel
+dont on connaît toutes les valuations et la taille. Le théorème sur les
+opérateurs de Hecke n’est pas lu (carnet, E54).</p>
+<p><strong>D’où vient la divisibilité : le couplage.</strong> L’origine
+de la divisibilité se lit, elle aussi, sur les énoncés de la réécriture
+(carnet, E60). Développée en un point CM, la fonction thêta s’écrit
+<span
+class="math inline">\(W(z)\exp\big(\tfrac{\varpi^{p+1}}{p}\,S(z)\big)\)</span>,
+où <span class="math inline">\(S\)</span> est une somme de monômes <span
+class="math inline">\(X_\tau^{p^e}X_{\tau&#39;}\)</span> qui
+<strong>couplent</strong> chaque place τ à sa partenaire <span
+class="math inline">\(\tau&#39;=-p^e\tau\)</span>. Deux bornes sortent
+de cette seule forme.</p>
+<ul>
+<li><em>Un plancher.</em> Pour faire disparaître les couplages, il faut
+payer : <span class="math inline">\(1/p^e\)</span> par dérivation à la
+source, 1 au partenaire. Un choix de congruences de coût minimal existe
+et couvre toutes les paires. Une identité exacte relie alors trois
+quantités : le gain brut, moins la rampe <span
+class="math inline">\(\sum_e(y/p^e-w)_+\)</span>, égale ce coût minimal.
+La somme de premiers du bilan est la somme de ces rampes, premier par
+premier.</li>
+<li><em>Une borne supérieure de divisibilité.</em> Modulo l’idéal
+maximal, le premier coefficient de la dérivée de <span
+class="math inline">\(S\)</span> par rapport à la variable du partenaire
+est une unité. La divisibilité ne peut donc pas dépasser la même
+quantité. C’est une entrée du Théorème C de la réécriture (atelier
+5).</li>
+</ul>
+<p>Le couplage force la divisibilité et il la limite ⟦I⟧ : le gain et sa
+borne supérieure sont deux lectures d’une même série. Que les fonctions
+thêta du projet aient cette forme normale est un théorème des deux
+preuves. La preuve d’origine a la même forme normale, à la même échelle,
+et le même plancher. Les deux partent du même objet, le logarithme de la
+fonction thêta en coordonnée formelle, et d’une relation de norme sous
+la multiplication complexe ; elles y arrivent par des routes
+différentes. La réécriture emploie la multiplication par l’élément non
+inversible <span class="math inline">\(\pi\)</span> : <span
+class="math inline">\(\theta(\pi z)=\theta(z)^q\)</span> à un facteur
+explicite près. Elle résout l’équation fonctionnelle qui en découle et
+calcule le coefficient du couplage : c’est une unité. La preuve
+d’origine emploie la multiplication par les unités. Elle classe par un
+lemme de Dwork tous les accouplements compatibles, et obtient seulement
+un coefficient entier ; c’est pourquoi nous n’y trouvons pas la borne
+supérieure ⟦I⟧. Elle minore la taille de la cible par une autre voie, la
+géométrie d’Arakelov (§ 5). Ces preuves sont lues au niveau de leurs
+squelettes : énoncés des lemmes intermédiaires et lemmes appelés, sans
+le raisonnement interne. Une étape de la preuve d’origine est lue en
+entier : le transport de la relation de norme, de la courbe vers le
+groupe formel (carnet, E78). Elle montre pourquoi le multiplicateur est
+une norme ⟦I⟧. Le critère de Dwork, qui décide si l’exponentielle d’une
+série est à coefficients entiers, est semi-linéaire par rapport au
+Frobenius. La relation n’est donc stable que par les scalaires que le
+Frobenius fixe : <span class="math inline">\(\alpha\bar\alpha\)</span>
+en est un, ce que α seul n’est pas en général. Le mécanisme de la
+relation sur la courbe est lu lui aussi (carnet, E82). C’est la formule
+d’isogénie de la fonction sigma de Weierstrass, corrigée par la
+quasi-période et écrite en coordonnée formelle : le carré de la fonction
+en <span class="math inline">\([\alpha]z\)</span> est le produit d’une
+puissance de la fonction en <span class="math inline">\(z\)</span> et
+des différences <span class="math inline">\(\wp(z)-\wp(P)\)</span>, où
+<span class="math inline">\(P\)</span> parcourt le noyau. L’intégralité
+vient de trois faits : l’endomorphisme <span
+class="math inline">\([\alpha]\)</span> est à coefficients entiers, les
+abscisses des points du noyau sont entières, et 2 est inversible. Le
+premier vient lui-même de la formule de Vélu pour l’abscisse ⟦I⟧,
+résolue coefficient par coefficient (carnet, E83). La quasi-période ne
+sert qu’à faire valoir la formule d’isogénie : ses deux membres ont la
+même dérivée logarithmique seconde à une constante près, et la relation
+de quasi-période est l’annulation de cette constante. Cette relation est
+elle-même démontrée sur les nombres complexes (carnet, E84) : une
+combinaison de fonctions zêta de Weierstrass est constante, et les
+termes antiholomorphes de ses quasi-périodes s’annulent parce que le
+noyau de <span class="math inline">\([\alpha]\)</span> a <span
+class="math inline">\(|\alpha|^2\)</span> éléments. Cette formule est
+une identité sur le corps, sans intégralité. Bilan (carnet, E82 à E87) :
+cette chaîne est lue de bout en bout au niveau des mécanismes, les
+lemmes de fond par leur énoncé. La multiplication complexe n’y entre que
+par quatre faits : le noyau de <span
+class="math inline">\([\alpha]\)</span> a <span
+class="math inline">\(|\alpha|^2\)</span> éléments ; la quasi-période
+est entière, par la relation ci-dessus appliquée à une racine carrée du
+discriminant ; le premier considéré est inerte, de sorte que le
+Frobenius agit comme la conjugaison ; le groupe formel de la courbe est
+celui de Lubin–Tate de hauteur 2. Le reste est général : bonne
+réduction, loi d’addition, formule de Vélu, critère de Dwork. La densité
+qui permet de passer à l’adhérence est élémentaire.</p>
 <blockquote>
 <p><strong>Réponse à la question 3.</strong> Stepanov majore <span
 class="math inline">\(|S|\)</span> par une fonction qui s’annule à
@@ -5558,6 +5724,20 @@ déjà un résultat nouveau. <strong>La linéarité de la perte par
 relèvement est ce qui fait de la méthode une preuve de GRH</strong> ⟦I⟧.
 C’est pourquoi le contrôle des pertes est un point sensible de la
 construction.</p>
+<p>Banks [Bk, § 9] fait la même analyse sur la réécriture de Sernau. Il
+y localise les inégalités qui imposent <span
+class="math inline">\(m^2\le x\)</span> à des facteurs logarithmiques
+près, et remarque que, si la perte par relèvement était portée en erreur
+au lieu d’être absorbée dans le budget de chaque relèvement, la borne
+prendrait la forme <span class="math inline">\(1/m+Cm/x\)</span>, à des
+facteurs logarithmiques près ; il dit ne pas l’avoir vérifié. C’est la
+forme du crochet du § 6.2, celui de la preuve d’origine : un coût fixe
+en <span class="math inline">\(1/m\)</span> et un coût par relèvement en
+<span class="math inline">\(m/x\)</span>, à des puissances de <span
+class="math inline">\(x^\varepsilon\)</span> près. La preuve d’origine
+tient donc la comptabilité que Banks envisage, avec cette réserve que
+<span class="math inline">\(m\)</span> y reste contraint à une fenêtre
+autour de <span class="math inline">\(\sqrt x\)</span>.</p>
 <h3 id="le-ε-et-la-conclusion">6.4 Le ε, et la conclusion</h3>
 <p><strong>Que reste-t-il de la moyenne sur les colonnes ?</strong> Au §
 6.2, nous avons divisé le crochet d’erreur <span
@@ -5907,6 +6087,17 @@ fournissent des systèmes de valeurs propres beaucoup plus riches, et des
 congruences peuvent rendre l’isolation des formes utilement
 arithmétiques coûteuse. Le modèle montre pourquoi un dénominateur peut
 apparaître même si tous les opérateurs de départ sont entiers.</p>
+<p>Ce modèle a un pendant exact dans la réécriture de Sernau, lu sur son
+export. La représentation galoisienne y est mise sous forme de blocs :
+un bloc de rang <span class="math inline">\(r\)</span> et, sur la
+diagonale, au plus <span class="math inline">\(t\)</span> puissances
+<span class="math inline">\(\chi_{\rm cyc}^{-e}\)</span> du caractère
+cyclotomique. Pour isoler chacune, la preuve divise par le produit des
+différences <span class="math inline">\(\prod_{e&#39;\ne
+e}\big(\chi_{\rm cyc}^{-e}(g)-\chi_{\rm cyc}^{-e&#39;}(g)\big)\)</span>,
+en un seul élément <span class="math inline">\(g\)</span> bien choisi,
+et la valuation de ce produit entre linéairement dans la borne du
+dénominateur (carnet, E48 à E50).</p>
 <p>Les représentations galoisiennes permettent, dans de nombreux
 problèmes automorphes, de traduire des congruences de valeurs propres en
 informations cohomologiques sur des représentations. Les groupes de type
@@ -5938,9 +6129,24 @@ donnerait cette dépendance n’a pas été lu. Elle est obtenue par des
 congruences d’Eisenstein sur <span class="math inline">\(U(3)\)</span>
 et <span class="math inline">\(\mathrm{GSp}_4\)</span>, à la Ribet et
 Mazur–Wiles, avec le système d’Euler de Kato, des bornes de type Soulé
-et Ferrero–Washington (<span class="math inline">\(\mu=0\)</span>). La
-partie de parité opposée passe par des nombres de Bernoulli. La
-constante 401 borne la plage des torsions. Alpöge : « fight for a
+et Ferrero–Washington (<span class="math inline">\(\mu=0\)</span>). Deux
+de ces ingrédients sont repérés sur l’export, au niveau des squelettes
+(carnet, E73). Ferrero–Washington y est démontré à partir du théorème de
+Stickelberger, par une méthode où nous reconnaissons celle de Sinnott
+⟦I⟧. Pour les petites torsions, la borne passe par la torsion de
+l’homologie de <span class="math inline">\(\mathrm{GL}_n\)</span> des
+entiers du corps ; elle est doublement exponentielle en une puissance de
+<span class="math inline">\(e\)</span>, et nous y lisons la borne de
+type Soulé ⟦I⟧. Elle suppose un théorème de rang en degré impair, du
+type de Borel ⟦I⟧, que la preuve formelle démontre par des opérateurs de
+Hecke. Ensemble, ces blocs pèsent environ neuf fois la borne
+correspondante de la réécriture. Le système d’Euler de Kato est lui
+aussi repéré sur l’export (carnet, E75). Il y démontre l’annulation du
+groupe de Selmer de Bloch–Kato pour des représentations de rang 2
+attachées à des formes modulaires de poids impair. Il ne sert qu’à
+l’énoncé de fenêtres du § 1.5, dont il fait environ un septième du
+poids. La partie de parité opposée passe par des nombres de Bernoulli.
+La constante 401 borne la plage des torsions. Alpöge : « fight for a
 significant weakening of Vandiver ». Dans la preuve formelle, cette
 borne est fournie avec le corps hôte, et elle borne la masse des places
 tordues dans le budget de perte par relèvement, ce qui conditionne la
@@ -6064,8 +6270,15 @@ construits à partir des représentations galoisiennes, le défaut est nul
 pour tout grand premier hors d’un ensemble exceptionnel de taille
 bornée, et au plus <span class="math inline">\(2C\,f\,m\,b\)</span> aux
 deux premiers ramifiés <span class="math inline">\(q\)</span> et <span
-class="math inline">\(d\)</span>. Dans la reconstruction d’Adriazola,
-ces comparaisons sont admises [Ad, hypothèses 17.2 à 17.9].</p>
+class="math inline">\(d\)</span>. C’est là que sert la taille de <span
+class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span> : le théorème local qui donne cette
+borne coûte un terme <span class="math inline">\(r\,b/l\)</span>, où
+<span class="math inline">\(r\)</span> est le rang du bloc relevé, et ce
+terme ne tient dans le budget <span class="math inline">\(m\,b\)</span>
+que si <span class="math inline">\(l\gtrsim r/m\)</span> (carnet, E42 à
+E44). Dans la reconstruction d’Adriazola, ces comparaisons sont admises
+[Ad, hypothèses 17.2 à 17.9].</p>
 <p><strong>Pourquoi une congruence coûte de la pente.</strong> Le même
 paragraphe d’Adriazola dit par où ce défaut entre dans le bilan. Soit
 <span class="math inline">\(M\)</span> un réseau hermitien, <span
@@ -6101,6 +6314,109 @@ local, et le théorème qui borne la pente du dual de la cible (§ 5.4)
 prend en hypothèse une majoration de ces indices aux places tordues.
 Nous n’avons pas déplié les deux réseaux en question ; l’identification
 repose sur la forme des énoncés.</p>
+<p><strong>La même perte dans la réécriture, sans fenêtre.</strong> Le
+lien entre le défaut et les groupes de Selmer, non lu dans la preuve
+d’origine, se lit sur les énoncés de la réécriture de Sernau, avec la
+description de Banks pour guide [Bk, § 7.3]. Il tient en cinq temps.</p>
+<ol type="1">
+<li><em>Réductibilité.</em> La représentation galoisienne d’un
+relèvement a la trace d’une somme : un bloc de rang <span
+class="math inline">\(r\)</span>, tordu par un caractère auxiliaire ψ,
+et les puissances <span class="math inline">\(\chi_{\rm
+cyc}^{-e}\)</span>, <span class="math inline">\(e&lt;n-r\)</span>.</li>
+<li><em>Un dénominateur est une congruence.</em> La quantité bornée est
+le dénominateur du projecteur sur les relèvements, celui du modèle de
+projection. Il mesure une congruence entre un relèvement et une forme
+qui n’en est pas un ; la méthode de Ribet en tire des classes de
+cohomologie à valeurs dans les blocs [Bk].</li>
+<li><em>Trois lots.</em> L’énoncé central borne la valuation de ce
+dénominateur par une somme : la longueur d’un groupe de Selmer
+cristallin du bloc tordu ; le coût de ramification de ψ ; une perte
+locale au-dessus de ℓ, mesurée par des défauts de réseaux ; un terme
+d’erreur, où entrent les classes des torsions de Tate.</li>
+<li><em>Le premier lot est annulé.</em> Pour chaque ℓ, il existe une
+torsion anticyclotomique, ramifiée en des places auxiliaires, après
+laquelle la longueur de Selmer est au plus <span
+class="math inline">\((4f+3)\,r\,v_\ell(G)+2^{-\ell}\)</span>, où <span
+class="math inline">\(G\)</span> est un entier et <span
+class="math inline">\(f\)</span> un paramètre fixés par les données.
+Hors des diviseurs de <span class="math inline">\(G\)</span>, cette
+longueur est donc nulle. La réécriture ne borne aucun groupe de Selmer à
+la torsion triviale [Bk] : elle choisit la torsion qui le tue. Le choix
+passe par un polynôme en des variables de torsion, dont la valuation en
+un point majore la longueur de Selmer tordue, puis par des racines de
+l’unité qui conviennent aux <span class="math inline">\(m\)</span>
+premières puissances du caractère à la fois.</li>
+<li><em>Le deuxième lot est borné uniformément.</em> Pour <span
+class="math inline">\(E\subset\mathbb Q(\zeta_N)\)</span>, la longueur
+des classes concernées est au plus <span
+class="math inline">\(v_\ell(X)\)</span>, avec <span
+class="math inline">\(X\le2^{4(N+t+3)^{27}}\,h(E)\)</span>, pour tout ℓ
+et tout <span class="math inline">\(e&lt;t\)</span> : le théorème de
+Stickelberger annule la partie impaire, et le nombre de classes <span
+class="math inline">\(h(E)\)</span> règle <span
+class="math inline">\(e=0\)</span>. Un annulateur ne borne pas une
+longueur : il faut aussi un nombre de générateurs. Il vient d’un petit
+nombre de points qui suffisent à détecter une classe non nulle, fournis
+par un système de Kolyvagin bâti sur les mêmes sommes de Gauss.</li>
+</ol>
+<p>La comparaison éclaire les fenêtres du § 1.5 ⟦I⟧. La preuve d’origine
+borne Ш des torsions de Tate par la tour cyclotomique, ce qui laisse des
+exposants exceptionnels et impose des fenêtres. La réécriture borne des
+classes analogues par Stickelberger, uniformément en <span
+class="math inline">\(e\)</span> : elle n’a ni exposant exceptionnel ni
+fenêtre de cette origine. Les deux familles de classes ne sont pas
+identiques (toutes les classes localement triviales d’un côté, la partie
+impaire de l’autre), et nous n’avons pas comparé ces deux énoncés terme
+à terme. Les deux preuves partent pourtant du théorème de Stickelberger
+: la preuve d’origine s’en sert pour établir <span
+class="math inline">\(\mu=0\)</span>, puis lit Ш dans la tour ; la
+réécriture s’en sert directement comme annulateur. Pour le premier lot,
+les deux énoncés ont la même forme ⟦I⟧ : un déterminant en des variables
+de torsion, dont la taille est mesurée par un même élément du groupe de
+Galois. La preuve d’origine borne un coefficient de ce déterminant ; la
+réécriture borne directement une valeur en des racines de l’unité. Dans
+la preuve d’origine, la longueur de Selmer tordue est exactement la
+valuation de la valeur du déterminant, et un lemme sur les racines de
+l’unité, pendant de celui de la réécriture, fait passer du coefficient à
+la valeur (carnet, E75). Aux premiers 2 et 3, la preuve d’origine a une
+borne à part, avec un terme de plus. La réécriture n’a pas de cas à part
+dans les énoncés que nous avons balayés : les petits premiers y sont
+absorbés par le budget ⟦I⟧. Les preuves des deux bornes de Ш sont lues
+au niveau de leurs squelettes ; celles des places auxiliaires, des
+défauts locaux et de l’attachement des représentations galoisiennes ne
+sont pas lues (carnet, E51, E52 et E73).</p>
+<p><strong>La perte locale au-dessus de ℓ, dans les deux
+preuves.</strong> C’est le troisième lot. Ses énoncés sont lus des deux
+côtés (carnet, E64 à E66). Les deux preuves partent de la même
+définition, celle des classes de cohomologie <em>cristallines</em> d’un
+réseau galoisien, et distinguent les deux mêmes cas. Si ℓ est non
+ramifié et les poids hauts, la borne dépend de la rareté des lettres
+épaisses (« Préserver les gains », plus bas). Si ℓ est modérément
+ramifié, elle ne dépend que du nombre de caractères de l’inertie et de
+la largeur des fenêtres de poids. Mais elles ne bornent pas la même
+quantité. La preuve d’origine borne un <strong>relèvement</strong> : les
+classes cristallines d’un quotient se relèvent au grand réseau, à <span
+class="math inline">\(\ell^e\)</span> près. La réécriture borne une
+<strong>annulation</strong> : les classes venues du grand réseau
+annulent, à <span class="math inline">\(\ell^e\)</span> près, les
+classes cristallines du dual, et un théorème convertit ce défaut en
+défaut de cristallinité des classes de Ribet. La dualité locale de Tate
+échange les deux formulations ⟦I⟧ ; l’origine s’appuie sur un énoncé
+séparé de dualité entière exacte, la réécriture l’incorpore à la
+définition du défaut.</p>
+<p>Les moyens diffèrent davantage. La preuve d’origine démontre, sans
+hypothèse, le théorème de Bhatt et Scholze [BS] qui réalise tout réseau
+d’une représentation cristalline par un <span
+class="math inline">\(F\)</span>-cristal prismatique ; elle en tire des
+modules de Wach, puis ses théorèmes locaux. Cela pèse de l’ordre de 2
+millions de lignes avant ceux-ci. La réécriture construit directement,
+dans l’anneau de périodes <span class="math inline">\(A_{\inf}\)</span>,
+un repère de Kisin attaché à une tour de Kummer, en 0,1 million de
+lignes environ. Elle ne redémontre pas le théorème de Bhatt et Scholze :
+elle fabrique seulement le repère dont elle a besoin. Aucune preuve
+n’est lue, et l’identification des deux cas est une correspondance de
+rôles.</p>
 <p><strong>(b) Les représentations galoisiennes.</strong> Les
 congruences demandent des représentations galoisiennes attachées aux
 formes automorphes polarisées des groupes unitaires, avec compatibilité
@@ -6112,6 +6428,20 @@ des variétés de Shimura</strong> :</p>
 cohomologie cohérente (formule de Lefschetz holomorphe) ;</li>
 <li>enfin par <strong>congruences ℓ-adiques</strong>.</li>
 </ul>
+<p><strong>Le même noyau géométrique dans les deux preuves.</strong> Lu
+sur les énoncés des deux exports (carnet, E58, E59, E62, E64). Dans la
+réécriture, ce bloc pèse plus d’un quart du volume (27,6 %) : les
+représentations y sont découpées dans la cohomologie ℓ-adique d’un
+modèle d’une variété à structure PEL, construit dans le projet, d’abord
+en rang impair. Dans la preuve d’origine, le noyau correspondant pèse
+5,5 %. Des deux côtés, l’étape en ℓ a la même forme : une relation de
+congruence sur la fibre spéciale entraîne que la représentation est
+cristalline et que son Frobenius satisfait l’équation de Hecke. La
+preuve d’origine écrit cette relation point par point, sans anneau de
+correspondances. La comparaison cristalline dont dépend cette étape est
+démontrée dans chaque projet ; dans la réécriture elle occupe 2,4 % du
+volume, pour une cohomologie définie par des groupes d’extensions de
+foncteurs. Aucune preuve n’est lue.</p>
 <p><strong>(c) La correspondance de Langlands locale, en partie
 seulement.</strong> Elle n’est démontrée qu’en <strong>profondeur
 zéro</strong> (théorie de Green des caractères de <span
@@ -6125,6 +6455,75 @@ d’espaces hermitiens définis aux signatures prescrites, paramètres de
 séries discrètes, noyaux thêta à coefficients entiers, rationalité des
 périodes (vecteurs tests, Siegel–Weil), quasi-orthogonalité,
 covolume.</p>
+<p><strong>La même existence dans la réécriture.</strong> La preuve
+d’origine range l’existence dans une structure de 46 champs, dont six
+données et quarante certificats, que produit un seul théorème ; son
+organisation est lue plus bas, au niveau des énoncés. La réécriture de
+Sernau procède autrement, et son organisation se lit sur les énoncés,
+avec le manuscrit [Mj] pour guide.</p>
+<ol type="1">
+<li><em>Rien d’automorphe n’est choisi.</em> Les données sont
+arithmétiques : des échelles, deux rangs, un ensemble fini de places
+sans relation courte, trois premiers et deux entiers algébriques de
+norme prescrite. Les espaces hermitiens, les formes et les relèvements
+thêta en sont des fonctions.</li>
+<li><em>Ces données existent à toute échelle.</em> Leur existence vaut
+pour tout <span class="math inline">\(x\)</span> assez grand, sans
+fenêtre. Elle ne demande, comme arithmétique, que des premiers congrus à
+1 modulo un module de taille polynomiale, dans de courts intervalles
+logarithmiques.</li>
+<li><em>L’existence des formes est un comptage.</em> Une seule
+application linéaire, l’application de Poincaré <span
+class="math inline">\(P\)</span>, part d’un espace explicite de formes
+sur un groupe défini. Projetée sur la cible, elle est presque
+isométrique : la cible est donc non nulle. Un second moment sur un
+groupe fini Γ de translations, <span
+class="math inline">\(\sum_{g\in\Gamma}\lVert
+P^*\rho(g)P\rVert^2\)</span>, borne les recouvrements entre les images
+translatées. La dimension <span class="math inline">\(D\)</span> de la
+cible est majorée de l’autre côté par un comptage de classes sur un
+groupe défini, grâce à l’égalité des traces de Hecke entre deux
+signatures. Un algorithme glouton en tire <span
+class="math inline">\(O(\log b)\)</span> translatés dont les images
+remplissent la cible à une fraction <span
+class="math inline">\(4/b^2\)</span> près.</li>
+<li><em>La simultanéité est dans les quantificateurs.</em> Le premier
+théorème dit que les formes sources entières et de relèvement court,
+pour tous les translatés et tous les conjugués à la fois, engendrent
+toute la source. Le deuxième choisit les translatés. Le troisième vaut
+pour toute famille libre presque pleine de la cible. Aucune famille n’a
+donc à cumuler trois propriétés obtenues séparément, ce qui était
+l’obstacle du § 5.4.</li>
+</ol>
+<p>Le second moment tient ici le rôle de la quasi-orthogonalité des
+périodes dans la preuve d’origine ⟦I⟧ ; les deux énoncés ne sont pas
+comparés. Les preuves des deux estimations sur <span
+class="math inline">\(P\)</span> (crible orbital, périodes de Bessel) et
+de la comparaison de traces ne sont pas lues (carnet, E53).</p>
+<p><strong>L’existence dans la preuve d’origine, lue sur les
+énoncés.</strong> Elle a la même logique, sous une forme plus lourde
+(carnet, E59, E63, E64). C’est <strong>une seule construction</strong> :
+un <em>faisceau</em> automorphe est bâti en chaque point, et vingt-six
+des quarante-six champs sont des propriétés de ce faisceau, démontrées
+après coup « aux points construits ». Les objets ne sont donc pas
+choisis séparément puis rendus compatibles. La construction procède par
+couches. Des hôtes, d’abord, qui n’existent que sur un ensemble
+d’échelles : ce sont les fenêtres du § 1.5. Puis une <em>base</em>, qui
+est un corps de coefficients : un corps de nombres galoisien où les
+idéaux de <span class="math inline">\(E\)</span> deviennent principaux,
+et qui contient des racines de l’unité prescrites. Enfin deux passes de
+torsion, la seconde après agrandissement de ce corps, par des caractères
+d’ordre puissance d’un premier en des places auxiliaires. Ces torsions
+tiennent le rôle de celles que la réécriture choisit plus tard, dans son
+Théorème C ⟦I⟧.</p>
+<p>Deux constats sur le volume. Dans le bloc d’existence, la
+construction des faisceaux pèse 19 %, leurs certificats 10 %, le raccord
+à Ш 7 %. Et, sous la construction des faisceaux, un tiers des lignes
+environ ne porte pas de mathématiques : quatorze termes de preuve géants
+y recopient une structure quand le corps de coefficients change, ce qui
+est un coût de la théorie des types. La réécriture travaille dans une
+clôture algébrique fixe et n’a pas cet étage. Aucune preuve n’est
+lue.</p>
 <hr />
 <h3 id="préserver-les-gains-behrend-grappes-et-arcs">Préserver les gains
 : Behrend, grappes et arcs</h3>
@@ -6184,7 +6583,10 @@ linéaire, sans prétendre que le coût réel croît quadratiquement. <span
 class="math inline">\(B_{\rm arcs}\)</span> est une borne supérieure,
 non une borne inférieure. C’est l’étape « premiers inertes » du contrôle
 des places tordues, et les relèvements d’arcs eux-mêmes (théorie des
-modules de Wach) ne sont pas lus.</p>
+modules de Wach) ne sont pas lus. Leur pendant dans la réécriture est lu
+au niveau des énoncés : la même condition, jamais trois lettres épaisses
+dans une fenêtre, y borne l’exposant d’un cup-produit, à partir d’un
+repère de Kisin et non de modules de Wach (§ 7 (a) ; carnet, E65).</p>
 <h1 id="partie-ii.-bilan">Partie II. Bilan</h1>
 <h2 id="ce-qui-semble-nouveau-i">Ce qui semble nouveau ⟦I⟧</h2>
 <p><em>Au vu des sources consultées ; établir la nouveauté demanderait
@@ -6313,7 +6715,10 @@ appariées, 10.1 et 11.3 appariées au niveau de la structure seulement ;
 l’inégalité par orbite servie de la ligne (A1) reconstruite ([N1])</td>
 <td>une preuve lisible de l’intégralité du noyau, de l’admissibilité du
 système local (2 M de lignes) et du rang le long des arêtes de Hecke ;
-l’extrémité source de la chaîne</td>
+l’extrémité source de la chaîne. Pour la réécriture, l’organisation est
+lue sur les énoncés (§ 4.5) : gain atteint sur un sous-réseau de
+colongueur bornée, encaissé par un rationnel ; restent les preuves de la
+divisibilité des dérivées thêta et des opérateurs de Hecke</td>
 </tr>
 <tr>
 <td>Pentes et quasi-orthogonalité (§ 5.4)</td>
@@ -6352,12 +6757,22 @@ aux deux premiers de niveau sont appariés</td>
 <td>une preuve lisible de la borne du défaut par Ш (théorie de Hodge
 <span class="math inline">\(p\)</span>-adique, 4,7 M de lignes), de la
 table des autres premiers, et de la borne de Ш elle-même (8 % de la
-preuve formelle)</td>
+preuve formelle). Les énoncés de la perte locale en ℓ sont lus des deux
+côtés (§ 7) : relèvement dans l’origine, annulation dans la
+réécriture</td>
 </tr>
 <tr>
 <td>Existence simultanée de tous ces objets</td>
-<td><strong>aucune</strong></td>
-<td>tout : 36 % de la preuve formelle ; « ouvert » selon [Ad]</td>
+<td><strong>aucune</strong> pour la preuve d’origine, dont
+l’organisation est cependant lue sur les énoncés (§ 7) : un faisceau par
+point, des certificats démontrés après coup, une construction par
+couches. Pour la réécriture, l’organisation est lue sur les énoncés (§
+7) : données arithmétiques, existence des formes par un second moment,
+simultanéité par les quantificateurs</td>
+<td>pour la preuve d’origine, toutes les preuves : 36 % de la preuve
+formelle ; « ouvert » selon [Ad]. Pour la réécriture, les preuves du
+crible orbital, des périodes de Bessel et de la comparaison de
+traces</td>
 </tr>
 <tr>
 <td>Comparaison avec la preuve raccourcie</td>
@@ -6407,17 +6822,17 @@ L’estimation du 21 novembre, « une preuve humaine d’une centaine de
 pages », valait pour cet objectif intermédiaire, non pour la preuve
 complète.</p>
 <p><strong>Où en est cet objectif.</strong> Le document compagnon [PMC]
-(version 0.27, 59 pages) en est une première réalisation. Sa partie A
-démontre le théorème, pour un caractère général, à partir de seize
-énoncés certifiés. Sa partie B reprend ces énoncés un par un, avec une
-section par ligne du bilan : la somme de premiers contre le gain, avec
-le cas des orbites servies ; la pente de la source ; la clause
-d’intégralité, remontée jusqu’à la divisibilité locale ; la pente de la
-cible. Elle fait apparaître que la preuve tient par six compensations
-exactes, et que le gain n’est réalisé que dans la clause d’intégralité :
-les lignes (A1) et (A2) n’en utilisent que la formule. Restent admis,
-entre autres, le théorème de flot, les hypothèses de rareté, les entrées
-de l’inégalité des diviseurs pour la chaîne, et toute la fabrication.
+(version 0.37) en est une première réalisation. Sa partie A démontre le
+théorème, pour un caractère général, à partir de seize énoncés
+certifiés. Sa partie B reprend ces énoncés un par un, avec une section
+par ligne du bilan : la somme de premiers contre le gain, avec le cas
+des orbites servies ; la pente de la source ; la clause d’intégralité,
+remontée jusqu’à la divisibilité locale ; la pente de la cible. Elle
+fait apparaître que la preuve tient par six compensations exactes, et
+que le gain n’est réalisé que dans la clause d’intégralité : les lignes
+(A1) et (A2) n’en utilisent que la formule. Restent admis, entre autres,
+le théorème de flot, les hypothèses de rareté, les entrées de
+l’inégalité des diviseurs pour la chaîne, et toute la fabrication.
 Depuis, deux expositions longues de la preuve raccourcie sont parues,
 [VL] adossée à Lean et [BL] qui se veut autonome ; aucune ne fait le
 pont avec l’archive d’origine, ce que tente [Co].</p>
@@ -6460,7 +6875,25 @@ premiers, la structure <span class="math inline">\(E_0\times H\)</span>,
 et 2 et <span class="math inline">\(q\)</span> absorbés dans Φ. Restent
 le rôle de <span class="math inline">\(q\equiv3\pmod8\)</span> et du
 raffinement modulo 16, et le profil 4 : 3 qui donne le poids <span
-class="math inline">\(1/(3o+1)\)</span> (§ 1.3).</li>
+class="math inline">\(1/(3o+1)\)</span> (§ 1.3). <strong>Pourquoi la
+paire dépend de l’échelle</strong> a maintenant une réponse, lue sur
+l’export : deux contraintes arithmétiques, indépendantes de la réduction
+analytique. D’une part, la borne de Tate–Shafarevich est démontrée pour
+le corps hôte lui-même ; elle demande <span
+class="math inline">\(q,d&gt;2X^{401}+1\)</span>, où <span
+class="math inline">\(X\)</span> majore les échelles, et des échelles
+prises dans des fenêtres qui évitent un ensemble exceptionnel de
+cardinal borné. C’est elle, et non la majoration des parasites, qui crée
+les fenêtres du § 1.5. D’autre part, le défaut local en <span
+class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span> n’entre dans le budget que si <span
+class="math inline">\(l\gtrsim r/m\)</span>, une puissance de <span
+class="math inline">\(x\)</span> (§ 7 (a)). La réécriture de Sernau
+garde <span class="math inline">\(d\)</span> fixe : elle borne ses
+groupes de Selmer après une torsion choisie pour chaque premier, et la
+perte de son théorème local ne porte que sur les <span
+class="math inline">\(m\)</span> directions de petit poids, y compris
+aux premiers ramifiés ([Bk] ; carnet, E39 à E44).</li>
 <li><strong>Ce qui a été réglé.</strong> Deux raccords que la lecture
 des énoncés laissait ouverts sont réglés par celle des termes de preuve
 : les trois propriétés de l’inégalité de pentes (intégralité, hauteur,
@@ -6478,9 +6911,15 @@ class="math inline">\(\mu_0\)</span>), qui doit tenir dans le budget par
 relèvement <span class="math inline">\(B_0\)</span>. Le défaut local est
 désormais lu : c’est le module de congruences du projecteur de Hecke (§
 7 (a)). Reste la preuve de sa borne par Ш, par la théorie de Hodge <span
-class="math inline">\(p\)</span>-adique. Ш n’intervient qu’aux deux
-premiers de niveau <span class="math inline">\(g_0,g_1\)</span> de
-l’hôte.</li>
+class="math inline">\(p\)</span>-adique. Son schéma se lit en revanche
+sur les énoncés de la réécriture de Sernau : la perte s’y range en trois
+lots, et le groupe de Selmer du bloc y est annulé par une torsion (§ 7).
+Les preuves correspondantes ne sont pas lues non plus, et le
+rapprochement des deux bornes reste une lecture ⟦I⟧. Les énoncés de la
+perte locale en ℓ sont lus des deux côtés (§ 7 (a)) : les deux mêmes
+cas, en deux formulations duales. L’origine des fenêtres, elle, est lue
+(§ 1.5). Ш n’intervient qu’aux deux premiers de niveau <span
+class="math inline">\(g_0,g_1\)</span> de l’hôte.</li>
 <li><strong>Des écarts entre la reconstruction et la source.</strong>
 Adriazola en documente plusieurs : l’écart entre nœuds (<span
 class="math inline">\(c_h\ge755\)</span>), les inclusions aux extrémités
@@ -6544,13 +6983,28 @@ et 216 559 déclarations dans la fermeture de
 projet d’origine n’y survit sous son nom. Les noms des objets précédents
 n’y sont pas retrouvés, ni ceux de <code>LPprime</code>, du Théorème B
 des arcs et des modules de Wach ; la route courte peut remplacer ou
-internaliser les propriétés correspondantes. Siegel–Weil, Selmer et les
-représentations galoisiennes y restent, ainsi que la construction de
-Behrend de Mathlib, qui sélectionne les places éparses. La même analyse
-n’y trouve que 165 composantes inertes, contre 8 525.</li>
+internaliser les propriétés correspondantes. Pour le Théorème B des arcs
+et les modules de Wach, le remplacement est maintenant identifié par
+rôle : un repère de Kisin, et une borne de cup-produit sous la même
+condition de rareté (§ 7). Siegel–Weil, Selmer et les représentations
+galoisiennes y restent, ainsi que la construction de Behrend de Mathlib,
+qui sélectionne les places éparses. La même analyse n’y trouve que 165
+composantes inertes, contre 8 525.</li>
 <li><strong>Une divergence de construction.</strong> Les deux preuves ne
 tordent pas la chaîne par les mêmes caractères (atelier 5) ; nous
-n’avons pas déterminé si un changement de variables les relie.</li>
+n’avons pas déterminé si un changement de variables les relie. L’écart
+est maintenant précisé, sans être réduit. La preuve d’origine n’a qu’un
+caractère en jeu, <span class="math inline">\(\chi_{\rm
+cyc}^{tr}\)</span> : le multiplicateur <span
+class="math inline">\(\chi_{\rm cyc}^t\)</span> de l’autodualité
+conjuguée, élevé à la puissance <span class="math inline">\(r\)</span>,
+le rang ; son invariant est nul hors des premiers du module auxiliaire,
+par parité aux premiers non ramifiés et par la taille en <span
+class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span>. La réécriture sépare deux à deux
+jusqu’à <span class="math inline">\(t\)</span> puissances du caractère
+cyclotomique, et en paie le prix premier par premier (carnet, E41, E46,
+E50).</li>
 </ul>
 <p>Ces constats ne mettent pas en cause la validité. Ils disent
 qu’<strong>être dans la fermeture ne signifie pas être utilisé</strong>,
@@ -7624,12 +8078,15 @@ sur son export ([Co])</td>
 </tr>
 <tr>
 <td>Fabrication globale des objets (<code>HypsAlt</code>)</td>
-<td>branchement lu (6 données, 40 certificats), réalisation non lue</td>
+<td>branchement lu (6 données, 40 certificats) ; organisation de la
+réalisation lue sur les énoncés (§ 7 : un faisceau par point,
+construction par couches) ; preuves non lues</td>
 </tr>
 <tr>
 <td>Théorème B des arcs (premiers inertes, <code>LinkN</code>)</td>
 <td>énoncé et mécanisme lus (majoration quadratique du coût des suites
-épaisses) ; relèvements d’arcs (modules de Wach) non lus</td>
+épaisses) ; relèvements d’arcs (modules de Wach) non lus ; pendant dans
+la réécriture lu au niveau des énoncés (§ 7 (a))</td>
 </tr>
 <tr>
 <td>Parties inertes ou vides (Behrend, <code>anyGeometry</code>, modèle
@@ -7702,6 +8159,19 @@ class="uri">https://math.mit.edu/~drew/shortgrh/</a></li>
 <li>[R3] M. Rubinstein, contrôle de l’édition compacte : <a
 href="https://mrubinst.github.io/grh-lean-compact-check/"
 class="uri">https://mrubinst.github.io/grh-lean-compact-check/</a></li>
+<li>[Bk] W. D. Banks, <em>The Alpöge–Claude proof of the Riemann
+hypothesis</em>, 39 p., 5/12/2026, arXiv:2612.09198 : <a
+href="https://arxiv.org/abs/2612.09198"
+class="uri">https://arxiv.org/abs/2612.09198</a>. Exposition de la
+réécriture de Sernau, d’après le dépôt communautaire.</li>
+<li>[Mj] Dépôt <code>mjtb49/GRH</code>, <em>The Alpöge–Claude argument
+for Dirichlet GRH. From theta derivatives to a zero-free
+half-plane</em>, 436 p., commit <code>7fcfd68898</code>, consulté le
+19/12/2026 : <a href="https://github.com/mjtb49/GRH"
+class="uri">https://github.com/mjtb49/GRH</a>. Exposition de la
+réécriture de Sernau, rédigée avec un agent d’IA et non relue d’après
+son avertissement ; utilisée ici comme guide de lecture de l’export, non
+comme source.</li>
 <li>[Ze] Z. Zeng, <em>The Invalidity of “The Invalidity of Alpöge’s
 Proof of the Riemann Hypothesis”</em>, 23–24/11/2026 : <a
 href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing"
@@ -7757,8 +8227,8 @@ class="uri">https://mlerma54.github.io/papers/ai_assisted/RH_Proof_for_Dummies.p
 </ul>
 <p><strong>Documents compagnons</strong> (même dépôt)</p>
 <ul>
-<li>[PMC] <em>Preuve modulo des énoncés certifiés</em>,
-<code>preuve-modulo-certifies.md</code>, version 0.27.</li>
+<li>[PMC] <a href="preuve-modulo-certifies.html"><em>Preuve modulo des
+énoncés certifiés</em></a>, version 0.37.</li>
 <li>[N1] <a href="note-A1-orbites-servies.html"><em>La somme de premiers
 contre le gain, sur les orbites servies</em></a>, version 0.5 (<a
 href="note-A1-served-orbits.html">version anglaise</a>).</li>
@@ -7792,9 +8262,117 @@ Journal für die reine und angewandte Mathematik 227 (1967), 86–110.</li>
 cristallines</em>, Bulletin de la Société mathématique de France 124
 (1996), 375–400 ; voir aussi L. Berger, <em>Limites de représentations
 cristallines</em>, Compositio Mathematica 140 (2004), 1473–1498.</li>
+<li>[BS] B. Bhatt, P. Scholze, <em>Prismatic <span
+class="math inline">\(F\)</span>-crystals and crystalline Galois
+representations</em>, Cambridge Journal of Mathematics 11 (2023),
+507–562.</li>
 </ul>
 <h2 id="historique-des-versions">Historique des versions</h2>
 <ul>
+<li><strong>5.23</strong> (21/12/2026, révision de travail) : lecture
+des dernières pièces de la relation de norme et vérification des points
+en suspens (carnet, E85 à E87). <em>Ajout</em> au § 4.5 : bilan de la
+chaîne, et les quatre faits par lesquels la multiplication complexe y
+entre. Aucune correction de fond.</li>
+<li><strong>5.22</strong> (21/12/2026, révision de travail) : lecture de
+la donnée complexe de la relation de norme (carnet, E84).
+<em>Précision</em> au § 4.5 : l’identification de la fonction sigma
+corrigée est lue sur sa définition, la marque d’interprétation est
+retirée ; <em>ajout</em> d’une phrase sur l’origine de la relation de
+quasi-période. Aucune correction de fond.</li>
+<li><strong>5.21</strong> (19/12/2026, révision de travail) : lecture de
+l’étape de la quasi-période et de l’intégralité de l’endomorphisme dans
+la preuve d’origine (carnet, E83). <em>Correction</em> au § 4.5 : la
+phrase de la 5.20 disant que l’étape de la quasi-période n’était pas lue
+est remplacée par son contenu. <em>Ajout</em> : origine de l’intégralité
+de l’endomorphisme.</li>
+<li><strong>5.20</strong> (19/12/2026, révision de travail) : lecture du
+critère de Dwork, du lemme de fermeture et de la chaîne de la relation
+de norme dans la preuve d’origine (carnet, E79 à E82).
+<em>Précision</em> au § 4.5 : la relation de norme est la formule
+d’isogénie de la fonction sigma en coordonnée formelle ; d’où vient son
+intégralité. Aucune correction de fond.</li>
+<li><strong>5.19</strong> (19/12/2026, révision de travail) : huit
+preuves courtes lues en entier sur les deux exports (carnet, E76 à E78).
+<em>Précision</em> au § 4.5 : pourquoi le multiplicateur de la relation
+de norme est une norme (critère de Dwork, semi-linéaire). Aucune
+correction de fond.</li>
+<li><strong>5.18</strong> (19/12/2026, révision de travail) : trois
+preuves de la preuve d’origine lues en entier, et non plus par leur
+squelette (carnet, E76). <em>Précision</em> au § 1.5 : nature des <span
+class="math inline">\(R\)</span> points (valeurs propres d’un relèvement
+matriciel, obtenus par compacité) et forme de l’argument de tiroirs.
+Aucune correction de fond.</li>
+<li><strong>5.17</strong> (19/12/2026, révision de travail) : six
+lectures complémentaires (carnet, E75). <em>Ajouts</em> au § 7 : où sert
+le système d’Euler de Kato ; l’égalité entre longueur de Selmer et
+valuation dans la preuve d’origine, et le passage du coefficient à la
+valeur ; le traitement des premiers 2 et 3 des deux côtés. Aucune
+correction de fond.</li>
+<li><strong>5.16</strong> (19/12/2026, révision de travail) : lecture
+des squelettes de l’existence des objets (carnet, E74). <em>Ajout</em>
+au § 1.5 : les fenêtres se transmettent par le corps hôte, dont
+l’existence est fournie avec la borne de Ш. Aucune correction de
+fond.</li>
+<li><strong>5.15</strong> (19/12/2026, révision de travail) : lecture
+des squelettes des deux bornes de Ш (carnet, E73). <em>Ajouts</em> au §
+7 : le système de Kolyvagin de la réécriture ; dans la preuve d’origine,
+Ferrero–Washington par Stickelberger, la borne par l’homologie de <span
+class="math inline">\(\mathrm{GL}_n\)</span> et le théorème de rang ; la
+comparaison des deux énoncés qui bornent le premier lot. Aucune
+correction de fond.</li>
+<li><strong>5.14</strong> (19/12/2026, révision de travail) : lecture de
+trois squelettes de preuve de plus (carnet, E71). <em>Précision</em> :
+au § 4.5, les deux preuves partent du même objet, le logarithme de la
+fonction thêta, et d’une relation de norme sous la multiplication
+complexe, l’une par l’élément non inversible, l’autre par les
+unités.</li>
+<li><strong>5.13</strong> (19/12/2026, révision de travail) : lecture
+des squelettes de preuve de la forme normale et du plancher sur les deux
+exports (carnet, E69, E70). <em>Correction</em> : au § 4.5, la forme
+normale ne vient pas « d’un lemme de Dwork » des deux côtés. La
+réécriture part d’une identité de multiplication complexe et obtient un
+coefficient unité ; la preuve d’origine classe les accouplements par un
+lemme de Dwork et obtient un coefficient entier.</li>
+<li><strong>5.12</strong> (19/12/2026, révision de travail) : lecture du
+couplage dans la preuve d’origine (carnet, E68). <em>Correction</em> :
+au § 4.5, la forme normale est un théorème des deux preuves, à la même
+échelle, avec le même plancher ; la phrase « la recherche par noms ne
+trouve pas de pendant » est retirée. La borne supérieure de divisibilité
+n’est pas trouvée dans les énoncés d’origine lus. <em>Vocabulaire</em> :
+au § 4.5, « plafond » devient « borne supérieure de divisibilité » ; le
+mot reste réservé à l’inégalité de pentes (§ 5).</li>
+<li><strong>5.11</strong> (19/12/2026, révision de travail) : lectures
+d’énoncés sur les deux exports (carnet, E58 à E66). <em>Ajouts</em> : au
+§ 4.5, l’origine de la divisibilité (couplage, plancher et plafond) ; au
+§ 7, la perte locale au-dessus de ℓ dans les deux preuves, le noyau
+géométrique des représentations galoisiennes, et l’organisation de
+l’existence dans la preuve d’origine ; en partie II, deux lignes du
+tableau d’avancement, la puce sur Ш et celle sur la preuve compressée ;
+en annexe F, deux lignes ; référence [BS]. <em>Correction</em> : la
+réalisation de l’existence d’origine n’est plus dite « non lue ». Aucune
+preuve n’est lue.</li>
+<li><strong>5.10</strong> (19/12/2026, révision de travail) : lecture de
+l’existence des objets et de la réalité des gains sur l’export de la
+réécriture (carnet, E53 et E54 ; guide [Mj]). <em>Ajouts</em> : au §
+4.5, les gains dans la réécriture en quatre temps ; au § 7, l’existence
+dans la réécriture en quatre temps ; en partie II, les lignes « Gains
+aux premiers inertes » et « Existence simultanée » du tableau
+d’avancement ; référence [Mj]. Aucune correction de fond.</li>
+<li><strong>5.9</strong> (19/12/2026, révision de travail) : deux
+lectures sur les exports (carnet, E51 et E52). <em>Ajouts</em> : au §
+1.5, l’origine des fenêtres (module d’Iwasawa, exposants exceptionnels)
+; au § 7, la perte de Selmer lue dans la réécriture de Sernau, en cinq
+temps, et la comparaison avec la preuve d’origine ; en partie II, la
+puce sur le rôle de Ш complétée. Aucune correction de fond.</li>
+<li><strong>5.8</strong> (19/12/2026, révision de travail) :
+confrontation à l’article de Banks [Bk] (carnet, E38 à E50).
+<em>Ajouts</em> : au § 6.3, la remarque 9.1 de Banks et le crochet du §
+6.2 ; au § 7, le pendant du modèle de projection dans la réécriture, et
+le point où sert la taille de <span class="math inline">\(q\)</span> et
+<span class="math inline">\(d\)</span> ; en partie II, pourquoi la paire
+dépend de l’échelle, et la divergence de construction précisée. Aucune
+correction de fond.</li>
 <li><strong>5.7</strong> (30/11/2026) : dernières vérifications avant
 stabilisation (<code>suggestions13.md</code>) et relecture finale du
 texte entier. <em>Corrections de fond</em> : dans le prologue, le taux

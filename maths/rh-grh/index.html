@@ -234,11 +234,11 @@
 <h1 class="title">La preuve RH/GRH d’Alpöge : une lecture
 structurelle</h1>
 </header>
-<p><em>Documents de travail : article 1.6.1 et synthèse 5.7, 30 novembre
-2026 (mise à jour du site : 30 novembre 2026). Rédigés par Gérard
-Rozsavolgyi avec Claude (Anthropic) ; relecture : ChatGPT (OpenAI). Les
-relectures par des modèles ne constituent pas une certification
-indépendante.</em></p>
+<p><em>Documents de travail : article 1.6.2, 19 décembre 2026, et
+synthèse 5.23, 21 décembre 2026 (mise à jour du site : 22 décembre
+2026). Rédigés par Gérard Rozsavolgyi avec Claude (Anthropic) ;
+relecture : ChatGPT (OpenAI). Les relectures par des modèles ne
+constituent pas une certification indépendante.</em></p>
 <p><em>Licences : textes et figures sous <a
 href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC
 4.0</a> (reproduction et adaptation libres avec attribution, sans usage
@@ -248,7 +248,7 @@ commercial) ; outils de <code>tools/</code> et données de
 href="LICENCE.md">détail</a>).</em></p>
 <p><em>Citer :</em> G. Rozsavolgyi, avec Claude (Anthropic),
 <em>Descendre le graphe : comment lire une preuve formelle de dix-sept
-millions de lignes</em>, article de méthode, version 1.6.1, 30 novembre
+millions de lignes</em>, article de méthode, version 1.6.2, 19 décembre
 2026, <a href="https://aleph1.fr/maths/rh-grh/article.html"
 class="uri">https://aleph1.fr/maths/rh-grh/article.html</a> (<a
 href="CITATION.cff">CITATION.cff</a>). <em>Signaler une erreur ou
@@ -293,7 +293,7 @@ applications)</td>
 </tr>
 <tr>
 <td>Expériences numérotées dans le carnet</td>
-<td style="text-align: right;">37</td>
+<td style="text-align: right;">108</td>
 </tr>
 </tbody>
 </table>
@@ -307,16 +307,25 @@ href="article.html">article</a>.</li>
 href="analysis/raccords.md">carnet</a>, les <a href="tools/">outils</a>
 et les <a href="analysis/">données</a>.</li>
 </ul>
-<p><strong>Dernière expérience (E37).</strong> Une question laissée
-ouverte par E34 et E36 a été tranchée sur les deux exports : dans
-l’archive d’origine, les <span class="math inline">\(m\)</span>
-relèvements de la chaîne portent le <strong>même</strong> caractère de
-torsion <span class="math inline">\(\xi\)</span> ; dans la réécriture
-courte de L. Sernau (<code>grh-lean</code>), le <span
-class="math inline">\(j\)</span>-ième relèvement porte <span
-class="math inline">\(\xi^j\)</span>. Reste à examiner si un changement
-de variables relie les deux conventions, et la forme du facteur
-croisé.</p>
+<p><strong>Dernière expérience (E108).</strong> La construction demande,
+pour chaque mot de la chaîne, un nombre premier auxiliaire pris dans une
+fenêtre courte, <span class="math inline">\(T^*\le
+T\le(1+\frac1{fk})\,T^*\)</span>, et qui soit la norme d’un entier de
+<span class="math inline">\(\mathbb Q(\sqrt{-d})\)</span> congru à 1
+modulo le niveau. La lecture de l’export montre que son existence n’est
+pas une hypothèse : elle découle d’un théorème des nombres premiers dans
+les intervalles courts pour ces normes, démontré dans l’archive
+d’origine (<code>EX.LevelPrime</code>, <code>T3.shortNorm</code>). Ce
+n’est pas un énoncé de type Linnik : le logarithme du premier cherché
+est au moins de l’ordre de <span
+class="math inline">\(x^{1/3+\varepsilon}\)</span>, alors que celui du
+module est en <span class="math inline">\(O(x^{\varepsilon})\)</span>.
+Dans la même entrée, la variation du produit de différences d’un mot à
+l’autre est redémontrée à la main, avec les bornes exactes de l’export.
+Restent à rédiger l’encadrement du rapport des produits de différences,
+ligne sur colonne, et la majoration de la pente maximale du réseau
+source. Le contexte est dans le <a
+href="preuve-modulo-certifies.html">document compagnon</a>, § B.13.</p>
 <p><em>In English.</em> These pages try to <strong>understand</strong>,
 not re-verify, L. Alpöge’s Lean proof of the Riemann hypothesis and of
 GRH for Dirichlet L-functions, by reading its export at the level of
@@ -402,8 +411,14 @@ courte.</p>
 <h2 id="notes-de-travail-et-outils">Notes de travail et outils</h2>
 <ul>
 <li><a href="analysis/raccords.md">Carnet des lectures et contrôles</a>
-(E1–E37) : chaque résultat avec la commande qui le reproduit, les
+(E1–E108) : chaque résultat avec la commande qui le reproduit, les
 lectures réfutées et leurs corrections.</li>
+<li><a href="preuve-modulo-certifies.html">Preuve lisible à partir
+d’énoncés certifiés</a> (<a href="preuve-modulo-certifies.pdf">PDF</a>,
+<a href="preuve-modulo-certifies.md">source</a>) : document de travail,
+version 0.37 (en français). La partie A démontre le théorème à partir de
+seize énoncés certifiés ; la partie B reprend ces énoncés un par un et
+tient la liste des trous restants.</li>
 <li>Note A1, <em>La somme de premiers contre le gain, sur les orbites
 servies</em> : reconstruction d’un mécanisme local de compensation
 (lemme du coude) dans l’archive d’origine. <a

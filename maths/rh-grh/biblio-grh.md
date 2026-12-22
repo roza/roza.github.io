@@ -1,6 +1,6 @@
 # Bibliographie commentée autour de la preuve d'Alpöge de RH et GRH
 
-**État de la veille : 3 décembre 2026**  
+**État de la veille : 19 décembre 2026**  
 **Objet :** reconstructions mathématiques, analyses conceptuelles, audits formels et compression de la preuve.
 
 ## 0. Périmètre et précautions
@@ -35,6 +35,8 @@ L'article s'appuie sur la réorganisation de la preuve par Luke Sernau. Il compo
 **Intérêt pour le projet :** examiner en priorité la possibilité d'une preuve autonome, vérifier la nature des résultats importés et identifier les éventuelles obligations mathématiques résiduelles. L'autonomie et la complétude restent des revendications à auditer.
 
 *Mise à jour (29/11/2026).* Le PDF porte la date du 26 novembre. Le texte suit l'arrangement de Sernau (déterminant de Gram mixte, § 23) et se veut indépendant de la formalisation. Lu par nous : introduction, § 3, § 5 en entier, débuts des §§ 7, 21 et 28, liste des références ; soit une faible part des 604 pages. Question restante, décisive pour sa prétention d'autonomie : les références publiées couvrent-elles les énoncés dans la généralité requise ? Voir § 10.9.
+
+*Mise à jour (19/12/2026).* Une version GRH est déposée sur arXiv : [arXiv:2611.38136](https://arxiv.org/abs/2611.38136), v2 du 1er décembre. D'après sa page de présentation, elle suit l'arrangement de Sernau, sans le code Lean. Non lue ; la notice ci-dessus décrit toujours la version RH de Hexagon.
 
 ### 1.2. Vincent Liu — *The Rhythm of Primes*
 
@@ -77,6 +79,8 @@ La démarche sépare la réduction analytique de l'inégalité arithmétique cen
 
 *Mise à jour (29/11/2026).* Il y a **deux** documents de nature différente. Le texte sur ζ (v2, 22/11, 265 p.) suit l'archive d'origine et réduit RH à treize hypothèses ; il est signé « Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon, at the behest of Michael O. Rubinstein ». L'esquisse (v1.5.6, 29/11, 48 p.) suit la preuve raccourcie de Sernau. Lus par nous : du premier, les §§ III.5 et III.6 en entier ; de la seconde, les §§ 0 à 4 et 9 à 14.
 
+*Mise à jour (19/12/2026).* D'après [la page de l'auteur](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) : le texte sur ζ (v2, 265 p.) a été révisé le 9 décembre ; l'esquisse est passée à la version 1.5.15 (11 décembre, 61 p.). L'esquisse 1.5.15 est lue (§§ 0 à 15 et références en entier, appendice survolé) : compte rendu au § 10.10 ; copie locale en lecture seule dans `analysis/sources_externes/rubinstein_outline_v1.5.15/`. La révision du texte sur ζ n'est pas relue.
+
 ### 1.5. Jeremy Rodgers — *The ordinary Riemann Hypothesis argument in the supplied Lean source*
 
 - **Date :** 22 novembre 2026, version 2.
@@ -89,6 +93,32 @@ Reconstruction très détaillée destinée à faciliter un examen par des rappor
 
 *Mise à jour (3/12/2026).* O. Holtz, *The Riemann Hypothesis for humans*, [arXiv:2612.03144](https://arxiv.org/abs/2612.03144) (v1, 2/12/2026, 6 pages ; produit avec ChatGPT, rédaction comprise, d'après sa mention finale) : lu en entier. Le texte suit la réécriture de Sernau. Il redémontre la réduction analytique et l'identité à deux échelles déjà présentes dans l'esquisse de Rubinstein (§ 10.6). L'estimation arithmétique reste en hypothèse (borne (A) sur la contribution des places finies), et les inégalités (10) et (11) renvoient à un « supplément » qui n'est ni cité ni joint. Deux variantes lui sont propres : l'hypothèse est affaiblie en une moyenne unilatérale sur les $j^4$, pour une famille dense de $d$ ; la comparaison des volumes est énoncée sous une forme invariante par changement de base. Calculs refaits par nous : formule (4) et signe du résidu, exposants des lemmes 2.1 et 3.1, algèbre du lemme 4.1 ; énoncés cités non vérifiés. **Intérêt pour le projet :** faible, pas d'entrée dédiée.
 
+### 1.6. William D. Banks — *The Alpöge–Claude proof of the Riemann hypothesis*
+
+- **Date :** 5 décembre 2026 (v1).
+- **Volume :** 39 pages.
+- **Périmètre :** GRH pour les fonctions $L$ de Dirichlet, tous les caractères à la fois.
+- [arXiv:2612.09198](https://arxiv.org/abs/2612.09198)
+
+Exposition de l'organisation de la preuve, d'après la branche `main` du dépôt communautaire (instantané du 27 novembre), donc d'après la réécriture de Sernau. L'archive d'origine n'y est pas décrite. Sont démontrés en entier : le critère unilatéral et la structure polaire (§ 3, la proposition 3.2 étant esquissée), le formalisme des hauteurs et des réseaux tordus (§ 4), l'identité du reste (lemme 6.1) et l'inégalité principale (§ 8). Les théorèmes A, B, C sont énoncés avec une esquisse de preuve donnée comme heuristique. Le § 9 localise les inégalités qui imposent $m\asymp\sqrt x$ et montre que l'exposant ne peut être abaissé. L'auteur précise que Claude a lu la source et rédigé l'essentiel du texte, et qu'il n'a étudié ligne à ligne que les déductions complètes.
+
+**Intérêt pour le projet :** texte court de référence pour la route raccourcie ; il explicite le signe des torsions par $\chi_d$ dans la réduction analytique et l'origine de la contrainte sur $m$, deux points où la réécriture diffère de l'archive.
+
+*Lecture (19/12/2026).* Lu en entier. Les déclarations citées que nous avons relues sur `export_short/out_read` concordent, à deux écarts d'instantané près (constante du théorème 1.2, constante $A$ de la proposition 3.2). Confrontation à l'archive : `travail/banks/archive-et-banks.md`, `correspondance-deux-preuves.md` § 11, carnet E38 et E39. Cette entrée a été ajoutée avant la veille d'ensemble du 19 décembre.
+
+### 1.7. Dépôt `mjtb49/GRH` — *The Alpöge–Claude argument for Dirichlet GRH. From theta derivatives to a zero-free half-plane*
+
+- **Version consultée :** commit `7fcfd68898`, consulté le 19 décembre 2026 ; date de première mise en ligne non relevée.
+- **Volume :** 436 pages (PDF), source LaTeX de 1,9 Mo.
+- **Périmètre :** GRH pour les fonctions $L$ de Dirichlet, par la réécriture de Sernau (`grh-lean`, commit `72fead1`).
+- [Dépôt GitHub](https://github.com/mjtb49/GRH)
+
+Exposition linéaire de la réécriture, avec des notes « Comparison with Lean ». D'après sa propre notice, le texte est rédigé avec un agent d'IA et n'est pas relu. Il ne décrit pas l'archive d'origine.
+
+**Intérêt pour le projet :** guide de lecture de l'export `export_short/out_read`, non une source. Il donne les noms des énoncés à relire et l'ordre des dépendances.
+
+*Lecture (19/12/2026).* Lus : les passages sur l'existence des données et le théorème B, et le § 4.1 sur les gains. Chaque point retenu est relu sur l'export (`travail/banks/archive-et-banks.md`, §§ 13 et 14 ; carnet E53 et E54). Le reste des 436 pages n'est pas lu. Copie locale en lecture seule dans `analysis/sources_externes/mjtb49_GRH_7fcfd68898/`.
+
 ## 2. Synthèses et reconstructions conceptuelles
 
 | Auteur | Document | Volume annoncé | Intérêt principal |
@@ -99,6 +129,14 @@ Reconstruction très détaillée destinée à faciliter un examen par des rappor
 | Manvir Jaswal | [The Riemann hypothesis for Dirichlet L-functions](https://manvirjaswal.github.io/papers/rh-dirichlet-after-alpoge/) | — | Comparaison entre les vingt étapes historiques et le chemin réellement emprunté dans Lean. |
 | Taylor Dupuy | [Notes on Alpöge's Proof](https://tdupu.github.io/riemann-public/) | Livre évolutif | Notes exploratoires, rapprochements avec d'autres approches de RH. |
 | Ishaan | [RH Lean Reproduction](https://github.com/ishaan2006/rh-lean-reproduction) | 34 + 24 p. | Séparation entre réduction analytique et construction arithmétique, cette dernière restant conditionnelle. |
+
+*Mise à jour (19/12/2026).* Six textes repérés depuis le 3 décembre ; seule la note de Pratt est lue :
+
+- Askianakis, *Recombining earlier mathematics in an AI-assisted proof: the Alpöge–Claude Lean…* (titre relevé incomplet), [arXiv:2612.00887](https://arxiv.org/abs/2612.00887), 1er décembre. D'après son résumé : relevé des dépendances de la preuve envers la littérature antérieure.
+- K. Pratt, *GRH from A, B, C*, note du 4 décembre, 5 pages : <https://mathdept.byu.edu/~kpratt/grh_from_abc_high_level_overview.pdf>. Reformulation des théorèmes A, B, C en algèbre linéaire, et déduction de l'inégalité principale. **Lue en entier** le 19 décembre (§ 10.11) ; copie locale en lecture seule dans `analysis/sources_externes/pratt_grh_from_abc/`.
+- W. Sawin, commentaires de décembre sur la note de Pratt, sans référence stable ; une recherche web ne les a pas retrouvés. Connus seulement par Rubinstein (esquisse 1.5.15, § 9) : le théorème C lu comme une borne inférieure sur les covolumes de sous-réseaux saturés. Voir §§ 10.10 et 10.11.
+- Deux textes sans auteur indiqué, sur le site ulam.ai, datés du 26 novembre d'après les métadonnées des PDF : [*A covolume criterion for GRH*](https://www.ulam.ai/research/rh_compact.pdf) (19 p.) et [*Covolumes and Dirichlet zeros*](https://www.ulam.ai/research/grh_complete.pdf) (289 p.). Trouvés en cherchant les commentaires de Sawin ; ils ne citent ni Sawin ni Pratt. Du premier, seule la première page est lue : un critère conditionnel, où A, B, C sont des hypothèses, d'après les deux éditions de `grh-lean`. Copies locales dans `analysis/sources_externes/ulam_covolume/`.
+- Axiom Math, *The extended Riemann hypothesis for Dedekind zeta functions of totally real fields*, [Hexagon 2611.01389v1](https://hexagonmath.org/2611.01389v1). Rubinstein le cite comme « unrefereed report » qui propose une extension aux corps totalement réels.
 
 ### 2.1. Yan Ru Pei : la méthode de Stepanov comme fil directeur
 
@@ -219,6 +257,8 @@ La correction proposée n'a pas été vérifiée par Adriazola dans l'état rece
 
 *Mise à jour (29/11/2026).* Les neuf hypothèses sont des étiquettes (`inert-kernel-integrality`, `true-jet-model`, `chain-endpoints`, `loss-hecke-layers`, `period-maps`, `bessel-transfer`, `bessel-estimates`, `height-norms`, `height-base`) ; le § 17 est supprimé ; aucune n'est appariée à Lean.
 
+*Mise à jour (19/12/2026).* Adriazola, *An Arithmetic Criterion for the Riemann Hypothesis*, [arXiv:2612.19682](https://arxiv.org/abs/2612.19682), 12 décembre. D'après sa page de présentation : un critère pour ζ seulement. Non lu ; son rapport avec les neuf hypothèses ci-dessus n'est pas examiné.
+
 ## 5. Ordre de lecture recommandé
 
 Ce classement mesure l'intérêt pour notre recherche, et non le degré de validité mathématique établi des travaux.
@@ -288,6 +328,8 @@ Il ne s'agit pas pour autant d'un invariant mathématique déjà défini ou dém
 Pour les prochaines mises à jour de cette bibliographie, conserver les numéros de versions ou identifiants de commits, noter la date de consultation, distinguer les affirmations des auteurs des résultats effectivement vérifiés et documenter les hypothèses ouvertes.
 
 *Mise à jour (29/11/2026).* La page de recension, à la date du 28 novembre, ne mentionne ni Slijepčević, ni Pei, ni les trois reconstructions de Hexagon ; elle ne porte aucun jugement sur la validité. Plus généralement : plusieurs de ces reconstructions sont assistées par IA et partent du même corpus ; leur convergence n'est pas une suite de validations indépendantes.
+
+*Mise à jour (19/12/2026).* Veille refaite par recherche web le 19 décembre. La page de Lozano-Robledo s'arrête au 6 décembre ; sa seule nouveauté est la réaction de l'institut Clay (4 décembre), non consultée par nous. Textes nouveaux ou révisés : §§ 1.1, 1.4, 1.7, 2 et 4.2. Lus : l'esquisse de Rubinstein 1.5.15 (§ 10.10) et, en partie, le manuscrit `mjtb49/GRH` (§ 1.7). Rien de trouvé sur une comparaison des deux preuves au-delà de Banks (§ 1.6) et de la remarque de Sawin.
 
 ## 9. Conclusion
 
@@ -457,3 +499,83 @@ La ligne correspondante du tableau 10.2 est à lire avec cette restriction : ce 
 - La note sur les orbites servies concerne l'archive d'origine ; elle n'est ni contredite ni rendue caduque. Son pendant du côté raccourci est le traitement des premiers exceptionnels (V. Liu §§ 19 à 21, B. Liu §§ 20 et 21). *Lu ensuite pour V. Liu, §§ 19.1 à 19.4* : la compensation y est présente sous une forme plus simple (un seul terme, $e=1$, de taille $a/x_1$, dans la preuve de son théorème 19.4 (b) et son lemme 19.6 (d)) ; le dictionnaire « collision / exposant exclu », « marque pleine / sommets pairs », « premier exceptionnel / orbites servies » est au § 8 de la note.
 - La table de correspondance est rédigée dans `correspondance-deux-preuves.md` (version 0.5 : les énoncés de V. Liu utilisés sont relus sur l'export `export_short/out_read` et trouvés fidèles, § 9) ; elle remplace et étend celle du § 10.6, avec V. Liu comme référence.
 - Le travail utile sur B. Liu serait un audit ciblé de ses appels à la littérature, non une relecture linéaire : une liste des énoncés importés avec, pour chacun, la référence invoquée et la généralité requise. V. Liu fournit le point de comparaison (son appendice B).
+
+### 10.10. Relecture de l'esquisse de Rubinstein, version 1.5.15
+
+**Ce qui a été lu** (19/12/2026). Version 1.5.15 du 11 décembre, 61 pages : §§ 0 à 15, « What is classical and what is new » et références en entier ; appendice A (exemples numériques) survolé, A.7 lu. Comme au § 10.6, ce qu'il marque « [from the Lean] » est rapporté comme son affirmation. Quatre points sont recoupés sur `export_short/out_read` (carnet E55) ; ils sont signalés plus bas.
+
+**Ce que le texte dit de lui-même.** Il diffère de la 1.5.14 par l'étape 14 (théorème C) et les paragraphes du § 8 qui décrivent ses outils. L'argument n'est pas raccourci ; la liste des outils est allégée :
+
+- identités d'échange : l'argument de tour de Rallis (le terme constant d'une intégrale thêta est une intégrale de Tate fois une intégrale thêta plus petite), avec approximation forte en rang égal ; pas de formule de Siegel–Weil régularisée ;
+- Siegel–Weil : seulement dans le domaine de convergence absolue de Weil ($m>2n$), démontrée par théorie de la réduction et un principe du maximum de Hecke ; classiquement, le théorème de Siegel sur les nombres de représentations ;
+- produit scalaire de Rallis : dans ce même domaine, par la méthode de doublement, et employé comme identité d'opérateurs (« No L-function of an eigenform is evaluated ») ;
+- valeurs $L$ : elles viennent des relèvements auxiliaires de la constante 1 depuis $U(1)$, aux entiers $1\le z\le t$ ; le cas $z=1$ passe par une identité d'échange en rang deux ;
+- choix des torsions : torsions d'ordre une puissance de $\ell$ en des premiers de Chebotarev, relation de norme de Stickelberger et lemme sur les normes de Gauss ; borne **relative**, et « the conductor of the twist is never charged » ;
+- dénominateurs : inchangés. La seule entrée non classique est la construction des représentations galoisiennes, à partir de représentations « graines » prises dans la cohomologie de variétés de Shimura de signature $(1,n-1)$, puis étendues par limites $\ell$-adiques de pseudo-caractères, changement de base quadratique et deux relèvements thêta qui remplacent le transfert endoscopique.
+
+Trois outils attendus ne servent pas : Siegel–Weil régularisée, formules de périodes toriques, non-annulation modulo $\ell$ ($\mu=0$).
+
+**Ce qui est nouveau pour nous depuis le § 10.6.**
+
+1. *Le théorème C en six étapes* (§ 14). La formule du produit est appliquée à **un seul** déterminant, celui des relèvements non tordus d'une base complétée de la cible. Les déterminants tordus ne servent que de comparaison locale, une torsion par plongement $\ell$-adique. Le terme $Dh$ vient des valeurs $L$ de Hecke des relèvements à un pas.
+2. *Dénominateurs* (§ 14, point 5). Ce sont des nombres de congruence entre relèvements et « faux relèvements ». Classes impaires : système d'Euler à niveau fini (Stickelberger, méthode de Kolyvagin), sans la conjecture principale. Classes paires en torsion positive : pas de borne uniforme, mais des relations linéaires de type Taylor–Wiles en des premiers auxiliaires, à perte bornée. Cas non tordu : le nombre de classes de $E$, avec $\log h_E\le x^{30}$.
+3. *La remarque de Sawin* (§ 9 ; faite en commentaire de la note de Pratt, absente de la note elle-même ; « not used in the Lean »). Dans un modèle de réseau, l'indice $\delta$ est une colongueur, et une borne inférieure sur les covolumes des sous-réseaux saturés de rang $\ge(1-4/b^2)D$ donnerait le théorème C. Les covolumes minimaux de sous-réseaux définissent les pentes (Stuhler, Grayson, Bost), « which, as Sawin remarks, occurred in the earlier proof ». L'équivalence ne vaut que sur $\mathbb Q$ : sur un corps de nombres, le covolume global est une moyenne sur les plongements, alors que le théorème C borne chaque plongement.
+4. *L'analogie avec la formule du nombre de classes* (§ 9, d'après le rapport Axiom Math). Il la déclare non utilisée : aucun entier jouant le rôle du nombre de classes n'est identifié, et l'indice $\delta$ n'est pas l'indice du réseau engendré.
+5. *Les contraintes sur $Q$* (§ 6). Il faut $1680\mid Q$ ; le facteur 11 de 18480 est inutile. Il dit avoir recompilé les deux éditions de la réécriture avec 1680, sans erreur et avec les trois mêmes axiomes ; le nombre 5040 vient de $\mathrm{lcm}(80,63)$, par un comptage de places. Nous n'avons rien recompilé.
+6. *L'origine du couplage et de la rampe* (§ 12, (12.12) à (12.14)). Une résolution de l'identité par des vecteurs $p$-entiers donne $\sum_jw_j(u_j^*z)^{p^h}(u_j^*z)\equiv\sum_{\tau,i}z_{\tau,i}^{p^h}z_{-p^h\tau,i}\pmod p$ : les termes de degré $p^h+1$ de l'exposant couplent $\tau$ à son partenaire. Le couplage se supprime de deux façons, au prix $\kappa(\tau')$ ou $a/p^h$ ; le moins cher laisse la rampe $(a/p^h-\kappa(-p^h\tau))_+$. Trois sortes de premiers demandent plus : exceptionnels, le ramifié $d$, et $N$.
+7. *Volumes* : environ 300 000 lignes pour la réécriture, 76 000 pour son édition compacte.
+
+**Recoupements sur l'export de la réécriture** (carnet E55 ; énoncés lus, preuves non lues).
+
+| Affirmation de l'esquisse | Déclaration lue | Constat |
+|---|---|---|
+| $\log h_E\le x^{30}$ (§ 14) | `New.Data.log_classNumber_le` | identique |
+| aire de chaque réseau CM conjugué fixée, à une unité près en tout premier (§ 7) | `New.CMLattice.chowla_selberg` | conforme : $\exists u$ de norme 1 en tout $p$, et pour tout $\sigma$, aire $\cdot\lvert\sigma u\rvert^2=\pi e^{c_d}\cdot2\pi/\sqrt d$ |
+| premiers exceptionnels : inertes, $p\not\equiv\pm1\pmod m$, une puissance impaire $p^h$ avec $p^{h-1}<m$ (§ 12) | `New.Data.IsExceptional` | compatible : $\chi_K(p)=-1$, non $\pm1$ modulo le nombre de relèvements, ordre `o₀` impair et borné ; l'identité des deux formulations n'est pas établie |
+| $\Phi_b$ de type Behrend (§ 11) | `New.exists_three_term_free`, seul référent de `Behrend.exists_large_sphere` | la construction de Behrend est sur le chemin |
+
+Les lectures antérieures concordent aussi : constantes $9/b^4$ et $5b^{-4}$ et algorithme glouton du théorème B (E53) ; $c_B$ et (12.6) sont `invGainFactor` et `log_invGainFactor_le`, la perte $2mfb$ en $N$ est `allowedLoss` (E54) ; Stickelberger et nombre de classes pour les classes impaires (E51). Tout le reste de l'esquisse n'est pas recoupé, en particulier l'argument de tour de Rallis, le domaine de Siegel–Weil et la construction des représentations galoisiennes.
+
+**Portée pour les trois trous du récit.**
+
+- *Ш et le défaut.* L'esquisse confirme la lecture E51 et la complète : la partie paire n'a pas de borne uniforme, elle est traitée par des relations de type Taylor–Wiles. Que ces relations soient les « premiers liés » (`IsTiedPrimes`) de E51 est une conjecture de notre part, non vérifiée.
+- *Existence des objets.* Rien de plus que E53 : « that they exist is part of the Lean development ».
+- *Gains.* Le point 6 donne l'explication que E54 laissait au guide. Elle reste à relire sur l'export.
+- *Pont entre les deux preuves.* La remarque de Sawin est le premier texte recensé qui relie le théorème C aux pentes de l'archive d'origine. Elle est à confronter à `correspondance-deux-preuves.md` (ligne « (C) » contre « pente de la cible »), avec sa limite : équivalence dans le modèle rationnel seulement.
+
+**Suites possibles.** Lire la note de Pratt ; confronter la remarque de Sawin à notre table de correspondance ; relire sur l'export le point 6. Le § 10.6 reste valable pour la structure d'ensemble.
+
+### 10.11. La note de Pratt et la remarque de Sawin, contre l'export
+
+**Ce qui a été lu** (19/12/2026). La note de Pratt en entier (5 pages, datée du 4 décembre). Les commentaires de Sawin ne sont pas retrouvés ; ils ne sont connus que par le § 9 de l'esquisse de Rubinstein. Les définitions en jeu sont relues sur `export_short/out_read` (carnet E56).
+
+**Ce que dit la note.** Elle se déclare écrite à la main, d'après l'esquisse de Rubinstein. Elle met la construction en boîte noire : deux espaces $S$ et $T$, un groupe fini $G$, des applications $P_g:S\to T$, une norme $c(y)^*A\,c(y)$ à matrice $A$ rationnelle définie positive. Deux mesures seulement : le covolume carré en chaque automorphisme $\sigma$ de $\mathbb C$, et l'« indice logarithmique », dont elle ne donne pas la définition (« need not concern us at this point »). Son théorème 4.1 réunit A, B et C en un seul énoncé ; ses propositions 5.1 et 5.2 en tirent $mR\le faL^5$ puis $R_{Q,d}(x)\le x^{-1/2+O(\varepsilon)}$.
+
+Sur C, elle dit : « the part where I have the hardest time understanding how I should intuitively think about the conclusion ». Elle en propose deux lectures : on ne peut avoir à la fois un petit covolume en chaque plongement et un petit coût de dénominateurs ; et C dit plus que « $n\ne0$ implique $\lvert n\rvert\ge1$ ». Elle compare l'ensemble aux preuves récentes d'absence de zéros de Siegel (A : taille par Hadamard ; B : non-singularité ; C : intégralité).
+
+**Elle ne contient ni pentes ni sous-réseaux.** La lecture en réseaux est de Sawin, rapportée par Rubinstein. Pour nous, la note n'ajoute rien au § 9 de l'esquisse, sinon un énoncé unique et propre de A, B, C.
+
+**Confrontation à l'export** (énoncés et définitions lus ; preuves non lues, sauf l'en-tête de celle du théorème C).
+
+| Chez Pratt ou Sawin | Déclaration | Constat |
+|---|---|---|
+| covolume carré en chaque $\sigma$ | `New.TwistedLattice.CovolumeLe` | identique : pour tout $\sigma\in\mathrm{Aut}(\mathbb C)$, $\lvert\det\rvert$ de la matrice de Gram des coordonnées conjuguées, à matrice rationnelle, $\le e^c$ |
+| indice logarithmique | `New.TwistedLattice.IndexLe`, `New.PrimePadicIso.Carries` | des exposants $e_\ell\ge0$ avec $\sum e_\ell\log\ell\le\delta$ et, pour tout $\iota$, une matrice $u$ à coefficients $\iota$-entiers, $\lvert\det u\rvert_\iota\ge\ell^{-e_\ell}$, qui envoie la famille dans les vecteurs entiers ; c'est la définition de Rubinstein |
+| « one local lattice » (hypothèse de Sawin) | `New.TwistedLattice.integralVectors` | vraie par définition : intersection, sur les torsions permises en $\ell$, des images réciproques des réseaux locaux |
+| l'indice est une colongueur | `New.TwistedLattice.indexLe_of_colengthDvd`, `New.ColengthDvd` | un sens seulement dans Lean : colongueur divisant $\ell^j$ entraîne indice $\le$ ; la réciproque (forme de Smith) est de Sawin et Rubinstein |
+| un réseau global $\bar T$ sur $\mathcal O_F$ | `New.TwistedLattice` (13 champs) | **absent** : des réseaux locaux par torsion et par $\iota$, où $\iota$ est un isomorphisme de corps de $\mathbb C$ sur une clôture algébrique de $\mathbb Q_\ell$ ; aucun champ ne les fait venir d'un réseau global ; seule compatibilité, `norm_inner_le_one` |
+| $mR\le faL^5$ | `New.star_inequality` | identique |
+
+**Où est le contenu du théorème C.** L'inégalité abstraite `covolume_add_index_nonneg` dit, pour une famille $y$ complétée par $n'$ vecteurs auxiliaires $z$ et un choix de torsions $\theta(\iota)$ permises :
+
+$$0\le c+2\delta+n'(b_{\rm court}+b_{\rm dén})+b_{\rm vol},$$
+
+où $b_{\rm vol}$ borne la hauteur du rapport des déterminants $\det(\Theta_1^*\Theta_1)/\det(\Theta_{\theta(\iota)}^*\Theta_{\theta(\iota)})$. C'est la formule du produit, et rien de plus. Son seul référent est le théorème C ; son poids dominé est 36 658, contre 36 279 722 pour C, soit 0,1 %. Tout le reste de C sert à borner $b_{\rm vol}$ : l'en-tête de la preuve de `integral_forms_long` obtient, pour chaque pas $j\le m$, une hauteur $\le D\,(fa\log^4b/m-k\cdot\texttt{directionAmount})$ pour le rapport des déterminants à un pas, et `mainAmount` $=m\,k\cdot$`directionAmount`. Le terme $Dh$ est donc, au signe près, la hauteur du rapport entre déterminant non tordu et déterminants tordus.
+
+**Ce que cela dit du pont avec l'archive** (interprétation de notre part).
+
+- La remarque de Sawin est juste comme *forme* de l'énoncé : C borne par en dessous le covolume de familles presque pleines, à dénominateurs payés en colongueur. Le premier de ses présupposés est une définition de Lean.
+- Elle ne décrit pas la *preuve*. La réécriture n'utilise aucune géométrie de réseau au-delà de la formule du produit : la borne vient de la comparaison d'une même chaîne de relèvements sous des torsions différentes, une par place. Il n'y a ni réseau global, ni filtration, ni pente.
+- Dans l'archive, la pente de la cible est bornée directement, par le défaut de congruence et Ш ([PMC] B.2, B.15). Les deux preuves partagent le contrôle des dénominateurs par des groupes de Selmer ; elles diffèrent par l'origine du terme principal : pentes de deux réseaux reliés par une application de hauteur bornée d'un côté, rapport de déterminants tordus de l'autre.
+
+**Limites.** Les commentaires de Sawin ne sont pas lus de première main : recherchés le 19 décembre sans succès (cinq recherches web, une page de forum, les sources LaTeX de l'esquisse, qui les citent sans adresse). La réciproque « indice = colongueur » n'est pas cherchée dans l'export. La preuve de `integral_forms_long` est lue ensuite au niveau des énoncés : `travail/banks/archive-et-banks.md`, § 15 (carnet E57). La ligne « théorème 7.14 » de `correspondance-deux-preuves.md` (§ 9), qui dit l'énoncé non relu en détail, n'est pas mise à jour.

@@ -244,7 +244,7 @@ dix-sept millions de lignes</title>
   <meta name="twitter:description" content="Article de méthode : quatre graphes (dépendances, dominateurs, interfaces, applications instanciées), frontières de lecture, provenance des arguments et clauses inertes, appliqués à la preuve Lean de GRH d&#x27;Alpöge, avec une comparaison à la réécriture courte de Sernau.">
   <meta name="citation_title" content="Descendre le graphe : comment lire une preuve formelle de dix-sept millions de lignes">
   <meta name="citation_author" content="Rozsavolgyi, Gérard">
-  <meta name="citation_publication_date" content="2026/11/30">
+  <meta name="citation_publication_date" content="2026/12/19">
   <meta name="citation_pdf_url" content="https://aleph1.fr/maths/rh-grh/article.pdf">
   <meta name="citation_language" content="fr">
   <script defer=""
@@ -260,7 +260,7 @@ de dix-sept millions de lignes</h1>
 Riemann généralisée</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
 <p class="author">Relecture : ChatGPT (OpenAI)</p>
-<p class="date">Article de méthode, version 1.6.1, 30 novembre 2026</p>
+<p class="date">Article de méthode, version 1.6.2, 19 décembre 2026</p>
 <div class="abstract">
 <div class="abstract-title">Résumé</div>
 <p>En novembre 2026, L. Alpöge a publié une preuve formelle, en Lean, de
@@ -2093,6 +2093,24 @@ des grappes d’au plus deux lettres épaisses, le lien côté Galois
 <code>LinkN</code>, non <code>LinkG</code> (carnet, E12 → E13). Cette
 correction a motivé l’analyse systématique des clauses inertes (§
 8).</li>
+<li><strong>une hypothèse portée mais non lue, puis une
+normalisation</strong>, en confrontant l’archive à l’article de Banks
+[Bk]. Question : pourquoi la paire <span
+class="math inline">\((q,d)\)</span> dépend-elle de l’échelle ? Première
+lecture : le théorème B en <span class="math inline">\(q\)</span> et
+<span class="math inline">\(d\)</span> reçoit une hypothèse dont la
+première clause repose sur l’annulation d’un invariant cyclotomique, que
+seule la taille de <span class="math inline">\(q\)</span> et <span
+class="math inline">\(d\)</span> assure ; nous en avions fait le noyau
+de la réponse (carnet, E40). Test : dans le terme de
+<code>theoremB_of_admitted</code>, cette hypothèse n’a qu’une
+occurrence, qui en extrait la seconde clause ; la première n’est pas
+lue. La contrainte est ailleurs, dans l’énoncé du théorème local A : un
+terme <span class="math inline">\(r\,b/l\)</span> à faire tenir sous
+<span class="math inline">\(m\,b\)</span> (E42, E43). La correction
+contenait elle-même une erreur : elle comparait une perte par unité de
+rang à une perte totale, et concluait à un écart de coefficient qui
+disparaît à normalisation égale (E43).</li>
 </ul>
 <p>Aucune de ces erreurs n’aurait été détectée par la seule cohérence du
 récit. Toutes l’ont été par un retour à l’énoncé exact.</p>
@@ -2382,7 +2400,10 @@ multipliées.</p>
 Nelson [Ne] expose la preuve en fiches ; il suit la réécriture de
 Sernau, et un instantané figé suit la route d’origine en citant ses
 déclarations [Ne0]. Le manuscrit de [M] est une autre exposition de la
-réécriture.</li>
+réécriture. L’article de Banks [Bk] en expose l’organisation et démontre
+en entier la réduction analytique, l’identité du reste et l’inégalité
+principale ; nous l’avons confronté à l’archive (carnet, E38 à
+E50).</li>
 <li><strong>Une objection et sa contre-expertise.</strong> Nielsen a
 objecté que la géométrie de la preuve est vide ; Zeng [Z] a montré, par
 le graphe de dépendances, que les inégalités centrales n’en dépendent
@@ -2982,6 +3003,10 @@ vérifiée » au § 7.1.</p>
 <p>La révision de travail du 28/11/2026 précise le choix commun de
 l’hôte, le rôle de la densité des places épaisses et la localisation de
 Landau (§§ 5.2–5.3). La comparaison des covolumes figure au § 8.</p>
+<p>1.6.2 (19/12/2026, révision de travail) : confrontation à l’article
+de Banks [Bk] (carnet, E38 à E50) : § 7.4, une hypothèse portée mais non
+lue et une erreur de normalisation ; § 9.3, mention de [Bk] ; annexe
+T.2, les six classes de premiers et la taille de la paire.</p>
 <p>1.6 (29/11/2026) : § 9.5, appariement des tailles archimédiennes et
 de Ш (carnet, E27 à E29) : la formule de masse certifiée sans condition
 en 2 ; le lien de division comme porteur de 13.1, 14.2, 15.2, 16.5 ; la
@@ -3251,6 +3276,33 @@ par <code>InPhi</code>). La version 3.2 écrivait « hors de <span
 class="math inline">\(\{2,q\}\)</span> et de <span
 class="math inline">\(d\)</span>, tout est non ramifié » : c’était une
 transcription erronée.</li>
+<li><strong>Six classes de premiers</strong> (<code>primeClass</code>),
+testées dans cet ordre : <code>ram2</code> (premiers divisant <span
+class="math inline">\(Q_S\)</span>), <code>ramQ</code> (<span
+class="math inline">\(l=q\)</span>), <code>ramD</code> (<span
+class="math inline">\(l=d\)</span>), <code>splitK</code> (<span
+class="math inline">\(\left(\frac{-d}l\right)=1\)</span>),
+<code>signal</code>, <code>inertClass</code>. Le premier <span
+class="math inline">\(q\)</span> reçoit sa propre classe avant que le
+symbole de Jacobi soit testé, bien que <span
+class="math inline">\(\left(\frac{-d}q\right)=1\)</span>. Cette classe
+décide du traitement local : aux premiers de classe <code>splitK</code>,
+la longueur portée par la table n’est non nulle qu’en certaines places
+(les colonnes de <code>Decl</code>) ; <code>SplitRowPrime</code> écarte
+nommément <span class="math inline">\(q\)</span>, <span
+class="math inline">\(d\)</span> et les deux premiers de niveau, où la
+répartition canonique n’a aucune colonne (carnet, E44, E50).</li>
+<li><strong>La taille de la paire.</strong> <code>Host.qd_big</code> :
+<span class="math inline">\(q,d&gt;4tr+1\)</span>. Treize de ses 77
+référents directs utilisent la taille ; sur le chemin du théorème B,
+c’est <code>SpecialSmall.at_one</code>, qui en tire l’inégalité <span
+class="math inline">\(2r\le l\)</span> de
+<code>SpecialSmall.midG_alg</code> et fait tenir le terme <span
+class="math inline">\(r\,b/l\)</span> du théorème local A
+(<code>boundA</code>) sous le budget <span
+class="math inline">\(2C\,f\,m\,b\)</span>. <code>V.JointWin</code>
+demande en outre <span class="math inline">\(q,d&gt;2X^{401}+1\)</span>
+pour la borne de Ш (carnet, E39 à E43).</li>
 <li><strong>Les sommes tronquées</strong> (<code>askExp</code>).
 <code>ASK</code> se développe par orthogonalité en sommes <span
 class="math inline">\(\sum_n\Lambda(n)\psi(n)\,(a/n-w)_+\)</span> : la
@@ -4324,6 +4376,10 @@ href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
 class="uri">https://github.com/jimjamzola/RH-Alpoge-Reconstruction</a>.
 Cas de ζ ; théorème conditionnel sous vingt-deux hypothèses non encore
 appariées aux déclarations Lean.</li>
+<li>[Bk] W. D. Banks, <em>The Alpöge–Claude proof of the Riemann
+hypothesis</em>, 39 p., 5/12/2026, arXiv:2612.09198 : <a
+href="https://arxiv.org/abs/2612.09198"
+class="uri">https://arxiv.org/abs/2612.09198</a></li>
 <li>[Ne] P. D. Nelson (dir.), <em>GRH via exercises</em>, 26/11/2026 :
 <a href="https://ultronozm.github.io/grh-workbook/"
 class="uri">https://ultronozm.github.io/grh-workbook/</a></li>
