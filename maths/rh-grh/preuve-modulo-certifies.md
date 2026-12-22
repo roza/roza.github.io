@@ -1,5 +1,5 @@
 
-*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E110).*
+*Document de travail. La partie A est une démonstration complète du théorème à partir de seize énoncés certifiés. La partie B, en cours, démontre ces énoncés à partir d'énoncés plus profonds ; chaque section y dit ce qui est démontré, ce qui est lu sur l'export et ce qui reste admis. Textes liés : [synthèse](synthese.html) (récit et modèles), [article](article.html) (méthode), carnet `raccords.md` (lectures de l'export, entrées E1 à E33, E89 à E112).*
 
 ## 0. Ce que ce document doit devenir
 
@@ -39,6 +39,10 @@ En deçà de la frontière 2 se trouve la fabrication, sans version lisible à c
 **Version 0.28.** Trous 3 et 17 comblés : huit sur vingt-sept. Deux des trois réserves de conformité de A.7 sont levées, la troisième est réduite ; la ligne A3 et son exposant sont corrigés d'après l'export.
 
 **Version 0.29.** Les trois réserves de A.7 sont levées. L'énoncé C2 est lu en entier ; la description des caractères gardés en A.1 est corrigée (ils ne sont pas triviaux sur $(\mathbb Z/2)^2$ quand le caractère est impair).
+
+**Version 0.41.** Trou 13 comblé : vingt-deux sur vingt-sept (carnet, E112). L'hypothèse 17.5 de [Ad] se sépare en deux : les clauses que demande aussi l'export (conditions G1 à G4), où elles sont des conséquences de l'existence des représentations galoisiennes avec compatibilité local-global ; et trois clauses propres à son analyse des chaînes de caractères, que l'export ne suit pas.
+
+**Version 0.40.** Trou 12 comblé, trou 13 réduit : vingt et un sur vingt-sept (carnet, E111). Le manuscrit long d'Adriazola, que [Ad] citait sans le donner, est public depuis le 20/12/2026 ; ses énoncés sont lus et retrouvés dans l'export, quatre sur cinq terme pour terme. L'entier $a_0$ de l'hypothèse 17.2 de [Ad] est l'ordre d'un groupe fini.
 
 **Version 0.39.** Trou 25 comblé : vingt sur vingt-sept. La majoration de $\mu_{\max}(M_u)$ est rédigée, avec les constantes de l'export ; elle repose sur le théorème de transférence de Banaszczyk, que l'export démontre (carnet, E110).
 
@@ -1571,8 +1575,8 @@ et, comme hypothèses de l'énoncé, les bornes sur $G$ et sur $\mathrm{disc}_y(
 | ▢ 9 | *comblé (0.33)* : comptabilité (B.12), inégalité des diviseurs sans point admis (B.15), indices aux places tordues rattachés à `SurjectiveOntoX` (E99). La preuve des covolumes (C33) est la fabrication, hors du périmètre | — | — |
 | ▢ 10 | *comblé (0.15)* : D9, D12, D15 réglés (B.1, B.3, B.9) | — | — |
 | ▢ 11 | *comblé (0.35)* : les six hypothèses de `servH_row` viennent de la seule réciprocité d'Artin ; producteur de `MatReal_at` identifié ; `boundsMu` en B.15 (E102) | — | — |
-| ▢ 12 | Renvois de [Ad] sans correspondant : son lemme 16.10, l'énoncé (C9), sa proposition 5.20, ses lemmes 13.12 et 13.19, ses propositions 17.32–17.35. *Candidat pour (C9) : `EX.LevelPrime`, démontré sans hypothèse (0.37, E108)* | localisation | E32 donne des candidats |
-| ▢ 13 | Hypothèses de [Ad] 17.2 et 17.5, candidates non comparées | appariement | E28 |
+| ▢ 12 | *comblé (0.40)* : le manuscrit long que [Ad] citait est public ([Ad1]) et les cinq renvois y sont lus. Lemme 16.10 (iii) : `EX.rank_basic_bounds`. Énoncé (C9) : `T3.ShortNorm`, démontré. Proposition 5.20 : `topsChoiceH` avec `EX.BadOK`. Lemmes 13.12 et 13.19 : `Lnk.ramShare_at_of`, `Lnk.matRealF_of`. Propositions 17.32 à 17.35 : par leur mécanisme (`GroupAlgebraIntegrality`) ; l'inégalité d'élagage et le lemme 17.33 ne sont pas des énoncés de l'export (E111) | — | — |
+| ▢ 13 | *comblé (0.41)* : 17.2 appariée (`TP.adm3`, `GroupAlgebraIntegrality`, `GZeroLogBound` ; E111). 17.5 comparée clause par clause (E112) : huit clauses ont un correspondant (`At.G1`, `GalS.G2a`, `At.G4`, `HubX.DepthZeroG`, `ResidualCharpolyIndependent`, `N.ResidualIrreducibleRankR`, `N.IsHeckeGalois`, et `ResidualTameEigenvalueCondition` sous forme résiduelle) ; trois (inertie exceptionnelle, chaînes, pureté et places-tests) ne servent qu'à un argument de [Ad] que l'export ne suit pas, et n'y ont pas de correspondant trouvé | — | — |
 | ▢ 14 | *comblé (0.32)* : `NumTie` lu ; le défaut du registre est celui des réseaux aux places tordues, et $\sum_y\ell_y\,\texttt{etaJW}\le\texttt{etaSum}$ est certifié (E98) | — | — |
 | ▢ 15 | *comblé (0.3)* : D8a démontrée, constantes comprises | — | — |
 | ▢ 16 | *comblé (0.3)* : $S_t$ identifiée à `ASK` terme pour terme (D5a) | — | — |
@@ -1600,6 +1604,7 @@ et, comme hypothèses de l'énoncé, les bornes sur $G$ et sur $\mathrm{disc}_y(
 | Reste de la pente moyenne | $4U\log(1+H/U)+\log\lvert\mathcal W\rvert$ | $4\min\{U,H\}$ |
 | Borne d'indice | $d_M(\tau+\mathrm{io})$ | $d_u\tau+d_MJ$ |
 | Ш | somme sur tous les premiers ; table par classes hors de $g_0,g_1$ | $g_0,g_1$ seulement ; reste $R_j^{\rm tw}$ admis |
+| Représentations galoisiennes aux premiers $l\ne g_0,g_1$ | quatre conditions (G1 à G4), déduites de l'existence avec compatibilité local-global ; défaut borné par congruences, longueurs de Fitting et de Selmer | hypothèse 17.5 ; analyse des chaînes de caractères, pureté |
 | Formule de masse | démontrée, sans condition en 2 | admise, doute sur le premier 2 |
 | Condition sur le noyau, (H) | démontrée (`ea_RestSU`, `RestGc`) | déduite de son hypothèse 8.3 et d'un renvoi (9.5) |
 | Gain tronqué | même énoncé ($g_A$, $g_B$), démontré | théorème 9.1, démontré sous (H) |
@@ -1619,9 +1624,14 @@ Les deux économies de [Ad] (un seul décalage, le maillage) sont des simplifica
 - [A] L. Alpöge, note d'annonce, 20/11/2026.
 - [Su] A. Sutherland, export de la preuve (`solution.ndjson.zst`).
 - [Ad] J. Adriazola, *On Alpöge's Proof of the Riemann Hypothesis*, 27/11/2026.
+- [Ad1] J. Adriazola, *The Alpöge Proof of the Riemann Hypothesis*, manuscrit long, dossier `manuscript/` du dépôt de [Ad], état du 20/12/2026. C'est le « [1] » des renvois de [Ad].
 - Synthèse, version 4.7 ; article, version 1.6 ; carnet `raccords.md`, E1 à E33 ; `travail/fenetres/` (séances 1 à 3, `preuve-conditionnelle.md`).
 
 ## Journal
+
+- **0.41** (22/12/2026) : § 5, trou 13 comblé ; § 6, ligne sur les représentations galoisiennes (E112).
+
+- **0.40** (22/12/2026) : § 5, trou 12 comblé et trou 13 réduit par la lecture du manuscrit long d'Adriazola ([Ad1]) ; référence ajoutée au § 7 (E111).
 
 - **0.39** (22/12/2026) : B.13, majoration de $\mu_{\max}(M_u)$ rédigée (lemmes C et D, proposition, corollaire A7) ; D18 passe à ● ; trou 25 comblé (E110).
 

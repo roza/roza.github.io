@@ -242,7 +242,7 @@ partir d'énoncés certifiés</title>
 lisible à partir d’énoncés certifiés</h1>
 <p class="subtitle">Document de travail</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
-<p class="date">Version 0.39, 22 décembre 2026</p>
+<p class="date">Version 0.41, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -348,7 +348,7 @@ dit ce qui est démontré, ce qui est lu sur l’export et ce qui reste
 admis. Textes liés : <a href="synthese.html">synthèse</a> (récit et
 modèles), <a href="article.html">article</a> (méthode), carnet
 <code>raccords.md</code> (lectures de l’export, entrées E1 à E33, E89 à
-E110).</em></p>
+E112).</em></p>
 <h2 id="ce-que-ce-document-doit-devenir">0. Ce que ce document doit
 devenir</h2>
 <p><strong>But.</strong> Une démonstration, lisible d’un bout à l’autre
@@ -444,6 +444,18 @@ L’énoncé C2 est lu en entier ; la description des caractères gardés en
 A.1 est corrigée (ils ne sont pas triviaux sur <span
 class="math inline">\((\mathbb Z/2)^2\)</span> quand le caractère est
 impair).</p>
+<p><strong>Version 0.41.</strong> Trou 13 comblé : vingt-deux sur
+vingt-sept (carnet, E112). L’hypothèse 17.5 de [Ad] se sépare en deux :
+les clauses que demande aussi l’export (conditions G1 à G4), où elles
+sont des conséquences de l’existence des représentations galoisiennes
+avec compatibilité local-global ; et trois clauses propres à son analyse
+des chaînes de caractères, que l’export ne suit pas.</p>
+<p><strong>Version 0.40.</strong> Trou 12 comblé, trou 13 réduit : vingt
+et un sur vingt-sept (carnet, E111). Le manuscrit long d’Adriazola, que
+[Ad] citait sans le donner, est public depuis le 20/12/2026 ; ses
+énoncés sont lus et retrouvés dans l’export, quatre sur cinq terme pour
+terme. L’entier <span class="math inline">\(a_0\)</span> de l’hypothèse
+17.2 de [Ad] est l’ordre d’un groupe fini.</p>
 <p><strong>Version 0.39.</strong> Trou 25 comblé : vingt sur vingt-sept.
 La majoration de <span class="math inline">\(\mu_{\max}(M_u)\)</span>
 est rédigée, avec les constantes de l’export ; elle repose sur le
@@ -7748,18 +7760,33 @@ en B.15 (E102)</td>
 </tr>
 <tr>
 <td>▢ 12</td>
-<td>Renvois de [Ad] sans correspondant : son lemme 16.10, l’énoncé (C9),
-sa proposition 5.20, ses lemmes 13.12 et 13.19, ses propositions
-17.32–17.35. <em>Candidat pour (C9) : <code>EX.LevelPrime</code>,
-démontré sans hypothèse (0.37, E108)</em></td>
-<td>localisation</td>
-<td>E32 donne des candidats</td>
+<td><em>comblé (0.40)</em> : le manuscrit long que [Ad] citait est
+public ([Ad1]) et les cinq renvois y sont lus. Lemme 16.10 (iii) :
+<code>EX.rank_basic_bounds</code>. Énoncé (C9) :
+<code>T3.ShortNorm</code>, démontré. Proposition 5.20 :
+<code>topsChoiceH</code> avec <code>EX.BadOK</code>. Lemmes 13.12 et
+13.19 : <code>Lnk.ramShare_at_of</code>, <code>Lnk.matRealF_of</code>.
+Propositions 17.32 à 17.35 : par leur mécanisme
+(<code>GroupAlgebraIntegrality</code>) ; l’inégalité d’élagage et le
+lemme 17.33 ne sont pas des énoncés de l’export (E111)</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td>▢ 13</td>
-<td>Hypothèses de [Ad] 17.2 et 17.5, candidates non comparées</td>
-<td>appariement</td>
-<td>E28</td>
+<td><em>comblé (0.41)</em> : 17.2 appariée (<code>TP.adm3</code>,
+<code>GroupAlgebraIntegrality</code>, <code>GZeroLogBound</code> ;
+E111). 17.5 comparée clause par clause (E112) : huit clauses ont un
+correspondant (<code>At.G1</code>, <code>GalS.G2a</code>,
+<code>At.G4</code>, <code>HubX.DepthZeroG</code>,
+<code>ResidualCharpolyIndependent</code>,
+<code>N.ResidualIrreducibleRankR</code>, <code>N.IsHeckeGalois</code>,
+et <code>ResidualTameEigenvalueCondition</code> sous forme résiduelle) ;
+trois (inertie exceptionnelle, chaînes, pureté et places-tests) ne
+servent qu’à un argument de [Ad] que l’export ne suit pas, et n’y ont
+pas de correspondant trouvé</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td>▢ 14</td>
@@ -7961,6 +7988,14 @@ class="math inline">\(g_0,g_1\)</span></td>
 class="math inline">\(R_j^{\rm tw}\)</span> admis</td>
 </tr>
 <tr>
+<td>Représentations galoisiennes aux premiers <span
+class="math inline">\(l\ne g_0,g_1\)</span></td>
+<td>quatre conditions (G1 à G4), déduites de l’existence avec
+compatibilité local-global ; défaut borné par congruences, longueurs de
+Fitting et de Selmer</td>
+<td>hypothèse 17.5 ; analyse des chaînes de caractères, pureté</td>
+</tr>
+<tr>
 <td>Formule de masse</td>
 <td>démontrée, sans condition en 2</td>
 <td>admise, doute sur le premier 2</td>
@@ -8027,12 +8062,21 @@ et le rôle de <code>adm2</code> (Pei, Jaswal), le programme de flot
 (<code>solution.ndjson.zst</code>).</li>
 <li>[Ad] J. Adriazola, <em>On Alpöge’s Proof of the Riemann
 Hypothesis</em>, 27/11/2026.</li>
+<li>[Ad1] J. Adriazola, <em>The Alpöge Proof of the Riemann
+Hypothesis</em>, manuscrit long, dossier <code>manuscript/</code> du
+dépôt de [Ad], état du 20/12/2026. C’est le « [1] » des renvois de
+[Ad].</li>
 <li>Synthèse, version 4.7 ; article, version 1.6 ; carnet
 <code>raccords.md</code>, E1 à E33 ; <code>travail/fenetres/</code>
 (séances 1 à 3, <code>preuve-conditionnelle.md</code>).</li>
 </ul>
 <h2 id="journal">Journal</h2>
 <ul>
+<li><p><strong>0.41</strong> (22/12/2026) : § 5, trou 13 comblé ; § 6,
+ligne sur les représentations galoisiennes (E112).</p></li>
+<li><p><strong>0.40</strong> (22/12/2026) : § 5, trou 12 comblé et trou
+13 réduit par la lecture du manuscrit long d’Adriazola ([Ad1]) ;
+référence ajoutée au § 7 (E111).</p></li>
 <li><p><strong>0.39</strong> (22/12/2026) : B.13, majoration de <span
 class="math inline">\(\mu_{\max}(M_u)\)</span> rédigée (lemmes C et D,
 proposition, corollaire A7) ; D18 passe à ● ; trou 25 comblé

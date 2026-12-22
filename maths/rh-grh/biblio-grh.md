@@ -239,6 +239,8 @@ Toute la réduction vient du remplacement du 25/11. Depuis, environ 300 commits 
 
 Point de comparaison initial de cette bibliographie : reconstruction relativement courte, particulièrement pertinente pour un travail de compression et de compréhension mathématique.
 
+*Mise à jour (22/12/2026).* Dans son état du 20 décembre, le dépôt contient : `JustRH/`, l'article de 73 pages recensé ci-dessus ; `manuscript/`, le manuscrit long *The Alpöge Proof of the Riemann Hypothesis* (dix-huit sections), que l'article citait comme non publié et dont la numérotation est celle de ses renvois ; `Unified_Manuscript/`, un manuscrit de 730 pages daté du 19 décembre, *Theta lifts, automorphic covolumes and the Riemann hypothesis*, dont la notice dit qu'il n'est pas relu par des pairs et que sa certification en Lean est en cours ; deux articles (`Paper_1_Arithmetic_Criterion`, `Paper_2_Automorphic_Periods`) ; un audit des sources publiées (`literature/`). Seul le manuscrit long a été lu, pour les énoncés des renvois (carnet, E111). Les trois autres ne le sont pas.
+
 ### 4.2. *RH-Alpoge-Condensed*
 
 - [Dépôt GitHub](https://github.com/OIerYangJZ/RH-Alpoge-Condensed)

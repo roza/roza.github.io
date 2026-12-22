@@ -2605,3 +2605,108 @@ python3 -IB tools/show.py export/out_sol PI.TransferenceMinima $T.SlopeMaxClass 
 python3 -IB tools/show.py export/out_sol $T.slopeMaxGiven_free $T.slopeMaxClass_of_map $T.class_map_archimedean $T.muMax_le_mon $T.monW_ge_cNu $T.log_monCnu $T.shortAt_mean_log
 python3 -IB tools/trace_app.py export/out_sol $T.slopeMaxGiven_free --callee 'TraceIntegrality\.[a-z][A-Za-z0-9_]*$' --width 100
 ~~~
+
+## E111. Les renvois de [Ad] à son manuscrit long, lus dans ce manuscrit et retrouvés dans l'export ; hypothèses 17.2 et 17.5 (appariement d'énoncés ; aucune preuve relue)
+
+22 décembre 2026. Trous 12 et 13 de [PMC] ; reprend E28 et E32.
+
+**0. Fait nouveau : le manuscrit long est public.** Le dépôt de [Ad] (`jimjamzola/RH-Alpoge-Reconstruction`), dans son état du 20/12/2026 (révision `4c433b1`), contient un dossier `manuscript/` : *The Alpöge Proof of the Riemann Hypothesis*, dix-huit sections, sources LaTeX. C'est le « [1] » que [Ad] citait comme non publié : la numérotation recalculée depuis les sources coïncide avec ses renvois sur tous les points contrôlés (16.10, 5.20, 13.12, 13.19, 15.25, 11.27, 17.32 à 17.36). Il est noté [Ad1] ci-dessous. [Ad] lui-même est le dossier `JustRH/` ; ses hypothèses 17.2 et 17.5 sont lues dans l'état du 29/11/2026 (révision `7bb26c7`). Seules les sources LaTeX ont été téléchargées, hors du dépôt de travail ; rien n'en est exécuté. Le même dépôt contient aussi un manuscrit de 730 pages daté du 19/12/2026 (`Unified_Manuscript/`), non lu.
+
+**1. Les cinq renvois du trou 12.**
+
+| Renvoi de [Ad] | Énoncé dans [Ad1] | Dans l'export | Accord |
+|---|---|---|---|
+| lemme 16.10 (iii) | $t_r\le x^{401}$, $N_m\le x^{402}$ pour $\varepsilon<\frac1{52}$, tirés de $t_r=8fr+4+T_On_W-r$, $T_O=\lceil x^{377}\rceil$, $n_W\le10r(f+f^2k^3L^2)+8$ ; démontré | `EX.rank_basic_bounds` : sous `EX.RankVal`, $t\le x^{401}$ et $N(m)\le x^{402}$, avec $N(j)=k+j(t+1)$. `EX.RankVal` : $r+t=8fr+4+T_O\,n_W$ ; `EX.TOv` $=\lceil x^{377}\rceil$ ; `EX.nWv` $=8\lceil10r(f+f^2(k-1)^3L^2/m)/8\rceil$ | terme pour terme, mêmes exposants |
+| lemme 16.10 (i) | $\log g_i\le9L$ | hypothèse $g_i\le b^9$ de `EX.LevelPrime` | même borne, comme hypothèse du consommateur |
+| énoncé (C9), § 5.8 | théorème des nombres premiers en intervalles courts pour les normes $g=\pi\bar\pi$, $\pi\equiv1\pmod M$ dans $\mathbb Z[\frac{1+\sqrt{-d}}2]$, sous $\log(4dM^2)\le c\sqrt{\log X}$, $e^{-c\sqrt{\log X}}\le h\le1$ : au moins $c'hX/((4dM^2)^{A_1}\log X)$. Déduit de Thorner–Zaman (théorème 1.4) et de la borne de Stark | `UpperTheory.T3.ShortNorm`, démontré (`T3.shortNorm`, E108) ; `Mem.An.NormOne d M p` : $A^2+dB^2=4p$, $M\mid B$, $2M\mid A-2-B$ | terme pour terme ; Lean ajoute $d\ge100$, $M\ge3$. La condition de congruence est la même : $\pi=\frac{A+B\sqrt{-d}}2$ |
+| proposition 5.20 | il existe $T$ avec $\frac12\delta_1n\le\lvert T\rvert\le2\delta_1n$, vérifiant l'hypothèse de partage en $\delta=x^{-1+\varepsilon}$, et $\sum_p\frac{\log p}p\beta_p(T)\le4C_bx^{-2}\delta_1n\sum_p\frac{\log p}p$ ; démontré | `UpperTheory.BernoulliSumsFrobeniusOrbits.topsChoiceH` : un `TT` avec les mêmes bornes de cardinal, `Frame.Shares TT x^(−1+ε)` et `EX.BadOK s Cb`, qui est la même inégalité pondérée | terme pour terme ; Lean fixe l'ensemble des premiers ($p<X'$, classe résiduelle nulle, ordre de $h_p$ au moins $x^{\varepsilon/4}$), [Ad1] le laisse libre |
+| lemme 13.12 | si $d=d^S(1-\frac1{T-1})^f$ alors $d^S-d\le\frac{2f}Td^S$ ; démontré | `Lnk.RamRank_at` (l'identité) et `Lnk.ramShare_at_of` : $d^S_u-d_u\le\frac{2f}b\,d^S_u$ sous `TuGe` ($T_u\ge b^{m/2}$) | même énoncé, pris en $T=b$ |
+| lemme 13.19 | conditions de taille du théorème de pente : avec $\omega=\exp(-x^{\varepsilon/8})$, $\sigma=x^{-C_H}$, $\delta'=2f/b$ : $\eta_0,\eta_1,\sqrt{e_0}\le\sigma/2$, $\delta'\le\frac14$, $(3\sqrt{\delta'}+4\sqrt{2e_0})x^{C_H}\le1$ ; démontré | `Lnk.MatSF` ($\eta_0,\eta_1,\sqrt{e_0},\sqrt{\texttt{de}}\le\exp(-x^{\varepsilon/8})$) et `Lnk.matRealF_of : MatSF → MatRealF` ($\texttt{de},\texttt{eB}\le\frac14$, $(3\sqrt{\texttt{de}}+4\sqrt{\texttt{eB}})x^{C_H}\le1$, avec $2e_0\le\texttt{eB}$ dans `MatReal_at`) | mêmes constantes |
+| propositions 17.32 à 17.35 | voir § 2 | voir § 2 | mécanisme |
+
+Compléments. L'export donne aussi $x^{377}\le t$, $n_W\le x^{22,9}$ ([Ad1] : $x^{23,5}$) et, par `eventually_rank_le_rpow_of_lt_one_div_fiftytwo`, $t\le x^{400}$. Pour 16.10 (ii), seule une borne d'une autre forme a été vue (`NormSum.Compare.log_d_le` : $\log d\le2\log\mathrm{rd}_E$) ; 16.10 (iv) n'a pas été cherché. Dans 13.19, la première conclusion ($D^*\le\sigma\sum_ud^S_u$) n'est pas comparée.
+
+**2. Les propositions 17.32 à 17.35 et l'hypothèse 17.2 (l'élagage).**
+
+Dans [Ad1] : 17.32 est le lemme 17.1 de [Ad], démontré en six lignes (si un endomorphisme entier vaut $A$ sur $V_G$ et 0 hors de $S\supset G$, alors $\eta(M,G)\le\eta(\bar M,G)+v_l(A)\sum_G\mathrm{mult}$) ; 17.33 est un lemme de descente le long d'un morphisme d'algèbres de Hecke ; 17.34 déduit la borne de congruence (son hypothèse 17.24) de trois conditions, en **supposant** donnés les ensembles $S_i$ et des endomorphismes avec $A=\lvert\Gamma\rvert$ ; 17.35 est $d_j^0\le D_0$. L'existence des élagages n'y est donc pas démontrée non plus, et [Ad1] dit de son hypothèse 17.36 qu'elle « n'est pas démontrée ici ».
+
+L'hypothèse 17.2 de [Ad] affirme trois choses. Leurs correspondants :
+
+- *La somme des $\dim V_G$ à une place est au plus $d_j^0$* (17.34 (a)) : `TP.adm3`, avec égalité (`zeroSpaceRankAtPlace L j w = dZ0 L j` aux places tordues).
+- *Il existe des élagages, avec un entier commun $a_0$.* L'entier est `Rows.Data.restRowsFiniteGroupCard`, l'ordre d'un groupe fini $\Gamma$ (`IdemAlg.card_eq` : c'est `Nat.card (G0g N)`). L'endomorphisme est `IntegralHeckeForms.AO` $=\lvert\Gamma\rvert\cdot e_O$, un idempotent de l'algèbre du groupe multiplié par l'ordre du groupe. `IntegralHeckeForms.GroupAlgebraIntegrality` réunit : l'intégralité de $\lvert\Gamma\rvert\cdot e$ dans $O[\Gamma]$ ; la commutation de $\Gamma$ aux opérateurs de Hecke ; et le fait que l'idempotent vaut 1 ou 0 sur chaque partie $\Gamma$-irréductible d'un espace propre de Hecke. Producteur : `IdemAlg.admALG_of_commG`, à partir de la seule commutation (`LiftLeaf.CommG`). Le réseau élagué est l'image par `AO` (`IntegralHeckeForms.FullRk` : elle engendre `V0`).
+- *$\log a_0\ll x^C$* (17.34 (b) : $\log\lvert\Gamma\rvert\le C_1x^{C_1}L$) : `GZeroLogBound`, théorème : $\log\lvert\Gamma\rvert\le2fr^2\log(2Y)$ dès que $g_0,g_1\le2Y$.
+
+Le coût de l'élagage est le terme $\log\lvert\Gamma\rvert$ de `TP.etaSum_le` (E28). L'origine de l'entier $a_0$, que [Ad] ne précise pas, est donc l'ordre d'un groupe fini dont un idempotent découpe la partie retenue. L'inégalité de 17.32 et le lemme 17.33 n'ont pas été trouvés comme énoncés autonomes de l'export.
+
+**3. L'hypothèse 17.5 (comparaisons Hecke–Galois aux autres premiers).** Elle a trois volets. Ce qui est lu dans l'export :
+
+- (ii), *semi-simplification résiduelle $\bar\rho\oplus\bigoplus_h\bar C_h$ avec $\bar\rho$ absolument irréductible de rang $r$ ; au-dessus de $g_0$, le complément évite la valeur de χ sur un générateur modéré* : `N.ResidualIrreducibleRankR`, qui dit les deux choses ($\bar\rho$ de rang $r$ irréductible sur la clôture ; pour $l\ne g_k$ et $v\mid g_k$, $\chi^1(\gamma_{0,v})$ n'est pas racine du polynôme caractéristique de $\bar\rho(\gamma_{0,v})$). `TruncatedSeriesCountingIdentities.SemisimpleDecomposition` donne la forme $r_\pi\cong\rho_\pi\oplus\bigoplus_{c=1}^t\chi^c$, en rang $n_V=r+t$, la notation de [Ad].
+- (iii), première phrase, *aux places décomposées admissibles le polynôme de Hecke est celui de Frobenius* : troisième clause de `N.IsHeckeGalois` (avec la continuité et la semi-simplicité).
+- (i), *modération aux premiers de niveau* : `HubX.DepthZeroG` (l'inertie sauvage y agit trivialement). *Non-ramification* : `HubX.MuUnr`, pour le caractère de torsion seulement.
+- Tout est réuni dans l'enregistrement `UpperTheory.GalC.GaloisPreconditions` (dix-huit champs, dont `rhoBar`, `g3p`, `weight`, `block`, `muUnr`, `depthG`). Consommateur : `GalC.linkN_of_twGood_galoisPreconditions`, qui en tire `LinkN`, la borne de congruence (hypothèse 17.24 de [Ad1]). Producteur : `GalS.galois_preconditions_at_mem`, sous sept entrées nommées et `RecTExists`.
+
+Non trouvés ou non lus : la pureté et les racines des chaînes de (iii) ($\alpha q^{(u-1)/2-a}$, $q^{-1/2}<\lvert\alpha\rvert<q^{1/2}$) ; les places-tests au-dessus d'un premier totalement décomposé ; les poids cristallins communs de (i) (candidat `JumpDictionary.WeightParam`, non lu) ; les caractères propres de l'inertie exceptionnelle (candidats `BlockCharParam`, `AdmissibleResidualTameEigenvalues`, dont seul l'en-tête est lu).
+
+**Verdict.** Trou 12 : les cinq renvois ont un correspondant ; quatre sont appariés terme pour terme (16.10 (iii), (C9), 5.20, 13.12 avec 13.19), le cinquième par son mécanisme. Trou 13 : 17.2 appariée dans ses trois affirmations ; 17.5 appariée en partie. Bilan des hypothèses de [Ad] (E28) : 17.2 rejoint les appariées, 17.5 passe de « candidate » à « en partie ».
+
+Limites : appariement d'énoncés, sans lecture de preuves ; `Loc.Good`, `bsH`, `InputSG`, `ResidualTameEigenvalueCondition`, `WeightParam`, `BlockCharParam` non dépliés ; la décharge des entrées nommées de `galois_preconditions_at_mem` et de `NLink.Hypotheses₂` sur le chemin du théorème final n'est pas relue ici ; la coïncidence de numérotation entre [Ad1] et les renvois de [Ad] est contrôlée sur douze numéros, pas sur les quatre-vingt-huit ; [Ad1] a pu changer entre le 27/11 et le 20/12.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol GlobalTheory.EX.RankVal GlobalTheory.EX.TOv GlobalTheory.EX.nWv UpperTheory.T3.ShortNorm GlobalTheory.Mem.An.NormOne GlobalTheory.EX.BadOK --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.EX.rank_basic_bounds UpperTheory.BernoulliSumsFrobeniusOrbits.topsChoiceH Formalism.MainNotions.Lnk.ramShare_at_of Formalism.MainNotions.Lnk.matRealF_of
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.Lnk.RamRank_at Formalism.MainNotions.Lnk.MatSF Formalism.MainNotions.Lnk.MatRealF Formalism.MainNotions.Lnk.MatReal_at --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.IntegralHeckeForms.GroupAlgebraIntegrality Formalism.MainNotions.IntegralHeckeForms.AO Formalism.MainNotions.IntegralHeckeForms.FullRk Formalism.MainNotions.TwistedPlaces.adm3 PI.GZeroLogBound.Conclusion0 Formalism.BasicNotions.lam0 --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.IdemAlg.idem_integral GlobalTheory.IdemAlg.admALG_of_commG GlobalTheory.IdemAlg.card_eq GZeroLogBound
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.N.ResidualIrreducibleRankR Formalism.MainNotions.N.IsHeckeGalois GlobalTheory.HubX.DepthZeroG GlobalTheory.HubX.MuUnr --value | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol UpperTheory.GalC.GaloisPreconditions
+python3 -IB tools/show.py export/out_sol UpperTheory.GalC.linkN_of_twGood_galoisPreconditions UpperTheory.GalS.galois_preconditions_at_mem
+~~~
+
+## E112. L'hypothèse 17.5 de [Ad], clause par clause : les conditions G1 à G4 de l'export, et ce qui appartient à un autre argument (appariement d'énoncés ; aucune preuve relue)
+
+22 décembre 2026. Trou 13 de [PMC] ; suite de E111. Lus : `SumRepresentations.At.provisionFortyOne`, `At.G1`, `At.G4`, `At.Conclusion42`, `At.ConclusionZ`, `At.OLarge`, `provisionFirst` ; `UpperTheory.GalS.G2a`, `G3`, `G3a`, `ResidualCharpolyIndependent`, `DistinctAbsIrredConstituents`, `ResidualTameEigenvalueCondition`, `AutomorphicGaloisAdmissible`, `UnusedSlot55`, `Parts.HeckeGaloisFamilyProperties` ; les énoncés de `Parts.heckeGaloisFamilyProperties_of_admissible` et `Parts.crys_unram_of_lgc` ; `JumpDictionary.WeightParam`, `BlockCharParam` ; `Pass.TieInePoly` (début) ; `GalC.Tie4`, `GalC.CutGivesAlt` ; les champs `lam`, `c2`, `large`, `trip`, `same`, `good`, `bc`, `z` de `GaloisPreconditions`. Dans [Ad] : son § 17 en entier (état du 29/11). Dans [Ad1] : 17.24 à 17.36.
+
+**1. Deux arguments différents pour les premiers $l\notin\{g_0,g_1\}$.**
+
+- [Ad] (propositions 17.6 et lemmes 17.6a à 17.6c, corollaire 17.7, lemme 17.8) analyse les *chaînes* de caractères des représentations galoisiennes : il sépare les classes d'inertie modérée, supprime les étiquettes mauvaises par des éléments de l'algèbre du groupe à dénominateur borné, et il lui reste un terme $R_j^{\rm tw}$, admis (17.9). L'hypothèse 17.5 fournit ce qu'il faut à cette analyse.
+- [Ad1] (17.25 à 17.36) suit trois pas : le défaut d'un réseau est borné par des nombres de congruence (17.25), ceux-ci par des longueurs de Fitting d'un module de cocycles (17.27, sous quatre conditions (F1) à (F4)), celles-ci par des longueurs de Selmer et des termes locaux (hypothèse 17.36, non démontrée). C'est la route de l'export : la table de l'hypothèse 17.36 est celle de `TP.AdmT` lue en E28 (nulle aux grands premiers hors d'un ensemble exceptionnel d'au plus $(N_T+2)(S_c+3\eta+t_r+8b/l_*+9)$ éléments ; $2Cfmb$ en $q$ et $d$ ; une borne polynomiale aux petits premiers), et les entrées publiées qu'il cite recoupent celles de `NLink.Hypotheses₂` (anneaux de Fontaine, Bloch–Kato, dualité et caractéristique d'Euler locales, réciprocité d'Artin).
+
+Les clauses de 17.5 se partagent donc entre celles que les deux arguments ont en commun, qui ont un correspondant dans l'export, et celles qui ne servent qu'à l'analyse des chaînes.
+
+**2. Les clauses communes.** Dans l'export, ce que l'on demande aux représentations $r_x$ attachées aux systèmes propres $x$ d'une composante $i$ tient en quatre conditions, réunies dans `GalS.Parts.HeckeGaloisFamilyProperties` (et dans `provisionFortyOne`) :
+
+| Clause de 17.5 | Dans l'export | Accord |
+|---|---|---|
+| (i) *les traces appartiennent à l'algèbre de Hecke entière* | `At.G1` : pour tout $g$ et tout $k$, le $k$-ième coefficient du polynôme caractéristique de $r_x(g)$, comme fonction de $x$, est un élément d'une sous-algèbre | même énoncé ; c'est aussi (F1) de [Ad1] |
+| (i) *cristallines au-dessus de $l$, à poids étiquetés communs* | `GalS.G2a` : pour $l\ne g_0,g_1$ et $w\mid l$, `IsCrysW` et sauts de Hodge–Tate égaux à `locAutHodgeTateWeightsLevelZero`, indépendants de $x$ | terme pour terme, y compris l'exclusion de $g_0,g_1$ |
+| (i) *non ramifiées hors de $l$ et des places exceptionnelles* | `At.G4` : `UnramAt (r x) w` hors des places au-dessus de $l$, de `S` et de `Q` | terme pour terme |
+| (i) *modérées aux premiers de niveau* | `HubX.DepthZeroG` (E111) | même énoncé |
+| (i) *coefficients des polynômes d'inertie aux premiers de niveau* | `ResidualTameEigenvalueCondition` : pour $l\ne g_k$ et $v\mid g_k$, le polynôme caractéristique résiduel d'un générateur modéré est le produit sur les racines du type local, et la conjugaison par un Frobenius l'élève à la puissance $g_k$ | forme résiduelle seulement |
+| (ii) *même semi-simplification résiduelle dans une composante* | `GalS.ResidualCharpolyIndependent` : le polynôme caractéristique de la réduction de $r_x(g)$ ne dépend pas de $x$ | même énoncé (Brauer–Nesbitt) |
+| (ii) *$\bar\rho$ absolument irréductible de rang $r$ ; condition au générateur modéré au-dessus de $g_0$* | `N.ResidualIrreducibleRankR` (E111) | terme pour terme |
+| (iii) *aux places décomposées, polynôme de Hecke = polynôme de Frobenius* | `N.IsHeckeGalois`, troisième clause (E111) | même énoncé |
+
+`G3` ajoute une condition que [Ad] n'énonce pas ainsi : `DistinctAbsIrredConstituents` (constituants absolument irréductibles et deux à deux non isomorphes, pour $l\notin\{g_0,g_1\}$). C'est ce qu'il faut pour la surjectivité résiduelle conjointe (F3) de [Ad1].
+
+Producteurs. `Parts.crys_unram_of_lgc` déduit `G2a` et `G4` de `IsHeckeGaloisQ` : la cristallinité et la non-ramification viennent de la compatibilité local-global. `Parts.heckeGaloisFamilyProperties_of_admissible` déduit les quatre conditions de `GalS.AutomorphicGaloisAdmissible`, qui est l'énoncé d'existence des représentations galoisiennes attachées aux représentations automorphes cuspidales autoduales conjuguées et algébriques régulières, avec compatibilité à toutes les places : l'entrée publiée que [Ad1] cite. Chez [Ad] ce sont des hypothèses ; dans l'export, des conséquences de cette entrée.
+
+Un détail : `provisionFirst` contient un emplacement `CuspidalGaloisUnramified'`, défini par `UnusedSlot55`, qui vaut `True`. La condition qu'il portait a été vidée.
+
+**3. Les clauses propres à l'analyse des chaînes.** Aucun correspondant n'a été trouvé pour :
+
+- (i) *aux groupes d'inertie exceptionnels hors de $l,g_0,g_1$, les caractères propres sont 1 ($r$ fois) et χ ($t$ fois)* ;
+- (ii) *les bonnes étiquettes contiennent la chaîne désignée ; une étiquette retenue avec une droite globale en χ est bonne* ;
+- (iii) *module de $C_0$, racines $\alpha q^{(u-1)/2-a}$ des chaînes avec $q^{-1/2}<\lvert\alpha\rvert<q^{1/2}$* (pureté), et *places-tests au-dessus d'un premier totalement décomposé*.
+
+Ce que l'export permet d'affirmer : aucune des quatre conditions G1 à G4, aucun des dix-huit champs de `GaloisPreconditions` lus (quinze sur dix-huit), ni `AutomorphicGaloisAdmissible`, n'est une condition archimédienne sur les valeurs propres de Frobenius, et aucun ne parle de chaînes. Chez [Ad], ces clauses servent aux lemmes 17.6a à 17.6c ; l'argument de [Ad1] et de l'export n'a pas ces lemmes. Ce n'est pas la preuve qu'aucune démonstration de l'export n'utilise la pureté : une recherche par nom ne le montrerait pas, et je ne l'ai pas établi.
+
+**Verdict.** L'hypothèse 17.5 se sépare en deux. Huit clauses, communes aux deux arguments, ont un correspondant dans l'export, sept avec le même énoncé et une sous forme résiduelle ; elles y sont des conséquences d'une entrée publiée, non des hypothèses. Trois clauses n'ont de rôle que dans l'analyse des chaînes de [Ad], que ni [Ad1] ni l'export ne suivent. Avec E111 (17.2), la comparaison demandée par le trou 13 est faite. Bilan des hypothèses de [Ad] : 17.5 passe à « appariée pour sa partie commune ».
+
+Limites : énoncés lus, aucune preuve ; le type du témoin de `G1` n'est pas relu (la sous-algèbre attendue est `NData.T i`, sous-algèbre de $X_i\to O_i$) ; `GaloisPreconditions.what₂`, `adm` et `nct` non dépliés ; `RelW`, `IsCrysW`, `CuspA`, `IsBCV` non dépliés ; la condition (F2) de [Ad1] (application de type Ribet) n'est pas cherchée ; la table de 17.36 est comparée à la lecture de E28, sans relecture.
+
+~~~sh
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.SumRepresentations.At.provisionFortyOne Formalism.MainNotions.SumRepresentations.At.G1 Formalism.MainNotions.SumRepresentations.At.G4 UpperTheory.GalS.G2a UpperTheory.GalS.G3 UpperTheory.GalS.G3a UpperTheory.GalS.ResidualCharpolyIndependent UpperTheory.GalS.DistinctAbsIrredConstituents --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.GalS.Parts.HeckeGaloisFamilyProperties UpperTheory.GalS.AutomorphicGaloisAdmissible UpperTheory.GalS.ResidualTameEigenvalueCondition UpperTheory.GalS.UnusedSlot55 GlobalTheory.IndefiniteRowSideFullHecke.JumpDictionary.WeightParam --value | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol UpperTheory.GalS.Parts.heckeGaloisFamilyProperties_of_admissible UpperTheory.GalS.Parts.crys_unram_of_lgc
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.SumRepresentations.provisionFirst UpperTheory.GalC.Tie4 UpperTheory.GalC.CutGivesAlt GlobalTheory.CoefDuty.Large GlobalTheory.PtCore.TriplesGood --value | python3 -IB tools/squash.py
+~~~
