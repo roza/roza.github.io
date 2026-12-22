@@ -2774,3 +2774,204 @@ Commande : `python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.Lat
 **3. Lu sans tout refaire.** Le théorème 9.3 ($\beta\simeq Q_{c,\sigma c}$), en cinq étapes.
 
 **4. Restent** pour le trou 22 : le théorème de flot ; l'identité `XMid` et la dualité (passage des jets aux réseaux ; [Ad1], 11.34 à 11.40, où la position impaire est une hypothèse (N2)).
+
+## E118. La marche sur les orbites : la démonstration de l'export est la même, état pour état (réserve de E113 levée)
+
+22 décembre 2026. Trou 18 de [PMC]. E113 démontrait (I1) à la main sans avoir lu la preuve de l'export.
+
+```sh
+python3 -IB tools/query.py export/out_sol deps Formalism.MainNotions.G.LatticeSystems.walk_allBut_bound
+python3 -IB tools/show.py export/out_sol Formalism.G0.WalkSharp --value --max 12000
+P=Formalism.G0.WalkSharpP
+python3 -IB tools/show.py export/out_sol $P.idx $P.accT $P.expo $P.top --value
+python3 -IB tools/show.py export/out_sol $P.accT_step $P.accT_move $P.accT_stop_le $P.accT_le $P.expo_step $P.expo_move $P.card_idx $P.enter_positionAt
+```
+
+**1. La chaîne.** `walk_allBut_bound` applique `G0.Top.walkSharp`, c'est-à-dire l'énoncé abstrait `G0.WalkSharp`, prouvé par `G0.WalkSharpP.main` (poids dominé 45 209). L'énoncé abstrait porte sur un anneau commutatif et un module quelconques, avec quatre exposants : $a_v$ (boule vers base), $b_v$ (base vers dual), $c_v$ (boule vers dual), $c_0$ (étape élémentaire). L'étape élémentaire n'est demandée que pour $|B|=\beta+1$, et la somme y porte sur $v\in B$ (vérifié avec `--explicit`). Conclusion : `AllButLE` avec $\sum_{|B|=\beta+1}m^{\beta+1}g_B$ exceptions et l'exposant $\sum_v(a_v+b_v+(m-1)c_v+mc_0)+\beta S$ ; puis (I2).
+
+**2. Les états.** `idx m B` $=\prod_{u\in B}[0,m)$, de cardinal $m^{|B|}$. `expo` et `accT` distinguent trois cas pour une orbite $u$ : d'indice $<\max B$ et hors de $B$ (finie : exposant $m$, coût $a_u+b_u+(m-1)c_u+mc_0$) ; dans $B$ (en cours : exposant $i_u$, coût $b_u+i_u(c_u+c_0)$) ; sinon (intacte : 0). Ce sont les états $(B,\alpha)$ de E113 et son poids $w$.
+
+**3. Les pas.** `accT_step` : avancer $v\in B$ coûte $c_v+c_0$. `accT_move` : si $i_v+1=m$, $v$ sort de $B$ au coût $a_v+c_0$ et l'orbite $w$ d'indice $\max B+1$ entre au coût $b_w$. `accT_stop_le` : l'arrêt, quand il n'y a plus d'orbite intacte. Les exceptions sont comptées par réunion sur les états (`Finset.card_biUnion_le`).
+
+**4. L'instanciation.** `walk_allBut_bound` prend $\pi=\varpi$, $a=b=t$, $c=2t$, $c_0=2(D+1)$, $S\mapsto2S$ : l'exposant est $2\tau+2\beta S$ en $\varpi$, soit $\tau+\beta S$ en $p$.
+
+**5. Écarts.** L'export compte $c_0$ pour $nm$ pas ; la marche en fait au plus $nm-\beta$. Il garde $c_v$ distinct de $a_v+b_v$. Aucun effet sur les constantes de `walk_clause`.
+
+## E119. La linéarité du noyau en l'indicatrice : [Ad1] 11.19 et 11.20 vérifiées, et retrouvées dans l'export (`modelXi`, `movesCompose`) (réserve de E116 levée)
+
+22 décembre 2026. Trou 23 de [PMC]. Lus : [Ad1], `sec11_lifts.tex`, définition 11.17, propositions 11.18 et 11.20, lemmes 11.16, 11.19 et 11.21 ; `sec7_chain.tex`, lemmes 7.3 (formule du triple), 7.4 (idempotent) et 7.5 (indépendance du chemin), avec leurs démonstrations.
+
+```sh
+python3 -IB tools/query.py export/out_sol refs Formalism.MainNotions.FormalGroupSystem.adm5
+python3 -IB tools/show.py export/out_sol Formalism.L2.G.Pend.XiEx Formalism.L2.G.Pend.IsXi --value --max 9000
+python3 -IB tools/show.py export/out_sol Formalism.L2.G.Pend.condition_iff_additive_maps GlobalTheory.XiGen.xiEx_theta_general
+G=Formalism.MainNotions.GL3Theta
+python3 -IB tools/show.py export/out_sol $G.modelXi $G.movesCompose $G.volP $G.YP $G.EqOff $G.EqOffSplit $G.SplitP --value --max 7000
+python3 -IB tools/show.py export/out_sol Formalism.L2.PairingIndexBounds.Rec.model_at_split_places_holds Formalism.L2.PairingIndexBounds.Rec.split_place_moves_compose
+```
+
+**1. [Ad1], 11.20.** Démonstration vérifiée ligne à ligne et transcrite dans [PMC], B.10 : modèle fini $X\oplus Y$ autour de $\Lambda_0$, application injective $\mathcal S$ des fonctions sur $X$ vers les fonctions thêta, $\theta_i=k_i\mathcal S(\mathbf 1_{X_i})$, puis $I_{\Lambda_i\to\Lambda_l}\mathcal S(\mathbf 1_{X_i})=(\operatorname{vol}Y_i/\operatorname{vol}Y_l)^{1/2}\mathcal S(\mathbf 1_{X_l})$. **Coquille** dans [Ad1] : la relation entre les constantes y est écrite avec l'exposant $-\frac12$ ; c'est $k_i\operatorname{vol}(Y_i)^{1/2}=k_l\operatorname{vol}(Y_l)^{1/2}$. La conclusion énoncée est la bonne.
+
+**2. [Ad1], 11.19.** Indépendance du chemin pour des paires qui varient en une place décomposée. Refaits : le point (i) de la formule du triple, et le calcul en $w$ avec l'idempotent $(1,0)$. Lus sans tout refaire : les points (ii) à (iv), le lemme de l'idempotent adapté à deux réseaux (cas inerte par récurrence sur le rang) et la factorisation selon les premiers.
+
+**3. Dans l'export.** `GL3Theta.modelXi D` est l'énoncé du pas 3, avec $\Xi=k_0\mathcal S$ : $I_{\Lambda_0\to\Lambda}\vartheta=\operatorname{vol}_P(Y_0,Y)^{-1/2}\,\Xi(\mathbf 1_{Y_P(L,L')})$, où `volP` $=[Y:Y_0\cap Y]/[Y_0:Y_0\cap Y]$. `GL3Theta.movesCompose D` est l'indépendance du chemin, pour des paires qui ne diffèrent qu'aux places décomposées (`EqOffSplit` : un multiplicateur dont tous les diviseurs premiers sont décomposés). Tous deux démontrés pour tout $D$ (`model_at_split_places_holds`, `split_place_moves_compose`), sur le chemin (poids dominés 17 028 et 29 977).
+
+**4. Le raccord à `adm5`.** `xiEx_theta_general` (poids 237 381) prend `modelXi` et `movesCompose` en hypothèses et conclut `XiEx` pour la série de la preuve. `XiEx` $=\exists\,\Xi$, `IsXi`, et `IsXi` a le second membre de `adm5` : mêmes $u$, $u'$, `len`, `volE`, `ind`. `condition_iff_additive_maps` et `invariance_iff_additive_maps_exist` : `adm5` $\iff\forall v,j$, `XiEx`.
+
+**5. Limites.** Le fait que $\Theta(\Lambda)$ est une droite est cité (classique). Je n'ai pas comparé `len`, `volE`, `ind` aux objets de [Ad1] au-delà de leur place dans la formule.
+
+## E120. Le vecteur de poids : calcul de moyenne refait, à partir de la clause de moyenne du théorème I (trou 19 réduit)
+
+22 décembre 2026. Trou 19 de [PMC]. E114 laissait ce calcul non relu.
+
+```sh
+A=Formalism.MainNotions.AuxBlock8
+python3 -IB tools/show.py export/out_sol $A.Pf.MeanEx $A.Pf.ZZ $A.WReq $A.WeightVectorExists $A.Pf.weight_condition_of_mean_excess --value --max 4500
+python3 -IB tools/show.py export/out_sol $A.Pf.meanEx_of $A.Pf.ZZ_le $A.Pf.sum_Sig_le $A.Pf.sum_kapv_le $A.Pf.sum_Nv_le $A.Pf.sum_cand_le $A.Pf.sum_box_product_eq_mean
+python3 -IB tools/fiche.py export/out_sol $A.Pf.NumMean
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.MeanKappaBound Formalism.MainNotions.G.meanLoc Formalism.MainNotions.G.kapLoc Formalism.MainNotions.G.kapIIf Formalism.MainNotions.G.box Formalism.MainNotions.G.winA Formalism.MainNotions.G.winB --value
+python3 -IB tools/show.py export/out_sol $A.adm8 Formalism.MainNotions.G.Joints.type_one_hypothesis_of_bounds Formalism.MainNotions.flipOneThree.Conclusion2 Formalism.MainNotions.G.KapIDef --value --max 5000
+```
+
+**1. `weight_condition_of_mean_excess` est une ligne.** `MeanEx` $=$ ($\sigma\ge0$) et ($\exists(a,b)$ dans les boîtes, $Z(a,b)\le\frac14x^{-9}$), où $Z=\sum_p\frac{\log p}p(\mathbf 1_{\sigma_p>\theta}+\sigma_p)$ (`Pf.ZZ`). La déduction de `WReq` est $2\cdot\mathbf 1+4\sigma\le4(\mathbf 1+\sigma)$. Le calcul est dans `meanEx_of`.
+
+**2. Le calcul, en cinq pas** ([PMC], B.4) : moyenne d'une part sur la boîte, égale à la moyenne locale parce que la boîte est un produit (`sum_box_product_eq_mean`) et $\le N_vx^{-12}$ (`MeanKappaBound`) ; somme sur les orbites, $\sum N_v\le n_T$ (`sum_Nv_le`), d'où $\mathbb E[\sigma_p]\le mn_Tx^{-12}$ (`sum_Sig_le`) ; Markov (`ZZ_le`) ; $\sum_{p<X'}\frac{\log p}p\le L(2+L)$, $L=x^{\varepsilon/3}$ (`sum_cand_le`) ; choix d'un couple sous la moyenne.
+
+**3. Les entrées.** `MeanKappaBound` (`Conclusion2`) vient de `adm8` et de `NumMean` (`slopeEstimate_of_lemmaB_slopeLine`) : pour $p\ge p_0$, moyenne locale de $\kappa_{\rm I}\le C_mN_vN_1x^{-A/2}\le N_vx^{-12}$ ; pour $p<p_0$, $\kappa$ est la constante $\min(1,\kappa_{\rm II}N_vr_G^2kx^{-A})$. `adm8` vient du théorème I : `flipOneThree.Conclusion2` fournit $\kappa\ge0$, de moyenne $\le C\,|TT|\,N_1/Y$, pour lequel `LPprime` vaut dès que $t\ge t_{\rm I}$ ; `KapIDef` définit $\kappa_{\rm I}$ comme la borne inférieure des taux admissibles. La borne de moyenne fait donc partie de l'énoncé certifié C23.
+
+**4. `NumMean`.** Sept champs : `kII`, `kI`, `second_level_lt_good_bound`, `Gp`, `winA`, `winB`, `tot`. Le dernier est $(x^\varepsilon+1)\,m\,n_T\,x^{-12}\cdot L(2+L)\le\frac14x^{-9}$. Certifiée pour $x$ grand (`numMean_ev`, à partir de `SizesAt` et de `adm5` avec $\delta=\varepsilon/48$). Non refaite à la main.
+
+**5. Reste** du trou 19 : le choix des colonnes (`ChosenBadp`).
+
+## E121. Le choix des colonnes : `ChosenBadp` déduit en une ligne, et la proposition 5.20 de [Ad1] vérifiée (trou 19 comblé)
+
+22 décembre 2026. Trou 19 de [PMC]. E120 laissait ce point.
+
+```sh
+M=Formalism.MainNotions
+python3 -IB tools/show.py export/out_sol $M.ChBadp_at $M.ChBad_at $M.ChTT_at $M.badTops $M.largeOrderResiduePrimes $M.DesignChoices --value --max 6000
+python3 -IB tools/show.py export/out_sol $M.Lnk.chosenBadp_of_old Formalism.L2.GlobalTheoryTheory.Places.mertens
+python3 -IB tools/show.py export/out_sol $M.G.IsGoodOrbit Formalism.G0.GoodOrbitIntervalTileCondition $M.G.KG $M.G.hG $M.G.goodU $M.G.orbitSmallMultiplicity $M.G.orbitWindowCount --value
+python3 -IB tools/show.py export/out_sol UpperTheory.BernoulliSumsFrobeniusOrbits.topsChoiceH
+```
+
+**1. La déduction.** `chosenBadp_of_old : 0 ≤ Cb → ChosenTT → ChosenBad Cb → ChosenBadp`. `ChBad_at` : $\sum_{p\in\mathcal P}\frac{\log p}p\#\mathrm{badTops}(p)\le4C_bx^{-2}\delta_1n\sum_{p\in\mathcal P}\frac{\log p}p$ ; `ChTT_at` : $\frac12\delta_1n\le n_T\le2\delta_1n$ ; `mertens` : $\sum_{p<y}\frac{\log p}p\le2\log y$. D'où $16C_bx^{-2+\varepsilon/3}n_T\le n_Tx^{-2+\varepsilon}$ pour $x$ grand. $\mathcal P$ = `largeOrderResiduePrimes` : $p<X'$, classe inerte, $h_p$ d'ordre $\ge x^{\varepsilon/4}$. `ChosenBad` et `ChosenTT` sont des clauses de `DesignChoices`.
+
+**2. La source.** [Ad1], proposition 5.20 (choix de l'ensemble des sommets), appariée en E111 à `topsChoiceH`. Démonstration vérifiée : ensemble aléatoire, probabilité $\delta_1$ sur $A_0$ et $\frac34\delta_1$ ailleurs ; taille et parts par Tchebychev ; pour une orbite, conditionnée par $t\in T$, les trois conditions de bonne orbite échouent avec probabilité $\le x^{-2}$, $x^{-3}$, $2x^{-3}$ ; Markov avec le facteur 4. Rédigée dans [PMC], B.4.
+
+**3. La définition de bonne orbite** ([Ad1], 5.19) est celle de l'export terme pour terme : `IsGoodOrbit` = `GoodOrbitIntervalTileCondition` = trois conditions (fenêtres de $L_2$, fenêtres de $G'$, tuiles), avec $K=\lceil8(h+2)/\varepsilon\rceil$, $h=2+8\varepsilon$, $r=K+1$, $u=\lceil1/\delta_1\rceil$, $M_0=\lceil(h+3)\log x\cdot10^{6r+1}\rceil$, $N_1=\lceil\max(6eG'\delta_1,(h+3)\log_2x)\rceil+1$.
+
+**4. Limites.** La démonstration de `topsChoiceH` dans l'export n'est pas lue : la vérification porte sur le texte de [Ad1]. Les inégalités « pour $x$ grand » ne sont pas chiffrées.
+
+## E122. L'exposant sur l'instance : `TupleLatticeValuation` ne porte que sur les places inertes d'ordre pair ; la clause de bornes basses, et son arithmétique refaite (trou 21 comblé)
+
+22 décembre 2026. Trou 21 de [PMC]. E115 laissait l'égalité entre l'exposant de la composition et $\sum_j(g_j+F_j-E_{u,j})+v_{D\Gamma}$.
+
+```sh
+W=Formalism.MainNotions.WeilJacquetShalikaLaw
+python3 -IB tools/show.py export/out_sol $W.TupleLatticeValuation $W.LatticeGrowthAtPlace $W.lowS Formalism.BasicNotions.GIdx Formalism.BasicNotions.HNeZero --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.G.Joints.unit_bound_of_sum_over_primes GlobalTheory.TwU.SiteSys.sysTw_sites GlobalTheory.TwU.SiteAdm --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol GlobalTheory.SecondOrbits.places_off_first_orbits GlobalTheory.T.local_model_bound_place_over_second_embedding GlobalTheory.T.low_term_le_second_real_place_bounds --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol Formalism.BasicNotions.EatI Formalism.BasicNotions.EatX Formalism.BasicNotions.FInert Formalism.MainNotions.OrbitPlaces.errF Formalism.MainNotions.OrbitPlaces.topsOrb Formalism.BasicNotions.lpFeasible --value
+```
+
+**1. Le domaine.** `TupleLatticeValuation` est quantifié sur les places $w$ munies de `GIdx` : $p\ge5$ premier, classe inerte, `HNeZero`, hors du niveau, $p\nmid T$. Et `HNeZero` dit que l'ordre de $h_p$ est **pair** (pas seulement $h_p\ne0$). Les autres lignes du tableau de $F$ et $E$ (E115) ne passent donc pas par cet énoncé.
+
+**2. La chaîne.** `LatticeGrowthAtPlace` (valuation $\ge\sum_jg_j+\mathrm{low}$ sur `G.NP`) vient de `unitBoundAtTwistedPlaces` (`first_in_local_models`), lui-même conclusion de `unit_bound_of_sum_over_primes` à partir d'un système admissible et de bornes basses : des $\mathrm{Fn}(v,j)$ aux places hors de l'image des représentants, avec `LowAt` et $\mathrm{low}\le\sum_j\sum_v\mathrm{Fn}(v,j)-\sum_{l<m}d_\Gamma(l)$. `sysTw_sites` les fournit par trois lemmes : `places_off_first_orbits` (ces places sont les orbites du second plongement : $n'=n_P$, aucun sommet, en bijection avec les représentants) ; `local_model_bound_place_over_second_embedding` ($\mathrm{Fn}=\mathrm{FOrb}-\mathrm{errF}$ si $p\le X''$) ; `low_term_le_second_real_place_bounds` (l'inégalité entre nombres).
+
+**3. L'inégalité, refaite à la main** ([PMC], B.8, lemme des bornes basses). $F_j=F^A_j+F^B_j$ selon le plongement ; $E_{u,j}=v_{D\Gamma}+\max(0,F^A_j)+\sum_t\mathrm{errF}_j(t)$, les quatre termes de `EatI` étant les sommes sur les orbites de ceux de `errF` ($\sum$ `topsOrb` $=\#$ `topsBC`, $\#\mathrm{reps}\cdot n_P=\#$ `kindBC`) ; `EatX` est nul car l'ordre est pair. Les $m$ termes $-v_{D\Gamma}$ et le $+v_{D\Gamma}$ de `lowS` laissent $-(m-1)v_{D\Gamma}\le-\sum_{l<m}d_\Gamma(l)$, par $d_\Gamma(0)=0$ et $d_\Gamma\le v_{D\Gamma}$ (`SiteAdm`).
+
+**4. Limites.** Les énoncés du pas 2 sont lus, non leurs preuves. `OrbitPlaces.Shape` et `CLarge` ne sont pas dépliés. Le rôle de $F-E$ aux autres places (bilan A5) n'est pas repris.
+
+## E123. Le théorème de flot dans le cas utile (orbite sans sommet, longueur paire), par dualité ; le transfert de Cauchy–Binet aux positions paires, d'après [Ad1] (trou 22 réduit)
+
+22 décembre 2026. Trou 22 de [PMC].
+
+```sh
+python3 -IB tools/show.py export/out_sol Formalism.DworkPowerSeriesWeights.LemmaS Formalism.DworkPowerSeriesWeights.IsBiPower --value --max 6000
+python3 -IB tools/show.py export/out_sol --grep 'strongDuality$|lpF_eq_Fnum$|\.kval_orbit$|split_bound_eleven_one$|Ent\.XMid$|WeylComplementInDetCoeffSpan$'
+```
+
+**1. Le théorème de flot, cas sans sommet.** Sous (H) ($\Theta(\varpi X)=\sum p^{-i}h^iU_i$, relation (9.5), E117) et (B) (les monômes de $h$ sont des bipuissances), la valuation d'un jet de degrés $D_s$ par position est $\ge\mathrm{Fnum}(D)-\text{chiffres}$ : la forme duale ([PMC], B.9) donne $\sum_sD_s(\gamma-\sigma_s)$ pour tout σ admissible, et le maximum sur σ est $\mathrm{Fnum}(D)$ par dualité des programmes linéaires. Pour $D=(k-1)w+E$, $0\le E\le4w$ : $\ge\mathrm{Fnum}((k-1)w)-\frac4l\sum w$. Rédigé dans [PMC], B.9.
+
+**2. (B) sur l'export.** `IsBiPower d l n` : $n=l^\alpha e_s+l^\beta e_{s'}$, $s$ pair, $s'$ impair, $\alpha$ ou $\beta$ non nul, $s+\alpha=s'+\beta$ dans $\mathbb Z/d$. `LemmaS` ($d$ pair, $d\ge2$, sous `BHyp`) : tout β est de poids $\ge\frac1{l-1}-1$, et ses monômes hors bipuissances de poids $\ge\frac1{l-1}$. La contrainte duale $l^\alpha\sigma_s+l^\beta\sigma_{s'}\ge1$ suit de $l^i\sigma_s+\sigma_{s+i}\ge1$ ($i$ impair $<d$), dans les deux sens de parcours du cercle.
+
+**3. Le cas est celui de E122.** Aux places `GIdx`, l'ordre est pair et les orbites du second plongement n'ont pas de sommet : c'est exactement le cas démontré. La lecture « seconde sorte = sans sommet », laissée en suspens en B.9, est donc confirmée.
+
+**4. Jets et réseaux, positions paires.** [Ad1], 11.34 (transfert par Cauchy–Binet), 11.35 (arête de type $i_0$ : exposant $\sum_c(\min(h_c,i_0)-|S_c\cap[i_0]|)$) et 11.37 (équivariance) sont vérifiés et rédigés dans [PMC], B.11. Aux positions impaires, [Ad1] pose l'énoncé en hypothèse ((N2), 11.38) ; l'export le démontre (`XMid`, `WeylComplementInDetCoeffSpan`). Seul le mécanisme est donné : inverse transposé, mineurs complémentaires par Jacobi, exposant d'arête de signe opposé.
+
+**5. Limites.** Non suivi : le pont entre l'énoncé local et le noyau de la chaîne (`split_bound_eleven_one`, `kval_orbit`), donc ni la constante $c_6$ ni les termes de chiffres. Non redémontré : le théorème de flot avec sommets ou en longueur impaire (certifié ; il sert au gain, déjà comparé à $g_A$). Non vérifié : les positions impaires du transfert ; `DualBases` ; `inLatC`.
+
+## E124. Le pont entre l'énoncé local de flot et le noyau de la chaîne : trois pas, dont l'arithmétique est refaite (constantes raccordées)
+
+22 décembre 2026. Trou 22 de [PMC]. E123 laissait ce pont non suivi.
+
+```sh
+O=Formalism.MainNotions.OrbitPlaces; P=Formalism.MainNotions.product_zeroth_first_parts
+python3 -IB tools/show.py export/out_sol GlobalTheory.TwU.LowF.kval_orbit GlobalTheory.T.orbitBound_overSecondEmbedding_anyBasePoint GlobalTheory.T.exists_letterCoordinates_series_onePlace_alt --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $O.Cor2 $O.OrbitLetterBoundsAll $O.OrbGe $O.orbLoc $O.OrbitThetaExpansion $P.Loc.AdmB $P.Loc.HidaSetting $P.KvalGe $P.B1 $P.B2 $P.B3 $P.B4 --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/fiche.py export/out_sol $O.Shape $O.CLarge
+python3 -IB tools/show.py export/out_sol Formalism.MainNotions.DIV.Bridge.DworkPowerSeriesWeights.split_bound_eleven_one Formalism.BasicNotions.Ranks.N --value
+python3 -IB tools/query.py export/out_sol deps GlobalTheory.TwU.LowF.kval_orbit
+python3 -IB tools/query.py export/out_sol deps GlobalTheory.TwU.orbitBound_overSecondEmbedding_anyBasePoint_alt
+```
+
+**1. `kval_orbit`.** Hypothèses : `OrbitLetterBoundsAll 11 1`, `Shape`, `CLarge 11 1 K ce`, `OrbOK` ($p\ge5$, $n_P$ pair et $\ge2$), classe inerte, $h_p\ne0$, $p\le X''$, $i<m$ ; noyau `inLetters (thOne B be U)` avec `BeProp` et $U$ entière. Conclusion : `KvalGe` le long de l'orbite de `(true, t)` à $\mathrm{FOrb}_{i+1}-\mathrm{errF}_{i+1}$. Deux dépendances : `exists_letterCoordinates_series_onePlace_alt` et `orbitBound_overSecondEmbedding_anyBasePoint`.
+
+**2. Le développement.** `exists_letterCoordinates_series_onePlace_alt` : pour $p\ge5$, $n'$ pair, il existe `bv` avec `B1` à `B4` tel que le noyau, après la substitution `jetLogG`, soit $U'\cdot\exp(-\sum_{a,b}\mathrm{bv})\circ$ `jetLogG`, $U'$ de norme $\le1$. C'est `OrbitThetaExpansion`, soit la clause `B0` de `Loc.AdmB`.
+
+**3. L'énoncé local.** `OrbitLetterBoundsAll C6 Cd` = pour toute donnée `Loc` avec `AdmB` : `ThmA` et `Cor2` (et `ThmOne` pour `Loc1`). `split_bound_eleven_one` le fournit avec $(11,1)$ à partir de `tieB`, `kernel_from_twist_holds`, `tieFrame`. `Cor2` : sous `HidaSetting a` ($l\le a$, tailles $\le a$, $2\log_la+2\le N_0-1$), $k\ge3$, $w>0$, $0\le E\le4w$, `Dl` $=(k-1)w+E$ hors sommets : `KvalGe` à $\sum_{TT}$ `baseTerm` $+$ `lpF` $((k-1)w)-C_6\sum w/l-\gamma\sum_{TT}W_c-C_d\,d\,N_0N_1(\log_la+1)$.
+
+**4. L'arithmétique, refaite** ([PMC], B.9, lemme du pont). `orbLoc` : $l=p$, $d=n_P$, $N_0=N_i$, $N_1=N_{i+1}$, `TT` = positions de l'orbite qui sont des sommets, vide ici. Avec le paramètre $a^2$ : `Shape.xa`, `sizeA`, `rankA` ($N_i=k+i(t+1)$), `wpos`, `low` donnent les hypothèses ; `CLarge` ($C_6\le c_6$, $3C_d\le1+\mathrm{dl}_1$) et $N_iN_{i+1}\le N_m^2$ donnent $\frac{11}p\sum w+d\,N_iN_{i+1}(2\log_pa+1)\le\mathrm{errF}$. `KvalGe` porte sur les coefficients, en variables de cadre, des jets contre les produits de mineurs (`Gxz`, `ColChoice`).
+
+**5. Raccord.** La proposition du flot de [PMC] (E123) redonne `Cor2` sans sommet avec 4 au lieu de 11 et le même terme de chiffres.
+
+**6. Limites.** Non lus : la preuve du développement (pas 2 ; sa source est (9.5), E117) ; la traduction de `KvalGe` en `LowAt` (`local_model_bound_place_over_second_embedding`). Le paramètre $a^2$ est mon choix pour la démonstration à la main ; je n'ai pas lu celui du terme de preuve.
+
+## E125. Le transfert des jets aux positions impaires : l'identité `odd_block`, redémontrée ; les exposants d'arête de l'export sont ceux de (N2)
+
+22 décembre 2026. Trou 22 de [PMC]. [Ad1] pose ce cas en hypothèse (11.38).
+
+```sh
+E=Formalism.L2.PairingIndexBounds.Ent; Q=Formalism.L2.G.Pend; S=Formalism.MainNotions.FormalGroupSystem.Sys
+python3 -IB tools/show.py export/out_sol $E.XMid $E.WeylComplementInDetCoeffSpan --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $E.HgX $E.hvO $E.hvE $E.nuT $E.szT $E.DgX $E.numericalIdentityScalar $S.PI $S.colFac $S.colExp --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $Q.polDel $Q.subD $Q.numD $Q.denD $Q.ySub $Q.YtMat $Q.dyMat $Q.yMat $Q.dMat $Q.shiftI $Q.xd $Q.catM $Q.hvOdd "$Q.hvOdd'" $Q.exY $Q.exT $Q.cMu $Q.szMu --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $Q.odd_block $Q.polDel_hv --max 900000 | python3 -IB tools/squash.py
+```
+
+**1. Les exposants.** `colExp` : en position impaire $\#(I_c\cap[i_0])$, en position paire $\min(h_c,i_0)-\#(I_c\cap[i_0])$. Ce sont (N2)(a) et le théorème 11.35 de [Ad1]. `PI` $=\prod p^{\mathrm{colExp}}\cdot$ `colFac`, et `colFac` $=\det\big(\sum_ax_{a,i}D_{a,I(i')}\big)$, le même aux deux parités.
+
+**2. Le modèle impair.** `HgX` impair = `hvO` $=\prod_k\det$ `catM` $(h_k,y,x)$, où `catM l A x` a pour colonnes les $n-l$ premières de $A$ puis $l$ colonnes de $x$. Poids du but `nuT` $=c-\mu\circ$ `rev`, tailles `szT` $=N_{j+1}-h_k$ : le dual est réalisé comme représentation polynomiale de poids complémentaire, sans inverse. `WeylComplementInDetCoeffSpan` : le réseau de Weyl de ce poids est dans l'espace des coefficients de `hvO`.
+
+**3. Le transfert.** `polDel` $=$ `divD` $\circ(\cdot\,$ `numD` $)\circ$ `subD`. En position impaire `ySub` $=\mathrm{adj}($ `YtMat` $)$, `YtMat` $=\mathrm{adj}(Y)_{\text{shiftI},\cdot}\,D^{\mathsf T}$, `shiftI` $(t)=(N_{j+1}-N_j)+t$ ; exposants `exY` $=c-|\mu|$, `exT` $=c-nc+|\mu|$. `odd_block` : $\prod_k\det[\mathrm{adj}(A)\mid x]_{h_k}\cdot\det(Y)^{\rm exY}\det(A)^{\rm exT}=\prod_k\det[Y\mid D^{\mathsf T}x]_{h_k}$ (écrit avec parties positives et négatives). `polDel_hv` en déduit l'image du générateur.
+
+**4. Redémontré** ([PMC], B.11) : l'identité par colonne, en multipliant à gauche par $A$ puis par $\mathrm{adj}(Y)$ ; le développement de Laplace qui fait apparaître `colFac` et les mineurs complémentaires ; l'exposant d'arête ; la proposition du cadre partagé pour `hvO` (monôme antidiagonal).
+
+**5. Le scalaire** (`numericalIdentityScalar`) : impair $\det(g)^{-c}\det(g'\,\mathrm{Dg})^{c}$ ; pair $\det(g)^{e}\,p^{-\sum_k\min(h_k,i_0)}$. C'est (N2)(b) et la normalisation de 11.35. Lu, non redémontré : le changement de cadre aux positions impaires.
+
+## E126. La dualité entre réseau de Weyl et réseau des bidéterminants : démonstration en cinq pas, d'après l'export ; `inLatC` est bâti sur le réseau de Weyl (trou 22 comblé)
+
+22 décembre 2026. Trou 22 de [PMC]. B.11 laissait `DualBases` non rédigée et `inLatC` non déplié.
+
+```sh
+E=Formalism.L2.PairingIndexBounds.Ent; T=Formalism.L2.G.Model.TS; W=Formalism.GradedWeylDivisibility
+python3 -IB tools/show.py export/out_sol $E.DualBases $E.tgt_abs $E.Reorder $E.FockProd $E.XBrS $E.XBrT --value --max 900000 | python3 -IB tools/squash.py
+python3 -IB tools/show.py export/out_sol $W.weyl $W.dualWeyl $W.hw $W.bideterminant $W.rowAct Formalism.MainNotions.G.deltaL Formalism.MainNotions.G.Places.HtupW Formalism.MainNotions.FormalGroupSystem.Pend.inLatC --value
+python3 -IB tools/show.py export/out_sol $T.DualWeylIn $T.NondegK $T.FockRWordAdj $T.FockPairingHighestWeight $T.HWNorm $T.LowerTriK $W.WeylLeDual $W.CoeffWord --value
+python3 -IB tools/query.py export/out_sol deps $E.dual_bases_holds
+python3 -IB tools/query.py export/out_sol deps $T.dual_weyl_inclusion
+python3 -IB tools/query.py export/out_sol deps $E.tgt_bidet
+```
+
+**1. Les deux réseaux.** `weyl` : engendré par les mots en puissances divisées appliqués à `hw`. `dualWeyl` : polynômes de poids ν pour les colonnes, invariants par les additions de colonnes (`colAddGen`). `deltaL R K k ν g` : image réciproque du réseau de Weyl par `rowAct g`, soit le réseau de Weyl dans le cadre $g$.
+
+**2. `DualBases`** (sur un anneau principal) : il existe $e_i\in W_O$, $e'_i\in S_O$, $\langle e_i,e'_k\rangle=\delta_{ik}\langle\mathrm{hw},\mathrm{hw}\rangle$, et $S_K\subseteq\mathrm{Vect}(e)$. `dual_bases_holds` prend une base de $W_O$ (`weylK_fg`), sa base duale (`nondegK`, `sw_weyl_eq`), et conclut par `DualWeylIn` : si $Q\in S_K$ et $\langle W_O,Q\rangle\subseteq N\cdot O$, alors $Q\in S_O$.
+
+**3. `DualWeylIn`** vient de cinq énoncés (`dualWeylIn_of`) : `FockRWordAdj` (adjonction avec le mot transposé), `FockPairingHighestWeight` ($\langle\mathrm{hw},F\rangle=F(\mathrm{id})\cdot N$ pour $F\in S_K$), `HWNorm` ($N$ entier $>0$), `CoeffWord` (pour $F$ de poids ν en colonnes et $e$ triangulaire inférieur de sommes de colonnes ν : le coefficient de $e$ dans $F$ est la valeur en l'identité de `applyWord (wordOf e) F`), `LowerTriK` ($Q\in S_K$ est déterminé par ses coefficients triangulaires inférieurs, et entier s'ils le sont). Démonstration rédigée dans [PMC], B.11, sur ce plan.
+
+**4. L'usage** (`tgt_bidet`, par `tgt_abs`) : $y$ dans le produit des $S_K$, d'accouplements dans $M\cdot\prod N$ avec tous les bidéterminants en cadre $h$, est dans $M$ fois le produit des `deltaL`. Dépend de `standardMonomialSpanDomain` ($S_O$ engendré par les bidéterminants ; 2 298 déclarations en propre), de `Reorder` et de `FockProd`.
+
+**5. `inLatC`** : groupe engendré par les $a\cdot z$, `geC a g`, $z\in$ `HtupW` $(L)$. `XBrS` : `HtupW` $(L)$ est contenu dans tout sous-module qui contient les $s\cdot\prod_bF_b$, $F_b\in$ `deltaL` ; `XBrT` : ces produits sont dans `HtupW` $(L)$. Le réseau du but est donc de type Weyl, comme celui de la source.
+
+**6. Limites.** Cités sans démonstration : le théorème de la base standard ; `Reorder`. Les preuves des cinq énoncés du point 3 ne sont pas lues : la démonstration de [PMC] est la mienne, sur leur plan.
