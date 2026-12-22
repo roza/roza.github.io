@@ -247,7 +247,7 @@ Riemann généralisée — une exposition en cinq questions</title>
 de Riemann généralisée — une exposition en cinq questions</h1>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
 <p class="author">Refonte narrative et relecture : ChatGPT (OpenAI)</p>
-<p class="date">Version 5.25, 22 décembre 2026</p>
+<p class="date">Version 5.26, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -3932,11 +3932,20 @@ l’intégralité du noyau y est un théorème sur la série standard ; le
 passage des jets aux réseaux et l’extrémité cible viennent de
 l’admissibilité d’un « système local », sous treize conditions, dont la
 démonstration pour la chaîne réelle occupe près de deux millions de
-lignes que nous n’avons pas lues. Ce paragraphe est donc une
-démonstration lisible à partir d’énoncés que Lean a vérifiés, dont
-certains n’ont pas de preuve lisible. Deux réserves. Adriazola signale
-lui-même trois écarts avec la source : les inclusions des extrémités,
-l’écart entre nœuds, qui doit vérifier <span
+lignes que nous n’avons pas lues. Trois pièces de cette démonstration
+ont depuis une version lisible dans [PMC] (B.9 à B.11), tirée de
+l’export et du manuscrit long d’Adriazola [Ad1] : le passage des jets
+aux réseaux, qui vaut pour toute série et relève de l’algèbre des
+représentations polynomiales de <span
+class="math inline">\(\mathrm{GL}_n\)</span> (ses pièces principales y
+sont redémontrées, un théorème classique, celui de la base standard, y
+est cité) ; le transport de Hecke, à partir d’un comptage ; et le terme
+de flot des colonnes hautes, dans le seul cas que la preuve consomme.
+Les autres conditions restent des énoncés certifiés sans preuve lisible.
+Ce paragraphe est donc une démonstration lisible à partir d’énoncés que
+Lean a vérifiés, dont certains n’ont pas de preuve lisible. Deux
+réserves. Adriazola signale lui-même trois écarts avec la source : les
+inclusions des extrémités, l’écart entre nœuds, qui doit vérifier <span
 class="math inline">\(c_h\ge755\)</span>, et le décalage, qu’il fixe
 alors que la preuve formelle borne tous les décalages de la famille. Et
 sa borne d’indice est un peu plus fine que celle que Lean démontre : sa
@@ -4873,7 +4882,9 @@ la preuve formelle, ces torsions sont bien des caractères d’ordre fini
 de <span class="math inline">\(E\)</span>, triviaux sur le sous-corps
 réel et modérément ramifiés. La démonstration n’utilise que des faits de
 base (covolume par une base, formule du produit, dualité, défaut
-d’autodualité) et laisse un seul point admis, sur le réseau de base.</p>
+d’autodualité) et laissait un seul point admis, sur le réseau de base ;
+ce point est un énoncé certifié, sous forme d’inégalité ([PMC],
+B.15).</p>
 <p><strong>Un modèle exact de la normalisation.</strong> Soit <span
 class="math inline">\(L\)</span> une droite hermitienne sur <span
 class="math inline">\(\mathbb Z\)</span>, engendrée par <span
@@ -6696,8 +6707,8 @@ restrictions que chaque ligne précise.</p>
 épaisses, colonnes, maillage (§§ 3.4, 6.4)</td>
 <td><strong>complète pour ζ</strong> [Ad, §§ 4–6], modulo deux théorèmes
 de sélection de premiers et une estimation à grande hauteur cités de son
-manuscrit ; le cas d’un caractère général (profil 4 : 3) est rédigé dans
-[PMC], partie A</td>
+manuscrit long, public depuis le 20 décembre ([Ad1]) ; le cas d’un
+caractère général (profil 4 : 3) est rédigé dans [PMC], partie A</td>
 <td>rien, hors les trois énoncés cités</td>
 </tr>
 <tr>
@@ -6710,15 +6721,20 @@ Nelson</td>
 <tr>
 <td>Gains aux premiers inertes (§§ 3.5, 4.3)</td>
 <td><strong>lisible à partir d’énoncés certifiés</strong> : théorèmes
-9.1, 10.5, 12.4 retrouvés dans l’export ; hypothèses 8.3, 10.3, 12.3
-appariées, 10.1 et 11.3 appariées au niveau de la structure seulement ;
-l’inégalité par orbite servie de la ligne (A1) reconstruite ([N1])</td>
-<td>une preuve lisible de l’intégralité du noyau, de l’admissibilité du
-système local (2 M de lignes) et du rang le long des arêtes de Hecke ;
-l’extrémité source de la chaîne. Pour la réécriture, l’organisation est
-lue sur les énoncés (§ 4.5) : gain atteint sur un sous-réseau de
-colongueur bornée, encaissé par un rationnel ; restent les preuves de la
-divisibilité des dérivées thêta et des opérateurs de Hecke</td>
+9.1, 10.5, 12.4 retrouvés dans l’export ; hypothèses 8.3, 10.1, 10.3,
+12.3 appariées, 11.3 au niveau de la structure seulement ; l’inégalité
+par orbite servie de la ligne (A1) reconstruite ([N1]). Déduits
+d’énoncés certifiés dans [PMC] (B.1, B.4 à B.11) : la ligne (A1), la
+borne d’indice, le terme de flot dans le cas utilisé, le transport de
+Hecke, le passage des jets aux réseaux</td>
+<td>une preuve lisible de l’intégralité du noyau, du théorème de rang le
+long des arêtes de Hecke (dont une borne de moyenne) et du reste de
+l’admissibilité du système local (2 M de lignes), dont [PMC] ne reprend
+que trois pièces ; le théorème de flot dans le cas général ; l’extrémité
+source de la chaîne. Pour la réécriture, l’organisation est lue sur les
+énoncés (§ 4.5) : gain atteint sur un sous-réseau de colongueur bornée,
+encaissé par un rationnel ; restent les preuves de la divisibilité des
+dérivées thêta et des opérateurs de Hecke</td>
 </tr>
 <tr>
 <td>Pentes et quasi-orthogonalité (§ 5.4)</td>
@@ -6736,7 +6752,8 @@ certifié</td>
 <td><strong>lisible à partir d’énoncés certifiés</strong> : compensation
 du terme principal, Ω comme aire, formule de masse (certifiée sans
 condition en 2), premier auxiliaire, pente du réseau de base, correction
-finie ; étape des pages (§ 5.5)</td>
+finie ; étape des pages (§ 5.5). Le premier auxiliaire et la pente du
+réseau de base sont déduits d’énoncés certifiés dans [PMC] (B.13)</td>
 <td>la pente de la cible est démontrée comme une identité à partir de
 ses entrées (§ 5.4) ; restent une preuve lisible de ces entrées
 (covolumes des modules, indices aux places tordues), de la hauteur des
@@ -6746,8 +6763,13 @@ noyaux, non confrontées en propre</td>
 <tr>
 <td>Corrections aux places finies</td>
 <td><strong>complète</strong> une fois les définitions admises [Ad, §
-16], sauf un terme d’orbite non énoncé</td>
-<td>le lien entre ces exposants et les réseaux réels</td>
+16], sauf un terme d’orbite non énoncé ; dans l’export, ce terme est le
+terme de flot, et les corrections sont données par des formules
+explicites ([PMC], B.8)</td>
+<td>le lien entre ces exposants et les réseaux réels : il est fait dans
+[PMC] (B.8) aux seules places où la divisibilité de la chaîne est
+réclamée, des places inertes ; ailleurs les corrections n’entrent que
+dans le bilan global</td>
 </tr>
 <tr>
 <td>Ш et places tordues (§ 7)</td>
@@ -6790,16 +6812,15 @@ quarantaine de pages : c’est la partie I de [Ad] et les §§ 1 et 6 de ce
 texte. Le <strong>mécanisme</strong> a une preuve lisible
 conditionnelle, d’une cinquantaine de pages, qui tient en vingt-deux
 hypothèses ; mais elle cite 86 fois un manuscrit antérieur de 297 pages,
-non publié, et dix-huit de ses hypothèses sont à ce jour confrontées à
-la preuve formelle. Sept sont appariées, cinq le sont au niveau de la
-structure seulement, quatre en partie ou par leur seule conséquence,
-deux ont des candidates non comparées, et quatre énoncés de budget et
-d’existence restent à confronter. Pour chacune des seize hypothèses
-comparées jusqu’ici, nous avons identifié un énoncé ou une construction
-correspondante dans la preuve formelle, bien que certaines de ces
-correspondances restent partielles ou structurelles ; pour les deux
-autres, les candidates restent à comparer (détail en annexe F). La
-<strong>fabrication</strong>, c’est-à-dire la démonstration des
+qui n’est public que depuis le 20 décembre ([Ad1]), et dix-huit de ses
+hypothèses sont à ce jour confrontées à la preuve formelle. Neuf sont
+appariées, quatre le sont au niveau de la structure seulement, trois en
+partie, deux par leur seule conséquence, et quatre énoncés de budget et
+d’existence restent à confronter. Pour chacune des dix-huit hypothèses
+comparées, nous avons identifié un énoncé ou une construction
+correspondante dans la preuve formelle, bien que la moitié de ces
+correspondances restent partielles ou structurelles (détail en annexe
+F). La <strong>fabrication</strong>, c’est-à-dire la démonstration des
 vingt-deux hypothèses pour une même famille d’objets, n’a, pour
 l’archive d’origine et dans ce que nous avons lu, aucune version lisible
 ; pour la preuve raccourcie, [VL] et [BL] disent en fournir une, ce que
@@ -6817,12 +6838,14 @@ qu’elle est vraie sans lire le code, et puisse se demander pourquoi.
 Trois chantiers y mènent : apparier les vingt-deux hypothèses (article,
 § 9.5) ; rédiger le cas d’un caractère général, que [Ad] ne traite pas
 (c’est fait dans [PMC], voir ci-dessous) ; et remplacer les renvois au
-manuscrit non publié par des démonstrations ou par des déclarations.
-L’estimation du 21 novembre, « une preuve humaine d’une centaine de
-pages », valait pour cet objectif intermédiaire, non pour la preuve
+manuscrit long, alors non publié, par des démonstrations ou par des
+déclarations (il est public depuis le 20 décembre ; les cinq renvois que
+[PMC] relevait y sont lus et retrouvés dans l’export, quatre terme pour
+terme). L’estimation du 21 novembre, « une preuve humaine d’une centaine
+de pages », valait pour cet objectif intermédiaire, non pour la preuve
 complète.</p>
 <p><strong>Où en est cet objectif.</strong> Le document compagnon [PMC]
-(version 0.45) en est une première réalisation. Sa partie A démontre le
+(version 0.46) en est une première réalisation. Sa partie A démontre le
 théorème, pour un caractère général, à partir de seize énoncés
 certifiés. Sa partie B reprend ces énoncés un par un, avec une section
 par ligne du bilan : la somme de premiers contre le gain, avec le cas
@@ -6833,14 +6856,15 @@ que le gain n’est réalisé que dans la clause d’intégralité : les lignes
 (A1) et (A2) n’en utilisent que la formule. Les vingt-sept points que sa
 partie B laissait ouverts sont maintenant rédigés : le théorème de flot,
 dans le cas que la preuve utilise, et les hypothèses de rareté y sont
-démontrés. Restent admis, entre autres, une borne de moyenne dont dépend
-le choix des poids, un théorème classique sur les représentations
-polynomiales de <span class="math inline">\(\mathrm{GL}_n\)</span> (la
-base standard), les entrées de l’inégalité des diviseurs pour la chaîne,
-et toute la fabrication. Depuis, deux expositions longues de la preuve
-raccourcie sont parues, [VL] adossée à Lean et [BL] qui se veut autonome
-; aucune ne fait le pont avec l’archive d’origine, ce que tente
-[Co].</p>
+démontrés. « Rédigé » ne veut pas dire démontré de bout en bout : chaque
+section nomme les énoncés certifiés qu’elle admet. Restent admis, entre
+autres, une borne de moyenne dont dépend le choix des poids, un théorème
+classique sur les représentations polynomiales de <span
+class="math inline">\(\mathrm{GL}_n\)</span> (la base standard), les
+entrées de l’inégalité des diviseurs pour la chaîne, et toute la
+fabrication. Depuis, deux expositions longues de la preuve raccourcie
+sont parues, [VL] adossée à Lean et [BL] qui se veut autonome ; aucune
+ne fait le pont avec l’archive d’origine, ce que tente [Co].</p>
 <h2 id="ce-quon-ne-comprend-pas-encore">Ce qu’on ne comprend pas
 encore</h2>
 <p><strong>Sur le mécanisme</strong> (§§ 2 à 6) :</p>
@@ -6853,11 +6877,14 @@ la comparaison terme à terme laisse un reste logarithmique (§§ 3.5 et
 pour l’essentiel (§ 4.3), et l’inégalité qui compare la somme de
 premiers au gain a une reconstruction locale sur les orbites servies, en
 plus du cas non servi traité par Rubinstein (§ 4.3, [N1]) ; la ligne
-(A1) entière n’est pas redémontrée. Il manque la réalisation : la
-construction des familles occupe 36 % du volume et n’a pas été lue en
-détail. Sur l’export, la source des gains est localisée dans un paquet
-local de résultats de modèle, de platitude et de projecteurs extrémaux
-(article, § 5.5).</li>
+(A1) entière est depuis déduite d’énoncés certifiés dans [PMC] (B.4 à
+B.6), décompte final et hypothèses de rareté compris, où il reste admis
+une borne de moyenne, tirée du théorème de rang, et des inégalités
+numériques non refaites. Il manque la réalisation : la construction des
+familles occupe 36 % du volume et n’a pas été lue en détail. Sur
+l’export, la source des gains est localisée dans un paquet local de
+résultats de modèle, de platitude et de projecteurs extrémaux (article,
+§ 5.5).</li>
 <li><strong>Pourquoi la perte par relèvement est linéaire.</strong> Sur
 l’export, c’est un budget imposé, <span
 class="math inline">\(B_0\le2\,n\,m\,b\,x^\varepsilon\)</span>, dans
@@ -8022,7 +8049,10 @@ maillage de pas <span class="math inline">\(x^{3/4}\)</span> (§§ 3.4 et
 chaîne</td>
 <td>démontrés par [Ad] sous des hypothèses appariées depuis à l’export,
 sauf les extrémités de la chaîne (§§ 3.5 et 4.3 ; carnet, E23 à E25 et
-E33)</td>
+E33) ; dans [PMC] (B.9 à B.11 ; carnet, E116 à E126), le transport de
+Hecke et le passage des jets aux réseaux sont redémontrés pour
+l’essentiel, ainsi que le terme de flot des colonnes hautes dans le cas
+utilisé</td>
 </tr>
 <tr>
 <td>Compensation du terme principal</td>
@@ -8068,12 +8098,29 @@ intermédiaires, coefficients exacts compris (§ 6.2, E19)</td>
 <td>Somme de premiers contre gain sur les orbites servies</td>
 <td>reconstruction locale : lemme du coude démontré ; l’inégalité par
 orbite en découle sous une condition sur les données et deux faits de
-l’archive (§ 4.3, [N1])</td>
+l’archive (§ 4.3, [N1]) ; ligne (A1) entière déduite d’énoncés certifiés
+dans [PMC] (B.4 à B.6 ; carnet, E114, E120, E121), modulo une borne de
+moyenne et des inégalités numériques</td>
 </tr>
 <tr>
 <td>Pente de la cible</td>
-<td>inégalité des diviseurs démontrée comme une identité, à un point
-près (§ 5.4, [PMC] B.15) ; ses entrées pour la chaîne non lues</td>
+<td>inégalité des diviseurs démontrée à partir de faits de base
+certifiés, sans point admis (§ 5.4, [PMC] B.15) ; ses entrées pour la
+chaîne transcrites, non démontrées (covolumes des modules, indices aux
+places tordues)</td>
+</tr>
+<tr>
+<td>Borne d’indice</td>
+<td>démontrée par une marche sur les orbites, à partir d’un énoncé
+certifié ; c’est la marche de l’export ([PMC], B.1 ; carnet, E113,
+E118)</td>
+</tr>
+<tr>
+<td>Premier auxiliaire et pente du réseau de base</td>
+<td>déduits d’énoncés certifiés : premier dans un intervalle court,
+démontré dans l’export ; minoration de la pente, et majoration de la
+pente maximale par un repère court du dual ([PMC], B.13 ; carnet, E107 à
+E110)</td>
 </tr>
 <tr>
 <td>Correspondance entre le bilan en pentes et les théorèmes A, B,
@@ -8106,30 +8153,36 @@ non-annulation. Pour en faire une démonstration autonome sur le papier,
 il reste notamment à construire les familles qui réalisent ensemble les
 hypothèses de pentes et de caractères.</p>
 <p><strong>Détail de la confrontation aux hypothèses
-d’Adriazola.</strong> Sept sont appariées : l’intégralité du noyau
-(8.3), le transport de Hecke (10.3), la non-dégénérescence de Hecke
-(12.3), la factorisation par les périodes de Bessel (14.2), les bornes
-de Gram (14.5), la formule de masse (15.3) et la borne du défaut aux
-deux premiers de niveau (17.3). Cinq le sont au niveau de la structure
+d’Adriazola.</strong> Neuf sont appariées. Huit d’abord : l’intégralité
+du noyau (8.3), le passage des jets aux réseaux (10.1, identifiée à la
+condition <code>adm7</code> de l’export, lue en entier : [PMC], B.11),
+le transport de Hecke (10.3), la non-dégénérescence de Hecke (12.3), la
+factorisation par les périodes de Bessel (14.2), les bornes de Gram
+(14.5), la formule de masse (15.3) et la borne du défaut aux deux
+premiers de niveau (17.3). Quatre le sont au niveau de la structure
 seulement, avec un producteur identifié ou localisé, ce qui ne certifie
-pas leur énoncé exact : 10.1, 11.3, 13.1, et le cadre des réseaux de
-Hecke avec l’entrée du discriminant dans la pente de la cible (17.16,
-17.18). Deux le sont en partie : les extrémités de la chaîne (10.6) et
+pas leur énoncé exact : 11.3, dont trois des conditions correspondantes
+sont lues, et redémontrées pour l’essentiel, dans [PMC] (B.10, B.11),
+13.1, et le cadre des réseaux de Hecke avec l’entrée du discriminant
+dans la pente de la cible (17.16, 17.18). Deux le sont en partie : les
+extrémités de la chaîne (10.6), dont les deux inclusions sont deux
+clauses d’un énoncé de comparaison de l’export, lu ([PMC], B.8), et
 l’entrée de Ш dans le budget (17.9). Deux ne le sont que par leur
-conséquence : les normes des noyaux (15.1) et le réseau de base (15.5).
-Deux, dont les candidates n’étaient pas comparées, le sont désormais
-([PMC], § 5 et § 6 ; carnet, E111 et E112) : 17.2 est appariée ; 17.5
-l’est pour les clauses communes aux deux arguments, et trois clauses
-propres à son analyse des chaînes de caractères n’ont pas de
+conséquence : les normes des noyaux (15.1) et le réseau de base (15.5),
+dont la pente est déduite d’énoncés certifiés ([PMC], B.13). Deux, dont
+les candidates n’étaient pas comparées, le sont désormais ([PMC], § 5 et
+§ 6 ; carnet, E111 et E112) : 17.2 est appariée, ce qui fait la neuvième
+; 17.5 l’est pour les clauses communes aux deux arguments, et trois
+clauses propres à son analyse des chaînes de caractères n’ont pas de
 correspondant trouvé. Restent quatre énoncés de budget et d’existence
 (6.1, 12.6, 13.5, 18.3). Pour chacune des dix-huit hypothèses comparées,
 un énoncé ou une construction correspondante est donc identifié dans
-l’export, de façon partielle ou structurelle pour dix d’entre elles (les
-neuf qui précèdent et 17.5). Onze de ses théorèmes y ont un analogue
-démontré (3.1, 9.1, 10.4, 10.5, 12.4, 13.4, 15.4, 15.6, 16.5, 17.10,
-17.17). En deux endroits, il affirme plus que ce que Lean démontre (le
-reste de 13.4, la borne d’indice de 12.4) : l’appariement ne certifie
-pas ces raffinements.</p>
+l’export, de façon partielle ou structurelle pour neuf d’entre elles
+(les huit qui précèdent et 17.5). Onze de ses théorèmes y ont un
+analogue démontré (3.1, 9.1, 10.4, 10.5, 12.4, 13.4, 15.4, 15.6, 16.5,
+17.10, 17.17). En deux endroits, il affirme plus que ce que Lean
+démontre (le reste de 13.4, la borne d’indice de 12.4) : l’appariement
+ne certifie pas ces raffinements.</p>
 <h2 id="références">Références</h2>
 <p><strong>La preuve et sa vérification</strong></p>
 <ul>
@@ -8199,8 +8252,12 @@ Restreint à ζ. La partie I (réduction de RH à une borne arithmétique)
 est démontrée ; la partie II est un théorème conditionnel, sous
 vingt-deux hypothèses (« landmines ») traduites de la preuve formelle ou
 d’un manuscrit antérieur de l’auteur, qu’il dit ne pas avoir appariées
-aux déclarations Lean (seize le sont à ce jour, à des degrés divers :
+aux déclarations Lean (dix-huit le sont à ce jour, à des degrés divers :
 annexe F), et elle cite des notes de travail non relues.</li>
+<li>[Ad1] J. Adriazola, <em>The Alpöge Proof of the Riemann
+Hypothesis</em>, manuscrit long, dossier <code>manuscript/</code> du
+même dépôt, état du 20/12/2026. C’est le manuscrit antérieur que [Ad]
+cite ; il n’est public que depuis cette date.</li>
 <li>[VL] V. Liu, <em>The Rhythm of Primes</em>, version 1.0.0, 497 p.,
 27/11/2026 : exposition de [Se] énoncé par énoncé, avec table d’ancres
 vers les déclarations Lean : <a
@@ -8236,7 +8293,7 @@ class="uri">https://mlerma54.github.io/papers/ai_assisted/RH_Proof_for_Dummies.p
 <p><strong>Documents compagnons</strong> (même dépôt)</p>
 <ul>
 <li>[PMC] <a href="preuve-modulo-certifies.html"><em>Preuve modulo des
-énoncés certifiés</em></a>, version 0.45.</li>
+énoncés certifiés</em></a>, version 0.46.</li>
 <li>[N1] <a href="note-A1-orbites-servies.html"><em>La somme de premiers
 contre le gain, sur les orbites servies</em></a>, version 0.5 (<a
 href="note-A1-served-orbits.html">version anglaise</a>).</li>
@@ -8277,6 +8334,18 @@ representations</em>, Cambridge Journal of Mathematics 11 (2023),
 </ul>
 <h2 id="historique-des-versions">Historique des versions</h2>
 <ul>
+<li><strong>5.26</strong> (22/12/2026, révision de travail) : mise à
+niveau du bilan d’après [PMC] 0.45 (carnet, E107 à E126).
+<em>Corrections</em> : le manuscrit long d’Adriazola est public ([Ad1],
+référence ajoutée) ; l’hypothèse 10.1 passe parmi les appariées, et les
+décomptes de la partie II et de l’annexe F sont refaits (neuf appariées,
+quatre au niveau de la structure, trois en partie, deux par leur
+conséquence) ; l’inégalité des diviseurs n’a plus de point admis (§ 5.4,
+annexe F). <em>Ajouts</em> : au § 4.3, au tableau par étage, à « Ce
+qu’on ne comprend pas encore » et à l’annexe F, ce que [PMC] déduit
+désormais d’énoncés certifiés (ligne (A1), borne d’indice, terme de flot
+dans le cas utilisé, transport de Hecke, passage des jets aux réseaux,
+premier auxiliaire et réseau de base), et ce qui y reste admis.</li>
 <li><strong>5.25</strong> (22/12/2026, révision de travail) :
 <em>correction</em> au paragraphe « Où en est cet objectif » : le
 théorème de flot, dans le cas utilisé, et les hypothèses de rareté ne

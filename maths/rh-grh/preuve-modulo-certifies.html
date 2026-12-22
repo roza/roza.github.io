@@ -242,7 +242,7 @@ partir d'énoncés certifiés</title>
 lisible à partir d’énoncés certifiés</h1>
 <p class="subtitle">Document de travail</p>
 <p class="author">Gérard Rozsavolgyi, avec Claude (Anthropic)</p>
-<p class="date">Version 0.45, 22 décembre 2026</p>
+<p class="date">Version 0.46, 22 décembre 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -435,6 +435,19 @@ déductions numérotées D9 à D23, onze sont marquées ● et quatre ◐, la
 plupart modulo des énoncés admis nommés dans leur section ; la pente de
 la cible reste admise. Sur vingt-sept trous numérotés, six sont comblés.
 Le tableau B.16 donne le détail, le § 5 la liste des trous.</p>
+<p><strong>État (version 0.46).</strong> Frontière 1 : démontrée en
+entier (partie A) ; les trois réserves de conformité de A.7 sont levées.
+Frontière 2 : sur les quinze déductions D9 à D23, treize sont marquées ●
+et deux ◐ (D20, pour les hauteurs et les covolumes ; D23, non rédigée),
+toujours modulo des énoncés admis nommés dans leur section ; la pente de
+la cible est démontrée (B.15). Les vingt-sept trous sont comblés, au
+sens où chacun est rédigé ou ramené à des énoncés certifiés nommés. Des
+quatre critères d’achèvement, le quatrième est donc rempli ; le
+troisième l’est pour les renvois de [Ad], dont le manuscrit long est
+public depuis le 20/12/2026 ([Ad1]) ; le premier ne l’est pas (D23) ; le
+deuxième non plus : au § 3, dix-sept énoncés sur quarante-six restent
+appariés dans leur forme (◐). Le tableau B.16 donne le détail par ligne
+du bilan.</p>
 <p><strong>Version 0.28.</strong> Trous 3 et 17 comblés : huit sur
 vingt-sept. Deux des trois réserves de conformité de A.7 sont levées, la
 troisième est réduite ; la ligne A3 et son exposant sont corrigés
@@ -489,6 +502,10 @@ l’export (B.11). La dualité entre le réseau de Weyl et celui des
 bidéterminants est démontrée (B.11). Restent cités, et certifiés : le
 théorème de la base standard, le développement du noyau en coordonnées
 de lettres, le changement de cadre aux positions impaires.</p>
+<p><strong>Version 0.46.</strong> Aucun contenu mathématique nouveau.
+Les tableaux d’état (§ 0, § 3, § 4, B.16) et le bilan de B.8 dataient
+d’avant les versions 0.30 à 0.45 ; ils sont remis d’accord avec les
+sections et avec le § 5.</p>
 <p><strong>Version 0.41.</strong> Trou 13 comblé : vingt-deux sur
 vingt-sept (carnet, E112). L’hypothèse 17.5 de [Ad] se sépare en deux :
 les clauses que demande aussi l’export (conditions G1 à G4), où elles
@@ -953,8 +970,9 @@ conditions, dont le passage des jets aux réseaux)</td>
 <td><code>FormalGroupSystem.admitted</code>,
 <code>admissible_at_each_site</code>,
 <code>inert_theta_admissibility_of_complex_multiplication</code></td>
-<td>◐ ; <code>adm7</code> lu en entier (B.11)</td>
-<td>E25, E26</td>
+<td>◐ ; <code>adm5</code>, <code>adm6</code> et <code>adm7</code> lus,
+les deux premiers en B.10, le troisième en B.11</td>
+<td>E25, E26, E116, E125</td>
 </tr>
 <tr>
 <td>C21</td>
@@ -1057,7 +1075,7 @@ class="math inline">\(\mu(R^\vee)\le\mathrm{meanLog}\,\kappa+\sum
 l_3+\dots+\sum_jE_2(j)\)</span>, où <span
 class="math inline">\(E_2\)</span> porte les indices tordus</td>
 <td><code>IndefSide.boundsMu</code></td>
-<td>◐ (B.12)</td>
+<td>◐ (B.12) ; démontrée en B.15</td>
 <td>E29</td>
 </tr>
 <tr>
@@ -1136,8 +1154,9 @@ le module des coefficients en cadre partagé</td>
 class="math inline">\(\mathcal L\)</span></td>
 <td><code>ThmAGauss</code>, <code>Loc.Cor2</code>, <code>FOrb</code>,
 <code>FInert</code></td>
-<td>◐</td>
-<td>B.9, E33</td>
+<td>◐ ; <code>Cor2</code> lu en entier, démontré pour une orbite sans
+sommet de longueur paire (B.9)</td>
+<td>B.9, E33, E123, E124</td>
 </tr>
 <tr>
 <td>C41</td>
@@ -1196,10 +1215,11 @@ indice, arrondis, premier auxiliaire)</td>
 § 2). Malgré son nom, il dit que chaque relèvement est donné par son
 noyau, somme sur les classes pondérée par les inverses des
 stabilisateurs, à une unité près, et qu’au dernier étage ce noyau
-commute aux opérateurs de Hecke. ▢ 6 : C32 et C34, déplier
-<code>Tl</code>, <code>cutZ</code>, <code>HT</code>, <code>jIdx</code> ;
-relever la décharge des cinq hypothèses générales de
-<code>boundsMu</code>. ▢ 7 : C33, énoncé non transcrit.</p>
+commute aux opérateurs de Hecke. ▢ 6, <em>comblé (0.30)</em> : pour C32
+et C34, <code>Tl</code>, <code>cutZ</code>, <code>etaW</code> et
+<code>jw</code> sont dépliés ; la forme <code>HT</code> est une donnée
+du record (B.15, E95). ▢ 7, <em>comblé (0.30)</em> : C33 est transcrit
+avec sa valeur explicite (B.12, B.15, E94).</p>
 <h2 id="déductions">4. Déductions</h2>
 <p><em>Chaque déduction : ce qu’elle établit, à partir de quoi, où elle
 est déjà écrite. « À intégrer » signifie qu’un texte existe et doit être
@@ -1395,8 +1415,10 @@ bornes certifiées sous ces formes (<code>ea_RestSU</code>,
 Gauss</td>
 <td>C21</td>
 <td>conditions de C20</td>
-<td>● partie B (B.10), modulo la forme (M) du noyau et l’estimation des
-coefficients</td>
+<td>● partie B (B.10) ; la forme (M) du noyau est rédigée d’après [Ad1]
+et l’estimation des coefficients est démontrée (0.42, 0.43) ; reste cité
+le fait classique que <span
+class="math inline">\(\Theta(\Lambda)\)</span> est une droite</td>
 <td>[Ad, proposition 11.5]</td>
 </tr>
 <tr>
@@ -1421,7 +1443,10 @@ coefficients</td>
 premiers d’ordre petit</td>
 <td>C9</td>
 <td>C22, C6</td>
-<td>◐ rédigée, aux hypothèses de rareté près (B.4 à B.6)</td>
+<td>● partie B (B.4 à B.6) : décompte final refait, hypothèses de rareté
+établies (0.42 à 0.44) ; modulo la clause de moyenne du théorème I
+(C23), les inégalités numériques de <code>NumMean</code>, la borne du
+premier genre et les faits certifiés nommés en B.5 et B.6</td>
 <td>[Ad, proposition 12.1, lemme 12.2] ; synthèse § 4.3</td>
 </tr>
 <tr>
@@ -1481,8 +1506,8 @@ class="math inline">\(\mu_{\rm std}\)</span></td>
 cible</td>
 <td>C12</td>
 <td>C30, C32, C33</td>
-<td>◐ comptabilité rédigée (B.12) ; pente de la cible et hauteurs
-admises</td>
+<td>◐ comptabilité rédigée (B.12) ; pente de la cible démontrée (B.15,
+0.33) ; covolumes des modules (C33) et bornes de hauteur admis</td>
 <td>[Ad, théorème 15.2], sous son hypothèse 15.1</td>
 </tr>
 <tr>
@@ -1512,11 +1537,14 @@ hypothèse (<code>rbCompl3</code>), preuve non lue</td>
 </tr>
 </tbody>
 </table>
-<p>▢ 9 : D20, la comptabilité est rédigée (B.12) ; la pente de la cible
-elle-même n’a pas de déduction lisible.</p>
+<p>▢ 9, <em>comblé (0.33)</em> : pour D20, la comptabilité est rédigée
+(B.12) et la pente de la cible est démontrée en B.15, sans point admis ;
+la preuve des covolumes (C33) est la fabrication, hors du périmètre.</p>
 <p>Déductions de la partie B qui n’ont pas de numéro ci-dessus :
-l’inégalité par premier servi et la comparaison β (B.5, B.6), le passage
-des jets aux réseaux (B.11).</p>
+l’inégalité par premier servi et la comparaison β (B.5, B.6), le
+théorème de flot dans le cas utilisé et le pont vers le noyau de la
+chaîne (B.9), le passage des jets aux réseaux et la dualité (B.11),
+l’inégalité des diviseurs (B.15).</p>
 <h1 id="partie-a.-démonstration-à-partir-de-la-frontière-1">Partie A.
 Démonstration à partir de la frontière 1</h1>
 <p><em>Cette partie est rédigée en entier. Elle démontre le théorème à
@@ -5250,8 +5278,15 @@ l’assemblage de <code>famU</code>, c’est-à-dire l’identification des
 corrections <span class="math inline">\(F\)</span> et <span
 class="math inline">\(E\)</span> ; le passage de la composition au
 service (comparaison des réseaux aux deux extrémités,
-<code>CmpLite</code>, hypothèse 10.6 de [Ad]). Non rédigés : (L) et
-(T).</p>
+<code>CmpLite</code>, hypothèse 10.6 de [Ad]). Non rédigés : (L) et (T).
+<em>(Version 0.46.)</em> Depuis : (L) est traité en B.9 (bornes sur les
+jets, théorème de flot dans le cas utilisé) et en B.11 (des jets aux
+réseaux), (T) en B.10 ; l’identification des corrections et le passage
+au service sont repris ci-dessous (versions 0.42 et 0.44). Restent admis
+de cette liste : le dictionnaire de l’étage 2, les formules de <span
+class="math inline">\(F\)</span> et <span
+class="math inline">\(E\)</span> et l’énoncé de comparaison
+<code>CmpLite</code>, certifiés.</p>
 <p><strong>Les corrections <span class="math inline">\(F\)</span> et
 <span class="math inline">\(E\)</span>, et le passage au service
 (version 0.42).</strong> Trois points de l’étage 3 et de l’étage 4 sont
@@ -9638,10 +9673,14 @@ partie établit à ce stade</h2>
 <td>B.4 : partage en quatre classes, bornes triviales, sommes de pertes,
 perte d’indice. B.5 : inégalité par premier servi à partir de deux
 comparaisons par orbite</td>
-<td>B.6 : comparaison β, par le lemme du coude. Restent : trois faits
-élémentaires certifiés (<code>kinkHH</code>, densité des sommets,
-inégalités entre réels) ; quatre hypothèses de rareté ; borne du premier
-genre ; décompte final</td>
+<td>B.6 : comparaison β, par le lemme du coude, et passage à
+<code>kinkHH</code> sous la condition <code>off_top</code>. B.4 :
+décompte final refait (0.42), hypothèses de rareté établies (0.42 à
+0.44). Restent admis, certifiés : la clause de moyenne du théorème I
+(C23) et les inégalités numériques de <code>NumMean</code> ; la borne du
+premier genre (<code>FirstKindBucket</code>) ; la densité des sommets et
+deux inégalités entre réels (<code>NumStar</code>) ; trois inégalités de
+taille (B.5)</td>
 </tr>
 <tr>
 <td>A2, part de l’indice</td>
@@ -9671,11 +9710,19 @@ dépliés</td>
 C\)</span></td>
 <td>B.8 : route en cinq étages lue sur l’export ; composition (D11)
 démontrée</td>
-<td>un relèvement (L) et transport (T) ; pour (L), la borne sur les jets
-est démontrée en B.9 sous (H), certifiée ; le passage des jets aux
-réseaux est traité en B.11 ; (T) est démontré en B.10 à partir d’un
-comptage, sous la forme (M) du noyau ; accouplement final ; assemblage
-de <code>famU</code> ; passage du local au global</td>
+<td>un relèvement (L) et transport (T). Pour (L) : bornes sur les jets
+démontrées en B.9 sous (H), certifiée ; théorème de flot démontré dans
+le cas utilisé, et raccordé au noyau de la chaîne (B.9, 0.44 et 0.45) ;
+passage des jets aux réseaux démontré en B.11, à un théorème classique
+près (0.45). (T) est démontré en B.10 à partir d’un comptage ; la forme
+(M) du noyau est rédigée d’après [Ad1] (0.42). Corrections <span
+class="math inline">\(F\)</span> et <span
+class="math inline">\(E\)</span>, compensation de l’accouplement final,
+bornes basses : B.8 (0.42, 0.44). Restent admis, certifiés : (H) ; le
+développement du noyau en coordonnées de lettres ; le théorème de la
+base standard ; le théorème de flot avec sommets ; le dictionnaire de
+l’étage 2 ; la comparaison du local au global
+(<code>CmpLite</code>)</td>
 </tr>
 <tr>
 <td>A4, pente de la cible et hauteurs</td>
@@ -9691,16 +9738,19 @@ poids de (W1), (W2)</td>
 <td>A6</td>
 <td>B.13 : terme principal de <span class="math inline">\(\log
 X_u\)</span>, choix de <span class="math inline">\(T_u\)</span></td>
-<td>formule de masse (certifiée) ; premier dans un intervalle court ;
-stabilisateurs triviaux ; deux estimations citées</td>
+<td>formule de masse (certifiée) ; premier dans un intervalle court,
+démontré dans l’export sans hypothèse (<code>EX.LevelPrime</code>, 0.37)
+; stabilisateurs triviaux ; deux estimations citées</td>
 </tr>
 <tr>
 <td>A7</td>
 <td>B.13 : minoration de <span class="math inline">\(\mu(M_u)\)</span>
-démontrée</td>
-<td>description de <span class="math inline">\(M_u\)</span> ; borne de
-<span class="math inline">\(\mu_{\rm std}\)</span> ; majoration de <span
-class="math inline">\(\mu_{\max}\)</span></td>
+démontrée ; majoration de <span
+class="math inline">\(\mu_{\max}(M_u)\)</span> démontrée (0.39)</td>
+<td>description de <span class="math inline">\(M_u\)</span>, (M1) et
+(M2) ; borne de <span class="math inline">\(\mu_{\rm std}\)</span> ;
+pour la majoration, théorème de transférence et borne des crochets,
+certifiés</td>
 </tr>
 <tr>
 <td>A5</td>
@@ -10139,12 +10189,18 @@ Hypothesis</em>, 27/11/2026.</li>
 Hypothesis</em>, manuscrit long, dossier <code>manuscript/</code> du
 dépôt de [Ad], état du 20/12/2026. C’est le « [1] » des renvois de
 [Ad].</li>
-<li>Synthèse, version 4.7 ; article, version 1.6 ; carnet
-<code>raccords.md</code>, E1 à E33 ; <code>travail/fenetres/</code>
-(séances 1 à 3, <code>preuve-conditionnelle.md</code>).</li>
+<li>Synthèse, version 5.26 ; article, version 1.6.2 ; carnet
+<code>raccords.md</code>, E1 à E33 et E89 à E126 ;
+<code>travail/fenetres/</code> (séances 1 à 3,
+<code>preuve-conditionnelle.md</code>).</li>
 </ul>
 <h2 id="journal">Journal</h2>
 <ul>
+<li><p><strong>0.46</strong> (22/12/2026) : remise à niveau des tableaux
+d’état : état général (§ 0), marques de C20, C32 et C40 et notes des
+trous 6 et 7 (§ 3), déductions D10, D13, D20 et note du trou 9 (§ 4),
+bilan de B.8, lignes A1, A4, A6 et A7 de B.16, renvois du § 7. Aucun
+contenu nouveau.</p></li>
 <li><p><strong>0.45</strong> (22/12/2026) : B.9, pont vers le noyau de
 la chaîne (E124) ; B.11, transfert aux positions impaires (E125),
 dualité et réseau du but (E126) ; trou 22 comblé.</p></li>
